@@ -28,6 +28,9 @@ sebelum dipakai massal.
   1/2番), tersalin dari soal lain (即時応答 11番, 統合理解 1/2番), atau tertukar (概要理解 4/5番) sementara
   kuncinya tetap cocok per posisi. Jadi cocokkan teks soal tiap nomor dengan audio, bukan hanya
   kuncinya; pilihan 統合理解 1/2番 diucapkan di audio sehingga bisa diisi dari transkrip.
+- N2 2015-12: teks soal fixture rusak seperti hasil OCR (pilihan terpotong, typo) meskipun kuncinya cocok.
+  File audio bisa dibuka ekor instruksi 「では始めます」 atau ditutup pengumuman 「これで聴解試験を終わります」;
+  klip pertama/terakhir harus dipotong di hening sebelum chime, bukan otomatis 00:00/SOURCE_END.
 - Selama transisi, `questionAudio` adalah sumber utama; `storyAudio` hanya fallback bila soal
   belum memiliki klip individual.
 - Audio context lama tidak dihapus sampai seluruh soal dalam paket lolos pemeriksaan durasi,

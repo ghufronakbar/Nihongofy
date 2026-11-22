@@ -508,6 +508,11 @@ Batch permintaan user lanjutan dari Fase 8.5.
   11番 tersalin dari 3番, 12番 dari paket lain; 統合理解 1/2番 tersalin dari soal lain (pilihan diisi
   dari audio); 概要理解 4/5番 tertukar; subjek pertanyaan 問題1 3番 dan 問題3 2番; 「教師の要請」→「養成」;
   teks 質問1/2. Audio per soal, transkrip, dan pembahasan sudah di-seed (2026-11-22)
+- [x] N2 2015-12 (32 soal CHOUKAI): kunci resmi PDF cocok 100%; teks 21 soal yang rusak seperti hasil OCR
+  (subjek 「女のは」, pilihan terpotong 「概」「期待される」「収穫の仕」「赤い公」, typo んりゴ/手ぶころ/練習上/抗義/
+  経事務/この回, tanda baca 即時応答) disamakan dengan audio, dan pilihan 統合理解 3番 「こうざ1-4」 diganti
+  「1番-4番」 sesuai lembar soal dari user (`seed:question-content`, 0 kunci berubah). Audio per soal,
+  transkrip, dan pembahasan sudah di-seed (2026-11-22)
 - [x] Schema `QuestionAudioTranscript`, kontrak fixture reviewed, dan importer idempotent
   `seed:question-transcript` yang tidak mengubah ID/data pengerjaan soal
 - [x] Script OCR PDF/PNG → staging ignored dan script apply reviewed → fixture; default
