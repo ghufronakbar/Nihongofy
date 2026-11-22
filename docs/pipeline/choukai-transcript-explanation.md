@@ -21,6 +21,9 @@ sebelum dipakai massal.
   klip pertama mulai 00:00. Kunci 即時応答 di fixture/DB sebelumnya salah 11 dari 12 dan sudah
   dikoreksi ke kunci resmi PDF sebelum pembahasan dibuat; paket N2 lain yang di-seed dari sumber
   yang sama perlu dicek kuncinya sebelum pembahasan.
+- N2 2014-12: kunci cocok, tetapi teks soal/pilihan 問題2 1番 di fixture ternyata tersalin dari soal
+  lain. Sebelum generate pembahasan, cocokkan juga teks pertanyaan dan pilihan 問題1/2 dengan
+  audio, karena PDF 听力原文 tidak memuat pilihan yang tercetak di lembar soal.
 - Selama transisi, `questionAudio` adalah sumber utama; `storyAudio` hanya fallback bila soal
   belum memiliki klip individual.
 - Audio context lama tidak dihapus sampai seluruh soal dalam paket lolos pemeriksaan durasi,

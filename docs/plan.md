@@ -499,6 +499,10 @@ Batch permintaan user lanjutan dari Fase 8.5.
   pembahasan diaudit manual; media, transkrip, dan pembahasan sudah di-seed (2026-11-22)
 - [ ] N2 2014-07 課題理解 4番: pilihan berupa gambar tata letak ruangan tetapi fixture tidak punya gambar
   (teks pilihan hanya 1-4); teks pilihan 2 問題2 3番 typo 「持ち運びしやすパソコン」
+- [x] N2 2014-12 (32 soal CHOUKAI): kunci resmi PDF cocok 100%; teks soal+pilihan 問題2 1番 (sebelumnya
+  tersalin dari 統合理解 2番) diganti dengan lembar soal asli, pertanyaan 問題1 5番 dan 問題2 3/5/6番
+  disamakan dengan audio, serta pertanyaan dan pilihan 統合理解 3番 質問1/2 diisi dari lembar soal
+  (`seed:question-content`); audio per soal, transkrip, dan pembahasan sudah di-seed (2026-11-22)
 - [x] Schema `QuestionAudioTranscript`, kontrak fixture reviewed, dan importer idempotent
   `seed:question-transcript` yang tidak mengubah ID/data pengerjaan soal
 - [x] Script OCR PDF/PNG → staging ignored dan script apply reviewed → fixture; default
