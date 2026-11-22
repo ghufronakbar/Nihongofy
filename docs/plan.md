@@ -503,6 +503,11 @@ Batch permintaan user lanjutan dari Fase 8.5.
   tersalin dari 統合理解 2番) diganti dengan lembar soal asli, pertanyaan 問題1 5番 dan 問題2 3/5/6番
   disamakan dengan audio, serta pertanyaan dan pilihan 統合理解 3番 質問1/2 diisi dari lembar soal
   (`seed:question-content`); audio per soal, transkrip, dan pembahasan sudah di-seed (2026-11-22)
+- [x] N2 2015-07 (32 soal CHOUKAI): kunci resmi PDF cocok 100%, tetapi 13 soal isinya salah dan
+  dikoreksi dari audio (`seed:question-content`, 0 kunci berubah): 即時応答 1/2番 berisi soal 11/12番,
+  11番 tersalin dari 3番, 12番 dari paket lain; 統合理解 1/2番 tersalin dari soal lain (pilihan diisi
+  dari audio); 概要理解 4/5番 tertukar; subjek pertanyaan 問題1 3番 dan 問題3 2番; 「教師の要請」→「養成」;
+  teks 質問1/2. Audio per soal, transkrip, dan pembahasan sudah di-seed (2026-11-22)
 - [x] Schema `QuestionAudioTranscript`, kontrak fixture reviewed, dan importer idempotent
   `seed:question-transcript` yang tidak mengubah ID/data pengerjaan soal
 - [x] Script OCR PDF/PNG → staging ignored dan script apply reviewed → fixture; default

@@ -24,6 +24,10 @@ sebelum dipakai massal.
 - N2 2014-12: kunci cocok, tetapi teks soal/pilihan 問題2 1番 di fixture ternyata tersalin dari soal
   lain. Sebelum generate pembahasan, cocokkan juga teks pertanyaan dan pilihan 問題1/2 dengan
   audio, karena PDF 听力原文 tidak memuat pilihan yang tercetak di lembar soal.
+- N2 2015-07: kunci cocok, tetapi isi 13 soal salah. Soal bisa bergeser posisi (即時応答 11/12番 masuk ke
+  1/2番), tersalin dari soal lain (即時応答 11番, 統合理解 1/2番), atau tertukar (概要理解 4/5番) sementara
+  kuncinya tetap cocok per posisi. Jadi cocokkan teks soal tiap nomor dengan audio, bukan hanya
+  kuncinya; pilihan 統合理解 1/2番 diucapkan di audio sehingga bisa diisi dari transkrip.
 - Selama transisi, `questionAudio` adalah sumber utama; `storyAudio` hanya fallback bila soal
   belum memiliki klip individual.
 - Audio context lama tidak dihapus sampai seluruh soal dalam paket lolos pemeriksaan durasi,
