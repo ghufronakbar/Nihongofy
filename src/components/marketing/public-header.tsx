@@ -225,7 +225,12 @@ export function PublicHeader({
                 Pilih jalur belajar atau lanjutkan latihanmu.
               </SheetDescription>
             </SheetHeader>
-            <nav className="flex flex-col gap-3 p-5" aria-label="Navigasi mobile">
+            {/* Panel setinggi layar: nav harus scroll sendiri, kalau tidak tombol
+                masuk di paling bawah terpotong di layar pendek. */}
+            <nav
+              className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain p-5 pb-8"
+              aria-label="Navigasi mobile"
+            >
               {navItems.map((item, index) => (
                 <Link
                   key={item.label}
