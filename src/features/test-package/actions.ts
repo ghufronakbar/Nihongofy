@@ -12,7 +12,6 @@ import {
 import { QUESTION_EXPLANATION_SELECT } from "@/lib/question-explanation";
 import { QUESTION_AUDIO_TRANSCRIPT_SELECT } from "@/lib/question-audio-transcript";
 import { getSession } from "@/lib/auth";
-import { DEFAULT_TIME_ZONE } from "@/lib/time-zone";
 import { getUserTimeZone } from "@/lib/user-time-zone";
 import { CACHE_KEYS, CACHE_TAGS } from "@/constants/cache-key";
 import { FEATURES } from "@/constants";
@@ -61,33 +60,44 @@ const getCachedTestPackage = (testPackageId: number) =>
     { tags: [CACHE_TAGS.testPackageDetail(testPackageId)] },
   )(testPackageId);
 
-export async function getTestPackageDetail(testPackageId: number) {
-  const session = await getSession();
+/** Data publik paket: sama untuk semua pengunjung, aman untuk halaman statis. */
+export async function getPublicTestPackageDetail(testPackageId: number) {
   const testPackage = await getCachedTestPackage(testPackageId);
   if (!testPackage) notFound();
-
-  // Per-user attempt history — only fetched when authenticated
-  const attempts = session
-    ? await prisma.attempt.findMany({
-        where: { testPackageId, userId: session.userId },
-        select: {
-          id: true,
-          status: true,
-          sectionScope: true,
-          currentSession: true,
-          startedAt: true,
-          finishedAt: true,
-        },
-        orderBy: { startedAt: "desc" },
-      })
-    : [];
-
-  const timeZone = session
-    ? await getUserTimeZone(session.userId)
-    : DEFAULT_TIME_ZONE;
-
-  return { testPackage, attempts, timeZone };
+  return testPackage;
 }
+
+/**
+ * Riwayat attempt viewer pada satu paket, diminta dari browser hanya bila ada
+ * penanda login (halaman /test-package/[id] dirender statis). `null` untuk tamu.
+ */
+export async function getTestPackageViewerHistoryAction(testPackageId: number) {
+  if (!Number.isSafeInteger(testPackageId) || testPackageId <= 0) return null;
+  const session = await getSession();
+  if (!session) return null;
+
+  const [attempts, timeZone] = await Promise.all([
+    prisma.attempt.findMany({
+      where: { testPackageId, userId: session.userId },
+      select: {
+        id: true,
+        status: true,
+        sectionScope: true,
+        currentSession: true,
+        startedAt: true,
+        finishedAt: true,
+      },
+      orderBy: { startedAt: "desc" },
+    }),
+    getUserTimeZone(session.userId),
+  ]);
+
+  return { attempts, timeZone };
+}
+
+export type TestPackageViewerHistory = NonNullable<
+  Awaited<ReturnType<typeof getTestPackageViewerHistoryAction>>
+>;
 
 const getCachedTestPackageQuestions = (testPackageId: number) =>
   unstable_cache(

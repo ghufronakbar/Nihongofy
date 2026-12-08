@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { SITE_URL } from "@/constants";
 import { JsonLd } from "@/components/seo/json-ld";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/json-ld";
+import { SESSION_HINT_SCRIPT } from "@/lib/session-hint";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -94,7 +95,13 @@ export default function RootLayout({
       lang="id"
       data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      // Skrip di <head> menambah `data-auth` sebelum hydration; lihat
+      // src/lib/session-hint.ts. Hanya berlaku untuk atribut <html> ini.
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SESSION_HINT_SCRIPT }} />
+      </head>
       <body className="flex min-h-full flex-col">
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
         {children}

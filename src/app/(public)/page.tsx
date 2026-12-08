@@ -18,11 +18,11 @@ import {
   Volume2,
 } from "lucide-react";
 import { PageContainer } from "@/components/marketing/page-container";
+import { SignedInSwitch } from "@/components/marketing/signed-in-switch";
 import { SectionIntro } from "@/components/marketing/section-intro";
 import { ArticleCard } from "@/features/article/components/article-card";
 import { CONVERSATION_PROVIDER, FEATURES, type FeatureName } from "@/constants";
 import { getArticleIndexData } from "@/features/article/queries";
-import { getSession } from "@/lib/auth";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -113,11 +113,9 @@ function cardSpan(feature: FeatureName) {
 }
 
 export default async function HomePage() {
-  const [session, articleIndex] = await Promise.all([
-    getSession(),
-    FEATURES.article ? getArticleIndexData() : null,
-  ]);
-  const isAuthenticated = Boolean(session);
+  // Tanpa getSession(): beranda dirender statis untuk semua pengunjung. Bagian
+  // yang berbeda untuk user login memakai <SignedInSwitch>.
+  const articleIndex = FEATURES.article ? await getArticleIndexData() : null;
   const learningModules = ACTIVE_MODULES.map((item) => item.label);
 
   return (
@@ -149,21 +147,32 @@ export default async function HomePage() {
                 : "Latih materinya, cari tahu di mana kamu masih goyah, lalu ulangi sampai benar-benar mantap."}
             </p>
             <div className="page-reveal page-reveal-delay-2 mt-8 flex flex-col gap-4 sm:flex-row">
-              <Link
-                href={isAuthenticated ? "/dashboard" : "/register"}
-                className="neo-button bg-neo-blue px-7 py-3.5 text-base"
-              >
-                {isAuthenticated ? "Lanjut ke dashboard" : "Buat akun"}
-                <ArrowRight className="size-5" aria-hidden="true" />
-              </Link>
-              {(!isAuthenticated || FEATURES.testPackage) && (
-                <Link
-                  href={isAuthenticated ? "/test-package" : "/login"}
-                  className="neo-button bg-white px-7 py-3.5 text-base"
-                >
-                  {isAuthenticated ? "Pilih mock test" : "Masuk ke akun"}
-                </Link>
-              )}
+              <SignedInSwitch
+                guest={
+                  <>
+                    <Link href="/register" className="neo-button bg-neo-blue px-7 py-3.5 text-base">
+                      Buat akun
+                      <ArrowRight className="size-5" aria-hidden="true" />
+                    </Link>
+                    <Link href="/login" className="neo-button bg-white px-7 py-3.5 text-base">
+                      Masuk ke akun
+                    </Link>
+                  </>
+                }
+                member={
+                  <>
+                    <Link href="/dashboard" className="neo-button bg-neo-blue px-7 py-3.5 text-base">
+                      Lanjut ke dashboard
+                      <ArrowRight className="size-5" aria-hidden="true" />
+                    </Link>
+                    {FEATURES.testPackage && (
+                      <Link href="/test-package" className="neo-button bg-white px-7 py-3.5 text-base">
+                        Pilih mock test
+                      </Link>
+                    )}
+                  </>
+                }
+              />
             </div>
           </div>
 
@@ -573,40 +582,53 @@ export default async function HomePage() {
           <div>
             <Trophy className="size-10" strokeWidth={2.5} aria-hidden="true" />
             <h2 className="mt-5 text-4xl leading-[0.95] font-black md:text-6xl">
-              {isAuthenticated
-                ? FEATURES.testPackage
-                  ? "LANJUTKAN DARI HASIL TERAKHIRMU."
-                  : "LANJUTKAN BELAJARMU."
-                : FEATURES.testPackage
-                  ? "MULAI DARI SATU MOCK TEST."
-                  : "MULAI BELAJAR HARI INI."}
+              <SignedInSwitch
+                guest={FEATURES.testPackage ? "MULAI DARI SATU MOCK TEST." : "MULAI BELAJAR HARI INI."}
+                member={FEATURES.testPackage ? "LANJUTKAN DARI HASIL TERAKHIRMU." : "LANJUTKAN BELAJARMU."}
+              />
             </h2>
             <p className="mt-4 max-w-[52ch] text-lg font-semibold">
-              {isAuthenticated
-                ? FEATURES.testPackage
-                  ? "Lanjut dari dashboard atau ambil paket JLPT berikutnya. History belajarmu tetap utuh."
-                  : "Lanjut dari dashboard, tepat di titik terakhir kamu berhenti."
-                : FEATURES.testPackage
-                  ? "Buat akun dulu supaya history, review jawaban, catatan, dan progresmu tidak hilang begitu saja."
-                  : "Buat akun dulu supaya progres belajarmu tersimpan dan tidak hilang begitu saja."}
+              <SignedInSwitch
+                guest={
+                  FEATURES.testPackage
+                    ? "Buat akun dulu supaya history, review jawaban, catatan, dan progresmu tidak hilang begitu saja."
+                    : "Buat akun dulu supaya progres belajarmu tersimpan dan tidak hilang begitu saja."
+                }
+                member={
+                  FEATURES.testPackage
+                    ? "Lanjut dari dashboard atau ambil paket JLPT berikutnya. History belajarmu tetap utuh."
+                    : "Lanjut dari dashboard, tepat di titik terakhir kamu berhenti."
+                }
+              />
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-            <Link
-              href={isAuthenticated ? "/dashboard" : "/register"}
-              className="neo-button w-full bg-white px-8 py-4 text-base lg:w-auto"
-            >
-              {isAuthenticated ? "Buka dashboard" : "Buat akun"}
-              <ArrowRight className="size-5" aria-hidden="true" />
-            </Link>
-            {(!isAuthenticated || FEATURES.testPackage) && (
-              <Link
-                href={isAuthenticated ? "/test-package" : "/login"}
-                className="neo-button w-full bg-neo-yellow px-8 py-4 text-base lg:w-auto"
-              >
-                {isAuthenticated ? "Pilih paket ujian" : "Sudah punya akun"}
-              </Link>
-            )}
+            <SignedInSwitch
+              guest={
+                <>
+                  <Link href="/register" className="neo-button w-full bg-white px-8 py-4 text-base lg:w-auto">
+                    Buat akun
+                    <ArrowRight className="size-5" aria-hidden="true" />
+                  </Link>
+                  <Link href="/login" className="neo-button w-full bg-neo-yellow px-8 py-4 text-base lg:w-auto">
+                    Sudah punya akun
+                  </Link>
+                </>
+              }
+              member={
+                <>
+                  <Link href="/dashboard" className="neo-button w-full bg-white px-8 py-4 text-base lg:w-auto">
+                    Buka dashboard
+                    <ArrowRight className="size-5" aria-hidden="true" />
+                  </Link>
+                  {FEATURES.testPackage && (
+                    <Link href="/test-package" className="neo-button w-full bg-neo-yellow px-8 py-4 text-base lg:w-auto">
+                      Pilih paket ujian
+                    </Link>
+                  )}
+                </>
+              }
+            />
           </div>
         </PageContainer>
       </section>

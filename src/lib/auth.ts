@@ -14,6 +14,7 @@ import {
 } from "@/constants";
 import { redis, redisKey } from "@/lib/redis";
 import { prisma } from "@/lib/prisma";
+import { SESSION_HINT_COOKIE_NAME, SESSION_HINT_COOKIE_OPTIONS } from "@/lib/session-hint";
 
 const encodedSecret = new TextEncoder().encode(env.SESSION_SECRET);
 
@@ -157,6 +158,8 @@ export async function createSession(userId: number) {
     expires: expiresAt,
     path: "/",
   });
+  // Penanda tampilan untuk halaman publik statis, bukan bukti login.
+  cookieStore.set(SESSION_HINT_COOKIE_NAME, "1", { ...SESSION_HINT_COOKIE_OPTIONS, expires: expiresAt });
 
   return sessionId;
 }
@@ -294,6 +297,7 @@ export async function destroySession() {
   const cookieStore = await cookies();
   const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
   cookieStore.delete(SESSION_COOKIE_NAME);
+  cookieStore.delete(SESSION_HINT_COOKIE_NAME);
   if (!token) return;
 
   const payload = await decrypt(token);

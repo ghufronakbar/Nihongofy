@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { Suspense, useState } from "react";
+import { Suspense, useLayoutEffect, useState } from "react";
 import { LayoutDashboard, LogIn, Menu } from "lucide-react";
 import { BrandMark } from "@/components/marketing/brand-mark";
 import { PageContainer } from "@/components/marketing/page-container";
@@ -15,6 +15,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import type { FeatureFlags, FeatureName } from "@/constants";
+import { syncSessionHint } from "@/lib/session-hint";
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS: { label: string; href: string; feature?: FeatureName }[] = [
@@ -50,71 +51,65 @@ function getLoginHref(pathname: string, searchParams?: URLSearchParams | null) {
   };
 }
 
+// Halaman publik dirender statis, jadi server tidak tahu status login. Kedua
+// versi tombol selalu dirender; varian `signed-in:` (lihat globals.css dan
+// src/lib/session-hint.ts) menampilkan yang sesuai sebelum paint.
 function HeaderAuthLinkView({
-  isAuthenticated,
   variant,
   loginHref,
   onItemClick,
 }: {
-  isAuthenticated: boolean;
   variant: "desktop" | "mobile";
   loginHref: string | { pathname: string; query: { next: string } };
   onItemClick?: () => void;
 }) {
-  if (isAuthenticated) {
-    if (variant === "mobile") {
-      return (
+  if (variant === "mobile") {
+    return (
+      <>
         <Link
           href="/dashboard"
           onClick={onItemClick}
-          className="neo-button mt-3 bg-neo-blue py-3"
+          className="neo-button mt-3 hidden bg-neo-blue py-3 signed-in:inline-flex"
         >
           <LayoutDashboard />
           Buka dashboard
         </Link>
-      );
-    }
-    return (
-      <Link
-        href="/dashboard"
-        className="neo-button min-h-10 bg-neo-green px-4 py-2"
-      >
-        <LayoutDashboard />
-        Dashboard
-      </Link>
-    );
-  }
-
-  if (variant === "mobile") {
-    return (
-      <Link
-        href={loginHref}
-        onClick={onItemClick}
-        className="neo-button mt-3 bg-neo-blue py-3"
-      >
-        <LogIn />
-        Masuk ke akun
-      </Link>
+        <Link
+          href={loginHref}
+          onClick={onItemClick}
+          className="neo-button mt-3 bg-neo-blue py-3 signed-in:hidden"
+        >
+          <LogIn />
+          Masuk ke akun
+        </Link>
+      </>
     );
   }
 
   return (
-    <Link
-      href={loginHref}
-      className="neo-button min-h-10 bg-white px-4 py-2"
-    >
-      <LogIn />
-      Masuk
-    </Link>
+    <>
+      <Link
+        href="/dashboard"
+        className="neo-button hidden min-h-10 bg-neo-green px-4 py-2 signed-in:inline-flex"
+      >
+        <LayoutDashboard />
+        Dashboard
+      </Link>
+      <Link
+        href={loginHref}
+        className="neo-button min-h-10 bg-white px-4 py-2 signed-in:hidden"
+      >
+        <LogIn />
+        Masuk
+      </Link>
+    </>
   );
 }
 
 function HeaderAuthLinkWithParams({
-  isAuthenticated,
   variant,
   onItemClick,
 }: {
-  isAuthenticated: boolean;
   variant: "desktop" | "mobile";
   onItemClick?: () => void;
 }) {
@@ -124,7 +119,6 @@ function HeaderAuthLinkWithParams({
 
   return (
     <HeaderAuthLinkView
-      isAuthenticated={isAuthenticated}
       variant={variant}
       loginHref={loginHref}
       onItemClick={onItemClick}
@@ -133,11 +127,9 @@ function HeaderAuthLinkWithParams({
 }
 
 function HeaderAuthLink({
-  isAuthenticated,
   variant,
   onItemClick,
 }: {
-  isAuthenticated: boolean;
   variant: "desktop" | "mobile";
   onItemClick?: () => void;
 }) {
@@ -148,7 +140,6 @@ function HeaderAuthLink({
     <Suspense
       fallback={
         <HeaderAuthLinkView
-          isAuthenticated={isAuthenticated}
           variant={variant}
           loginHref={fallbackHref}
           onItemClick={onItemClick}
@@ -156,7 +147,6 @@ function HeaderAuthLink({
       }
     >
       <HeaderAuthLinkWithParams
-        isAuthenticated={isAuthenticated}
         variant={variant}
         onItemClick={onItemClick}
       />
@@ -164,15 +154,15 @@ function HeaderAuthLink({
   );
 }
 
-export function PublicHeader({
-  isAuthenticated,
-  features,
-}: {
-  isAuthenticated: boolean;
-  features: FeatureFlags;
-}) {
+export function PublicHeader({ features }: { features: FeatureFlags }) {
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  // Root layout tidak dirender ulang saat navigasi client (mis. kembali dari
+  // /login atau setelah logout), jadi atribut login di <html> disinkronkan di
+  // sini sebelum paint.
+  useLayoutEffect(() => {
+    syncSessionHint();
+  }, [pathname]);
   // Menu hanya memuat modul yang aktif, supaya nav tidak menjanjikan halaman
   // yang di-notFound() oleh route-nya.
   const navItems = NAV_ITEMS.filter((item) => !item.feature || features[item.feature]);
@@ -200,7 +190,7 @@ export function PublicHeader({
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <HeaderAuthLink isAuthenticated={isAuthenticated} variant="desktop" />
+          <HeaderAuthLink variant="desktop" />
         </div>
 
         <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
@@ -248,7 +238,6 @@ export function PublicHeader({
                 </Link>
               ))}
               <HeaderAuthLink
-                isAuthenticated={isAuthenticated}
                 variant="mobile"
                 onItemClick={() => setIsMobileMenuOpen(false)}
               />

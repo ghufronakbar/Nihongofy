@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useDeferredValue, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useDeferredValue, useMemo, useState } from "react";
 import { ChevronRight, Search, X } from "lucide-react";
 import { JapaneseText } from "@/components/japanese-text";
 import { cn } from "@/lib/utils";
@@ -34,15 +35,43 @@ function setLevelInUrl(level: BunpouLevel) {
 
 type Props = {
   points: BunpouPointSummary[];
-  initialLevel: BunpouLevel;
+  /** Level yang punya pola, urut seperti BUNPOU_LEVELS. */
+  levels: BunpouLevel[];
+  /** Tab awal bila `?level=` tidak ada atau tidak valid. */
+  defaultLevel: BunpouLevel;
 };
+
+function isLevel(value: unknown): value is BunpouLevel {
+  return typeof value === "string" && (BUNPOU_LEVELS as string[]).includes(value);
+}
+
+/**
+ * Halaman /bunpou dirender statis, jadi `?level=` dibaca di client. Selama
+ * prerender (dan sebelum hydration) tab default yang tampil; URL dengan level
+ * lain beralih ke tab itu setelah hydration.
+ */
+export function BunpouCatalog({ points, levels, defaultLevel }: Props) {
+  return (
+    <Suspense fallback={<BunpouCatalogView points={points} initialLevel={defaultLevel} />}>
+      <BunpouCatalogFromUrl points={points} levels={levels} defaultLevel={defaultLevel} />
+    </Suspense>
+  );
+}
+
+function BunpouCatalogFromUrl({ points, levels, defaultLevel }: Props) {
+  const requested = useSearchParams().get("level")?.toUpperCase();
+  // Tanpa `key`: setLevelInUrl() juga mengubah useSearchParams, dan itu tidak
+  // boleh me-remount katalog (query dan filter akan hilang).
+  const initialLevel = isLevel(requested) && levels.includes(requested) ? requested : defaultLevel;
+  return <BunpouCatalogView points={points} initialLevel={initialLevel} />;
+}
 
 /**
  * Katalog pola per level. Seluruh daftar ringkas dikirim sekali, lalu pencarian
  * dan filter berjalan di client — katalog paling banyak sekitar seribu pola.
  * Saat mencari, batas level diabaikan supaya pola dari level lain tetap ketemu.
  */
-export function BunpouCatalog({ points, initialLevel }: Props) {
+function BunpouCatalogView({ points, initialLevel }: { points: BunpouPointSummary[]; initialLevel: BunpouLevel }) {
   const [level, setLevel] = useState<BunpouLevel>(initialLevel);
   const [query, setQuery] = useState("");
   const [filters, setFilters] = useState<BunpouCatalogFilters>(EMPTY_BUNPOU_FILTERS);

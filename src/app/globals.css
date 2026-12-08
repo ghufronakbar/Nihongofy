@@ -3,6 +3,8 @@
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
+/* Status login untuk tampilan di halaman publik statis; lihat src/lib/session-hint.ts. */
+@custom-variant signed-in (&:is([data-auth="in"] *));
 
 @theme inline {
   --color-background: var(--background);

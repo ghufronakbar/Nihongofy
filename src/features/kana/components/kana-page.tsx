@@ -1,12 +1,10 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, BookOpenText, ScanLine } from "lucide-react";
-import { getKanaProgress } from "../actions";
 import { getKanaByScript, type KanaScript } from "../data/kana";
 import { KanaStudyGrid } from "./kana-study-grid";
 
-export async function KanaPage({ script }: { script: KanaScript }) {
+export function KanaPage({ script }: { script: KanaScript }) {
   const cards = getKanaByScript(script);
-  const progress = await getKanaProgress();
   const isHiragana = script === "hiragana";
 
   return (
@@ -41,7 +39,7 @@ export async function KanaPage({ script }: { script: KanaScript }) {
         </div>
       </div>
 
-      <KanaStudyGrid cards={cards} initialProgress={progress} />
+      <KanaStudyGrid cards={cards} />
     </main>
   );
 }

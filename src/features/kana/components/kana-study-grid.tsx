@@ -1,8 +1,8 @@
 "use client";
 
-import { useMemo, useState, useTransition } from "react";
+import { useEffect, useMemo, useState, useTransition } from "react";
 import { Check, RotateCcw, Search, Volume2 } from "lucide-react";
-import { recordKanaProgressAction } from "../actions";
+import { getKanaProgress, recordKanaProgressAction } from "../actions";
 import {
   KANA_GROUPS,
   KANA_ROW_DEFINITIONS,
@@ -10,6 +10,7 @@ import {
   type KanaCard,
 } from "../data/kana";
 import { speakJapanese } from "@/features/study/lib/tts";
+import { useSignedInHint } from "@/hooks/use-signed-in-hint";
 
 type ProgressItem = {
   kanaKey: string;
@@ -18,16 +19,34 @@ type ProgressItem = {
   againCount: number;
 };
 
+/** Progres tersimpan + penilaian lokal yang terjadi sebelum progres tersimpan selesai dimuat. */
+function mergeProgress(saved: ProgressItem[], local: Map<string, ProgressItem>) {
+  const merged = new Map(saved.map((item) => [item.kanaKey, item]));
+  for (const [kanaKey, delta] of local) {
+    const base = merged.get(kanaKey) ?? { kanaKey, viewCount: 0, correctCount: 0, againCount: 0 };
+    merged.set(kanaKey, {
+      kanaKey,
+      viewCount: base.viewCount + delta.viewCount,
+      correctCount: base.correctCount + delta.correctCount,
+      againCount: base.againCount + delta.againCount,
+    });
+  }
+  return merged;
+}
+
 function KanaFlashcard({
   kana,
   reviewMode,
   progress,
+  persist,
   onProgress,
   onSpeechMessage,
 }: {
   kana: KanaCard;
   reviewMode: boolean;
   progress?: ProgressItem;
+  /** Simpan penilaian ke server; false untuk tamu (tidak ada request sama sekali). */
+  persist: boolean;
   onProgress: (kanaKey: string, grade: "VIEWED" | "AGAIN" | "CORRECT") => void;
   onSpeechMessage: (message: string) => void;
 }) {
@@ -47,6 +66,7 @@ function KanaFlashcard({
   function grade(grade: "AGAIN" | "CORRECT") {
     onProgress(kana.key, grade);
     setIsFlipped(false);
+    if (!persist) return;
     startTransition(async () => {
       await recordKanaProgressAction({ kanaKey: kana.key, grade });
     });
@@ -125,18 +145,29 @@ function KanaFlashcard({
   );
 }
 
-export function KanaStudyGrid({
-  cards,
-  initialProgress,
-}: {
-  cards: KanaCard[];
-  initialProgress: ProgressItem[];
-}) {
+// Halaman kana dirender statis: progres pribadi diminta dari browser, hanya
+// bila ada penanda login (src/lib/session-hint.ts).
+export function KanaStudyGrid({ cards }: { cards: KanaCard[] }) {
+  const signedIn = useSignedInHint() === true;
   const [query, setQuery] = useState("");
   const [group, setGroup] = useState("Semua");
   const [reviewMode, setReviewMode] = useState(false);
   const [speechMessage, setSpeechMessage] = useState("");
-  const [progress, setProgress] = useState(() => new Map(initialProgress.map((item) => [item.kanaKey, item])));
+  const [progress, setProgress] = useState(() => new Map<string, ProgressItem>());
+
+  useEffect(() => {
+    if (!signedIn) return;
+    let cancelled = false;
+    getKanaProgress().then(
+      (saved) => {
+        if (!cancelled) setProgress((local) => mergeProgress(saved, local));
+      },
+      () => undefined,
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [signedIn]);
 
   const cardsByPosition = useMemo(() => {
     const map = new Map<string, KanaCard>();
@@ -173,7 +204,7 @@ export function KanaStudyGrid({
       return next;
     });
 
-    if (grade === "VIEWED") {
+    if (grade === "VIEWED" && signedIn) {
       void recordKanaProgressAction({ kanaKey, grade });
     }
   }
@@ -243,6 +274,7 @@ export function KanaStudyGrid({
                 kana={kana}
                 reviewMode={reviewMode}
                 progress={progress.get(kana.key)}
+                persist={signedIn}
                 onProgress={updateProgress}
                 onSpeechMessage={setSpeechMessage}
               />
@@ -303,6 +335,7 @@ export function KanaStudyGrid({
                         kana={card}
                         reviewMode={reviewMode}
                         progress={progress.get(card.key)}
+                        persist={signedIn}
                         onProgress={updateProgress}
                         onSpeechMessage={setSpeechMessage}
                       />

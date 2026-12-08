@@ -1,6 +1,11 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { getSession } from "@/lib/auth";
+import {
+  SESSION_HINT_COOKIE_NAME,
+  SESSION_HINT_COOKIE_OPTIONS,
+  SESSION_HINT_MAX_AGE_SECONDS,
+} from "@/lib/session-hint";
 
 // Optimistic check only. Every protected layout and Server Action still verifies
 // the session because Proxy must not be the only authorization boundary.
@@ -67,13 +72,27 @@ export async function proxy(request: NextRequest) {
 
   const session = await getSession();
 
+  // Penanda login untuk tampilan halaman publik (src/lib/session-hint.ts):
+  // dihapus bila sesinya sudah tidak berlaku, dipasang untuk sesi yang dibuat
+  // sebelum penanda ini ada.
+  const hasHint = request.cookies.get(SESSION_HINT_COOKIE_NAME)?.value === "1";
+
   if (!session) {
     const loginUrl = new URL("/login", request.url);
     loginUrl.searchParams.set("next", `${pathname}${request.nextUrl.search}`);
-    return NextResponse.redirect(loginUrl);
+    const response = NextResponse.redirect(loginUrl);
+    if (hasHint) response.cookies.delete(SESSION_HINT_COOKIE_NAME);
+    return response;
   }
 
-  return NextResponse.next();
+  const response = NextResponse.next();
+  if (!hasHint) {
+    response.cookies.set(SESSION_HINT_COOKIE_NAME, "1", {
+      ...SESSION_HINT_COOKIE_OPTIONS,
+      maxAge: SESSION_HINT_MAX_AGE_SECONDS,
+    });
+  }
+  return response;
 }
 
 // Matcher sengaja hanya mencakup route terlindungi. Di Vercel, Proxy berjalan

@@ -17,6 +17,12 @@ async function detailFromParams(params: Props["params"]) {
   return parsed.success ? getBunpouComparisonDetail(parsed.data) : null;
 }
 
+// Tidak ada path yang dirender saat build; tiap perbandingan dirender saat
+// pertama dikunjungi lalu di-cache (ISR, batas umur dari layout publik).
+export function generateStaticParams() {
+  return [];
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const detail = await detailFromParams(params);
   if (!detail) {

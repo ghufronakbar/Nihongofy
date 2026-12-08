@@ -93,6 +93,40 @@ describe("proxy handler", () => {
     expect(getRedirectUrl(response)).toBeNull();
   });
 
+  // Penanda login untuk tampilan halaman publik statis (src/lib/session-hint.ts).
+  function withCookie(path: string, cookie?: string) {
+    return new NextRequest(`https://example.test${path}`, cookie ? { headers: { cookie } } : undefined);
+  }
+
+  it("menghapus penanda login basi saat tamu dialihkan ke /login", async () => {
+    mocks.getSession.mockResolvedValue(null);
+    const response = await proxy(withCookie("/dashboard", "signed_in=1"));
+    expect(getRedirectUrl(response)).not.toBeNull();
+    const cleared = response.cookies.get("signed_in");
+    expect(cleared?.value).toBe("");
+    expect(cleared?.expires && new Date(cleared.expires).getTime()).toBeLessThanOrEqual(Date.now());
+  });
+
+  it("tidak menyentuh cookie tamu yang memang tanpa penanda", async () => {
+    mocks.getSession.mockResolvedValue(null);
+    const response = await proxy(withCookie("/dashboard"));
+    expect(response.headers.get("set-cookie")).toBeNull();
+  });
+
+  it("memasang penanda untuk sesi lama yang belum memilikinya", async () => {
+    mocks.getSession.mockResolvedValue({ userId: 1 });
+    const response = await proxy(withCookie("/dashboard"));
+    const hint = response.cookies.get("signed_in");
+    expect(hint).toMatchObject({ value: "1", httpOnly: false, path: "/", sameSite: "lax", secure: true });
+    expect(hint?.maxAge).toBeGreaterThan(0);
+  });
+
+  it("tidak menulis ulang penanda yang sudah ada", async () => {
+    mocks.getSession.mockResolvedValue({ userId: 1 });
+    const response = await proxy(withCookie("/dashboard", "signed_in=1"));
+    expect(response.headers.get("set-cookie")).toBeNull();
+  });
+
   it.each([
     "/api/ping",
     "/api/cron/auth-cleanup",

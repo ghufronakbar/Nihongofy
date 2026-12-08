@@ -21,27 +21,15 @@ export const metadata: Metadata = pageMetadata({
     "Pola kalimat JLPT per level lengkap dengan sambungan, penjelasan bahasa Indonesia, dan contoh kalimat.",
 });
 
-type Props = { searchParams: Promise<{ level?: string | string[] }> };
-
-function isLevel(value: unknown): value is BunpouLevel {
-  return typeof value === "string" && (BUNPOU_LEVELS as string[]).includes(value);
-}
-
-export default async function BunpouPage({ searchParams }: Props) {
-  const [points, comparisons, { level }] = await Promise.all([
-    getBunpouCatalog(),
-    getBunpouComparisonLinks(),
-    searchParams,
-  ]);
+// Tanpa searchParams supaya halaman ini statis (ISR); `?level=` dibaca
+// BunpouCatalog di client.
+export default async function BunpouPage() {
+  const [points, comparisons] = await Promise.all([getBunpouCatalog(), getBunpouComparisonLinks()]);
 
   const levelsWithPoints = BUNPOU_LEVELS.filter((item) =>
     points.some((point) => point.level === item),
   );
-  const requested = level?.toString().toUpperCase();
-  const initialLevel =
-    isLevel(requested) && levelsWithPoints.includes(requested)
-      ? requested
-      : (levelsWithPoints[0] ?? "N5");
+  const defaultLevel: BunpouLevel = levelsWithPoints[0] ?? "N5";
 
   return (
     <div className="mx-auto w-full max-w-5xl px-4 py-10">
@@ -70,7 +58,7 @@ export default async function BunpouPage({ searchParams }: Props) {
       </p>
 
       <div className="mt-8">
-        <BunpouCatalog points={points} initialLevel={initialLevel} />
+        <BunpouCatalog points={points} levels={levelsWithPoints} defaultLevel={defaultLevel} />
       </div>
 
       {comparisons.length > 0 ? (
