@@ -20,7 +20,7 @@ import { getSession } from "@/lib/auth";
 // membocorkan keberadaan area admin: guest akan dilempar ke /login (bukti route
 // itu ada dan dilindungi) sementara user biasa mendapat 404. `requireAdmin()` di
 // layout memberi 404 yang sama untuk guest maupun non-admin.
-const PROTECTED_ROUTES = [
+export const PROTECTED_ROUTES = [
   "/analytics",
   "/dashboard",
   "/flashcard/add",
@@ -31,7 +31,7 @@ const PROTECTED_ROUTES = [
   "/progress",
 ];
 
-const PROTECTED_PREFIXES = [
+export const PROTECTED_PREFIXES = [
   "/analytics/",
   "/api/",
   "/dashboard/",
@@ -76,6 +76,26 @@ export async function proxy(request: NextRequest) {
   return NextResponse.next();
 }
 
+// Matcher sengaja hanya mencakup route terlindungi. Di Vercel, Proxy berjalan
+// sebagai Function (runtime Node.js), jadi setiap path yang cocok memakan satu
+// invocation dan Active CPU, termasuk prefetch RSC dan POST Server Action di
+// path itu. Matcher lama yang mencakup semua halaman ikut menghabiskan kuota
+// Hobby (team di-pause 8 Desember 2026). Halaman publik tidak butuh Proxy.
+//
+// Nilai matcher harus literal (dibaca statis saat build), jadi tidak bisa
+// diturunkan dari PROTECTED_ROUTES/PROTECTED_PREFIXES. src/proxy.test.ts
+// menjaga keduanya tetap sinkron: tambah route terlindungi di sana DAN di sini.
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\..*).*)"],
+  matcher: [
+    "/analytics/:path*",
+    "/api/:path*",
+    "/dashboard/:path*",
+    "/flashcard/add/:path*",
+    "/flashcard/deck/:path+",
+    "/flashcard/settings",
+    "/flashcard/stats",
+    "/history/:path*",
+    "/profile/:path*",
+    "/progress/:path*",
+  ],
 };
