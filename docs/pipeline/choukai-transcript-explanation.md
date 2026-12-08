@@ -31,6 +31,10 @@ sebelum dipakai massal.
 - N2 2015-12: teks soal fixture rusak seperti hasil OCR (pilihan terpotong, typo) meskipun kuncinya cocok.
   File audio bisa dibuka ekor instruksi 「では始めます」 atau ditutup pengumuman 「これで聴解試験を終わります」;
   klip pertama/terakhir harus dipotong di hening sebelum chime, bukan otomatis 00:00/SOURCE_END.
+- N2 2023-12 (format baru, 30 soal): tiap file audio dibuka 「問題N」, instruksi, dan contoh (例), lalu
+  「では、始めます」 langsung disusul 「1番」 tanpa chime, jadi klip 1 dimulai di hening sesudah 「始めます」.
+  Skrip PDF berasal dari grup belajar (banyak typo dan atribusi pembicara yang digabung), sehingga
+  setiap baris dicocokkan dengan audio; atribusi pembicara yang meragukan dicek dengan nada suara.
 - Selama transisi, `questionAudio` adalah sumber utama; `storyAudio` hanya fallback bila soal
   belum memiliki klip individual.
 - Audio context lama tidak dihapus sampai seluruh soal dalam paket lolos pemeriksaan durasi,

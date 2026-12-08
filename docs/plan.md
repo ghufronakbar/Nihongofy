@@ -513,6 +513,11 @@ Batch permintaan user lanjutan dari Fase 8.5.
   経事務/この回, tanda baca 即時応答) disamakan dengan audio, dan pilihan 統合理解 3番 「こうざ1-4」 diganti
   「1番-4番」 sesuai lembar soal dari user (`seed:question-content`, 0 kunci berubah). Audio per soal,
   transkrip, dan pembahasan sudah di-seed (2026-11-22)
+- [x] N2 2023-12 (30 soal CHOUKAI, format baru: 即時応答 11 soal, 統合理解 1番 + 2番 質問1/2): kunci cocok
+  100% dengan dua tabel kunci (Vietnam + Tiongkok); 9 teks soal kecil disamakan dengan audio
+  (`seed:question-content`, 0 kunci berubah). Audio per soal (file dibuka instruksi + 例, klip 1 mulai
+  sesudah 「では、始めます」), transkrip dari skrip PDF yang dicek silang audio, dan pembahasan sudah
+  di-seed (2026-12-09)
 - [x] Schema `QuestionAudioTranscript`, kontrak fixture reviewed, dan importer idempotent
   `seed:question-transcript` yang tidak mengubah ID/data pengerjaan soal
 - [x] Script OCR PDF/PNG → staging ignored dan script apply reviewed → fixture; default
