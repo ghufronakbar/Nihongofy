@@ -523,6 +523,12 @@ Batch permintaan user lanjutan dari Fase 8.5.
   3/3/3/4 dari tabel kunci PDF kedua); teks soal/pilihan 問題1/2 cocok dengan lembar soal, jadi fixture
   tidak diubah. Audio per soal (file 問題2/4 dibuka ekor 「では始めます」), transkrip dari PDF 听力原文
   yang dicek silang audio, dan pembahasan sudah di-seed (2026-12-09)
+- [x] N2 2016-12 (32 soal CHOUKAI): 3 kunci fixture salah dan diperbaiki ke tabel kunci resmi
+  (問題1 1番 3→1, 問題1 4番 1→4, 問題2 1番 2→3; isi transkrip dan audio mendukung kunci resmi), plus 10 teks
+  soal/pilihan yang salah ketik atau terpotong (カフェの回転→開店, 車内案→社内アンケート, 署長→所長, pilihan
+  概要理解 yang terpotong, 「デパ」→デパート, dll.), semua atas persetujuan user dan di-sync lewat
+  `seed:question-content`. Kunci non-choukai cocok 100%. Audio per soal, transkrip dari PDF 听力原文 yang dicek
+  silang audio, dan pembahasan sudah di-seed (2026-12-09)
 - [x] Schema `QuestionAudioTranscript`, kontrak fixture reviewed, dan importer idempotent
   `seed:question-transcript` yang tidak mengubah ID/data pengerjaan soal
 - [x] Script OCR PDF/PNG → staging ignored dan script apply reviewed → fixture; default

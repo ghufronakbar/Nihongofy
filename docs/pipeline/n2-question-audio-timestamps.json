@@ -12,7 +12,8 @@
     "n2-2014-12: pola sama dengan n2-2014-07 (file dibuka chime + 「1番」, klip pertama 00:00), kecuali 問題4 yang dibuka ekor instruksi 「では始めます」 sehingga klip 1 mulai 00:05 di hening sebelum chime. 問題2 juga memuat bunyi 2,49 s setelah jeda baca 20 s (penanda awal percakapan), bukan batas soal. 統合理解 3番 dipotong sebelum chime 05:06 yang mengawali instruksi 3番; 質問1/2 memakai klip 3番 utuh. Ekor tiap file hanya pertanyaan/pilihan terakhir lalu hening, jadi soal terakhir memakai SOURCE_END. Diverifikasi whisper per klip.",
     "n2-2015-07: kelima file dibuka chime + 「1番」 (問題4 didahului hening 2 s), jadi klip pertama tiap mondai mulai 00:00. Chime soal di paket ini 2,0 s dengan jeda jawab 12 s (問題1/2) atau 8 s (問題3/4/5); batas = 1 detik sebelum chime. 問題2 kembali memuat bunyi 2,5 s setelah jeda baca 20 s (penanda awal percakapan), bukan batas soal. 統合理解 3番 dipotong sebelum chime 04:44 yang mengawali instruksi 3番; 質問1/2 memakai klip 3番 utuh. Ekor tiap file hanya pertanyaan/pilihan terakhir lalu hening, jadi soal terakhir memakai SOURCE_END. Diverifikasi whisper per klip: tiap klip dibuka 「N番」 sendiri dan ditutup pertanyaan/pilihan nomor yang sama.",
     "n2-2015-12: chime soal 1,90 s (jeda jawab 12 s di 問題1/2, 8 s di 問題3/4/5); batas = 1 detik sebelum chime. File 問題3 dibuka ekor instruksi 「では始めます」, jadi klip 1 mulai 00:04 di hening sebelum chime 1番. 問題2 kembali memuat bunyi 2,5 s setelah jeda baca 20 s (penanda awal percakapan), bukan batas soal. 統合理解 3番 dimulai dari chime 2,5 s di 04:52; ekor file memuat chime + pengumuman 「これで聴解試験を終わります」 sehingga 質問1/2 (klip 3番 utuh) berakhir eksplisit di 07:48. Diverifikasi whisper per klip.",
-    "n2-2023-12 (format baru: 即時応答 11 soal, 統合理解 1番 + 2番 質問1/2): tiap file dibuka 「問題N」, instruksi, dan contoh (例), lalu 「では、始めます」 yang langsung disusul 「1番」 tanpa chime; klip 1 dimulai di hening sesudah 「始めます」 (02:00, 02:24, 02:24, 01:25; 問題5 00:24 sesudah intro). Chime soal 1,89 s dengan jeda jawab 9 s (問題1/2) atau 5 s (問題3/4). 問題1 5番 berakhir 09:37 sebelum bunyi penutup, 問題2 6番 berakhir 13:51 sebelum 「ここでちょっと休みましょう」, dan 統合理解 2番 dimulai dari chime 2,5 s (03:11) serta berakhir 06:12 sebelum chime + 「これで聴解試験を終わります」; 質問1/2 memakai klip 2番 utuh. Diverifikasi whisper per klip."
+    "n2-2023-12 (format baru: 即時応答 11 soal, 統合理解 1番 + 2番 質問1/2): tiap file dibuka 「問題N」, instruksi, dan contoh (例), lalu 「では、始めます」 yang langsung disusul 「1番」 tanpa chime; klip 1 dimulai di hening sesudah 「始めます」 (02:00, 02:24, 02:24, 01:25; 問題5 00:24 sesudah intro). Chime soal 1,89 s dengan jeda jawab 9 s (問題1/2) atau 5 s (問題3/4). 問題1 5番 berakhir 09:37 sebelum bunyi penutup, 問題2 6番 berakhir 13:51 sebelum 「ここでちょっと休みましょう」, dan 統合理解 2番 dimulai dari chime 2,5 s (03:11) serta berakhir 06:12 sebelum chime + 「これで聴解試験を終わります」; 質問1/2 memakai klip 2番 utuh. Diverifikasi whisper per klip.",
+    "n2-2016-12: kelima file dibuka chime + 「1番」 (didahului hening 0-4 s), jadi klip pertama tiap mondai mulai 00:00. Chime soal 1,87 s dengan jeda jawab 12 s (問題1/2) atau 8 s (問題3/4/5); batas = 1 detik sebelum chime. 問題2 kembali memuat bunyi 2,5 s setelah jeda baca 20 s (penanda awal percakapan), bukan batas soal. Ekor tiap file hanya pertanyaan/pilihan terakhir lalu hening singkat, jadi soal terakhir memakai SOURCE_END; 統合理解 3番 dimulai di 04:46 dan 質問1 (klip 3番 utuh) berakhir 07:19, 質問2 SOURCE_END. Diverifikasi whisper per klip: tiap klip dibuka 「N番」 sendiri dan ditutup pertanyaan/pilihan nomor yang sama."
   ],
   "packages": [
     {
@@ -987,6 +988,169 @@
             ],
             [
               "05:08",
+              "SOURCE_END"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "fixture": "n2-2016-12.json",
+      "mondai": [
+        {
+          "mondaiType": "CHOUKAI_TASK_BASED",
+          "sourceUrl": "https://cdn-nihongofy.lans.my.id/jlpt-exam/test-packages/n2-2016-12/audio/11d19748c76c-n2-2016-12-01_sp2hsu.mp3",
+          "clips": [
+            [
+              "00:00",
+              "01:29"
+            ],
+            [
+              "01:29",
+              "03:05"
+            ],
+            [
+              "03:05",
+              "04:47"
+            ],
+            [
+              "04:47",
+              "06:18"
+            ],
+            [
+              "06:18",
+              "SOURCE_END"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_MAIN_POINT",
+          "sourceUrl": "https://cdn-nihongofy.lans.my.id/jlpt-exam/test-packages/n2-2016-12/audio/89cabd5738b7-n2-2016-12-02_ajw7vt.mp3",
+          "clips": [
+            [
+              "00:00",
+              "01:43"
+            ],
+            [
+              "01:43",
+              "03:39"
+            ],
+            [
+              "03:39",
+              "05:37"
+            ],
+            [
+              "05:37",
+              "07:32"
+            ],
+            [
+              "07:32",
+              "09:37"
+            ],
+            [
+              "09:37",
+              "SOURCE_END"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_OUTLINE",
+          "sourceUrl": "https://cdn-nihongofy.lans.my.id/jlpt-exam/test-packages/n2-2016-12/audio/2dae2197177b-n2-2016-12-03_vbi0je.mp3",
+          "clips": [
+            [
+              "00:00",
+              "01:33"
+            ],
+            [
+              "01:33",
+              "03:10"
+            ],
+            [
+              "03:10",
+              "04:45"
+            ],
+            [
+              "04:45",
+              "06:16"
+            ],
+            [
+              "06:16",
+              "SOURCE_END"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_QUICK_RESPONSE",
+          "sourceUrl": "https://cdn-nihongofy.lans.my.id/jlpt-exam/test-packages/n2-2016-12/audio/ddb5d04f537a-n2-2016-12-04_mshuou.mp3",
+          "clips": [
+            [
+              "00:00",
+              "00:34"
+            ],
+            [
+              "00:34",
+              "01:08"
+            ],
+            [
+              "01:08",
+              "01:43"
+            ],
+            [
+              "01:43",
+              "02:16"
+            ],
+            [
+              "02:16",
+              "02:48"
+            ],
+            [
+              "02:48",
+              "03:22"
+            ],
+            [
+              "03:22",
+              "03:56"
+            ],
+            [
+              "03:56",
+              "04:29"
+            ],
+            [
+              "04:29",
+              "05:03"
+            ],
+            [
+              "05:03",
+              "05:36"
+            ],
+            [
+              "05:36",
+              "06:10"
+            ],
+            [
+              "06:10",
+              "SOURCE_END"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_INTEGRATED",
+          "sourceUrl": "https://cdn-nihongofy.lans.my.id/jlpt-exam/test-packages/n2-2016-12/audio/2c961f0c0495-n2-2016-12-05_qs9bkr.mp3",
+          "clips": [
+            [
+              "00:00",
+              "02:25"
+            ],
+            [
+              "02:25",
+              "04:46"
+            ],
+            [
+              "04:46",
+              "07:19"
+            ],
+            [
+              "04:46",
               "SOURCE_END"
             ]
           ]

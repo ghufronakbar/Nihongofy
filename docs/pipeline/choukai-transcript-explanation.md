@@ -36,6 +36,11 @@ sebelum dipakai massal.
   統合理解 jeda jawab sesudah pilihan 1番 hanya ±3 detik, jadi batas 2番 tetap dicari dari chime, bukan
   dari panjang jeda. Pilihan 概要理解, 即時応答, dan 統合理解 1/2番 dibiarkan kosong di fixture karena
   lembar soal asli memang tidak mencetaknya; transkrip memuatnya.
+- N2 2016-12: fixture membawa 3 kunci choukai yang salah (問題1 1番/4番, 問題2 1番) padahal kunci
+  non-choukai cocok semua; selalu bandingkan kunci per soal dengan tabel resmi sebelum menulis pembahasan.
+  Pilihan 概要理解/即時応答 di fixture terisi tetapi ada yang salah ketik/terpotong (「…の重」, 「デパ」), jadi
+  cocokkan dengan audio. Kelima file dibuka chime + 「1番」 sehingga klip 1 mulai 00:00, dan ekor tiap file hanya
+  pertanyaan/pilihan terakhir (SOURCE_END).
 - N2 2023-12 (format baru, 30 soal): tiap file audio dibuka 「問題N」, instruksi, dan contoh (例), lalu
   「では、始めます」 langsung disusul 「1番」 tanpa chime, jadi klip 1 dimulai di hening sesudah 「始めます」.
   Skrip PDF berasal dari grup belajar (banyak typo dan atribusi pembicara yang digabung), sehingga
