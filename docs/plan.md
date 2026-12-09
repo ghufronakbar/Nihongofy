@@ -518,6 +518,11 @@ Batch permintaan user lanjutan dari Fase 8.5.
   (`seed:question-content`, 0 kunci berubah). Audio per soal (file dibuka instruksi + 例, klip 1 mulai
   sesudah 「では、始めます」), transkrip dari skrip PDF yang dicek silang audio, dan pembahasan sudah
   di-seed (2026-12-09)
+- [x] N2 2016-07 (32 soal CHOUKAI): kunci cocok 100% dengan tabel kunci resmi, termasuk 問題5 yang dulu
+  tidak tercetak (`needs_review` di `docs/pipeline/n2-2016-07/manifests/review-queue.md`, kini terkonfirmasi
+  3/3/3/4 dari tabel kunci PDF kedua); teks soal/pilihan 問題1/2 cocok dengan lembar soal, jadi fixture
+  tidak diubah. Audio per soal (file 問題2/4 dibuka ekor 「では始めます」), transkrip dari PDF 听力原文
+  yang dicek silang audio, dan pembahasan sudah di-seed (2026-12-09)
 - [x] Schema `QuestionAudioTranscript`, kontrak fixture reviewed, dan importer idempotent
   `seed:question-transcript` yang tidak mengubah ID/data pengerjaan soal
 - [x] Script OCR PDF/PNG → staging ignored dan script apply reviewed → fixture; default

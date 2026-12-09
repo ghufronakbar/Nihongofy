@@ -31,6 +31,11 @@ sebelum dipakai massal.
 - N2 2015-12: teks soal fixture rusak seperti hasil OCR (pilihan terpotong, typo) meskipun kuncinya cocok.
   File audio bisa dibuka ekor instruksi 「では始めます」 atau ditutup pengumuman 「これで聴解試験を終わります」;
   klip pertama/terakhir harus dipotong di hening sebelum chime, bukan otomatis 00:00/SOURCE_END.
+- N2 2016-07: kunci dan teks soal cocok, sehingga fixture hanya mendapat audio, transkrip, dan
+  pembahasan. File 問題2 dan 問題4 dibuka ekor 「では始めます」 (klip 1 mulai di hening sesudahnya). Pada
+  統合理解 jeda jawab sesudah pilihan 1番 hanya ±3 detik, jadi batas 2番 tetap dicari dari chime, bukan
+  dari panjang jeda. Pilihan 概要理解, 即時応答, dan 統合理解 1/2番 dibiarkan kosong di fixture karena
+  lembar soal asli memang tidak mencetaknya; transkrip memuatnya.
 - N2 2023-12 (format baru, 30 soal): tiap file audio dibuka 「問題N」, instruksi, dan contoh (例), lalu
   「では、始めます」 langsung disusul 「1番」 tanpa chime, jadi klip 1 dimulai di hening sesudah 「始めます」.
   Skrip PDF berasal dari grup belajar (banyak typo dan atribusi pembicara yang digabung), sehingga

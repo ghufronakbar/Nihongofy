@@ -1,6 +1,6 @@
 # N2 2016-07 — hasil scraping ulang
 
-Status: `needs_review` (1 item). Sisanya lolos gate deterministik.
+Status: `resolved` (item `needs_review` 問題5 dikonfirmasi tabel kunci resmi pada 2026-12-09). Sisanya lolos gate deterministik.
 
 Latar belakang: `src/test-package-data/n2-2016-07.json` yang lama ternyata berisi paket
 **2017年07月** (field `name` pun tertulis "JLPT N2 - 2017年07月", bentrok dengan
@@ -73,6 +73,9 @@ dulu hanya isi JSON-nya.
    - 3番質問2 → `4` (女の学生: 「しっかり勉強できるところ」＋「学校帰りにショッピング」= sekolah nomor 4, 授業が厳しい・町の中心部).
 
    Keyakinan tinggi, tapi tetap perlu konfirmasi manusia karena bukan dari kunci resmi.
+
+   **Terselesaikan (2026-12-09):** tabel kunci 听解 pada PDF kedua (booklet lengkap, hal. 18) mencetak
+   問題5 = `3, 3 | 3, 4`, sama dengan JSON. Transkrip PDF dan audio juga mendukung keempat jawaban.
 
 ## Keputusan pemodelan (bukan error)
 
