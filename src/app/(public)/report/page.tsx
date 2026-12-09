@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { TriangleAlert } from "lucide-react";
 import { PageContainer } from "@/components/marketing/page-container";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { getReportFormContextAction } from "@/features/report/actions";
 import { ReportForm } from "@/features/report/components/report-form";
 import { pageMetadata } from "@/lib/seo";
@@ -16,6 +16,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default async function ReportPage() {
+  const features = await getFeatures();
   const context = await getReportFormContextAction();
 
   return (
@@ -34,7 +35,7 @@ export default async function ReportPage() {
             Untuk melaporkan satu soal, pembahasan, artikel,{" "}
             {/* Kartu flashcard disebut hanya bila modulnya hidup: saat mati, seluruh
                 /flashcard 404 dan tombol laporannya memang tidak ada. */}
-            {FEATURES.flashcard ? "entri diskusi, atau kartu flashcard" : "atau entri diskusi"}{" "}
+            {features.flashcard ? "entri diskusi, atau kartu flashcard" : "atau entri diskusi"}{" "}
             tertentu, pakai tombol <strong className="font-extrabold">Laporkan</strong> yang ada
             di halamannya — tombol itu ikut membawa identitas yang dilaporkan sehingga tidak perlu
             Anda tulis manual.

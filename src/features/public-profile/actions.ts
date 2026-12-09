@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { notFound } from "next/navigation";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { ProfileVisibilitySchema, type ProfileVisibilityInput } from "./schemas";
@@ -18,7 +18,8 @@ export type PublicProfileActionResult =
 export async function updateProfileVisibilityAction(
   input: ProfileVisibilityInput,
 ): Promise<PublicProfileActionResult> {
-  if (!FEATURES.publicProfile) notFound();
+  const features = await getFeatures();
+  if (!features.publicProfile) notFound();
 
   const session = await getSession();
   if (!session) return { ok: false, message: "Sesi berakhir. Silakan masuk lagi." };
@@ -62,7 +63,8 @@ export async function updateProfileVisibilityAction(
 }
 
 export async function dismissPublicProfileNoticeAction(): Promise<PublicProfileActionResult> {
-  if (!FEATURES.publicProfile) notFound();
+  const features = await getFeatures();
+  if (!features.publicProfile) notFound();
 
   const session = await getSession();
   if (!session) return { ok: false, message: "Sesi berakhir. Silakan masuk lagi." };

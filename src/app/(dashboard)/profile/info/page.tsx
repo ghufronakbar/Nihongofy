@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { UserRound } from "lucide-react";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { getProfileAccountAction } from "@/features/profile/actions";
 import { ProfileForm } from "@/features/profile/components/profile-form";
 import { getTimeZoneOptions } from "@/lib/time-zone";
@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ProfileInfoPage() {
+  const features = await getFeatures();
   const account = await getProfileAccountAction();
   const timeZoneOptions = getTimeZoneOptions(account.timeZone);
 
@@ -36,7 +37,7 @@ export default async function ProfileInfoPage() {
           <ProfileForm
             account={account}
             timeZoneOptions={timeZoneOptions}
-            showPublicProfileFields={FEATURES.publicProfile}
+            showPublicProfileFields={features.publicProfile}
           />
         </div>
       </section>

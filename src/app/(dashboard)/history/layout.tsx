@@ -1,12 +1,13 @@
 import { notFound } from "next/navigation";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 
-export default function HistoryLayout({
+export default async function HistoryLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  if (!FEATURES.history) notFound();
+  const features = await getFeatures();
+  if (!features.history) notFound();
 
   return children;
 }

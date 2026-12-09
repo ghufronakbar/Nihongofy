@@ -7,7 +7,7 @@ import {
   NotebookPen,
 } from "lucide-react";
 import { getAttemptDetail } from "@/features/result/actions";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { QuestionCommentForm } from "@/features/question-comment/components/question-comment-form";
 import { CommentItem } from "@/features/question-comment/components/comment-item";
 import { DiscussionSheet } from "@/features/question-comment/components/discussion-sheet";
@@ -43,6 +43,7 @@ export default async function ResultDetailPage({
   params: Promise<{ attemptId: string }>;
   searchParams: Promise<{ mondai?: string }>;
 }) {
+  const features = await getFeatures();
   const { attemptId } = await params;
   const { mondai } = await searchParams;
   const attemptIdNum = Number(attemptId);
@@ -93,7 +94,7 @@ export default async function ResultDetailPage({
       flagged: answer?.flagged ?? false,
       // Termasuk catatan yang ditulis selama ujian: saat submit isinya sudah
       // dipindahkan menjadi Catatan Belajar.
-      hasNote: FEATURES.questionComment && question.questionComments.length > 0,
+      hasNote: features.questionComment && question.questionComments.length > 0,
     };
   });
 
@@ -339,12 +340,12 @@ export default async function ResultDetailPage({
                         </div>
 
                         <div className="flex flex-wrap items-center gap-2 sm:justify-end">
-                          {FEATURES.questionDiscussion && (
+                          {features.questionDiscussion && (
                             <DiscussionSheet
                               target={{ type: "question", questionId: question.id }}
                               initialCount={question.discussionCount}
                               currentUserId={currentUserId}
-                              reportEnabled={FEATURES.report}
+                              reportEnabled={features.report}
                             />
                           )}
                           <CopyQuestionButton
@@ -353,7 +354,7 @@ export default async function ResultDetailPage({
                             questionText={question.questionText}
                             choices={question.questionChoices}
                           />
-                          {FEATURES.report && (
+                          {features.report && (
                             <ReportButton
                               target={{ targetType: "QUESTION", questionId: question.id }}
                               label="Laporkan soal"
@@ -458,7 +459,7 @@ export default async function ResultDetailPage({
                             <span className="font-mono text-[10px] font-black uppercase text-foreground/70">
                               PENJELASAN SOAL:
                             </span>
-                            {FEATURES.report && (
+                            {features.report && (
                               <ReportButton
                                 target={{
                                   targetType: "QUESTION_EXPLANATION",
@@ -473,7 +474,7 @@ export default async function ResultDetailPage({
                         </div>
                       )}
 
-                      {FEATURES.questionComment && (
+                      {features.questionComment && (
                         <div className="flex flex-col gap-3 mt-2">
                           {question.questionComments.length > 0 && (
                             <div className="flex flex-col gap-3">
@@ -484,7 +485,7 @@ export default async function ResultDetailPage({
                                 <CommentItem
                                   key={comment.id}
                                   comment={comment}
-                                  canShare={FEATURES.questionDiscussion}
+                                  canShare={features.questionDiscussion}
                                   postingSuspended={postingSuspended}
                                 />
                               ))}

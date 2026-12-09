@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Ban, ExternalLink, ImageIcon, Search, ThumbsUp } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import {
   getModerationUserSummary,
   listModerationQueue,
@@ -43,6 +43,7 @@ export default async function AdminModerationPage({
     kind?: string;
   }>;
 }) {
+  const features = await getFeatures();
   await requireAdmin();
 
   const params = await searchParams;
@@ -90,7 +91,7 @@ export default async function AdminModerationPage({
         </p>
       </div>
 
-      {FEATURES.community || kind === "posts" ? (
+      {features.community || kind === "posts" ? (
         <div className="flex flex-wrap gap-2" role="group" aria-label="Jenis konten">
           {(
             [
@@ -114,12 +115,12 @@ export default async function AdminModerationPage({
 
       {[
         {
-          off: !FEATURES.questionDiscussion,
+          off: !features.questionDiscussion,
           label: "Diskusi soal",
           env: "FEATURES_QUESTION_DISCUSSION",
         },
         {
-          off: !FEATURES.flashcardDiscussion,
+          off: !features.flashcardDiscussion,
           label: "Diskusi kata flashcard",
           env: "FEATURES_FLASHCARD_DISCUSSION",
         },

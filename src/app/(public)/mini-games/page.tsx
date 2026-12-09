@@ -1,14 +1,15 @@
 import Link from "next/link";
 import { ArrowRight, ChefHat, Keyboard, Swords } from "lucide-react";
 import { PageContainer } from "@/components/marketing/page-container";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { availableMiniGames } from "@/features/mini-games/registry";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({ title: "Mini Games", description: "Selingan bermain dengan sedikit bahasa Jepang. Main sendiri atau tantang teman di Nihongofy.", path: "/mini-games" });
 
-export default function MiniGamesPage() {
-  const games = availableMiniGames(FEATURES);
+export default async function MiniGamesPage() {
+  const features = await getFeatures();
+  const games = availableMiniGames(features);
   return (
     <section className="neo-grid-paper min-h-[70dvh] py-12 md:py-18">
       <PageContainer>

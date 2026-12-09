@@ -48,14 +48,16 @@ vi.mock("@/lib/prisma", async () => {
     }),
   };
 });
-vi.mock("@/constants", () => ({
-  FEATURES: {
+vi.mock("@/lib/app-config", () => ({
+  getFeatures: async () => ({
     article: true,
     community: true,
     publicProfile: true,
     questionComment: true,
     questionDiscussion: true,
-  },
+  }),
+}));
+vi.mock("@/constants", () => ({
   COMMENT_WRITE_RATE_LIMITS: [],
   COMMENT_VOTE_RATE_LIMITS: [],
   COMMENT_IMAGE_UPLOAD_RATE_LIMITS: [],

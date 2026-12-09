@@ -6,7 +6,7 @@
 
 ## Feature Flag
 
-Tidak punya flag sendiri; ikut `FEATURES_TEST_PACKAGE` (lihat [Paket tes](test-package.md#feature-flag)). Saat `false`, `/exam/*` mengembalikan 404 lewat guard `src/app/(public)/exam/layout.tsx`, termasuk exam guest. Server Action submit tidak mengecek flag, sehingga tab exam yang sudah terbuka masih dapat submit.
+Tidak punya flag sendiri; ikut `AppConfig.testPackage` (lihat [Paket tes](test-package.md#feature-flag)). Saat `false`, `/exam/*` mengembalikan 404 lewat guard `src/app/(public)/exam/layout.tsx`, termasuk exam guest. Server Action submit tidak mengecek flag, sehingga tab exam yang sudah terbuka masih dapat submit.
 
 ## Route
 
@@ -55,7 +55,7 @@ User login dapat menulis catatan per soal selagi ujian berjalan (mis. "ragu anta
   `COMMENT_WRITE_RATE_LIMITS`: privat, paling banyak satu per soal sesi.
 - Seperti jawaban, yang dipindahkan adalah lembar di device yang men-submit. Payload dari tab lama
   tanpa field `note` tidak menyentuh draft tersimpan.
-- Mengikuti `FEATURES_QUESTION_COMMENT`. Saat mati, panel tidak dirender, simpan otomatis
+- Mengikuti `AppConfig.questionComment`. Saat mati, panel tidak dirender, simpan otomatis
   mengabaikan `note`, dan submit tidak memindahkan maupun menghapus draft yang sudah ada.
 - Guest tidak mendapat panel ini karena tidak punya akun untuk menyimpan Catatan Belajar.
 - Draft sesi yang belum disubmit ikut `/api/account/export`; penghapusan akun menghapus attempt

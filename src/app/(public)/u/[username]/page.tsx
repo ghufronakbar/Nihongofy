@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { cache } from "react";
 import { notFound, permanentRedirect } from "next/navigation";
 import { JsonLd } from "@/components/seo/json-ld";
-import { FEATURES } from "@/constants";
+import { getFeatures, type FeatureFlags } from "@/lib/app-config";
 import { getProfileOverview } from "@/features/profile/overview";
 import { canViewProfileContent } from "@/features/public-profile/access";
 import {
@@ -19,8 +19,8 @@ import {
   getViewerFollowStatus,
 } from "@/features/public-profile/follow-queries";
 import {
-  COMMUNITY_STATS_ENABLED,
-  HEATMAP_ENABLED,
+  communityStatsEnabled,
+  heatmapEnabled,
   getProfileActivity,
   getProfileCommunityStats,
   resolveProfileParam,
@@ -40,11 +40,12 @@ async function resolve(params: Props["params"]) {
 // diambil SETELAH aturan akses lolos — metadata akun private tidak pernah
 // membaca statistiknya.
 const loadContent = cache(async (ownerId: number, timeZone: string): Promise<PublicProfileContent> => {
+  const features = await getFeatures();
   const [overview, activity, community, postCount] = await Promise.all([
     getProfileOverview(ownerId),
-    HEATMAP_ENABLED ? getProfileActivity({ id: ownerId, timeZone }) : null,
-    COMMUNITY_STATS_ENABLED ? getProfileCommunityStats(ownerId) : null,
-    FEATURES.community ? countUserPosts(ownerId) : null,
+    heatmapEnabled(features) ? getProfileActivity({ id: ownerId, timeZone }) : null,
+    communityStatsEnabled(features) ? getProfileCommunityStats(ownerId) : null,
+    features.community ? countUserPosts(ownerId) : null,
   ]);
   return { overview, activity, community, postCount };
 });
@@ -61,12 +62,12 @@ function isThin(owner: PublicProfileOwner, content: PublicProfileContent) {
   return !owner.bio && !hasStats && !activity?.summary.activeDays && !community?.entries && !postCount;
 }
 
-function describeProfile(owner: PublicProfileOwner, content: PublicProfileContent) {
+function describeProfile(owner: PublicProfileOwner, content: PublicProfileContent, flags: FeatureFlags) {
   const { overview } = content;
   const facts = [
-    FEATURES.kana && overview.kanaLearned > 0 ? `${overview.kanaLearned} kana` : null,
-    FEATURES.flashcard && overview.flashcardStudied > 0 ? `${overview.flashcardStudied} kata flashcard` : null,
-    FEATURES.testPackage && overview.mockCompleted > 0 ? `${overview.mockCompleted} mock JLPT selesai` : null,
+    flags.kana && overview.kanaLearned > 0 ? `${overview.kanaLearned} kana` : null,
+    flags.flashcard && overview.flashcardStudied > 0 ? `${overview.flashcardStudied} kata flashcard` : null,
+    flags.testPackage && overview.mockCompleted > 0 ? `${overview.mockCompleted} mock JLPT selesai` : null,
   ].filter(Boolean);
   const lead = owner.bio ? `${owner.bio.replace(/[.。]?$/, ".")} ` : "";
   const target = owner.jlptTarget ? ` menuju JLPT ${owner.jlptTarget}` : "";
@@ -75,6 +76,7 @@ function describeProfile(owner: PublicProfileOwner, content: PublicProfileConten
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const features = await getFeatures();
   const resolved = await resolve(params);
   if (resolved.kind !== "found") {
     return privateMetadata("Profil tidak ditemukan", "Profil yang kamu cari tidak tersedia.");
@@ -98,7 +100,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const content = await loadContent(owner.id, owner.timeZone);
   return pageMetadata({
     title,
-    description: describeProfile(owner, content),
+    description: describeProfile(owner, content, features),
     path,
     // Profil tanpa isi tidak punya nilai pencarian, sama seperti halaman diskusi
     // tanpa entri; tautan keluarnya tetap ditelusuri.
@@ -107,6 +109,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function PublicProfilePage({ params }: Props) {
+  const featureFlags = await getFeatures();
   const resolved = await resolve(params);
   if (resolved.kind === "redirect") permanentRedirect(`/u/${resolved.username}`);
   if (resolved.kind === "missing") notFound();
@@ -118,7 +121,7 @@ export default async function PublicProfilePage({ params }: Props) {
   const viewerStatus = await getViewerFollowStatus(viewerId, owner.id);
   const [content, follow] = await Promise.all([
     canViewProfileContent(owner, viewerId, viewerStatus) ? loadContent(owner.id, owner.timeZone) : null,
-    FEATURES.follow
+    featureFlags.follow
       ? Promise.all([getFollowCounts(owner.id), isOwner ? countPendingFollowRequests(owner.id) : 0]).then(
           ([counts, pendingRequests]): PublicProfileFollow => ({
             counts,
@@ -132,12 +135,12 @@ export default async function PublicProfilePage({ params }: Props) {
   // Postingan bergantung viewer (status like), jadi diambil terpisah dari isi
   // profil yang di-dedup bersama metadata.
   const posts: PublicProfilePosts | null =
-    content && FEATURES.community
+    content && featureFlags.community
       ? {
           page: await getUserPosts(owner.id, null, viewerId),
           viewerId,
           postingSuspended: await isPostingSuspended(viewerId),
-          reportEnabled: FEATURES.report,
+          reportEnabled: featureFlags.report,
         }
       : null;
 
@@ -165,7 +168,7 @@ export default async function PublicProfilePage({ params }: Props) {
         content={content}
         follow={follow}
         posts={posts}
-        features={FEATURES}
+        features={featureFlags}
       />
     </>
   );

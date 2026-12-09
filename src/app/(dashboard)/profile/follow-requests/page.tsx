@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { UserPlus } from "lucide-react";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { FollowRequestActions } from "@/features/public-profile/components/follow-manage-buttons";
 import { FollowUserList } from "@/features/public-profile/components/follow-user-list";
 import { listFollows } from "@/features/public-profile/follow-queries";
@@ -19,7 +19,8 @@ export default async function FollowRequestsPage({
 }: {
   searchParams: Promise<{ after?: string | string[] }>;
 }) {
-  if (!FEATURES.follow) notFound();
+  const features = await getFeatures();
+  if (!features.follow) notFound();
 
   const session = await getSession();
   if (!session) redirect("/login?next=/profile/follow-requests");

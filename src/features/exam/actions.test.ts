@@ -27,7 +27,8 @@ vi.mock("@/lib/prisma", () => ({
     $transaction: mocks.transaction,
   },
 }));
-vi.mock("@/constants", () => ({ FEATURES: mocks.features }));
+vi.mock("@/constants", () => ({}));
+vi.mock("@/lib/app-config", () => ({ getFeatures: async () => mocks.features }));
 vi.mock("@/lib/auth", () => ({ getSession: mocks.getSession }));
 vi.mock("next/navigation", () => ({
   notFound: () => {
@@ -174,7 +175,7 @@ describe("saveExamAnswersAction", () => {
     expect(batch[2].args.update).toEqual({ selectedAnswer: 1, flagged: false, note: null });
   });
 
-  it("catatan tidak ditulis saat FEATURES_QUESTION_COMMENT mati", async () => {
+  it("catatan tidak ditulis saat flag questionComment mati", async () => {
     mocks.features.questionComment = false;
     mocks.attempt.findUnique.mockResolvedValue(attemptRow());
     mocks.question.findMany.mockResolvedValue([{ id: 100 }]);
@@ -339,7 +340,7 @@ describe("submitExamSessionAction", () => {
     for (const query of batch.slice(1)) expect(query.args.update).not.toHaveProperty("note");
   });
 
-  it("FEATURES_QUESTION_COMMENT mati: catatan tidak dipindahkan maupun dihapus", async () => {
+  it("flag questionComment mati: catatan tidak dipindahkan maupun dihapus", async () => {
     mocks.features.questionComment = false;
     mocks.attempt.findUnique.mockResolvedValue(attemptRow());
     mockPackage();

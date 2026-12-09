@@ -5,25 +5,25 @@
 **Fase A: data dan UI publik selesai di kode, belum live (2 Oktober 2026).** Kontrak, taxonomy,
 generator, validator, schema, dan migration katalog tersedia. Fixture berisi 90 point N5 (36
 slide) dan 138 point N4 (77 slide). Halaman `/bunpou`, `/bunpou/[key]`, dan
-`/bunpou/compare/[key]` beserta SEO dan flag `FEATURES_BUNPOU` sudah dibuat. Migration sudah
+`/bunpou/compare/[key]` beserta SEO dan flag `AppConfig.bunpou` sudah dibuat. Migration sudah
 diterapkan dan seed menerbitkan 227 pola (2 pola N4 masih pending). Yang tersisa sebelum live:
 uji manual lalu deploy. Kontrak datanya ada di [seed-bunpou.md](../seed-bunpou.md).
 
 ## Feature Flag
 
-`FEATURES_BUNPOU` (default `true`). Saat `false`, `/bunpou/*` menjadi 404 lewat
+`AppConfig.bunpou` (default `true`). Saat `false`, `/bunpou/*` menjadi 404 lewat
 `src/app/(public)/bunpou/layout.tsx`, menu "Bunpou" di header publik tidak dirender, dan path
 bunpou keluar dari `sitemap.xml` serta `robots.txt`.
 
 **Urutan deploy:** `sitemap.xml` di-prerender saat build dan membaca `BunpouPoint` bila flag
 aktif, jadi migration `20261001200000_bunpou_catalog` wajib sudah diterapkan sebelum deploy kode
-ini. Tanpa migration, set `FEATURES_BUNPOU=false` atau build gagal.
+ini. Tanpa migration, set `AppConfig.bunpou=false` atau build gagal.
 
 ## Keputusan
 
 - **Route `/bunpou`** di route group `(public)`. Semua halaman referensi bisa dibaca guest dan
   diindeks mesin pencari, seperti artikel. Login hanya dibutuhkan untuk fitur per user (Fase C).
-- **Feature flag `FEATURES_BUNPOU`**, mengikuti aturan umum di [index](index.md#feature-flag).
+- **Feature flag `AppConfig.bunpou`**, mengikuti aturan umum di [index](index.md#feature-flag).
 - **Katalog bawaan milik aplikasi** (lisensi Nihongofy), diisi dari fixture lewat seed seperti
   flashcard. Slide hanya acuan untuk daftar pola dan levelnya. Penjelasan dan contoh ditulis
   ulang AI dalam dua langkah: ekstraksi slide dengan model vision, lalu generate isi dengan model
@@ -107,13 +107,13 @@ Metadata memakai `pageMetadata()`, structured data `LearningResource`, dan halam
   `notFound()` menjawab 200 + `noindex` alih-alih status 404.
 - Catatan dan diskusi pola dijelaskan di [Catatan dan Diskusi Pola](#catatan-dan-diskusi-pola).
 - Tombol "Laporkan pola ini" dan "Laporkan perbandingan ini" (target `BUNPOU_POINT` dan
-  `BUNPOU_COMPARISON`) tampil bila `FEATURES_REPORT` aktif; detailnya di
+  `BUNPOU_COMPARISON`) tampil bila `AppConfig.report` aktif; detailnya di
   [report.md](report.md). Home menampilkan kartu Bunpou yang mengikuti flag.
 
 ## Catatan dan Diskusi Pola
 
 Memakai modul catatan soal ([question-comment.md](question-comment.md)) dengan target
-`bunpouPointId`, di balik flag `FEATURES_BUNPOU_DISCUSSION`. Tabel, tombstone, balasan, mention,
+`bunpouPointId`, di balik flag `AppConfig.bunpouDiscussion`. Tabel, tombstone, balasan, mention,
 moderasi, laporan `COMMENT`, anonimisasi akun, dan rate limit-nya sama.
 
 - **Target per pola** (entri katalog = satu makna di satu level). Makna yang sama di level berbeda
@@ -156,7 +156,7 @@ kandidat yang sempit. Kontrak lengkapnya di
   diuji" di bawah pembahasan: chip level + judul + arti yang menaut ke `/bunpou/<key>`. Datanya
   diambil lewat `QUESTION_BUNPOU_LINKS_SELECT` (`src/lib/question-bunpou-links.ts`) di query yang
   sama dengan pembahasan; mode baca memakai cache terpisah bertag `bunpouCatalog` karena
-  tautannya berubah lewat `seed:bunpou`, bukan lewat paket soal. Bila `FEATURES_BUNPOU` mati,
+  tautannya berubah lewat `seed:bunpou`, bukan lewat paket soal. Bila `AppConfig.bunpou` mati,
   daftarnya kosong.
 - Tautan diperlakukan seperti pembahasan: tidak pernah terkirim di mode ujian atau sebelum soal
   latihan dijawab.

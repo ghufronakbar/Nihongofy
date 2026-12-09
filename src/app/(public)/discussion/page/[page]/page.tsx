@@ -1,0 +1,27 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { QuestionDiscussionIndex, questionDiscussionIndexMetadata } from "@/features/question-comment/components/question-discussion-index";
+
+type Props = { params: Promise<{ page: string }> };
+
+// Tujuan rewrite `/discussion?page=<n>` (next.config.ts): satu halaman statis per nomor halaman.
+export const revalidate = 600;
+
+export function generateStaticParams() {
+  return [];
+}
+
+async function pageNumber(params: Props["params"]) {
+  const page = Number((await params).page);
+  return Number.isInteger(page) && page > 0 ? page : null;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  return questionDiscussionIndexMetadata((await pageNumber(params)) ?? 1);
+}
+
+export default async function DiscussionIndexNumberedPage({ params }: Props) {
+  const page = await pageNumber(params);
+  if (page === null) notFound();
+  return <QuestionDiscussionIndex currentPage={page} />;
+}

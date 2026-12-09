@@ -10,7 +10,7 @@ import {
   Trophy,
 } from "lucide-react";
 import { getAttemptHistory } from "@/features/history/actions";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { JLPT_SECTION_LABELS } from "@/constants/jlpt";
 import type { JlptLevel } from "@prisma/client";
 import { formatInTimeZone } from "@/lib/time-zone";
@@ -32,6 +32,7 @@ export const metadata: Metadata = privateMetadata(
 );
 
 export default async function HistoryPage() {
+  const features = await getFeatures();
   const [attempts, timeZone] = await Promise.all([
     getAttemptHistory(),
     getCurrentUserTimeZone(),
@@ -125,7 +126,7 @@ export default async function HistoryPage() {
           <p className="mt-2 text-sm font-semibold text-muted-foreground max-w-md mx-auto">
             Kamu belum pernah mengerjakan paket tes. Pilih paket ujian untuk mulai latihan atau simulasi JLPT.
           </p>
-          {FEATURES.testPackage && (
+          {features.testPackage && (
             <div className="mt-6">
               <Link href="/test-package" className="neo-button bg-neo-blue text-white font-black">
                 Pilih Paket Tes Sekarang
@@ -140,7 +141,7 @@ export default async function HistoryPage() {
             <span className="font-mono text-xs font-black uppercase text-foreground/70">
               DAFTAR ATTEMPT ({attempts.length})
             </span>
-            {FEATURES.testPackage && (
+            {features.testPackage && (
               <Link
                 href="/test-package"
                 className="font-mono text-xs font-bold text-neo-blue underline decoration-2 underline-offset-4 hover:text-neo-ink"
@@ -202,7 +203,7 @@ export default async function HistoryPage() {
                     </div>
                   </div>
 
-                  {FEATURES.testPackage && (
+                  {features.testPackage && (
                     <div className="flex flex-wrap items-center gap-2.5 shrink-0 pt-3 md:pt-0 border-t-2 md:border-t-0 border-neo-ink/10">
                       {attempt.status === "COMPLETED" && (
                         <>

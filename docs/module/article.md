@@ -96,7 +96,7 @@ membuka komentar yang tepat. Belum ada notifikasi balasan.
 
 ## Route dan feature flag
 
-`FEATURES_ARTICLE` default true, berlaku pada seluruh route di bawah /article
+`AppConfig.article` default true, berlaku pada seluruh route di bawah /article
 dan action interaksi/diskusinya. Admin tetap dapat menyiapkan konten ketika flag
 publik mati. Flag diskusi soal tidak mematikan diskusi artikel.
 
@@ -113,7 +113,7 @@ publik mati. Flag diskusi soal tidak mematikan diskusi artikel.
 | /admin/article/[id] | Editor dan pratinjau |
 
 Link header/footer/home/sitemap mengikuti flag. Konfigurasi lokal workspace masih
-mematikan artikel; server QA port 3047 memakai override FEATURES_ARTICLE=true.
+mematikan artikel; server QA port 3047 memakai override AppConfig.article=true.
 
 ## Seed dan deployment
 
@@ -133,7 +133,7 @@ Pastikan kedua URL database menunjuk target yang dimaksud. Migration baru
 Seed idempoten berdasarkan slug, hanya memperbarui fixture tersebut, mempertahankan
 interaksi/snapshot draf dan artikel lain. Seed bukan pengganti audit editorial.
 Jalankan sebelum server pertama kali dibuka, atau invalidasi cache artikel setelah
-reseed melalui admin ops/redeploy. Aktifkan FEATURES_ARTICLE=true saat siap dibuka.
+reseed melalui admin ops/redeploy. Aktifkan AppConfig.article=true saat siap dibuka.
 
 ## Verifikasi
 

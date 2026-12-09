@@ -1,12 +1,13 @@
 import { notFound } from "next/navigation";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 
-export default function TestPackageLayout({
+export default async function TestPackageLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  if (!FEATURES.testPackage) notFound();
+  const features = await getFeatures();
+  if (!features.testPackage) notFound();
 
   return children;
 }

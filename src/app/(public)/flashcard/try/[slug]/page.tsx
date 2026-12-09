@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { getSession } from "@/lib/auth";
 import {
   buildPreviewLabels,
@@ -53,6 +53,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function TryDeckPage({ params }: Props) {
+  const features = await getFeatures();
   const deck = await deckFromParams(params);
   if (!deck) notFound();
 
@@ -110,7 +111,7 @@ export default async function TryDeckPage({ params }: Props) {
         isGuest
         // Guest boleh melapor (docs/module/report.md): dialognya meminta
         // Turnstile bila tidak ada session, sama seperti laporan dari ujian guest.
-        reportEnabled={FEATURES.report}
+        reportEnabled={features.report}
         discussion={discussion}
         currentUserId={session?.userId ?? null}
       />

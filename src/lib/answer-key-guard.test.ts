@@ -70,7 +70,8 @@ vi.mock("next/cache", () => ({
   unstable_cache: (fn: unknown) => fn,
   updateTag: vi.fn(),
 }));
-vi.mock("@/constants", () => ({ FEATURES: { questionDiscussion: false } }));
+vi.mock("@/constants", () => ({}));
+vi.mock("@/lib/app-config", () => ({ getFeatures: async () => ({ questionDiscussion: false }) }));
 vi.mock("@/features/question-comment/queries", () => ({
   getQuestionDiscussionCounts: vi.fn(async () => new Map()),
 }));
@@ -1028,15 +1029,16 @@ describe("cache ber-kunci terpisah dari jalur exam", () => {
   it("jalur exam, latihan, dan result tidak memakai cache mode baca", () => {
     const users = [...SOURCES]
       .filter(([, source]) =>
-        /getTestPackageQuestions|getCachedTestPackageQuestions|CACHE_KEYS\.testPackageQuestions/.test(
+        /getTestPackageReadingData|getCachedTestPackageQuestions|CACHE_KEYS\.testPackageQuestions/.test(
           source,
         ),
       )
       .map(([path]) => path)
       .sort();
+    // Halaman mode baca (base dan per mondai) merender lewat komponen bersama ini.
     expect(users).toEqual([
-      "src/app/(public)/test-package/[id]/questions/page.tsx",
       "src/features/test-package/actions.ts",
+      "src/features/test-package/components/reading-mode-view.tsx",
     ]);
   });
 });

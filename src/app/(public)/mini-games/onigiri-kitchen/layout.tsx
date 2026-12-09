@@ -1,12 +1,13 @@
 import { notFound } from "next/navigation";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import "@/features/onigiri-kitchen/kitchen.css";
 
-export default function OnigiriKitchenLayout({
+export default async function OnigiriKitchenLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  if (!FEATURES.onigiriKitchen) notFound();
+  const features = await getFeatures();
+  if (!features.onigiriKitchen) notFound();
   return children;
 }

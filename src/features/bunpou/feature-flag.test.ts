@@ -5,7 +5,8 @@ import { describe, expect, it, vi } from "vitest";
 
 const features = vi.hoisted(() => ({ bunpou: true }));
 
-vi.mock("@/constants", () => ({ FEATURES: features }));
+vi.mock("@/constants", () => ({}));
+vi.mock("@/lib/app-config", () => ({ getFeatures: async () => features }));
 vi.mock("next/navigation", () => ({
   notFound: () => {
     throw new Error("NEXT_NOT_FOUND");
@@ -14,14 +15,14 @@ vi.mock("next/navigation", () => ({
 
 const { default: BunpouLayout } = await import("@/app/(public)/bunpou/layout");
 
-describe("FEATURES_BUNPOU", () => {
-  it("404s the /bunpou segment when the flag is off", () => {
+describe("flag bunpou", () => {
+  it("404s the /bunpou segment when the flag is off", async () => {
     features.bunpou = false;
-    expect(() => BunpouLayout({ children: "isi" })).toThrow("NEXT_NOT_FOUND");
+    await expect(BunpouLayout({ children: "isi" })).rejects.toThrow("NEXT_NOT_FOUND");
   });
 
-  it("renders the segment when the flag is on", () => {
+  it("renders the segment when the flag is on", async () => {
     features.bunpou = true;
-    expect(BunpouLayout({ children: "isi" })).toBe("isi");
+    await expect(BunpouLayout({ children: "isi" })).resolves.toBe("isi");
   });
 });

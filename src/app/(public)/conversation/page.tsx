@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MessageSquareText } from "lucide-react";
-import { CONVERSATION_PROVIDER, FEATURES } from "@/constants";
+import { CONVERSATION_PROVIDER } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { getSession } from "@/lib/auth";
 import { ConversationSessionList } from "@/features/conversation/components/conversation-session-list";
 import { listConversationSessions } from "@/features/conversation/queries";
@@ -16,7 +17,8 @@ export const metadata: Metadata = privateMetadata(
 );
 
 export default async function ConversationIndexPage() {
-  if (!FEATURES.conversation) notFound();
+  const features = await getFeatures();
+  if (!features.conversation) notFound();
 
   const session = await getSession();
   const sessions = session ? await listConversationSessions("TEXT") : [];

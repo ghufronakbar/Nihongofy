@@ -6,7 +6,7 @@ import { Prisma, type AttemptStatus, type JlptSection } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { withoutFurigana, withoutQuestionFurigana } from "@/lib/japanese-markup";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { CACHE_TAGS } from "@/constants/cache-key";
 import { readGuestExamCookie } from "./guest-cookie";
 import { examNoteText } from "./note";
@@ -73,12 +73,12 @@ function claimActiveSession(
 }
 
 /**
- * Catatan selama mengerjakan ikut `FEATURES_QUESTION_COMMENT`, karena isinya
+ * Catatan selama mengerjakan ikut flag `questionComment`, karena isinya
  * berakhir sebagai Catatan Belajar. `undefined` berarti draft tersimpan tidak
  * disentuh: flag mati, atau tab lama yang belum mengenal catatan.
  */
-function sheetNote(answer: ExamSheetEntryInput | undefined) {
-  if (!FEATURES.questionComment || answer?.note === undefined) return undefined;
+function sheetNote(answer: ExamSheetEntryInput | undefined, notesEnabled: boolean) {
+  if (!notesEnabled || answer?.note === undefined) return undefined;
   return answer.note;
 }
 
@@ -246,6 +246,7 @@ export type SaveExamAnswersResult =
 export async function saveExamAnswersAction(
   input: SaveExamAnswersInput,
 ): Promise<SaveExamAnswersResult> {
+  const features = await getFeatures();
   const validated = SaveExamAnswersSchema.safeParse(input);
   if (!validated.success) {
     throw new Error("Data tidak valid.");
@@ -294,7 +295,7 @@ export async function saveExamAnswersAction(
     .$transaction([
       claimActiveSession(attemptId, attempt, { updatedAt: new Date() }),
       ...[...latestByQuestion.values()].map((answer) => {
-        const note = sheetNote(answer);
+        const note = sheetNote(answer, features.questionComment);
         // Disimpan apa adanya supaya device lain memulihkan teks yang sama;
         // isi yang hanya spasi dianggap tidak ada catatan.
         const noteData = note === undefined ? {} : { note: examNoteText(note) === null ? null : note };
@@ -333,6 +334,7 @@ export async function saveExamAnswersAction(
 }
 
 export async function submitExamSessionAction(input: SubmitExamSessionInput) {
+  const features = await getFeatures();
   const authSession = await getSession();
   const validated = SubmitExamSessionSchema.safeParse(input);
   if (!validated.success) {
@@ -438,7 +440,7 @@ export async function submitExamSessionAction(input: SubmitExamSessionInput) {
   const consumedNotes = new Set<number>();
   const noteComments: Prisma.QuestionCommentCreateManyInput[] = [];
   for (const questionId of answerKey.keys()) {
-    const note = sheetNote(submitted.get(questionId));
+    const note = sheetNote(submitted.get(questionId), features.questionComment);
     if (note === undefined) continue;
     consumedNotes.add(questionId);
     const commentText = examNoteText(note);

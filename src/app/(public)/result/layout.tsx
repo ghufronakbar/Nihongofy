@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import type { Metadata } from "next";
 
 // Halaman hasil terikat attempt tertentu dan sering ditempel ke chat. Tidak
@@ -8,12 +8,13 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function ResultLayout({
+export default async function ResultLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  if (!FEATURES.testPackage) notFound();
+  const features = await getFeatures();
+  if (!features.testPackage) notFound();
 
   return children;
 }

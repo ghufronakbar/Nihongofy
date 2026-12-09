@@ -2,7 +2,7 @@ import "server-only";
 
 import type { JlptLevel, MondaiType, Prisma } from "@prisma/client";
 import { z } from "zod";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { profilePath } from "@/features/public-profile/access";
 import { prisma } from "@/lib/prisma";
 import { QUESTION_EXPLANATION_SELECT } from "@/lib/question-explanation";
@@ -124,10 +124,11 @@ type RawDiscussionRoot = Prisma.QuestionCommentGetPayload<{
 
 function toDiscussionAuthor(
   user: Prisma.UserGetPayload<{ select: typeof discussionAuthorSelect }>,
+  publicProfile: boolean,
 ): DiscussionAuthor {
   return {
     ...user,
-    profilePath: profilePath(user.username, FEATURES.publicProfile),
+    profilePath: profilePath(user.username, publicProfile),
   };
 }
 
@@ -144,7 +145,8 @@ export const renderableDiscussionRootWhere = {
   OR: [{ deletedAt: null, visibility: "PUBLIC" }, { replies: { some: { deletedAt: null } } }],
 } satisfies Prisma.QuestionCommentWhereInput;
 
-function toDiscussionRoot(row: RawDiscussionRoot): DiscussionRoot {
+/** `publicProfile`: status modul profil publik, untuk tautan nama penulis. */
+function toDiscussionRoot(row: RawDiscussionRoot, publicProfile: boolean): DiscussionRoot {
   const replies: DiscussionReply[] = row.replies.map((reply) => ({
     id: reply.id,
     // Mention ke komentar yang sudah dihapus tidak dirender: nama penulisnya
@@ -157,7 +159,7 @@ function toDiscussionRoot(row: RawDiscussionRoot): DiscussionRoot {
     commentImages: reply.commentImages,
     createdAt: reply.createdAt,
     updatedAt: reply.updatedAt,
-    author: toDiscussionAuthor(reply.user),
+    author: toDiscussionAuthor(reply.user, publicProfile),
     voteCount: 0,
     viewerVoted: false,
   }));
@@ -202,7 +204,7 @@ function toDiscussionRoot(row: RawDiscussionRoot): DiscussionRoot {
     commentText: row.commentText,
     commentImages: row.commentImages,
     updatedAt: row.updatedAt,
-    author: toDiscussionAuthor(row.user),
+    author: toDiscussionAuthor(row.user, publicProfile),
     voteCount: 0,
     viewerVoted: false,
     replies,
@@ -307,7 +309,8 @@ export async function getDiscussion(
     select: discussionRootSelect,
   });
 
-  return withVoteCounts(rows.map(toDiscussionRoot).filter(isWorthRendering));
+  const { publicProfile } = await getFeatures();
+  return withVoteCounts(rows.map((row) => toDiscussionRoot(row, publicProfile)).filter(isWorthRendering));
 }
 
 // Yang dihitung adalah entri yang benar-benar tampil: root publik yang masih
@@ -451,6 +454,35 @@ export async function getOwnVocabNotes(
   return notes;
 }
 
+/** Catatan milik user pada sekumpulan soal, termasuk yang sudah dibagikan. */
+export async function getOwnQuestionNotes(
+  userId: number,
+  questionIds: number[],
+): Promise<Map<number, OwnNote[]>> {
+  const notes = new Map<number, OwnNote[]>();
+  if (questionIds.length === 0) return notes;
+
+  const rows = await prisma.questionComment.findMany({
+    where: {
+      userId,
+      questionId: { in: questionIds },
+      parentId: null,
+      deletedAt: null,
+    },
+    orderBy: { createdAt: "desc" },
+    select: ownNoteSelect,
+  });
+
+  for (const row of rows) {
+    if (row.questionId === null) continue;
+    const list = notes.get(row.questionId) ?? [];
+    list.push(row);
+    notes.set(row.questionId, list);
+  }
+
+  return notes;
+}
+
 /** Catatan milik user pada satu pola bunpou, termasuk yang sudah dibagikan. */
 export async function getOwnBunpouNotes(userId: number, bunpouPointId: number): Promise<OwnNote[]> {
   return prisma.questionComment.findMany({
@@ -550,7 +582,7 @@ export async function getDiscussionPermalink(rootId: number): Promise<Discussion
 
   if (!row?.question) return null;
 
-  const root = toDiscussionRoot(row);
+  const root = toDiscussionRoot(row, (await getFeatures()).publicProfile);
   if (!isWorthRendering(root)) return null;
 
   const [withCounts] = await withVoteCounts([root]);

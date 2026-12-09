@@ -1249,8 +1249,8 @@ Keputusan desain dan alasannya ada di `docs/module/flashcard.md`; kontrak datany
 - [ ] `npx prisma migrate deploy` untuk `20261001180000_flashcard_cards_per_deck` (mengosongkan
   kartu, revlog, langganan, dan pengaturan flashcard semua user).
 - [ ] `npx prisma migrate deploy` untuk `20261002090000_comment_flashcard_vocab_target` (hanya
-  menambah kolom, tidak mengubah data), lalu `FEATURES_FLASHCARD_DISCUSSION` di environment Vercel
-  (kosong = `true`).
+  menambah kolom, tidak mengubah data), lalu `AppConfig.flashcardDiscussion` (default `true`;
+  sejak 9 Desember 2026 flag disimpan di database, bukan env Vercel).
 
 - [x] `npx prisma migrate deploy` (1 Okt 2026).
 - [x] Commit dan deploy kode flashcard baru dengan flag mati (sampai PR #50).
@@ -1262,7 +1262,7 @@ Keputusan desain dan alasannya ada di `docs/module/flashcard.md`; kontrak datany
   (learning step 1m → 2h muncul lagi tepat waktu), kata yang sama di dua deck sebagai dua kartu,
   batas harian per deck, undo, tunda, suspend, reset, salin pengaturan antar deck, lepas dan
   tambah ulang deck, statistik, ringkasan sesi, dan mode coba guest.
-- [ ] Nyalakan `FEATURES_FLASHCARD=true` di environment Vercel, lalu redeploy.
+- [ ] Nyalakan `AppConfig.flashcard` di database (berlaku ≤60 detik, halaman statis ≤1 jam/24 jam).
 
 ## Fase 8.13 — Modul Bunpou (文法)
 
@@ -1309,7 +1309,7 @@ Rancangan: `docs/module/bunpou.md`; kontrak data: `docs/seed-bunpou.md`.
 - [x] `npx prisma migrate deploy` untuk `20261001200000_bunpou_catalog` (2 Oktober 2026).
 - [x] `npm run seed:bunpou`: 227 point terbit (N5 90, N4 137); 2 point N4 masih pending
   (`nakereba-naranai`, `mitai`).
-- [ ] Uji manual `/bunpou` lalu nyalakan flag di Vercel.
+- [ ] Uji manual `/bunpou` lalu nyalakan `AppConfig.bunpou` di database.
 - [x] Isi `comparisons.json`: 55 kelompok N5–N2, semuanya ditinjau (`reviewedAt`) dan terbit
   lewat `seed:bunpou` bersama 721 point (5 Oktober 2026).
 - [x] Audit integrasi perbandingan end-to-end (5 Oktober 2026): baris tabel mengikuti urutan anggota
@@ -1494,6 +1494,38 @@ postingan karena aturan akses akun private baru lengkap setelah follow ada.
 - [ ] `/notifications` dan badge belum dibaca.
 - [ ] Blokir user.
 - [ ] Urutan "Populer" di feed.
+
+## Fase 8.16 — Hemat Kuota Vercel Hobby (Desember 2026)
+
+Latar: 8 Desember 2026 team Vercel Hobby di-pause karena Fluid Active CPU 4j28m dari kuota 4 jam
+(pause berlaku untuk seluruh project di team). Deployment dipindah ke akun Vercel baru (region
+`sin1`). Prinsipnya: kunjungan tamu dan crawler tidak menjalankan Function; data milik viewer
+diminta dari browser hanya bila ada penanda login (`signed_in`, `src/lib/session-hint.ts`).
+Keluaran ISR wajib deterministik (tanpa waktu relatif saat render) supaya regenerasi tidak
+menghasilkan ISR write baru.
+
+- [x] Matcher proxy dipersempit ke route terlindungi.
+- [x] Tahap 1: halaman publik (home, katalog, kana, paket soal, bunpou, artikel index, legal) ISR
+  tanpa membaca sesi; riwayat paket dan data viewer lain lewat Server Action dari client.
+- [x] Tahap 2: halaman diskusi soal/kata/pola statis, data viewer lewat `getDiscussionViewerAction`,
+  pembatalan cache lewat `revalidateDiscussionPages`. Waktu relatif komentar dirender di browser
+  (`src/components/relative-time.tsx`).
+- [x] Feature flag pindah dari env `FEATURES_*` ke tabel satu baris `AppConfig`
+  (`src/lib/app-config.ts`, migration `20261209090000_app_config`, sudah di-deploy ke production
+  dengan nilai env lama). Lihat `database.md` → "Konfigurasi Aplikasi".
+- [x] Tahap 3: mode baca `/test-package/[id]/questions` statis per mondai (`?mondai=` di-rewrite ke
+  `/questions/mondai/[mondaiId]`), Catatan Belajar viewer lewat `getQuestionNotesViewerAction`;
+  `/kana/quiz` dan `/kana/kotoba` statis (query dibaca `useSearchParams`); indeks diskusi
+  `/discussion`, `/bunpou/discussion`, `/flashcard/discussion` statis per halaman (`?page=`
+  di-rewrite ke `/page/[page]`, `revalidate = 600`); `robots.txt` revalidate 24 jam.
+- [ ] Hapus seluruh `FEATURES_*` dari environment Vercel (lama dan baru); nilainya tidak dibaca lagi.
+- [ ] Uji manual: catatan belajar dan diskusi di mode baca (tamu, login, simpan/sunting/hapus),
+  pindah mondai, quiz kana `?script=katakana`, kotoba `?bab=13&cakupan=inti`, paginasi indeks
+  diskusi.
+- [ ] Artikel detail `/article/[slug]` dan `/article/read/[id]` masih dinamis (`searchParams`
+  komentar + sesi). Dikerjakan saat `AppConfig.article` akan dinyalakan.
+- [ ] Postingan komunitas `/post/[id]` dan profil publik masih dinamis.
+- [ ] Pantau Usage akun Vercel baru seminggu pertama (Fluid Active CPU, invocations, ISR writes).
 
 ## Fase 9 — Verifikasi & Polish
 

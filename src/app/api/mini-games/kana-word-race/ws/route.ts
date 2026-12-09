@@ -1,7 +1,8 @@
 import { createHmac, randomUUID } from "node:crypto";
 import { upgradeWebSocket } from "@vercel/functions";
 import { z } from "zod";
-import { env, FEATURES } from "@/constants";
+import { env } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { readRacePrincipal, verifyRacePrincipal } from "@/features/kana-word-race/server/auth";
 import { limitRace, racePresence, requireRaceRuntime, type RaceConnection } from "@/features/kana-word-race/server/presence";
 import { raceRepository, raceFailure } from "@/features/kana-word-race/server/runtime";
@@ -11,7 +12,8 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 300;
 export async function GET(request: Request) {
-  if (!FEATURES.kanaWordRace) return new Response(null, { status: 404 });
+  const features = await getFeatures();
+  if (!features.kanaWordRace) return new Response(null, { status: 404 });
   let connection: RaceConnection | undefined;
   try {
     const url = new URL(request.url);

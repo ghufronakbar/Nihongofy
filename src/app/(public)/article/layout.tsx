@@ -1,14 +1,15 @@
 import { articleJapaneseFont } from "@/features/article/fonts";
 import "@/features/article/article.css";
 import { notFound } from "next/navigation";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 
-export default function ArticleLayout({
+export default async function ArticleLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  if (!FEATURES.article) notFound();
+  const features = await getFeatures();
+  if (!features.article) notFound();
 
   return <div className={articleJapaneseFont.variable}>{children}</div>;
 }

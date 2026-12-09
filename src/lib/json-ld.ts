@@ -1,4 +1,3 @@
-import { FEATURES } from "@/constants";
 import { SITE_NAME, absoluteUrl } from "@/lib/seo";
 
 export type JsonLdObject = Record<string, unknown>;
@@ -19,7 +18,8 @@ export function organizationJsonLd(): JsonLdObject {
   };
 }
 
-export function websiteJsonLd(): JsonLdObject {
+/** `articleEnabled`: status modul artikel, satu-satunya pencarian publik. */
+export function websiteJsonLd(articleEnabled: boolean): JsonLdObject {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -30,7 +30,7 @@ export function websiteJsonLd(): JsonLdObject {
     publisher: { "@id": ORGANIZATION_ID },
     // SearchAction hanya jujur bila modul artikel hidup — itu satu-satunya
     // pencarian publik yang ada. Mengiklankan endpoint yang 404 justru merugikan.
-    ...(FEATURES.article
+    ...(articleEnabled
       ? {
           potentialAction: {
             "@type": "SearchAction",

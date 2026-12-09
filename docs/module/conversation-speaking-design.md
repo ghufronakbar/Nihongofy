@@ -86,7 +86,7 @@ Keputusan: satu folder `src/features/conversation`, satu pasang tabel, dibedakan
 `ConversationSession.mode` (`TEXT` | `VOICE`). Komponen runner tetap dua file berbeda.
 
 Konsekuensi baik: Speaking bisa dirilis belakangan tanpa migration kedua — cukup mengaktifkan flag
-`FEATURES_SPEAKING` dan menambah komponen.
+`AppConfig.speaking` dan menambah komponen.
 
 ### 4.2 Persona dan topik sebagai fixture
 
@@ -244,7 +244,7 @@ Aturan rancangan:
   pola `AuthRateLimit` — bukan select-lalu-update. Durabel dan tidak hilang saat Redis dievict.
 - **Concurrency lock** memakai Redis (`redisKey("conversation", "inflight", userId)`, TTL pendek) agar
   satu user tidak menjalankan beberapa permintaan streaming sekaligus.
-- **Kill switch**: `FEATURES_CONVERSATION=false` mematikan route, action, dan menu sidebar tanpa deploy
+- **Kill switch**: `AppConfig.conversation=false` mematikan route, action, dan menu sidebar tanpa deploy
   ulang kode.
 - **Ceiling biaya**: quota harian dikalikan estimasi token per turn harus menghasilkan angka rupiah yang
   user setujui sebelum rilis. Estimasi ditulis di dokumen ini §9.4 dan diverifikasi ulang dari
@@ -699,14 +699,14 @@ Tambahan di `src/constants/index.ts` (divalidasi Zod, fail fast, pola "wajib ber
 
 | Variabel | Wajib | Keterangan |
 |---|---|---|
-| `FEATURES_CONVERSATION` | tidak (default `true`) | `"true"`/`"false"`. Kill switch modul teks |
-| `FEATURES_SPEAKING` | tidak (default `true`) | Kill switch modul suara; otomatis mati bila `FEATURES_CONVERSATION=false` |
+| `AppConfig.conversation` | tidak (default `true`) | `"true"`/`"false"`. Kill switch modul teks |
+| `AppConfig.speaking` | tidak (default `true`) | Kill switch modul suara; otomatis mati bila `AppConfig.conversation=false` |
 | `CONVERSATION_PROVIDER` | ya | `mock` \| `openai`. `mock` hanya boleh di environment non-produksi (O-6) |
 | `OPENAI_API_KEY` | wajib bila `CONVERSATION_PROVIDER=openai` | Server-only, tanpa prefix `NEXT_PUBLIC_`. Nilainya adalah key provider atau key 9Router, tergantung `OPENAI_BASE_URL` |
 | `OPENAI_BASE_URL` | opsional | Kosong berarti API OpenAI resmi. Diisi URL 9Router (`https://<host>/v1`) untuk melewatkan trafik ke gateway. Satu-satunya pembeda antara provider langsung dan gateway |
 | `CONVERSATION_CHAT_MODEL` | opsional | Default `gpt-5.6-luna`. Lewat gateway memakai bentuk berprefiks, mis. `openai/gpt-5.6-luna` atau `google/gemini-3.8-flash` |
 | `CONVERSATION_DAILY_TURN_LIMIT` | ya | Integer positif |
-| `CONVERSATION_DAILY_AUDIO_SECONDS` | wajib bila `FEATURES_SPEAKING=true` | Integer positif |
+| `CONVERSATION_DAILY_AUDIO_SECONDS` | wajib bila `AppConfig.speaking=true` | Integer positif |
 | `CONVERSATION_TRANSCRIPT_RETENTION_DAYS` | ya | Integer positif |
 | `CONVERSATION_AUDIO_RETENTION_DAYS` | wajib bila audio disimpan | Integer positif |
 

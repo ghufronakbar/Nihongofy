@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowLeft, LockKeyhole } from "lucide-react";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { PostFeed } from "@/features/community/components/post-feed";
 import { getUserPosts } from "@/features/community/queries";
 import { PostCursorSchema } from "@/features/community/schemas";
@@ -31,7 +31,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function UserPostsPage({ params, searchParams }: Props) {
-  if (!FEATURES.community) notFound();
+  const features = await getFeatures();
+  if (!features.community) notFound();
 
   const [{ username }, { before: rawBefore }] = await Promise.all([params, searchParams]);
   const resolved = await resolveProfileParam(username);
@@ -61,7 +62,7 @@ export default async function UserPostsPage({ params, searchParams }: Props) {
           page={await getUserPosts(owner.id, before, viewerId)}
           basePath={`/u/${owner.username}/posts`}
           currentUserId={viewerId}
-          reportEnabled={FEATURES.report}
+          reportEnabled={features.report}
           postingSuspended={await isPostingSuspended(viewerId)}
           emptyText={`@${owner.username} belum memposting apa pun.`}
         />

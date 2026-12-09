@@ -17,15 +17,15 @@ Target pola dan perbandingan bunpou (2 Oktober 2026) menunggu `npx prisma migrat
 
 | Key | Efek saat `false` |
 |---|---|
-| `FEATURES_REPORT` | `/report` menjadi 404, seluruh tombol "Laporkan" tidak dirender, dan kedua Server Action publik menolak dengan `notFound()`. Antrean `/admin/report` **tetap hidup** |
-| `FEATURES_FLASHCARD` | Target kartu flashcard hilang dari sisi user: tombol "Laporkan kartu" hanya ada di bawah `/flashcard`, yang menjadi 404, dan `/report` tidak lagi menyebut kartu flashcard. `submitReportAction` menolak laporan kartu dari tab lama sebelum Turnstile dan rate limit. Laporan kartu yang sudah masuk **tetap** dapat dibuka dan ditindak di `/admin/report` |
-| `FEATURES_COMMUNITY` | Tombol laporan postingan hilang bersama halaman komunitas, dan `submitReportAction` menolak laporan `POST` dari tab lama sebelum Turnstile dan rate limit. Laporan postingan hanya diterima bila pelapor memang boleh melihat postingannya (akun private: pemilik dan follower yang disetujui). Laporan yang sudah masuk tetap ditindak di `/admin/report`, dengan tautan ke `/admin/moderation?kind=posts` |
-| `FEATURES_BUNPOU` | Sama seperti flashcard: tombol laporan hanya ada di bawah `/bunpou`, yang menjadi 404, dan `submitReportAction` menolak laporan `BUNPOU_POINT`/`BUNPOU_COMPARISON` dari tab lama sebelum Turnstile dan rate limit. Laporan yang sudah masuk tetap ditindak di `/admin/report` |
+| `AppConfig.report` | `/report` menjadi 404, seluruh tombol "Laporkan" tidak dirender, dan kedua Server Action publik menolak dengan `notFound()`. Antrean `/admin/report` **tetap hidup** |
+| `AppConfig.flashcard` | Target kartu flashcard hilang dari sisi user: tombol "Laporkan kartu" hanya ada di bawah `/flashcard`, yang menjadi 404, dan `/report` tidak lagi menyebut kartu flashcard. `submitReportAction` menolak laporan kartu dari tab lama sebelum Turnstile dan rate limit. Laporan kartu yang sudah masuk **tetap** dapat dibuka dan ditindak di `/admin/report` |
+| `AppConfig.community` | Tombol laporan postingan hilang bersama halaman komunitas, dan `submitReportAction` menolak laporan `POST` dari tab lama sebelum Turnstile dan rate limit. Laporan postingan hanya diterima bila pelapor memang boleh melihat postingannya (akun private: pemilik dan follower yang disetujui). Laporan yang sudah masuk tetap ditindak di `/admin/report`, dengan tautan ke `/admin/moderation?kind=posts` |
+| `AppConfig.bunpou` | Sama seperti flashcard: tombol laporan hanya ada di bawah `/bunpou`, yang menjadi 404, dan `submitReportAction` menolak laporan `BUNPOU_POINT`/`BUNPOU_COMPARISON` dari tab lama sebelum Turnstile dan rate limit. Laporan yang sudah masuk tetap ditindak di `/admin/report` |
 
-Antrean admin sengaja tidak ikut mati. Alasan utama mematikan `FEATURES_REPORT` adalah
+Antrean admin sengaja tidak ikut mati. Alasan utama mematikan `AppConfig.report` adalah
 penyalahgunaan form, dan justru pada saat itulah laporan yang sudah masuk perlu ditindak. Halaman
 admin menampilkan peringatan bahwa form-nya sedang tertutup, dan peringatan serupa untuk laporan
-kartu saat `FEATURES_FLASHCARD` mati.
+kartu saat `AppConfig.flashcard` mati.
 
 ## Scope
 

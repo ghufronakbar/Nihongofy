@@ -72,12 +72,12 @@ type ExamRunnerProps = {
   sectionScope?: JlptSection | null;
   questions: ExamQuestion[];
   /**
-   * Status `FEATURES.report` diteruskan sebagai props, bukan diimpor: komponen
+   * Status `report` dari `getFeatures()` diteruskan sebagai props, bukan diimpor: komponen
    * client tidak boleh menarik `@/constants` ke bundle browser.
    */
   reportEnabled: boolean;
   /**
-   * Catatan selama mengerjakan: `FEATURES.questionComment` dan hanya untuk user
+   * Catatan selama mengerjakan: `questionComment` (`getFeatures()`) dan hanya untuk user
    * login, karena catatannya berakhir sebagai Catatan Belajar di akun.
    */
   notesEnabled: boolean;

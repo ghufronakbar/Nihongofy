@@ -2,7 +2,8 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { BrandMark } from "@/components/marketing/brand-mark";
 import { PageContainer } from "@/components/marketing/page-container";
-import { FEATURES, type FeatureName } from "@/constants";
+import type { FeatureName } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { PRIVACY_PATH, TERMS_PATH } from "@/features/legal/constants";
 
 const FOOTER_LINKS: { label: string; href: string; feature?: FeatureName }[] = [
@@ -17,7 +18,8 @@ const FOOTER_LINKS: { label: string; href: string; feature?: FeatureName }[] = [
   { label: "Syarat & Ketentuan", href: TERMS_PATH },
 ];
 
-export function PublicFooter() {
+export async function PublicFooter() {
+  const features = await getFeatures();
   return (
     <footer className="border-t-[3px] border-neo-ink bg-white">
       <PageContainer className="grid gap-10 py-12 md:grid-cols-[1.3fr_0.7fr] md:py-16">
@@ -30,7 +32,7 @@ export function PublicFooter() {
         </div>
 
         <nav className="grid grid-cols-2 gap-x-8 gap-y-3 md:justify-self-end" aria-label="Navigasi footer">
-          {FOOTER_LINKS.filter((item) => !item.feature || FEATURES[item.feature]).map((item) => (
+          {FOOTER_LINKS.filter((item) => !item.feature || features[item.feature]).map((item) => (
             <Link
               key={item.href}
               href={item.href}

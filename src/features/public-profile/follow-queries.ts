@@ -2,7 +2,7 @@ import "server-only";
 
 import { cache } from "react";
 import type { FollowStatus, Prisma } from "@prisma/client";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { prisma } from "@/lib/prisma";
 
 // Semua query follow dibaca per request, tanpa `unstable_cache`: status follow
@@ -22,7 +22,8 @@ export const FOLLOW_PAGE_SIZE = 30;
  */
 export const getViewerFollowStatus = cache(
   async (viewerId: number | null, ownerId: number): Promise<FollowStatus | null> => {
-    if (!FEATURES.follow || viewerId === null || viewerId === ownerId) return null;
+    const features = await getFeatures();
+    if (!features.follow || viewerId === null || viewerId === ownerId) return null;
     const row = await prisma.follow.findUnique({
       where: { followerId_followingId: { followerId: viewerId, followingId: ownerId } },
       select: { status: true },
@@ -43,7 +44,8 @@ export async function getFollowCounts(userId: number): Promise<FollowCounts> {
 
 /** Badge permintaan follow masuk. Didedup karena layout dan halaman sama-sama memintanya. */
 export const countPendingFollowRequests = cache(async (userId: number) => {
-  if (!FEATURES.follow) return 0;
+  const features = await getFeatures();
+  if (!features.follow) return 0;
   return prisma.follow.count({ where: { followingId: userId, status: "PENDING", follower: availableUser } });
 });
 

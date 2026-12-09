@@ -1,7 +1,7 @@
 import "server-only";
 
 import type { JlptLevel } from "@prisma/client";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { getUserTimeZone } from "@/lib/user-time-zone";
@@ -62,7 +62,8 @@ export type OwnedSession = {
 
 /** Session + kepemilikan + flag fitur. Dipakai setiap action sebagai gerbang. */
 export async function requireOwnedSession(sessionId: number): Promise<OwnedSession | ActionFailure> {
-  if (!FEATURES.conversation) return DENIED.disabled;
+  const features = await getFeatures();
+  if (!features.conversation) return DENIED.disabled;
 
   const session = await getSession();
   if (!session) return DENIED.unauthorized;

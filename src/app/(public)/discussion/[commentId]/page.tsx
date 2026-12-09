@@ -14,7 +14,7 @@ import {
   ViewerPermalinkThread,
 } from "@/features/question-comment/components/discussion-viewer";
 import { DiscussionQuestionCard } from "@/features/question-comment/components/discussion-question-card";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { discussionThreadHref } from "@/features/question-comment/target";
 import { mondaiTypeFullLabel } from "@/constants/jlpt";
 import type { Metadata } from "next";
@@ -56,6 +56,7 @@ export default async function DiscussionPermalinkPage({
 }: {
   params: Promise<{ commentId: string }>;
 }) {
+  const features = await getFeatures();
   const { commentId } = await params;
   const commentIdNum = Number(commentId);
 
@@ -67,14 +68,14 @@ export default async function DiscussionPermalinkPage({
   if (!resolved) notFound();
 
   if (resolved.articleId != null) {
-    if (!FEATURES.article) notFound();
+    if (!features.article) notFound();
     redirect(`/article/read/${resolved.articleId}?comment=${commentIdNum}`);
   }
 
   // Thread kata flashcard dibaca di halaman katanya. Tautan yang dibuat aplikasi
   // sudah langsung ke sana; ini untuk permalink yang dibentuk dari id saja.
   if (resolved.vocabId !== null) {
-    if (!FEATURES.flashcardDiscussion) notFound();
+    if (!features.flashcardDiscussion) notFound();
     redirect(
       discussionThreadHref(
         {
@@ -91,7 +92,7 @@ export default async function DiscussionPermalinkPage({
 
   // Sama untuk thread pola bunpou, yang dibaca di halaman polanya.
   if (resolved.bunpouPointId !== null) {
-    if (!FEATURES.bunpouDiscussion) notFound();
+    if (!features.bunpouDiscussion) notFound();
     redirect(
       discussionThreadHref(
         {
@@ -109,7 +110,7 @@ export default async function DiscussionPermalinkPage({
   // Komentar postingan dibaca di permalink postingannya. Akses postingan akun
   // private diperiksa di halaman tujuan.
   if (resolved.postId !== null) {
-    if (!FEATURES.community) notFound();
+    if (!features.community) notFound();
     redirect(
       discussionThreadHref(
         {
@@ -181,7 +182,7 @@ export default async function DiscussionPermalinkPage({
             target={{ type: "question", questionId: question.id }}
             commentIds={votableIds([root])}
           >
-            <ViewerPermalinkThread root={root} reportEnabled={FEATURES.report} />
+            <ViewerPermalinkThread root={root} reportEnabled={features.report} />
           </DiscussionViewerProvider>
         </div>
       </DictionaryBoundary>

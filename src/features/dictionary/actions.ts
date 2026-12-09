@@ -3,7 +3,8 @@
 import { createHmac } from "node:crypto";
 import { headers } from "next/headers";
 import { unstable_cache } from "next/cache";
-import { env, FEATURES } from "@/constants";
+import { env } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { CACHE_KEYS, CACHE_TAGS } from "@/constants/cache-key";
 import { DICTIONARY_LIMITS } from "@/constants/dictionary";
 import { limitByRedis } from "@/lib/redis-rate-limit";
@@ -18,7 +19,8 @@ let completed = 0;
 let totalMs = 0;
 
 export async function lookupDictionaryAction(input: unknown): Promise<DictionaryResponse> {
-  if (!FEATURES.dictionary) return { ok: false, code: "disabled", message: "Kamus seleksi belum tersedia." };
+  const features = await getFeatures();
+  if (!features.dictionary) return { ok: false, code: "disabled", message: "Kamus seleksi belum tersedia." };
   const parsed = dictionaryQuerySchema.safeParse(input);
   if (!parsed.success) return { ok: false, code: "invalid", message: "Pilih satu kata atau frasa pendek Jepang (maksimal 40 karakter)." };
   if (active >= DICTIONARY_LIMITS.concurrentLookups) return { ok: false, code: "busy", message: "Kamus sedang sibuk. Coba lagi sebentar.", retryAfterSeconds: 2 };

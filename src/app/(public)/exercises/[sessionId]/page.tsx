@@ -3,7 +3,7 @@ import { getPracticeSession } from "@/features/practice/actions";
 import { PracticeRunner } from "@/features/practice/components/practice-runner";
 import type { Metadata } from "next";
 import { privateMetadata } from "@/lib/seo";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { DictionaryBoundary } from "@/features/dictionary/components/dictionary-boundary";
 
 export const metadata: Metadata = privateMetadata(
@@ -16,6 +16,7 @@ export default async function PracticeSessionPage({
 }: {
   params: Promise<{ sessionId: string }>;
 }) {
+  const features = await getFeatures();
   const { sessionId } = await params;
   const isGuest = sessionId === "guest";
   const sessionIdNumber = isGuest ? 0 : Number(sessionId);
@@ -27,6 +28,6 @@ export default async function PracticeSessionPage({
   const practiceSession = await getPracticeSession({ sessionId: sessionIdNumber });
 
   return <DictionaryBoundary contextKey={`practice:${sessionId}`} scope={false}>
-    <PracticeRunner practiceSession={practiceSession} reportEnabled={FEATURES.report} />
+    <PracticeRunner practiceSession={practiceSession} reportEnabled={features.report} />
   </DictionaryBoundary>;
 }

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Play, Search, Settings2 } from "lucide-react";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { getSession } from "@/lib/auth";
 import { cn } from "@/lib/utils";
 import {
@@ -51,6 +51,7 @@ function single(value: string | string[] | undefined) {
 }
 
 export default async function DeckPage({ params, searchParams }: Props) {
+  const features = await getFeatures();
   const { slug: rawSlug } = await params;
   const parsedSlug = FlashcardDeckSlugSchema.safeParse(rawSlug);
   if (!parsedSlug.success) notFound();
@@ -254,7 +255,7 @@ export default async function DeckPage({ params, searchParams }: Props) {
                     word={word.wordPlain}
                     status={word.status}
                     hasCard={word.hasCard}
-                    reportEnabled={FEATURES.report}
+                    reportEnabled={features.report}
                   />
                 </li>
               );

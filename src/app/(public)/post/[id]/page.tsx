@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, LockKeyhole } from "lucide-react";
 import { JsonLd } from "@/components/seo/json-ld";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { PostCard } from "@/features/community/components/post-card";
 import { getCommunityViewer, getPostAccess, getPostDetail } from "@/features/community/queries";
 import { PostIdParamSchema } from "@/features/community/schemas";
@@ -63,6 +63,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function PostPage({ params }: Props) {
+  const features = await getFeatures();
   const postId = await postIdOf(params);
   if (!postId) notFound();
 
@@ -130,7 +131,7 @@ export default async function PostPage({ params }: Props) {
       <PostCard
         post={post}
         currentUserId={viewerId}
-        reportEnabled={FEATURES.report}
+        reportEnabled={features.report}
         postingSuspended={viewer.postingSuspended}
         isPermalink
       />
@@ -157,7 +158,7 @@ export default async function PostPage({ params }: Props) {
           roots={threads}
           currentUserId={viewerId}
           postingSuspended={viewer.postingSuspended}
-          reportEnabled={FEATURES.report}
+          reportEnabled={features.report}
           emptyText="Belum ada komentar."
           archived={archived}
         />

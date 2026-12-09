@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Database, Download, Globe2, LockKeyhole } from "lucide-react";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { PRIVACY_PATH, TERMS_PATH } from "@/features/legal/constants";
 import { getPrivacySettingsAction } from "@/features/profile/privacy-actions";
 import { AccountLifecycle } from "@/features/profile/components/account-lifecycle";
@@ -36,8 +36,9 @@ export default async function ProfilePrivacyPage({
     googleReauth?: string | string[];
   }>;
 }) {
+  const features = await getFeatures();
   const { google, googleReauth } = await searchParams;
-  const showAiStorage = FEATURES.conversation || FEATURES.speaking;
+  const showAiStorage = features.conversation || features.speaking;
   const settings = await getPrivacySettingsAction();
   const scheduledForLabel = settings.deletionScheduledFor
     ? formatInTimeZone(settings.deletionScheduledFor, settings.timeZone, {
@@ -53,7 +54,7 @@ export default async function ProfilePrivacyPage({
         <h1 className="mt-2 text-4xl sm:text-6xl">Privasi & data</h1>
         <p className="mt-3 max-w-2xl text-lg text-muted-foreground">
           {[
-            FEATURES.publicProfile ? "Atur siapa yang melihat profilmu" : null,
+            features.publicProfile ? "Atur siapa yang melihat profilmu" : null,
             showAiStorage ? "tentukan data AI yang boleh disimpan" : null,
             "ambil salinan data akun, atau kelola penghapusan akun.",
           ]
@@ -80,7 +81,7 @@ export default async function ProfilePrivacyPage({
         </p>
       </header>
 
-      {FEATURES.publicProfile ? (
+      {features.publicProfile ? (
         <section className="neo-surface overflow-hidden bg-white" aria-labelledby="public-profile-heading">
           <div className="flex items-center gap-4 border-b-[3px] border-black bg-neo-green p-5 sm:p-6">
             <span className="grid size-12 place-items-center border-[3px] border-black bg-white shadow-neo-sm">
@@ -116,8 +117,8 @@ export default async function ProfilePrivacyPage({
                 allowAudioStorage: settings.allowAudioStorage,
                 allowConversationStorage: settings.allowConversationStorage,
               }}
-              showAudioStorage={FEATURES.speaking}
-              showConversationStorage={FEATURES.conversation}
+              showAudioStorage={features.speaking}
+              showConversationStorage={features.conversation}
             />
           </div>
         </section>

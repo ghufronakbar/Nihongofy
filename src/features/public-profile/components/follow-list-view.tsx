@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowLeft, LockKeyhole } from "lucide-react";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { getSession } from "@/lib/auth";
 import { cn } from "@/lib/utils";
 import { canViewProfileContent } from "../access";
@@ -33,7 +33,8 @@ export async function FollowListView({
   after: string | string[] | undefined;
   direction: Direction;
 }) {
-  if (!FEATURES.follow) notFound();
+  const features = await getFeatures();
+  if (!features.follow) notFound();
 
   const resolved = await resolveProfileParam(username);
   if (resolved.kind === "redirect") permanentRedirect(`/u/${resolved.username}/${direction}`);

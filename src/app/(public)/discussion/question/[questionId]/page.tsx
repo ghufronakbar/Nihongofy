@@ -13,7 +13,7 @@ import {
   ViewerDiscussionThreads,
 } from "@/features/question-comment/components/discussion-viewer";
 import { DiscussionQuestionCard } from "@/features/question-comment/components/discussion-question-card";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { mondaiTypeFullLabel } from "@/constants/jlpt";
 import type { Metadata } from "next";
 import { privateMetadata } from "@/lib/seo";
@@ -46,6 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function QuestionDiscussionPage({ params }: Props) {
+  const features = await getFeatures();
   const { questionId } = await params;
 
   const discussion = await loadDiscussion(questionId);
@@ -100,7 +101,7 @@ export default async function QuestionDiscussionPage({ params }: Props) {
           target={{ type: "question", questionId: question.id }}
           commentIds={votableIds(roots)}
         >
-          <ViewerDiscussionThreads roots={roots} reportEnabled={FEATURES.report} />
+          <ViewerDiscussionThreads roots={roots} reportEnabled={features.report} />
         </DiscussionViewerProvider>
       </div>
       </DictionaryBoundary>

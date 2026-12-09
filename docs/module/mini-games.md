@@ -33,7 +33,7 @@ Rujukan:
 **Game ketiga (19 Oktober 2026):** [Onigiri Kitchen](onigiri-kitchen.md), game solo kafe
 2.5D tanpa login. Karakter bisa bergerak, menyiapkan tiga menu dan melayani pelanggan tanpa
 batas waktu. Quest di dalam scene, upgrade, ekspansi teras, pelayan, layar penuh dan progres
-perangkat tersedia lokal dengan aset SVG orisinal serta collision/pathfinding. `FEATURES_ONIGIRI_KITCHEN` default false serta mewajibkan hub;
+perangkat tersedia lokal dengan aset SVG orisinal serta collision/pathfinding. `AppConfig.onigiriKitchen` default false serta mewajibkan hub;
 tidak memakai database, room atau WebSocket. [Verifikasi lokal](../verification/onigiri-kitchen.md).
 
 ## 1. Tujuan dan Penamaan
@@ -109,17 +109,17 @@ pemain, dan level. Aturan guest/host ditampilkan di landing game.
 
 Kana Word Race mempunyai domain target kana, enam tebakan dan release kamus sendiri.
 Cookie/namespace Redis/lease/channel/runtime-control dipisahkan dari Kotoba Clash. Create host
-hanya mengganti room pada game yang sama. `FEATURES_KANA_WORD_RACE` sudah tersedia, default
-false dan mewajibkan `FEATURES_MINI_GAMES`. Migration tetap wajib sebelum deploy flag-off
+hanya mengganti room pada game yang sama. `AppConfig.kanaWordRace` sudah tersedia, default
+false dan mewajibkan `AppConfig.miniGames`. Migration tetap wajib sebelum deploy flag-off
 karena account export/anonimisasi/cron terintegrasi.
 
 ## 5. Feature Flag
 
 | Env | Arti | Perilaku |
 |---|---|---|
-| `FEATURES_MINI_GAMES` | Wadah Mini Games | Mati: katalog dan seluruh turunannya 404; menu/CTA hilang |
-| `FEATURES_KOTOBA_CLASH` | Game Kotoba Clash | Mati: game, room, hasil, action, dan socket tidak tersedia |
-| `FEATURES_KANA_WORD_RACE` | Game Kana Word Race | Default false; mewajibkan Mini Games; guard route/action/socket dan katalog |
+| `AppConfig.miniGames` | Wadah Mini Games | Mati: katalog dan seluruh turunannya 404; menu/CTA hilang |
+| `AppConfig.kotobaClash` | Game Kotoba Clash | Mati: game, room, hasil, action, dan socket tidak tersedia |
+| `AppConfig.kanaWordRace` | Game Kana Word Race | Default false; mewajibkan Mini Games; guard route/action/socket dan katalog |
 
 Ketersediaan efektif Kotoba Clash = kedua flag aktif. Hub tetap dapat hidup saat satu game
 dimatikan, sehingga game berikutnya tidak ikut mati. Jika tidak ada game tersedia, tampilkan

@@ -10,8 +10,8 @@ Playable lokal: chef bergerak, memasak, pelanggan, combo, tong sampah, quest, up
 perluasan teras, pelayan, jeda, layar penuh dan penyimpanan progres. Tidak ada batas waktu
 sesi atau layar hasil yang mengakhiri permainan.
 
-- `FEATURES_ONIGIRI_KITCHEN` dan `FEATURES_MINI_GAMES` harus sama-sama aktif.
-- Guard layout, katalog, sitemap dan robots mengikuti `FEATURES.onigiriKitchen`.
+- `AppConfig.onigiriKitchen` dan `AppConfig.miniGames` harus sama-sama aktif.
+- Guard layout, katalog, sitemap dan robots mengikuti `getFeatures().onigiriKitchen`.
 - Kode/contoh env tetap default-off; preview lokal aktif. Belum deployment production.
 - Solo tanpa login; tidak ada room, leaderboard publik, skor akun atau sinkronisasi perangkat.
 - Tidak menambah dependency, API, database, seed, server game atau WebSocket.

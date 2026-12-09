@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Lock } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { INVALIDATABLE_TAGS, type InvalidatableTag } from "@/features/admin/ops/cache-tags";
 import { getAuditLogTotal, listAdminAuditLog } from "@/features/admin/ops/queries";
 import { CacheInvalidator } from "@/features/admin/ops/components/cache-invalidator";
@@ -10,10 +10,11 @@ import { CacheInvalidator } from "@/features/admin/ops/components/cache-invalida
 export const metadata: Metadata = { title: "Operasional - Admin" };
 
 export default async function AdminOpsPage() {
+  const features = await getFeatures();
   await requireAdmin();
 
   const [auditLog, auditTotal] = await Promise.all([listAdminAuditLog(), getAuditLogTotal()]);
-  const flags = Object.entries(FEATURES) as [string, boolean][];
+  const flags = Object.entries(features) as [string, boolean][];
   const tags = (Object.keys(INVALIDATABLE_TAGS) as InvalidatableTag[]).map((key) => ({
     key,
     value: INVALIDATABLE_TAGS[key],

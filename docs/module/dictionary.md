@@ -127,8 +127,8 @@ storage existing melalui perubahan reader yang diverifikasi tersendiri; jangan f
 
 ## Feature flag dan operasi
 
-`FEATURES_DICTIONARY=true` mengaktifkan provider pada area yang sudah diintegrasikan. Kosong,
-tidak diisi, atau `false` berarti nonaktif. Baca hanya dari `FEATURES.dictionary`; tidak ada env
+`AppConfig.dictionary=true` mengaktifkan provider pada area yang sudah diintegrasikan. Kosong,
+tidak diisi, atau `false` berarti nonaktif. Baca hanya dari `getFeatures().dictionary`; tidak ada env
 client. Modul induk tetap mengikuti flag/aksesnya sendiri. Perubahan env memerlukan restart atau
 redeploy dan refresh tab; action selalu memeriksa flag server, termasuk dari tab lama.
 

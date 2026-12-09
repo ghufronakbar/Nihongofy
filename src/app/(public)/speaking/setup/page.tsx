@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import { CONVERSATION_PROVIDER, FEATURES } from "@/constants";
+import { CONVERSATION_PROVIDER } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { getSession } from "@/lib/auth";
 import { ConversationSetup } from "@/features/conversation/components/conversation-setup";
 import { ConversationSignInGate } from "@/features/conversation/components/sign-in-gate";
@@ -16,7 +17,8 @@ export const metadata: Metadata = privateMetadata(
 );
 
 export default async function SpeakingSetupPage() {
-  if (!FEATURES.speaking) notFound();
+  const features = await getFeatures();
+  if (!features.speaking) notFound();
 
   const session = await getSession();
 

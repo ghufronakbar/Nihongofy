@@ -8,7 +8,8 @@ vi.mock("server-only", () => ({}));
 vi.mock("@/lib/prisma", () => ({ prisma: {
   question: { findMany: fixture.questions }, questionExplanation: { findMany: fixture.explanations },
 } }));
-vi.mock("@/constants", () => ({ FEATURES: { kotobaClash: true } }));
+vi.mock("@/constants", () => ({}));
+vi.mock("@/lib/app-config", () => ({ getFeatures: async () => ({ kotobaClash: true }) }));
 vi.mock("next/cache", () => ({ unstable_cache: (fn: unknown) => fn }));
 
 import { getClashCatalog, sampleClashQuestions } from "./catalog";

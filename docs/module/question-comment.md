@@ -21,14 +21,14 @@ komentar [artikel](article.md) selalu publik dan hanya tersedia pada artikel ter
 
 Dua flag terpisah.
 
-`FEATURES_QUESTION_COMMENT` (default `true`). Saat `false`:
+`AppConfig.questionComment` (default `true`). Saat `false`:
 
 - Daftar "Catatan Belajar" dan form tambah catatan tidak dirender di `/test-package/[id]/questions` maupun `/result/[attemptId]/detail`.
 - Panel catatan di runner exam tidak dirender; simpan otomatis mengabaikan catatan dan submit tidak memindahkan draft `AttemptAnswer.note` (draft lama tetap tersimpan).
 - Server Action `add`, `update`, `delete`, dan signature upload gambar memanggil `notFound()` sebelum memeriksa session.
 - Catatan yang sudah tersimpan tidak dihapus.
 
-`FEATURES_QUESTION_DISCUSSION` (default `true`, otomatis mati bila `FEATURES_QUESTION_COMMENT` mati). Ini kill switch konten publik: mematikannya menyembunyikan seluruh permukaan diskusi tanpa mengganggu catatan pribadi. Saat `false`:
+`AppConfig.questionDiscussion` (default `true`, otomatis mati bila `AppConfig.questionComment` mati). Ini kill switch konten publik: mematikannya menyembunyikan seluruh permukaan diskusi tanpa mengganggu catatan pribadi. Saat `false`:
 
 - Tombol "Diskusi (n)", tombol bagikan, dan tautan permalink tidak dirender.
 - `/discussion/[commentId]` mengembalikan 404 lewat guard di layout segmennya.
@@ -36,21 +36,21 @@ Dua flag terpisah.
 - `addQuestionCommentAction` menolak `visibility: "PUBLIC"`, tetapi catatan privat tetap bisa ditulis.
 - Catatan yang sudah publik tidak diubah menjadi privat; hanya tidak ada permukaan yang menampilkannya.
 
-`FEATURES_BUNPOU_DISCUSSION` (default `true`, otomatis mati bila `FEATURES_BUNPOU` mati) berperan sama
+`AppConfig.bunpouDiscussion` (default `true`, otomatis mati bila `AppConfig.bunpou` mati) berperan sama
 untuk pola bunpou: Catatanku dan section Diskusi di `/bunpou/[key]`, tombol Diskusi (n), serta
 `/bunpou/discussion/*` hilang (404), dan seluruh action dengan target pola memanggil `notFound()`.
 
-`FEATURES_FLASHCARD_DISCUSSION` (default `true`, otomatis mati bila `FEATURES_FLASHCARD` mati) menjadi
+`AppConfig.flashcardDiscussion` (default `true`, otomatis mati bila `AppConfig.flashcard` mati) menjadi
 satu-satunya flag untuk catatan **dan** diskusi kata flashcard. Kedua flag soal di atas tidak
 memengaruhi target kata, dan sebaliknya. Saat flag ini mati: blok Catatanku, tombol Diskusi di
 reviewer, ikon di daftar kata deck, dan `/flashcard/discussion/*` hilang (404), dan seluruh action
 dengan target kata memanggil `notFound()`. Flag ditentukan per target: action berbasis `commentId`
-membaca target catatannya dulu. Upload gambar hidup bila salah satu dari `FEATURES_QUESTION_COMMENT`
-atau `FEATURES_FLASHCARD_DISCUSSION` hidup.
+membaca target catatannya dulu. Upload gambar hidup bila salah satu dari `AppConfig.questionComment`
+atau `AppConfig.flashcardDiscussion` hidup.
 
 ## Scope
 
-- Artikel memakai FEATURES_ARTICLE dan discussionEnabled per artikel, independen
+- Artikel memakai AppConfig.article dan discussionEnabled per artikel, independen
   dari flag diskusi soal. Tidak ada catatan privat artikel. sharedAt wajib terisi,
   balasan mewarisi articleId, dan isPinned hanya untuk root artikel.
 - Reader artikel memuat 20 root per halaman (sematan lalu terbaru), dengan suara
@@ -158,6 +158,18 @@ Hobby sempat di-pause karena kuota Fluid Active CPU habis). Aturannya:
   dengan `after()` supaya halaman itu tidak ter-remount dan sesi belajar tidak ter-reset.
 - Yang tidak membatalkan cache (nama/avatar penulis diganti, isi soal atau kartu diedit) tampil
   paling lambat 1 jam kemudian.
+- Indeks diskusi (`/discussion`, `/flashcard/discussion`, `/bunpou/discussion`) juga statis dengan
+  `revalidate = 600` karena urutannya mengikuti aktivitas terbaru; indeks tidak ikut
+  `revalidateDiscussionPages`. `?page=<n>` (1–9999) di-rewrite ke `<indeks>/page/[page]`
+  (`next.config.ts`); halaman di luar jangkauan 404. Tampilannya di
+  `components/{question,vocab,bunpou}-discussion-index.tsx`.
+- Waktu relatif ("3 jam lalu") di halaman statis memakai `src/components/relative-time.tsx`: server
+  dan hydration merender tanggal absolut (zona waktu tetap), browser menggantinya dengan waktu
+  relatif. Jangan memanggil `formatDistanceToNow` saat render server di halaman ISR: hasilnya basi,
+  tidak cocok saat hydration, dan setiap regenerasi menjadi ISR write baru.
+- Mode baca paket soal: Catatan Belajar viewer lewat `getQuestionNotesViewerAction`
+  (`components/question-notes-viewer.tsx`), dan sheet diskusi mengambil `viewerId` dari thread yang
+  dimuat (`DiscussionThreadData.viewerId`), bukan dari prop server.
 - Postingan (`/post/[id]`) dan artikel masih dirender per request dengan `DiscussionPageThreads`.
 
 ## Halaman
@@ -187,12 +199,13 @@ yang mencari soal, kata, atau pola tertentu. Moderasi `/admin/moderation`, lapor
 rate limit tulis sudah aktif sebagai penahannya.
 
 - `robots.ts` meng-`allow` `/discussion` dan `/flashcard/discussion` selama flag-nya hidup; `/bunpou/`
-  sudah terbuka. `robots.txt` di-prerender saat build, jadi perubahan flag butuh redeploy.
+  sudah terbuka. `robots.txt` statis dengan `revalidate` 24 jam, jadi perubahan flag terbawa paling
+  lambat sehari kemudian (atau saat redeploy).
 - Metadata per halaman disusun `src/features/question-comment/seo.ts`: judul dan deskripsi dari soal
   atau kata, canonical ke halaman diskusi target.
 - Halaman diskusi soal atau kata **tanpa entri tampil** diberi `noindex, follow`, karena isinya hanya
   duplikat soal/kartu yang sudah terindeks di tempat lain. Halaman indeks lanjutan (`?page=2`, dst.)
-  juga `noindex, follow`.
+  juga `noindex, follow`, dengan canonical tetap ke halaman indeks pertama.
 - Sitemap memuat ketiga halaman indeks dan halaman diskusi soal/kata yang punya entri
   (`getDiscussionSitemapTargets`, di-cache 1 jam). Diskusi pola tidak didaftarkan terpisah karena
   dirender di halaman pola, yang sudah ada di sitemap.
@@ -208,7 +221,7 @@ rate limit tulis sudah aktif sebagai penahannya.
 - Server menolak `commentImages` yang bukan object milik user ini; URL Cloudinary lama tetap diterima agar komentar sebelum migrasi masih bisa disunting.
 - Membagikan catatan memublikasikan nama tampilan, username, dan avatar pemiliknya.
 - Nama dan username penulis menaut ke profil publiknya (`DiscussionAuthor.profilePath`, dihitung
-  di `queries.ts`; null bila `FEATURES_PUBLIC_PROFILE` mati atau akun anonim). Visibility profil
+  di `queries.ts`; null bila `AppConfig.publicProfile` mati atau akun anonim). Visibility profil
   tidak memengaruhi entri diskusi: entri yang sudah dibagikan tetap tampil walau profilnya private.
   Lihat [Komunitas](community.md).
 - Username yang tampil di komentar bukan kredensial login — login memakai email saja. Lihat

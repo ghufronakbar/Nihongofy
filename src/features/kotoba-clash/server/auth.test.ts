@@ -5,7 +5,8 @@ const fixture = vi.hoisted(() => ({
   getSession: vi.fn(), revalidateSession: vi.fn(),
 }));
 vi.mock("server-only", () => ({}));
-vi.mock("@/constants", () => ({ FEATURES: fixture.flags, KOTOBA_GUEST_COOKIE_NAME: "__Host-kotoba_guest" }));
+vi.mock("@/constants", () => ({ KOTOBA_GUEST_COOKIE_NAME: "__Host-kotoba_guest" }));
+vi.mock("@/lib/app-config", () => ({ getFeatures: async () => fixture.flags }));
 vi.mock("@/lib/auth", () => ({ getSession: fixture.getSession, revalidateSession: fixture.revalidateSession }));
 vi.mock("@/lib/redis", () => ({ redis: { get: fixture.get, set: fixture.set }, redisKey: (...parts: string[]) => parts.join(":") }));
 vi.mock("next/headers", () => ({ cookies: async () => ({ set: fixture.cookieSet }) }));

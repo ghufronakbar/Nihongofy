@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Users } from "lucide-react";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { ComposerSection } from "@/features/community/components/composer-section";
 import { FeedTabs, PostFeed } from "@/features/community/components/post-feed";
 import { getCommunityViewer, getGlobalFeed } from "@/features/community/queries";
@@ -28,6 +28,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 }
 
 export default async function CommunityPage({ searchParams }: Props) {
+  const features = await getFeatures();
   const before = cursorOf((await searchParams).before);
   const session = await getSession();
   const viewer = await getCommunityViewer(session?.userId ?? null);
@@ -46,12 +47,12 @@ export default async function CommunityPage({ searchParams }: Props) {
         </p>
       </header>
 
-      <FeedTabs active="all" followEnabled={FEATURES.follow} />
+      <FeedTabs active="all" followEnabled={features.follow} />
       {!before ? <ComposerSection viewer={viewer} nextPath="/community" /> : null}
       {viewer.isPrivateAccount && !before ? (
         <p className="text-sm font-semibold text-black/60">
           Akunmu private, jadi postinganmu tidak tampil di feed ini.
-          {FEATURES.follow ? " Kamu dan follower yang disetujui melihatnya di tab Mengikuti." : ""}
+          {features.follow ? " Kamu dan follower yang disetujui melihatnya di tab Mengikuti." : ""}
         </p>
       ) : null}
 
@@ -59,7 +60,7 @@ export default async function CommunityPage({ searchParams }: Props) {
         page={page}
         basePath="/community"
         currentUserId={viewer.viewerId}
-        reportEnabled={FEATURES.report}
+        reportEnabled={features.report}
         postingSuspended={viewer.postingSuspended}
         emptyText="Belum ada postingan. Jadilah yang pertama!"
       />

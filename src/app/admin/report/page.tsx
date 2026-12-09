@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowDownUp, ChevronLeft, ChevronRight, ExternalLink, Search } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { listReportQueue } from "@/features/admin/report/queries";
 import {
   ReportQuerySchema,
@@ -66,6 +66,7 @@ export default async function AdminReportPage({
     page?: string;
   }>;
 }) {
+  const features = await getFeatures();
   await requireAdmin();
 
   const params = await searchParams;
@@ -125,14 +126,14 @@ export default async function AdminReportPage({
   // Laporan kartu lama tetap ditindak dari sini walau modul flashcard dimatikan;
   // yang berhenti hanya laporan baru, karena seluruh /flashcard menjadi 404.
   const flashcardOff =
-    !FEATURES.flashcard &&
+    !features.flashcard &&
     (filter.targetType === "FLASHCARD_VOCAB" ||
       entries.some((entry) => entry.targetType === "FLASHCARD_VOCAB"));
 
   const isBunpouTarget = (targetType: string | undefined) =>
     targetType === "BUNPOU_POINT" || targetType === "BUNPOU_COMPARISON";
   const bunpouOff =
-    !FEATURES.bunpou &&
+    !features.bunpou &&
     (isBunpouTarget(filter.targetType) || entries.some((entry) => isBunpouTarget(entry.targetType)));
 
   return (
@@ -144,7 +145,7 @@ export default async function AdminReportPage({
         </p>
       </div>
 
-      {!FEATURES.report && (
+      {!features.report && (
         <p className="border-[3px] border-neo-ink bg-neo-yellow px-4 py-2.5 text-sm font-bold text-black shadow-neo-sm">
           Form laporan sedang nonaktif (FEATURES_REPORT=false). Tidak ada laporan baru yang dapat
           masuk, tetapi yang sudah ada tetap dapat ditindak dari sini.

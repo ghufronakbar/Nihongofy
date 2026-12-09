@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Bookmark, Clock3, MessageCircle } from "lucide-react";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { JapaneseText } from "@/components/japanese-text";
@@ -65,6 +65,7 @@ export default async function ArticleDetailPage({
   params: Promise<{ slug: string }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
+  const features = await getFeatures();
   const [{ slug }, search, session] = await Promise.all([params, searchParams, getSessionUser()]);
   const article = await getArticleDetail(slug);
   if (!article) notFound();
@@ -246,7 +247,7 @@ export default async function ArticleDetailPage({
                 </Link>
               ))}
             </div>
-            {FEATURES.report && (
+            {features.report && (
               <ReportButton
                 target={{ targetType: "ARTICLE", articleId: article.id }}
                 variant="link"
@@ -265,7 +266,7 @@ export default async function ArticleDetailPage({
             isAdmin={session?.user.role === "ADMIN"}
             postingSuspended={postingSuspended}
             enabled={article.discussionEnabled}
-            reportEnabled={FEATURES.report}
+            reportEnabled={features.report}
             total={commentCount}
           />
           <nav

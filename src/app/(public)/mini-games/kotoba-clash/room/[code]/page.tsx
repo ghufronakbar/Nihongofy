@@ -6,13 +6,14 @@ import { ClashRoomCodeSchema } from "@/features/kotoba-clash/schemas";
 import { getClashRoomAction } from "@/features/kotoba-clash/actions";
 import { getClashCatalog } from "@/features/kotoba-clash/server/catalog";
 import { privateMetadata } from "@/lib/seo";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { getSessionUser } from "@/lib/auth";
 
 export const metadata = privateMetadata("Room Kotoba Clash", "Lobby dan pertandingan kuis JLPT bersama teman.");
 
 export default async function ClashRoomPage({ params }: { params: Promise<{ code: string }> }) {
-  if (!FEATURES.kotobaClash) notFound();
+  const features = await getFeatures();
+  if (!features.kotobaClash) notFound();
   const parsed = ClashRoomCodeSchema.safeParse((await params).code);
   if (!parsed.success) notFound();
   const [result, catalog, session] = await Promise.all([getClashRoomAction(parsed.data), getClashCatalog(), getSessionUser()]);

@@ -6,7 +6,8 @@ import { AnalyticsTabs } from "@/features/analytics/components/analytics-tabs";
 import { ScoreTrendChart } from "@/features/analytics/components/score-trend-chart";
 import { computeJlptScoreProjection } from "@/lib/jlpt-score";
 import { resolveDateRangePreset, isDateRangePreset } from "@/lib/date-range-preset";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
+import type { FeatureFlags } from "@/lib/app-config";
 import { JLPT_SECTION_LABELS } from "@/constants/jlpt";
 import { formatInTimeZone } from "@/lib/time-zone";
 import { getCurrentUserTimeZone } from "@/lib/user-time-zone";
@@ -22,12 +23,12 @@ import { privateMetadata } from "@/lib/seo";
 
 const VALID_SECTIONS = Object.keys(JLPT_SECTION_LABELS) as JlptSection[];
 
-function resolveScope(value: string | undefined): AnalyticsScope {
+function resolveScope(value: string | undefined, flags: FeatureFlags): AnalyticsScope {
   // Tanpa test package, satu-satunya data yang masih ditampilkan adalah
   // latihan cepat, jadi scope dikunci ke sana.
-  if (!FEATURES.testPackage) return "PRACTICE";
+  if (!flags.testPackage) return "PRACTICE";
   if (value === "MOCK") return "MOCK";
-  if (value === "PRACTICE" && FEATURES.practice) return "PRACTICE";
+  if (value === "PRACTICE" && flags.practice) return "PRACTICE";
   if (value && (VALID_SECTIONS as string[]).includes(value)) return value as JlptSection;
   return "ALL";
 }
@@ -42,8 +43,9 @@ export default async function AnalyticsPage({
 }: {
   searchParams: Promise<{ scope?: string; range?: string; from?: string; to?: string }>;
 }) {
+  const features = await getFeatures();
   const params = await searchParams;
-  const scope = resolveScope(params.scope);
+  const scope = resolveScope(params.scope, features);
   const rangePreset = isDateRangePreset(params.range) ? params.range : "all";
   const timeZone = await getCurrentUserTimeZone();
   const { from, to } = resolveDateRangePreset(
@@ -110,7 +112,7 @@ export default async function AnalyticsPage({
             <span className="block text-neo-yellow">Ujian & Latihan.</span>
           </h1>
           <p className="mt-4 max-w-xl text-base sm:text-lg font-semibold text-white/90">
-            {FEATURES.testPackage
+            {features.testPackage
               ? "Evaluasi akurasi jawaban, tren skor per attempt, dan identifikasi mondai yang perlu diperkuat sebelum hari ujian."
               : "Evaluasi akurasi latihan cepat per level JLPT dan temukan bagian yang perlu diperkuat."}
           </p>
@@ -119,12 +121,12 @@ export default async function AnalyticsPage({
             <span className="border-2 border-neo-ink bg-white text-black px-3 py-1.5 shadow-neo-sm">
               FILTER DINAMIS
             </span>
-            {FEATURES.testPackage && (
+            {features.testPackage && (
               <span className="border-2 border-neo-ink bg-neo-yellow text-black px-3 py-1.5 shadow-neo-sm">
                 TREN PER ATTEMPT
               </span>
             )}
-            {FEATURES.testPackage && (
+            {features.testPackage && (
               <span className="border-2 border-neo-ink bg-neo-green text-black px-3 py-1.5 shadow-neo-sm">
                 BREAKDOWN MONDAI
               </span>
@@ -134,13 +136,13 @@ export default async function AnalyticsPage({
       </section>
 
       {/* Filter Bar */}
-      {(FEATURES.testPackage || FEATURES.practice) && (
+      {(features.testPackage || features.practice) && (
         <Suspense>
-          <AnalyticsFilterBar practiceEnabled={FEATURES.practice} mockEnabled={FEATURES.testPackage} />
+          <AnalyticsFilterBar practiceEnabled={features.practice} mockEnabled={features.testPackage} />
         </Suspense>
       )}
 
-      {!FEATURES.testPackage && !FEATURES.practice && (
+      {!features.testPackage && !features.practice && (
         <section className="neo-surface bg-white p-8 sm:p-12 text-center border-[3px] border-neo-ink shadow-neo">
           <h2 className="text-2xl font-black">Belum Ada Data untuk Dianalisis</h2>
           <p className="mt-2 text-sm font-semibold text-muted-foreground max-w-md mx-auto">
@@ -150,7 +152,7 @@ export default async function AnalyticsPage({
       )}
 
       {/* Score Trend Chart Section */}
-      {FEATURES.testPackage && scope !== "PRACTICE" && (
+      {features.testPackage && scope !== "PRACTICE" && (
         <section className="neo-surface bg-white p-6 sm:p-8 border-[3px] border-neo-ink shadow-neo">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b-[3px] border-neo-ink pb-4 mb-6">
             <div className="flex items-center gap-3">
@@ -183,7 +185,7 @@ export default async function AnalyticsPage({
       )}
 
       {/* Quick Practice Analytics */}
-      {FEATURES.practice && scope !== "MOCK" && (
+      {features.practice && scope !== "MOCK" && (
         <section className="neo-surface bg-white p-6 sm:p-8 border-[3px] border-neo-ink shadow-neo">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b-[3px] border-neo-ink pb-4 mb-6">
             <div className="flex items-center gap-3">
@@ -262,7 +264,7 @@ export default async function AnalyticsPage({
       )}
 
       {/* Level Analytics Tabs (Mondai Breakdown & Score Projection) */}
-      {FEATURES.testPackage &&
+      {features.testPackage &&
         scope !== "PRACTICE" &&
         (levelStats.length === 0 ? (
           <section className="neo-surface bg-white p-8 sm:p-12 text-center border-[3px] border-neo-ink shadow-neo">

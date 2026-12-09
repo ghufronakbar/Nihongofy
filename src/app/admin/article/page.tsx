@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { ExternalLink, Plus, Search } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { listAdminArticles } from "@/features/admin/article/queries";
 import { AdminArticleStatusSchema } from "@/features/admin/article/schemas";
 import { ArticleRowActions } from "@/features/admin/article/components/article-row-actions";
@@ -22,6 +22,7 @@ export default async function AdminArticleListPage({
 }: {
   searchParams: Promise<{ status?: string; q?: string }>;
 }) {
+  const features = await getFeatures();
   await requireAdmin();
 
   const params = await searchParams;
@@ -50,7 +51,7 @@ export default async function AdminArticleListPage({
         </Link>
       </div>
 
-      {!FEATURES.article && (
+      {!features.article && (
         <p className="border-[3px] border-neo-ink bg-neo-yellow px-4 py-2.5 text-sm font-bold text-black shadow-neo-sm">
           Modul artikel sedang nonaktif untuk publik (FEATURES_ARTICLE=false). Perubahan di sini
           tetap tersimpan, tetapi belum terlihat pengunjung.

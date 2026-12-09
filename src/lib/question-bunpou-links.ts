@@ -1,5 +1,4 @@
 import type { JlptLevel } from "@prisma/client";
-import { FEATURES } from "@/constants";
 
 // Tautan soal → pola bunpou ("Pola yang diuji"), satu-satunya definisi `select`
 // Prisma untuk relasi `Question.bunpouLinks`.
@@ -27,7 +26,9 @@ export type QuestionBunpouPointView = {
  */
 export function toBunpouPoints(
   links: readonly { point: QuestionBunpouPointView }[] | undefined,
+  /** Status modul bunpou (`getFeatures()`). */
+  bunpouEnabled: boolean,
 ): QuestionBunpouPointView[] {
-  if (!FEATURES.bunpou || !links) return [];
+  if (!bunpouEnabled || !links) return [];
   return links.map((link) => link.point);
 }

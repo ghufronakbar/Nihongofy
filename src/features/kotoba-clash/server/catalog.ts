@@ -6,7 +6,7 @@ import type { PrismaClient } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { QUESTION_EXPLANATION_SELECT } from "@/lib/question-explanation";
 import { CACHE_KEYS, CACHE_TAGS } from "@/constants/cache-key";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { ClashQuestionSnapshotSchema, type ClashConfig } from "../schemas";
 import { CLASH_LEVELS, CLASH_MONDAI_TYPES, type ClashMondaiType } from "../domain/rules";
 import { ClashError, type ClashAssignment } from "../domain/ports";
@@ -59,7 +59,8 @@ const getCachedCatalog = unstable_cache(loadCatalog, CACHE_KEYS.kotobaCatalog, {
 });
 
 export async function getClashCatalog() {
-  if (!FEATURES.kotobaClash) throw new ClashError("NOT_FOUND");
+  const features = await getFeatures();
+  if (!features.kotobaClash) throw new ClashError("NOT_FOUND");
   return getCachedCatalog();
 }
 

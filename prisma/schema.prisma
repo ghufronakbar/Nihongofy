@@ -94,6 +94,40 @@ model KanaRaceMatch {
   @@index([expiresAt])
 }
 
+/// Konfigurasi aplikasi yang bisa diubah tanpa redeploy: tepat satu baris
+/// (id = 1, dijaga CHECK di migrasinya). Kolom boolean adalah feature flag
+/// modul, pengganti env FEATURES_*. Tanpa baris, aplikasi memakai
+/// `FEATURE_TOGGLE_DEFAULTS` di src/lib/app-config.ts, yang harus sama dengan
+/// default kolom di sini (dijaga src/lib/app-config.test.ts).
+model AppConfig {
+  id                  Int      @id @default(1)
+  kana                Boolean  @default(true)
+  flashcard           Boolean  @default(true)
+  flashcardDiscussion Boolean  @default(true)
+  bunpou              Boolean  @default(true)
+  bunpouDiscussion    Boolean  @default(true)
+  practice            Boolean  @default(true)
+  testPackage         Boolean  @default(true)
+  history             Boolean  @default(true)
+  progress            Boolean  @default(true)
+  analytics           Boolean  @default(true)
+  article             Boolean  @default(true)
+  questionComment     Boolean  @default(true)
+  questionDiscussion  Boolean  @default(true)
+  report              Boolean  @default(true)
+  conversation        Boolean  @default(true)
+  speaking            Boolean  @default(true)
+  publicProfile       Boolean  @default(true)
+  follow              Boolean  @default(true)
+  community           Boolean  @default(true)
+  miniGames           Boolean  @default(false)
+  kotobaClash         Boolean  @default(false)
+  kanaWordRace        Boolean  @default(false)
+  onigiriKitchen      Boolean  @default(false)
+  dictionary          Boolean  @default(false)
+  updatedAt           DateTime @default(now()) @updatedAt
+}
+
 datasource db {
   provider  = "postgresql"
   url       = env("DATABASE_URL")

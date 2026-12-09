@@ -13,21 +13,6 @@ const gentsukiDeckUrl = z.preprocess(
   z.url().default(DEFAULT_GENTSUKI_DECK_URL),
 );
 
-// String kosong diperlakukan sama dengan tidak diisi, supaya baris `KEY=` di
-// .env tetap memakai default.
-const featureFlag = z.preprocess(
-  (value) => (value === "" ? undefined : value),
-  z
-    .enum(["true", "false"])
-    .default("true")
-    .transform((value) => value === "true"),
-);
-
-const disabledFeatureFlag = z.preprocess(
-  (value) => (value === "" ? undefined : value),
-  z.enum(["true", "false"]).default("false").transform((value) => value === "true"),
-);
-
 const envSchema = z
   .object({
     NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
@@ -63,31 +48,6 @@ const envSchema = z
       (value) => (value === "" ? undefined : value),
       z.string().min(16).optional(),
     ),
-    // Feature flags. Default aktif; set "false" untuk menyembunyikan modul.
-    FEATURES_KANA: featureFlag,
-    FEATURES_FLASHCARD: featureFlag,
-    FEATURES_FLASHCARD_DISCUSSION: featureFlag,
-    FEATURES_BUNPOU: featureFlag,
-    FEATURES_BUNPOU_DISCUSSION: featureFlag,
-    FEATURES_PRACTICE: featureFlag,
-    FEATURES_TEST_PACKAGE: featureFlag,
-    FEATURES_HISTORY: featureFlag,
-    FEATURES_PROGRESS: featureFlag,
-    FEATURES_ANALYTICS: featureFlag,
-    FEATURES_ARTICLE: featureFlag,
-    FEATURES_QUESTION_COMMENT: featureFlag,
-    FEATURES_QUESTION_DISCUSSION: featureFlag,
-    FEATURES_REPORT: featureFlag,
-    FEATURES_CONVERSATION: featureFlag,
-    FEATURES_SPEAKING: featureFlag,
-    FEATURES_PUBLIC_PROFILE: featureFlag,
-    FEATURES_FOLLOW: featureFlag,
-    FEATURES_COMMUNITY: featureFlag,
-    FEATURES_MINI_GAMES: disabledFeatureFlag,
-    FEATURES_KOTOBA_CLASH: disabledFeatureFlag,
-    FEATURES_KANA_WORD_RACE: disabledFeatureFlag,
-    FEATURES_ONIGIRI_KITCHEN: disabledFeatureFlag,
-    FEATURES_DICTIONARY: disabledFeatureFlag,
     CONVERSATION_PROVIDER: z.enum(["mock", "openai"]).default("mock"),
     CONVERSATION_CHAT_MODEL: optionalEnvString,
     OPENAI_API_KEY: optionalEnvString,
@@ -101,21 +61,11 @@ const envSchema = z
     KOTOBA_PROBE_EXPIRES_AT: optionalEnvString,
   })
   .superRefine((value, context) => {
-    // O-6: provider mock tidak boleh melayani deployment produksi. Dicek lewat
-    // VERCEL_ENV, bukan NODE_ENV, supaya `next build` lokal tetap bisa jalan.
-    if (
-      value.FEATURES_CONVERSATION &&
-      value.CONVERSATION_PROVIDER === "mock" &&
-      value.VERCEL_ENV === "production"
-    ) {
-      context.addIssue({
-        code: "custom",
-        path: ["CONVERSATION_PROVIDER"],
-        message: "Provider mock tidak boleh aktif pada deployment produksi.",
-      });
-    }
-
-    if (value.FEATURES_CONVERSATION && value.CONVERSATION_PROVIDER === "openai" && !value.OPENAI_API_KEY) {
+    // Status modul conversation kini ada di database (src/lib/app-config.ts),
+    // jadi provider mock di produksi tidak lagi bisa ditolak di sini; modulnya
+    // dimatikan saat runtime lewat `CONVERSATION_PROVIDER_READY`. Provider
+    // openai tanpa key selalu salah konfigurasi, apa pun status modulnya.
+    if (value.CONVERSATION_PROVIDER === "openai" && !value.OPENAI_API_KEY) {
       context.addIssue({
         code: "custom",
         path: ["OPENAI_API_KEY"],
@@ -225,58 +175,17 @@ export const GOOGLE_OAUTH_ENABLED = Boolean(
 // FEATURE FLAGS
 // ============================================================
 
-// Satu-satunya sumber status modul. Komponen client menerima objek ini lewat
-// props (tipe `FeatureFlags`), bukan mengimpor nilainya langsung.
-export const FEATURES = {
-  dictionary: env.FEATURES_DICTIONARY,
-  miniGames: env.FEATURES_MINI_GAMES,
-  kotobaClash: env.FEATURES_KOTOBA_CLASH && env.FEATURES_MINI_GAMES,
-  kanaWordRace: env.FEATURES_KANA_WORD_RACE && env.FEATURES_MINI_GAMES,
-  onigiriKitchen: env.FEATURES_ONIGIRI_KITCHEN && env.FEATURES_MINI_GAMES,
-  kana: env.FEATURES_KANA,
-  flashcard: env.FEATURES_FLASHCARD,
-  // Catatan pribadi dan diskusi publik per kata flashcard. Berdiri sendiri dari
-  // catatan/diskusi soal supaya konten publik flashcard bisa dimatikan tanpa
-  // menyentuh modul soal, dan ikut mati bila modul flashcard mati.
-  flashcardDiscussion: env.FEATURES_FLASHCARD_DISCUSSION && env.FEATURES_FLASHCARD,
-  bunpou: env.FEATURES_BUNPOU,
-  // Catatan dan diskusi pola bunpou; ikut mati bersama modul bunpou.
-  bunpouDiscussion: env.FEATURES_BUNPOU_DISCUSSION && env.FEATURES_BUNPOU,
-  practice: env.FEATURES_PRACTICE,
-  testPackage: env.FEATURES_TEST_PACKAGE,
-  history: env.FEATURES_HISTORY,
-  progress: env.FEATURES_PROGRESS,
-  analytics: env.FEATURES_ANALYTICS,
-  article: env.FEATURES_ARTICLE,
-  questionComment: env.FEATURES_QUESTION_COMMENT,
-  // Diskusi publik menumpang record QuestionComment, jadi ikut mati bila catatan
-  // belajar mati. Dipisah supaya konten publik bisa dimatikan sendiri saat ada
-  // penyalahgunaan tanpa ikut mematikan catatan pribadi.
-  questionDiscussion: env.FEATURES_QUESTION_DISCUSSION && env.FEATURES_QUESTION_COMMENT,
-  // Kotak masuk laporan. Berdiri sendiri: mematikannya menutup form publik dan
-  // seluruh tombol "Laporkan", tetapi laporan yang sudah masuk tetap dapat
-  // ditindak di /admin — justru itu yang dibutuhkan saat form-nya dimatikan
-  // karena disalahgunakan.
-  report: env.FEATURES_REPORT,
-  conversation: env.FEATURES_CONVERSATION,
-  // Speaking menumpang seluruh jalur turn milik conversation, jadi ikut mati
-  // bila conversation mati.
-  speaking: env.FEATURES_SPEAKING && env.FEATURES_CONVERSATION,
-  // Profil publik /u/[username] dan pengaturan public/private-nya. Data
-  // visibility tetap tersimpan saat dimatikan; hanya permukaannya yang hilang.
-  publicProfile: env.FEATURES_PUBLIC_PROFILE,
-  // Follow, permintaan follow, dan daftar follower/following. Menumpang halaman
-  // profil publik, jadi ikut mati bila profil publik mati. Saat mati, isi akun
-  // private hanya terlihat oleh pemiliknya; baris follow tidak dihapus.
-  follow: env.FEATURES_FOLLOW && env.FEATURES_PUBLIC_PROFILE,
-  // Postingan, like, komentar postingan, dan feed /community. Akses postingan
-  // mengikuti visibility profil penulisnya, jadi ikut mati bila profil publik
-  // mati. Kill switch konten publik: postingan lama tidak dihapus.
-  community: env.FEATURES_COMMUNITY && env.FEATURES_PUBLIC_PROFILE,
-};
+// Status modul (feature flag) disimpan di tabel `AppConfig`, bukan env: baca
+// lewat `getFeatures()` dari src/lib/app-config.ts. Komponen client menerima
+// objeknya lewat props (tipe `FeatureFlags`), bukan memanggil getter itu.
+export type { FeatureFlags, FeatureName } from "@/lib/app-config";
 
-export type FeatureFlags = typeof FEATURES;
-export type FeatureName = keyof FeatureFlags;
+// O-6: provider mock tidak boleh melayani deployment produksi. Dicek lewat
+// VERCEL_ENV, bukan NODE_ENV, supaya `next build` lokal tetap bisa jalan. Bila
+// false, modul conversation (dan speaking) dianggap mati walau flag-nya aktif.
+export const CONVERSATION_PROVIDER_READY = !(
+  env.CONVERSATION_PROVIDER === "mock" && env.VERCEL_ENV === "production"
+);
 
 export const KOTOBA_GUEST_COOKIE_NAME = "__Host-kotoba_guest";
 export const KOTOBA_ROOM_CREATE_RATE_LIMIT = { maximum: 20, seconds: 60 } as const;

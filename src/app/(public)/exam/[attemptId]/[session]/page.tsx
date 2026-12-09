@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { getExamQuestions } from "@/features/exam/actions";
 import { ExamProvider } from "@/features/exam/components/exam-provider";
 import { ExamRunner } from "@/features/exam/components/exam-runner";
@@ -16,6 +16,7 @@ export default async function ExamPage({
 }: {
   params: Promise<{ attemptId: string; session: string }>;
 }) {
+  const features = await getFeatures();
   const { attemptId, session } = await params;
   const isGuest = attemptId === "guest";
   const attemptIdNum = isGuest ? 0 : Number(attemptId);
@@ -49,10 +50,10 @@ export default async function ExamPage({
         jlptLevel={attempt.testPackage.jlptLevel}
         sectionScope={attempt.sectionScope}
         questions={questions}
-        reportEnabled={FEATURES.report}
+        reportEnabled={features.report}
         // `savedAnswers` null = jalur guest (juga user yang sesinya habis):
         // tidak ada akun untuk menyimpan catatannya.
-        notesEnabled={FEATURES.questionComment && savedAnswers !== null}
+        notesEnabled={features.questionComment && savedAnswers !== null}
       />
     </ExamProvider>
   );

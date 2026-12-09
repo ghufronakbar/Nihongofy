@@ -6,7 +6,7 @@
 
 ## Feature Flag
 
-`FEATURES_TEST_PACKAGE` (default `true`) mengendalikan seluruh alur Mock JLPT: modul ini, [Exam runner](exam.md), dan [Result](result.md). Saat `false`:
+`AppConfig.testPackage` (default `true`) mengendalikan seluruh alur Mock JLPT: modul ini, [Exam runner](exam.md), dan [Result](result.md). Saat `false`:
 
 - `/test-package/*`, `/exam/*`, dan `/result/*` mengembalikan 404 lewat guard `layout.tsx` di masing-masing segmen.
 - Menu Mock JLPT di header dan footer, tombol "Cari paket JLPT" di halaman 404, serta entri sitemap/robots tidak dirender.
@@ -32,6 +32,17 @@
 - Mode baca menampilkan seluruh soal, kunci, explanation bila ada, furigana, audio/image, serta
   transkrip CHOUKAI yang dapat ditampilkan/disembunyikan per soal. Copy question dan comment user
   login tetap tersedia.
+- Mode baca dirender statis per mondai (ISR, `revalidate = 3600`) dan tidak membaca sesi.
+  `/test-package/[id]/questions` menampilkan mondai pertama; `?mondai=<id>` tetap alamat publiknya,
+  tetapi `next.config.ts` me-rewrite-nya (`beforeFiles`) ke
+  `/test-package/[id]/questions/mondai/[mondaiId]` supaya tetap statis. Id mondai yang tidak ada di
+  paket dialihkan ke halaman dasar. Canonical kedua route menunjuk `/test-package/[id]/questions`.
+  Halamannya dirender `components/reading-mode-view.tsx`; data paket lewat
+  `getTestPackageReadingData` (tanpa sesi, tanpa catatan).
+- Catatan Belajar milik viewer pada mondai yang tampil diminta dari browser lewat
+  `getQuestionNotesViewerAction` (`QuestionNotesViewerProvider`), hanya bila ada penanda login.
+  Jumlah "Diskusi (n)" di HTML boleh tertinggal paling lama 1 jam; angka terkininya tampil saat
+  sheet dibuka.
 - Query content global dicache, sedangkan attempt/comment user dibaca terpisah agar tidak bocor lintas akun.
 - Cache mode baca (`CACHE_KEYS.testPackageQuestions`) berisi kunci, pembahasan, dan teks transkrip,
   dan hanya dipakai halaman mode baca. Exam, latihan, dan result tidak memakainya;

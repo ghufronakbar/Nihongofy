@@ -6,7 +6,8 @@ import { prisma } from "@/lib/prisma";
 import { RegisterForm } from "@/features/auth/components/register-form";
 import { GoogleOAuthButton } from "@/features/auth/components/google-oauth-button";
 import { getSafeRedirectPath } from "@/features/auth/lib/safe-redirect";
-import { FEATURES, GOOGLE_OAUTH_ENABLED } from "@/constants";
+import { GOOGLE_OAUTH_ENABLED } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { LegalConsentNotice } from "@/features/legal/components/legal-consent-notice";
 
 export const metadata: Metadata = {
@@ -35,6 +36,7 @@ export default async function RegisterPage({
     google?: string | string[];
   }>;
 }) {
+  const features = await getFeatures();
   const { next, google } = await searchParams;
   const nextPath = getSafeRedirectPath(next);
   const session = await getSession();
@@ -56,7 +58,7 @@ export default async function RegisterPage({
       <p className="mt-4 leading-7 text-foreground/70">
         Simpan attempt, catatan soal, history, dan progres pada akunmu sendiri.
       </p>
-      {FEATURES.publicProfile ? (
+      {features.publicProfile ? (
         <p className="mt-3 text-sm leading-6 font-semibold text-foreground/70">
           Profil belajarmu (statistik dan jejak belajar) tampil publik di <code className="font-mono">/u/username</code>{" "}
           secara bawaan. Kamu bisa menjadikannya private kapan saja dari Profil &gt; Privasi.

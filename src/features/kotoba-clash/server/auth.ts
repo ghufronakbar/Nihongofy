@@ -2,7 +2,8 @@ import "server-only";
 
 import { cookies } from "next/headers";
 import { z } from "zod";
-import { FEATURES, KOTOBA_GUEST_COOKIE_NAME } from "@/constants";
+import { KOTOBA_GUEST_COOKIE_NAME } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { CACHE_KEYS } from "@/constants/cache-key";
 import { getSession, revalidateSession, type SessionPayload } from "@/lib/auth";
 import { redis, redisKey } from "@/lib/redis";
@@ -14,12 +15,12 @@ export type ClashPrincipal =
   | { kind: "account"; session: SessionPayload }
   | { kind: "guest"; hash: string };
 
-export function requireClashEnabled() {
-  if (!FEATURES.kotobaClash) throw new ClashError("NOT_FOUND");
+export async function requireClashEnabled() {
+  if (!(await getFeatures()).kotobaClash) throw new ClashError("NOT_FOUND");
 }
 
 export async function readClashPrincipal(): Promise<ClashPrincipal | null> {
-  requireClashEnabled();
+  await requireClashEnabled();
   const session = await getSession();
   if (session) return { kind: "account", session };
   const hash = hashGuestToken((await cookies()).get(KOTOBA_GUEST_COOKIE_NAME)?.value);
@@ -27,7 +28,7 @@ export async function readClashPrincipal(): Promise<ClashPrincipal | null> {
 }
 
 export async function createClashGuest() {
-  requireClashEnabled();
+  await requireClashEnabled();
   const credential = createGuestCredential(Date.now());
   await redis.set(redisKey(...CACHE_KEYS.kotobaGuest(credential.hash)), { expiresAt: credential.expiresAt }, { px: CLASH_RETENTION_MS });
   (await cookies()).set(KOTOBA_GUEST_COOKIE_NAME, credential.token, {
@@ -38,7 +39,7 @@ export async function createClashGuest() {
 }
 
 export async function verifyClashPrincipal(principal: ClashPrincipal): Promise<ClashIdentity> {
-  requireClashEnabled();
+  await requireClashEnabled();
   if (principal.kind === "guest") {
     const raw = await redis.get<unknown>(redisKey(...CACHE_KEYS.kotobaGuest(principal.hash)));
     const metadata = z.object({ expiresAt: z.number().int().positive() }).safeParse(raw);

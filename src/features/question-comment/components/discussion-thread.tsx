@@ -48,7 +48,7 @@ function ReplyRow({
   /** Root thread masih VISIBLE. */
   threadLive: boolean;
   onReply?: () => void;
-  // Status `FEATURES.report` diteruskan sebagai props: komponen client tidak
+  // Status `report` dari `getFeatures()` diteruskan sebagai props: komponen client tidak
   // boleh mengimpor `@/constants`.
   reportEnabled: boolean;
 }) {

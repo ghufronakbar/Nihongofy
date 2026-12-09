@@ -1,12 +1,13 @@
 import { notFound } from "next/navigation";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 
-export default function ReportLayout({
+export default async function ReportLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  if (!FEATURES.report) notFound();
+  const features = await getFeatures();
+  if (!features.report) notFound();
 
   return children;
 }

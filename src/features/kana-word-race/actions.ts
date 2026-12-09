@@ -11,7 +11,7 @@ import { publishRaceChange, raceFailure, raceRepository } from "./server/runtime
 import { RaceError } from "./domain/engine";
 
 async function limitEntry() {
-  requireRaceEnabled(); await requireRaceRuntime();
+  await requireRaceEnabled(); await requireRaceRuntime();
   const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
   await limitRace("entry", createHmac("sha256", env.SESSION_SECRET).update(ip).digest("hex"), 30);
 }
@@ -44,7 +44,7 @@ export async function joinRaceRoomAction(raw: unknown) {
 const ReadSchema = z.strictObject({ code: CodeSchema, matchId: z.uuid().optional() });
 export async function getRaceRoomAction(raw: unknown) {
   try {
-    requireRaceEnabled(); await requireRaceRuntime();
+    await requireRaceEnabled(); await requireRaceRuntime();
     const input = ReadSchema.parse(raw);
     const principal = await readRacePrincipal();
     if (!principal) return { ok: false as const, message: null };

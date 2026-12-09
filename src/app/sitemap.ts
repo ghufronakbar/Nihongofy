@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { unstable_cache } from "next/cache";
-import { FEATURES, SITE_URL, type FeatureName } from "@/constants";
+import { SITE_URL, type FeatureName } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { getArticleSitemapEntries } from "@/features/article/queries";
 import { getBunpouSitemapEntries } from "@/features/bunpou/queries";
 import { getDiscussionSitemapTargets } from "@/features/question-comment/queries";
@@ -68,17 +69,18 @@ const getCachedDiscussionTargets = unstable_cache(
 );
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const features = await getFeatures();
   const [articles, testPackages, bunpou, discussions] = await Promise.all([
-    FEATURES.article ? getArticleSitemapEntries() : [],
-    FEATURES.testPackage ? getTestPackageSitemapEntries() : [],
-    FEATURES.bunpou ? getBunpouSitemapEntries() : { points: [], comparisons: [] },
-    FEATURES.questionDiscussion || FEATURES.flashcardDiscussion
+    features.article ? getArticleSitemapEntries() : [],
+    features.testPackage ? getTestPackageSitemapEntries() : [],
+    features.bunpou ? getBunpouSitemapEntries() : { points: [], comparisons: [] },
+    features.questionDiscussion || features.flashcardDiscussion
       ? getCachedDiscussionTargets()
       : { questions: [], vocabs: [] },
   ]);
 
   return [
-    ...STATIC_ENTRIES.filter((entry) => !entry.feature || FEATURES[entry.feature]).map(
+    ...STATIC_ENTRIES.filter((entry) => !entry.feature || features[entry.feature]).map(
       (entry) => ({
         url: new URL(entry.path, SITE_URL).toString(),
         changeFrequency: entry.changeFrequency,
@@ -114,13 +116,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
       priority: 0.65,
     })),
-    ...(FEATURES.questionDiscussion ? discussions.questions : []).map((question) => ({
+    ...(features.questionDiscussion ? discussions.questions : []).map((question) => ({
       url: new URL(`/discussion/question/${question.id}`, SITE_URL).toString(),
       lastModified: new Date(question.lastActivityAt),
       changeFrequency: "weekly" as const,
       priority: 0.5,
     })),
-    ...(FEATURES.flashcardDiscussion ? discussions.vocabs : []).map((vocab) => ({
+    ...(features.flashcardDiscussion ? discussions.vocabs : []).map((vocab) => ({
       url: new URL(`/flashcard/discussion/${vocab.id}`, SITE_URL).toString(),
       lastModified: new Date(vocab.lastActivityAt),
       changeFrequency: "weekly" as const,

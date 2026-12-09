@@ -6,11 +6,11 @@
 
 ## Feature Flag
 
-`FEATURES_ANALYTICS` (default `true`). Saat `false`, `/analytics` mengembalikan 404 lewat guard `src/app/(dashboard)/analytics/layout.tsx`, dan menu Analytics di sidebar serta quick action "Lihat analytics" di profile tidak dirender.
+`AppConfig.analytics` (default `true`). Saat `false`, `/analytics` mengembalikan 404 lewat guard `src/app/(dashboard)/analytics/layout.tsx`, dan menu Analytics di sidebar serta quick action "Lihat analytics" di profile tidak dirender.
 
 Isi halaman menyesuaikan flag modul sumber datanya:
 
-| `FEATURES_TEST_PACKAGE` | `FEATURES_PRACTICE` | Yang dirender |
+| `AppConfig.testPackage` | `AppConfig.practice` | Yang dirender |
 |---|---|---|
 | `true` | `true` | Semua section dan seluruh opsi scope |
 | `true` | `false` | Tren skor dan analisis per level; section dan opsi scope latihan cepat hilang |

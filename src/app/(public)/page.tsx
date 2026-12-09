@@ -21,7 +21,8 @@ import { PageContainer } from "@/components/marketing/page-container";
 import { SignedInSwitch } from "@/components/marketing/signed-in-switch";
 import { SectionIntro } from "@/components/marketing/section-intro";
 import { ArticleCard } from "@/features/article/components/article-card";
-import { CONVERSATION_PROVIDER, FEATURES, type FeatureName } from "@/constants";
+import { CONVERSATION_PROVIDER, type FeatureFlags, type FeatureName } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { getArticleIndexData } from "@/features/article/queries";
 import { pageMetadata } from "@/lib/seo";
 
@@ -105,18 +106,22 @@ const CARD_SPANS: Record<number, string[]> = {
   1: ["md:col-span-12"],
 };
 
-const ACTIVE_MODULES = LEARNING_MODULES.filter((item) => FEATURES[item.feature]);
+function activeModules(flags: FeatureFlags) {
+  return LEARNING_MODULES.filter((item) => flags[item.feature]);
+}
 
-function cardSpan(feature: FeatureName) {
-  const spans = CARD_SPANS[ACTIVE_MODULES.length] ?? [];
-  return spans[ACTIVE_MODULES.findIndex((item) => item.feature === feature)] ?? "md:col-span-12";
+function cardSpan(active: typeof LEARNING_MODULES, feature: FeatureName) {
+  const spans = CARD_SPANS[active.length] ?? [];
+  return spans[active.findIndex((item) => item.feature === feature)] ?? "md:col-span-12";
 }
 
 export default async function HomePage() {
+  const features = await getFeatures();
   // Tanpa getSession(): beranda dirender statis untuk semua pengunjung. Bagian
   // yang berbeda untuk user login memakai <SignedInSwitch>.
-  const articleIndex = FEATURES.article ? await getArticleIndexData() : null;
-  const learningModules = ACTIVE_MODULES.map((item) => item.label);
+  const articleIndex = features.article ? await getArticleIndexData() : null;
+  const active = activeModules(features);
+  const learningModules = active.map((item) => item.label);
 
   return (
     <>
@@ -133,7 +138,7 @@ export default async function HomePage() {
         <PageContainer className="grid min-h-[calc(100dvh-76px)] items-center gap-12 py-12 md:py-16 lg:grid-cols-[1.08fr_0.92fr] lg:py-18">
           <div className="relative z-10 max-w-3xl">
             <div className="neo-kicker page-reveal -rotate-1">
-              {FEATURES.testPackage ? "Mock JLPT + review yang jelas" : "Belajar Jepang tanpa bingung"}
+              {features.testPackage ? "Mock JLPT + review yang jelas" : "Belajar Jepang tanpa bingung"}
             </div>
             <h1 className="page-reveal page-reveal-delay-1 mt-7 text-[clamp(3.2rem,7.5vw,7rem)] leading-[0.88] font-black tracking-[-0.075em] text-neo-ink">
               LATIHAN JLPT.
@@ -142,7 +147,7 @@ export default async function HomePage() {
               </span>
             </h1>
             <p className="page-reveal page-reveal-delay-2 mt-7 max-w-[55ch] text-lg leading-8 font-semibold text-foreground/75 md:text-xl">
-              {FEATURES.testPackage
+              {features.testPackage
                 ? "Kerjakan mock test-nya, cari tahu di mana kamu jatuh, lalu latih bagian itu sampai tidak jatuh lagi."
                 : "Latih materinya, cari tahu di mana kamu masih goyah, lalu ulangi sampai benar-benar mantap."}
             </p>
@@ -165,7 +170,7 @@ export default async function HomePage() {
                       Lanjut ke dashboard
                       <ArrowRight className="size-5" aria-hidden="true" />
                     </Link>
-                    {FEATURES.testPackage && (
+                    {features.testPackage && (
                       <Link href="/test-package" className="neo-button bg-white px-7 py-3.5 text-base">
                         Pilih mock test
                       </Link>
@@ -217,7 +222,7 @@ export default async function HomePage() {
         </PageContainer>
       </section>
 
-      {FEATURES.miniGames && (
+      {features.miniGames && (
         <section className="border-b-[3px] border-neo-ink bg-neo-yellow py-8">
           <PageContainer className="flex flex-wrap items-center justify-between gap-5">
             <div><h2 className="text-2xl font-black">BELAJAR BARENG, MAIN BARENG.</h2><p className="mt-2">Temukan tantangan bahasa Jepang untuk dimainkan bersama teman.</p></div>
@@ -226,7 +231,7 @@ export default async function HomePage() {
         </section>
       )}
 
-      {FEATURES.testPackage && (
+      {features.testPackage && (
         <section id="cara-belajar" className="border-b-[3px] border-neo-ink bg-white py-18 md:py-24">
           <PageContainer className="grid items-start gap-12 lg:grid-cols-[0.85fr_1.15fr]">
             <div className="lg:sticky lg:top-28">
@@ -276,8 +281,8 @@ export default async function HomePage() {
             </SectionIntro>
 
             <div className="mt-12 grid gap-6 md:grid-cols-12">
-              {FEATURES.kana && (
-                <article className={`neo-surface overflow-hidden bg-neo-blue p-6 ${cardSpan("kana")} md:p-8`}>
+              {features.kana && (
+                <article className={`neo-surface overflow-hidden bg-neo-blue p-6 ${cardSpan(active, "kana")} md:p-8`}>
                   <div className="flex items-start justify-between gap-4">
                     <Languages className="size-10" strokeWidth={2.5} aria-hidden="true" />
                     <FeatureStatus available>Tersedia</FeatureStatus>
@@ -305,8 +310,8 @@ export default async function HomePage() {
                 </article>
               )}
 
-              {FEATURES.flashcard && (
-                <article className={`neo-surface bg-neo-coral p-6 ${cardSpan("flashcard")} md:p-8`}>
+              {features.flashcard && (
+                <article className={`neo-surface bg-neo-coral p-6 ${cardSpan(active, "flashcard")} md:p-8`}>
                   <div className="flex items-start justify-between gap-4">
                     <BookOpenText className="size-10" strokeWidth={2.5} aria-hidden="true" />
                     <FeatureStatus available>Tersedia</FeatureStatus>
@@ -335,8 +340,8 @@ export default async function HomePage() {
                 </article>
               )}
 
-              {FEATURES.bunpou && (
-                <article className={`@container neo-surface bg-neo-paper p-6 ${cardSpan("bunpou")} md:p-8`}>
+              {features.bunpou && (
+                <article className={`@container neo-surface bg-neo-paper p-6 ${cardSpan(active, "bunpou")} md:p-8`}>
                   <div className="flex items-start justify-between gap-4">
                     <NotebookTabs className="size-10" strokeWidth={2.5} aria-hidden="true" />
                     <FeatureStatus available>Tersedia</FeatureStatus>
@@ -378,8 +383,8 @@ export default async function HomePage() {
                 </article>
               )}
 
-              {FEATURES.practice && (
-                <article className={`neo-surface bg-neo-yellow p-6 ${cardSpan("practice")} md:p-8`}>
+              {features.practice && (
+                <article className={`neo-surface bg-neo-yellow p-6 ${cardSpan(active, "practice")} md:p-8`}>
                   <div className="flex items-start justify-between gap-4">
                     <PenLine className="size-10" strokeWidth={2.5} aria-hidden="true" />
                     <FeatureStatus available>Tersedia</FeatureStatus>
@@ -408,8 +413,8 @@ export default async function HomePage() {
                 </article>
               )}
 
-              {FEATURES.testPackage && (
-                <article className={`neo-surface flex flex-col bg-neo-green p-6 ${cardSpan("testPackage")} md:p-8`}>
+              {features.testPackage && (
+                <article className={`neo-surface flex flex-col bg-neo-green p-6 ${cardSpan(active, "testPackage")} md:p-8`}>
                   <div className="flex items-start justify-between gap-4">
                     <Trophy className="size-10" strokeWidth={2.5} aria-hidden="true" />
                     <FeatureStatus available>Tersedia</FeatureStatus>
@@ -430,7 +435,7 @@ export default async function HomePage() {
         </section>
       )}
 
-      {FEATURES.conversation && (
+      {features.conversation && (
         <section className="border-b-[3px] border-neo-ink bg-neo-blue py-18 md:py-24">
           <PageContainer className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
             <div>
@@ -485,7 +490,7 @@ export default async function HomePage() {
         </section>
       )}
 
-      {FEATURES.speaking && (
+      {features.speaking && (
         <section className="border-b-[3px] border-neo-ink bg-neo-coral py-18 md:py-24">
           <PageContainer className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
             <div className="relative order-2 lg:order-1" aria-label="Preview latihan speaking">
@@ -583,19 +588,19 @@ export default async function HomePage() {
             <Trophy className="size-10" strokeWidth={2.5} aria-hidden="true" />
             <h2 className="mt-5 text-4xl leading-[0.95] font-black md:text-6xl">
               <SignedInSwitch
-                guest={FEATURES.testPackage ? "MULAI DARI SATU MOCK TEST." : "MULAI BELAJAR HARI INI."}
-                member={FEATURES.testPackage ? "LANJUTKAN DARI HASIL TERAKHIRMU." : "LANJUTKAN BELAJARMU."}
+                guest={features.testPackage ? "MULAI DARI SATU MOCK TEST." : "MULAI BELAJAR HARI INI."}
+                member={features.testPackage ? "LANJUTKAN DARI HASIL TERAKHIRMU." : "LANJUTKAN BELAJARMU."}
               />
             </h2>
             <p className="mt-4 max-w-[52ch] text-lg font-semibold">
               <SignedInSwitch
                 guest={
-                  FEATURES.testPackage
+                  features.testPackage
                     ? "Buat akun dulu supaya history, review jawaban, catatan, dan progresmu tidak hilang begitu saja."
                     : "Buat akun dulu supaya progres belajarmu tersimpan dan tidak hilang begitu saja."
                 }
                 member={
-                  FEATURES.testPackage
+                  features.testPackage
                     ? "Lanjut dari dashboard atau ambil paket JLPT berikutnya. History belajarmu tetap utuh."
                     : "Lanjut dari dashboard, tepat di titik terakhir kamu berhenti."
                 }
@@ -621,7 +626,7 @@ export default async function HomePage() {
                     Buka dashboard
                     <ArrowRight className="size-5" aria-hidden="true" />
                   </Link>
-                  {FEATURES.testPackage && (
+                  {features.testPackage && (
                     <Link href="/test-package" className="neo-button w-full bg-neo-yellow px-8 py-4 text-base lg:w-auto">
                       Pilih paket ujian
                     </Link>

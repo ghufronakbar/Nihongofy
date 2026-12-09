@@ -74,7 +74,7 @@ type PracticeQuestion = {
 
 type PracticeRunnerProps = {
   /**
-   * Status `FEATURES.report` diteruskan sebagai props: komponen client tidak boleh
+   * Status `report` dari `getFeatures()` diteruskan sebagai props: komponen client tidak boleh
    * mengimpor `@/constants`.
    */
   reportEnabled: boolean;

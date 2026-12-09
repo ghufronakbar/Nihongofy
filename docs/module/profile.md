@@ -10,7 +10,7 @@ dilindungi session dan data di-scope ke user aktif.
 
 Profile tidak punya flag sendiri. Section "Aktivitas belajar" dan "Lanjut belajar" mengikuti flag modul:
 
-- Statistik: "Kana pernah benar" (`FEATURES_KANA`), "Kartu dipelajari" (`FEATURES_FLASHCARD`), "Latihan cepat selesai" (`FEATURES_PRACTICE`), serta "Latihan seksi selesai" dan "Mock JLPT" (`FEATURES_TEST_PACKAGE`). Susunan grid menyesuaikan jumlah kartu yang tampil, dan section hilang bila tidak ada kartu.
+- Statistik: "Kana pernah benar" (`AppConfig.kana`), "Kartu dipelajari" (`AppConfig.flashcard`), "Latihan cepat selesai" (`AppConfig.practice`), serta "Latihan seksi selesai" dan "Mock JLPT" (`AppConfig.testPackage`). Susunan grid menyesuaikan jumlah kartu yang tampil, dan section hilang bila tidak ada kartu.
 - Quick action: Latih kana, Buka flashcard, Latihan cepat, dan Lihat analytics mengikuti flag modul tujuannya; section hilang bila semuanya mati.
 - Link "Edit akun" berada di section aktivitas, sehingga ikut hilang bila section itu tidak dirender. Halaman `/profile/info` tetap dapat dibuka lewat navigasi profile.
 - Query overview tetap menghitung semua statistik walau sebagian tidak ditampilkan.
@@ -21,7 +21,7 @@ Profile tidak punya flag sendiri. Section "Aktivitas belajar" dan "Lanjut belaja
 - `/profile/info`
 - `/profile/security`
 - `/profile/privacy`
-- `/profile/follow-requests` untuk permintaan follow masuk (`FEATURES_FOLLOW`).
+- `/profile/follow-requests` untuk permintaan follow masuk (`AppConfig.follow`).
 - `/u/[username]` sebagai profil publik — modul tersendiri, lihat [Komunitas](community.md).
 - `/flashcard/settings` sebagai pengaturan flashcard mandiri, di luar profile (lihat
   [Flashcard](flashcard.md)).
@@ -33,10 +33,10 @@ Profile tidak punya flag sendiri. Section "Aktivitas belajar" dan "Lanjut belaja
 - Statistik jumlah kana yang pernah benar, vocabulary yang sudah dimulai, practice selesai, dan exam selesai.
 - Edit display name; email akun tampil read-only dan immutable.
 - Bio (teks polos satu baris, maksimal 160 karakter) dan target level JLPT untuk profil publik.
-  Field-nya hanya tampil bila `FEATURES_PUBLIC_PROFILE` aktif; nilainya tetap ikut tersimpan dari
+  Field-nya hanya tampil bila `AppConfig.publicProfile` aktif; nilainya tetap ikut tersimpan dari
   `defaultValues` saat field disembunyikan.
 - Tombol "Lihat profil publik" di overview dan section "Profil publik" (toggle public/private) di
-  `/profile/privacy`, keduanya mengikuti `FEATURES_PUBLIC_PROFILE`.
+  `/profile/privacy`, keduanya mengikuti `AppConfig.publicProfile`.
 - Username legacy tampil read-only.
 - Upload, ganti, atau lepas avatar di Cloudflare R2.
 - Timezone IANA dipilih lewat combobox searchable dengan offset UTC untuk batas harian SRS,
@@ -49,8 +49,8 @@ Profile tidak punya flag sendiri. Section "Aktivitas belajar" dan "Lanjut belaja
 - Pengaturan flashcard (ukuran teks, furigana, penjadwalan) ada di `/flashcard/settings`, di luar
   profile.
 - Privacy opt-in terpisah untuk penyimpanan audio dan conversation; default keduanya nonaktif.
-  Toggle audio hanya tampil bila `FEATURES_SPEAKING` aktif, toggle conversation bila
-  `FEATURES_CONVERSATION` aktif, dan seluruh box "Izin penyimpanan AI" hilang bila keduanya mati.
+  Toggle audio hanya tampil bila `AppConfig.speaking` aktif, toggle conversation bila
+  `AppConfig.conversation` aktif, dan seluruh box "Izin penyimpanan AI" hilang bila keduanya mati.
 - `/profile/privacy` menautkan [Kebijakan Privasi dan Syarat & Ketentuan](public-shell.md#dokumen-hukum)
   di bawah judulnya.
 - Export JSON untuk data akun dan aktivitas user tanpa password, token, session, atau rate-limit.

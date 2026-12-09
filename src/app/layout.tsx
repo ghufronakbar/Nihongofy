@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { SITE_URL } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { JsonLd } from "@/components/seo/json-ld";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/json-ld";
 import { SESSION_HINT_SCRIPT } from "@/lib/session-hint";
@@ -85,11 +86,12 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const features = await getFeatures();
   return (
     <html
       lang="id"
@@ -103,7 +105,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: SESSION_HINT_SCRIPT }} />
       </head>
       <body className="flex min-h-full flex-col">
-        <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
+        <JsonLd data={[organizationJsonLd(), websiteJsonLd(features.article)]} />
         {children}
       </body>
     </html>

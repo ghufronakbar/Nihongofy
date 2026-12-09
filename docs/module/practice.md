@@ -6,13 +6,13 @@
 
 ## Feature Flag
 
-`FEATURES_PRACTICE` (default `true`). Saat `false`:
+`AppConfig.practice` (default `true`). Saat `false`:
 
 - `/exercises` dan `/exercises/[sessionId]` mengembalikan 404 lewat guard `src/app/(public)/exercises/layout.tsx`.
 - Menu Latihan Cepat di header, kartu di home dan dashboard, quick action serta statistik "Latihan cepat selesai" di profile tidak dirender.
 - Analytics menyembunyikan section "Ringkasan Latihan Cepat" dan opsi scope "Latihan Cepat"; `?scope=PRACTICE` di URL diabaikan.
 - `/exercises` keluar dari `sitemap.xml` dan `robots.txt`.
-- Practice membaca bank soal secara langsung, sehingga tetap berfungsi walau `FEATURES_TEST_PACKAGE=false`.
+- Practice membaca bank soal secara langsung, sehingga tetap berfungsi walau `AppConfig.testPackage=false`.
 - `practice/actions.ts` tidak mengecek flag.
 
 ## Route

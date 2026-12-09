@@ -1,12 +1,13 @@
 import { notFound } from "next/navigation";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 
-export default function ExercisesLayout({
+export default async function ExercisesLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  if (!FEATURES.practice) notFound();
+  const features = await getFeatures();
+  if (!features.practice) notFound();
 
   return children;
 }

@@ -1,4 +1,4 @@
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { reportServerError } from "@/lib/server-logger";
 import {
   DENIED,
@@ -35,7 +35,8 @@ export async function POST(
   request: Request,
   { params }: { params: Promise<{ sessionId: string }> },
 ) {
-  if (!FEATURES.conversation) return failureResponse(DENIED.disabled, 404);
+  const features = await getFeatures();
+  if (!features.conversation) return failureResponse(DENIED.disabled, 404);
 
   const { sessionId } = await params;
   const id = Number(sessionId);

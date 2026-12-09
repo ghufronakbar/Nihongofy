@@ -29,12 +29,12 @@ Public shell tidak punya flag sendiri, tetapi menjadi tempat utama flag modul di
 | Bagian | Perilaku saat flag modul `false` |
 |---|---|
 | Header dan footer | Menu modul tidak dirender |
-| Home: hero | Tanpa `FEATURES_TEST_PACKAGE`, kicker, subjudul, dan CTA memakai copy tanpa mock test |
-| Home: "Cara belajar" | Tidak dirender bila `FEATURES_TEST_PACKAGE=false` |
+| Home: hero | Tanpa `AppConfig.testPackage`, kicker, subjudul, dan CTA memakai copy tanpa mock test |
+| Home: "Cara belajar" | Tidak dirender bila `AppConfig.testPackage=false` |
 | Home: kartu modul | Kartu modul yang mati tidak dirender. Lima kartu tersusun 5/7, 12 (bunpou), 7/5; empat kartu 5/7/7/5; selebihnya dibagi rata di grid. Judul serta intro menyebut jumlah dan nama modul yang aktif. Section hilang bila kelimanya mati |
 | Home: conversation/speaking | Section tidak dirender |
 | Home: artikel | Section tidak dirender dan query artikel dilewati |
-| Halaman 404 | Tombol "Cari paket JLPT" hilang tanpa `FEATURES_TEST_PACKAGE` |
+| Halaman 404 | Tombol "Cari paket JLPT" hilang tanpa `AppConfig.testPackage` |
 | Sitemap dan robots | Path modul yang mati tidak dimasukkan |
 
 Route milik modul yang mati mengembalikan 404 lewat `layout.tsx` guard di segmen masing-masing; `src/proxy.ts` tidak ikut memeriksa flag. Daftar lengkap key ada di [index](index.md#feature-flag).
@@ -44,7 +44,7 @@ Route milik modul yang mati mengembalikan 404 lewat `layout.tsx` guard di segmen
 - Session dibaca dari cookie JWT melalui `getSession()`.
 - Featured article berasal dari PostgreSQL/Prisma dan global cache artikel.
 - Preview kartu, alur belajar, conversation, dan speaking pada home adalah komposisi UI statis.
-- Status modul dibaca dari objek `FEATURES` (`src/constants/index.ts`) di server lalu diteruskan ke header sebagai props bertipe `FeatureFlags`.
+- Status modul dibaca lewat `getFeatures()` (`src/lib/app-config.ts`) di server lalu diteruskan ke header sebagai props bertipe `FeatureFlags`.
 
 ## Kondisi Mock atau Belum Jadi
 

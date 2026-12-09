@@ -1,7 +1,8 @@
 "use server";
 
 import { notFound } from "next/navigation";
-import { FEATURES, POST_LIKE_RATE_LIMITS, POST_WRITE_RATE_LIMITS } from "@/constants";
+import { POST_LIKE_RATE_LIMITS, POST_WRITE_RATE_LIMITS } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { isAllowedCommentImageUrl } from "@/lib/r2";
@@ -61,7 +62,8 @@ async function requireOwnLivePost(postId: number, userId: number) {
  * oleh pemilik dan follower yang disetujui, dan tidak masuk feed global.
  */
 export async function createPostAction(input: CreatePostInput): Promise<CreatePostResult> {
-  if (!FEATURES.community) notFound();
+  const features = await getFeatures();
+  if (!features.community) notFound();
 
   const session = await getSession();
   if (!session) return { ok: false, message: "Masuk dulu untuk membuat postingan." };
@@ -83,7 +85,8 @@ export async function createPostAction(input: CreatePostInput): Promise<CreatePo
 }
 
 export async function updatePostAction(input: UpdatePostInput): Promise<PostActionResult> {
-  if (!FEATURES.community) notFound();
+  const features = await getFeatures();
+  if (!features.community) notFound();
 
   const session = await getSession();
   if (!session) return { ok: false, message: "Sesi berakhir. Silakan masuk lagi." };
@@ -113,7 +116,8 @@ export async function updatePostAction(input: UpdatePostInput): Promise<PostActi
  * suspend: menarik tulisan sendiri harus selalu bisa.
  */
 export async function deletePostAction(input: DeletePostInput): Promise<PostActionResult> {
-  if (!FEATURES.community) notFound();
+  const features = await getFeatures();
+  if (!features.community) notFound();
 
   const session = await getSession();
   if (!session) return { ok: false, message: "Sesi berakhir. Silakan masuk lagi." };
@@ -138,7 +142,8 @@ export async function deletePostAction(input: DeletePostInput): Promise<PostActi
  * follow yang disetujui). Menarik like selalu boleh.
  */
 export async function likePostAction(input: LikePostInput): Promise<LikePostResult> {
-  if (!FEATURES.community) notFound();
+  const features = await getFeatures();
+  if (!features.community) notFound();
 
   const session = await getSession();
   if (!session) return { ok: false, message: "Masuk dulu untuk menyukai postingan." };

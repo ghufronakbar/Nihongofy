@@ -14,16 +14,16 @@ karakter ada di [`conversation-persona-assets.md`](conversation-persona-assets.m
 
 | Key | Default | Saat `false` |
 |---|---|---|
-| `FEATURES_CONVERSATION` | `true` | `/conversation/*` mengembalikan 404 (guard di tiap page), `POST /api/conversation/[sessionId]/turn` mengembalikan 404, seluruh Server Action menolak dengan `disabled`, menu Percakapan di header/sidebar dan section di home tidak dirender |
-| `FEATURES_SPEAKING` | `true` | `/speaking/*` mengembalikan 404, pembuatan session `mode: "VOICE"` ditolak, menu Bicara dan section speaking di home tidak dirender |
+| `AppConfig.conversation` | `true` | `/conversation/*` mengembalikan 404 (guard di tiap page), `POST /api/conversation/[sessionId]/turn` mengembalikan 404, seluruh Server Action menolak dengan `disabled`, menu Percakapan di header/sidebar dan section di home tidak dirender |
+| `AppConfig.speaking` | `true` | `/speaking/*` mengembalikan 404, pembuatan session `mode: "VOICE"` ditolak, menu Bicara dan section speaking di home tidak dirender |
 
-- `FEATURES_SPEAKING` ikut mati bila `FEATURES_CONVERSATION=false`, karena speaking memakai jalur
+- `AppConfig.speaking` ikut mati bila `AppConfig.conversation=false`, karena speaking memakai jalur
   turn yang sama. Kombinasi ini tidak membuat aplikasi gagal start.
 - Validasi env di `src/constants/index.ts` hanya memeriksa konfigurasi provider bila
-  `FEATURES_CONVERSATION=true`: `CONVERSATION_PROVIDER=mock` ditolak saat `VERCEL_ENV=production`,
+  `AppConfig.conversation=true`: `CONVERSATION_PROVIDER=mock` ditolak saat `VERCEL_ENV=production`,
   dan `CONVERSATION_PROVIDER=openai` mewajibkan `OPENAI_API_KEY`. Karena default flag sekarang
   `true`, deployment produksi yang belum siap memakai provider nyata wajib mengisi
-  `FEATURES_CONVERSATION=false`.
+  `AppConfig.conversation=false`.
 - Menggantikan `CONVERSATION_ENABLED` dan `SPEAKING_ENABLED`, yang tidak lagi dibaca.
 
 ## Route

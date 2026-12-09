@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/json-ld";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { BunpouComparisonView } from "@/features/bunpou/components/bunpou-comparison-view";
 import { comparisonDescription, comparisonLevels } from "@/features/bunpou/lib/comparison";
 import { getBunpouComparisonDetail } from "@/features/bunpou/queries";
@@ -41,6 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function BunpouComparisonPage({ params }: Props) {
+  const features = await getFeatures();
   const detail = await detailFromParams(params);
   if (!detail) notFound();
 
@@ -68,7 +69,7 @@ export default async function BunpouComparisonPage({ params }: Props) {
         ]}
       />
       <DictionaryBoundary contextKey={`bunpou-compare:${detail.key}`}>
-        <BunpouComparisonView detail={detail} reportEnabled={FEATURES.report} />
+        <BunpouComparisonView detail={detail} reportEnabled={features.report} />
       </DictionaryBoundary>
     </div>
   );

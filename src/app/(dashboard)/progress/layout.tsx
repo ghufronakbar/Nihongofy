@@ -1,12 +1,13 @@
 import { notFound } from "next/navigation";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 
-export default function ProgressLayout({
+export default async function ProgressLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  if (!FEATURES.progress) notFound();
+  const features = await getFeatures();
+  if (!features.progress) notFound();
 
   return children;
 }

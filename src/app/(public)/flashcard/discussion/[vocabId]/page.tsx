@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { NotebookPen } from "lucide-react";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { SignedInSwitch } from "@/components/marketing/signed-in-switch";
 import { getVocabForDiscussion } from "@/features/flashcard/data";
 import { VocabDiscussionCard } from "@/features/flashcard/components/vocab-discussion-card";
@@ -67,6 +67,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  * bukan di tengah sesi belajar.
  */
 export default async function VocabDiscussionPage({ params }: Props) {
+  const features = await getFeatures();
   const { vocabId: rawVocabId } = await params;
   const loaded = await loadVocab(rawVocabId);
   if (!loaded) notFound();
@@ -91,7 +92,7 @@ export default async function VocabDiscussionPage({ params }: Props) {
       <DictionaryBoundary contextKey={`vocab-discussion:${vocabId}`} className="space-y-6">
       <VocabDiscussionCard content={vocab.content} />
 
-      {FEATURES.report ? (
+      {features.report ? (
         <div className="flex justify-end">
           <ReportButton
             target={{ targetType: "FLASHCARD_VOCAB", vocabId }}
@@ -140,7 +141,7 @@ export default async function VocabDiscussionPage({ params }: Props) {
         </h2>
         <ViewerDiscussionThreads
           roots={roots}
-          reportEnabled={FEATURES.report}
+          reportEnabled={features.report}
           emptyText="Belum ada diskusi untuk kata ini."
         />
         <div className="border-t-2 border-neo-ink/15 pt-4">

@@ -3,7 +3,8 @@
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { Prisma } from "@prisma/client";
-import { env, FEATURES } from "@/constants";
+import { env } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { mondaiTypeFullLabel } from "@/constants/jlpt";
 import { getSession, getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -50,7 +51,8 @@ const BUNPOU_NOT_FOUND_MESSAGE = "Pola yang dilaporkan tidak ditemukan.";
  * Sitekey Turnstile memang nilai publik — yang rahasia adalah secret key-nya.
  */
 export async function getReportFormContextAction() {
-  if (!FEATURES.report) notFound();
+  const features = await getFeatures();
+  if (!features.report) notFound();
 
   const session = await getSession();
   if (!session) {
@@ -138,6 +140,7 @@ async function resolveTarget(
   values: SubmitReportValues,
   viewerId: number | null,
 ): Promise<ResolvedTarget> {
+  const features = await getFeatures();
   if (values.targetType === "GENERAL") {
     return { ok: true, targetLabel: null, data: {} };
   }
@@ -198,7 +201,7 @@ async function resolveTarget(
     // yang disetujui; selain itu entri ini memang tidak tampil bagi pelapor.
     if (comment.postId !== null) {
       const access = await getPostAccess(comment.postId, viewerId);
-      if (!FEATURES.community || !access || !access.canView) {
+      if (!features.community || !access || !access.canView) {
         return {
           ok: false,
           message: "Entri diskusi yang dilaporkan sudah tidak tampil.",
@@ -207,7 +210,7 @@ async function resolveTarget(
     }
     if (
       comment.article &&
-      (!FEATURES.article ||
+      (!features.article ||
         comment.article.status !== "PUBLISHED" ||
         !comment.article.publishedAt ||
         comment.article.publishedAt > new Date())
@@ -249,7 +252,7 @@ async function resolveTarget(
   if (values.targetType === "POST") {
     // Hanya postingan yang memang terlihat oleh pelapor: postingan akun private
     // tanpa follow yang disetujui tidak tampil baginya, jadi tidak dapat dilaporkan.
-    const access = FEATURES.community ? await getPostAccess(values.postId, viewerId) : null;
+    const access = features.community ? await getPostAccess(values.postId, viewerId) : null;
     if (!access || access.deletedAt || !access.canView) {
       return {
         ok: false,
@@ -378,7 +381,8 @@ async function resolveTarget(
 }
 
 export async function submitReportAction(input: SubmitReportInput): Promise<ReportSubmitResult> {
-  if (!FEATURES.report) notFound();
+  const features = await getFeatures();
+  if (!features.report) notFound();
 
   const validated = SubmitReportSchema.safeParse(input);
   if (!validated.success) {
@@ -394,18 +398,18 @@ export async function submitReportAction(input: SubmitReportInput): Promise<Repo
   // mati. Action ini dipanggil di luar segmen itu, jadi flag-nya dicek sendiri:
   // tab lama yang masih terbuka tidak boleh tetap dapat mengirim. Dicek sebelum
   // Turnstile dan rate limit supaya penolakan ini tidak memakan jatah pelapor.
-  if (values.targetType === "FLASHCARD_VOCAB" && !FEATURES.flashcard) {
+  if (values.targetType === "FLASHCARD_VOCAB" && !features.flashcard) {
     return { ok: false, message: VOCAB_NOT_FOUND_MESSAGE };
   }
   // Alasan yang sama untuk tombol laporan di bawah /bunpou.
   if (
     (values.targetType === "BUNPOU_POINT" || values.targetType === "BUNPOU_COMPARISON") &&
-    !FEATURES.bunpou
+    !features.bunpou
   ) {
     return { ok: false, message: BUNPOU_NOT_FOUND_MESSAGE };
   }
   // Dan untuk tombol laporan postingan di bawah /community, /post, dan profil.
-  if (values.targetType === "POST" && !FEATURES.community) {
+  if (values.targetType === "POST" && !features.community) {
     return {
       ok: false,
       message: "Postingan yang dilaporkan sudah tidak tampil.",

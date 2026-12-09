@@ -3,7 +3,7 @@ import "server-only";
 import { cache } from "react";
 import { Prisma, type JlptLevel, type ProfileVisibility } from "@prisma/client";
 import { unstable_cache } from "next/cache";
-import { FEATURES } from "@/constants";
+import { getFeatures, type FeatureFlags } from "@/lib/app-config";
 import { CACHE_KEYS, CACHE_TAGS } from "@/constants/cache-key";
 import { prisma } from "@/lib/prisma";
 import {
@@ -119,11 +119,11 @@ function utcTimestamp(date: Date) {
  * Setiap cabang menamai kolomnya sendiri: UNION mengambil nama dari cabang
  * pertama, dan cabang pertama berubah-ubah mengikuti flag yang hidup.
  */
-function activitySources(userId: number, timeZone: string, since: Date) {
+function activitySources(userId: number, timeZone: string, since: Date, flags: FeatureFlags) {
   const lowerBound = utcTimestamp(since);
   const sources: Prisma.Sql[] = [];
 
-  if (FEATURES.flashcard) {
+  if (flags.flashcard) {
     sources.push(Prisma.sql`
       SELECT ${localDay(Prisma.sql`"reviewedAt"`, timeZone)} AS day, 1 AS flashcard, 0 AS practice, 0 AS exam
       FROM "FlashcardRevlog"
@@ -131,14 +131,14 @@ function activitySources(userId: number, timeZone: string, since: Date) {
         AND kind NOT IN ('MANUAL', 'RESCHEDULED')
     `);
   }
-  if (FEATURES.practice) {
+  if (flags.practice) {
     sources.push(Prisma.sql`
       SELECT ${localDay(Prisma.sql`"finishedAt"`, timeZone)} AS day, 0 AS flashcard, 1 AS practice, 0 AS exam
       FROM "PracticeSession"
       WHERE "userId" = ${userId} AND status = 'COMPLETED' AND "finishedAt" >= ${lowerBound}
     `);
   }
-  if (FEATURES.testPackage) {
+  if (flags.testPackage) {
     sources.push(Prisma.sql`
       SELECT ${localDay(Prisma.sql`"finishedAt"`, timeZone)} AS day, 0 AS flashcard, 0 AS practice, 1 AS exam
       FROM "Attempt"
@@ -150,19 +150,23 @@ function activitySources(userId: number, timeZone: string, since: Date) {
 }
 
 /** Apakah heatmap punya sumber sama sekali di konfigurasi flag sekarang. */
-export const HEATMAP_ENABLED = FEATURES.flashcard || FEATURES.practice || FEATURES.testPackage;
+export function heatmapEnabled(flags: FeatureFlags) {
+  return flags.flashcard || flags.practice || flags.testPackage;
+}
 
-const FLAG_SIGNATURE = [
-  FEATURES.flashcard,
-  FEATURES.practice,
-  FEATURES.testPackage,
-  FEATURES.questionDiscussion,
-  FEATURES.flashcardDiscussion,
-  FEATURES.bunpouDiscussion,
-  FEATURES.community,
-]
-  .map(Number)
-  .join("");
+function flagSignature(flags: FeatureFlags) {
+  return [
+    flags.flashcard,
+    flags.practice,
+    flags.testPackage,
+    flags.questionDiscussion,
+    flags.flashcardDiscussion,
+    flags.bunpouDiscussion,
+    flags.community,
+  ]
+    .map(Number)
+    .join("");
+}
 
 /**
  * Baris per hari untuk 365 hari terakhir.
@@ -172,16 +176,17 @@ const FLAG_SIGNATURE = [
  * diinvalidasi oleh kana/practice/exam; review flashcard mengandalkan
  * `revalidate` (lihat `getProfileOverview`).
  *
- * Flag ikut di kunci karena Data Cache Vercel bertahan lintas deployment,
- * sedangkan flag baru berubah lewat redeploy.
+ * Flag ikut di kunci karena Data Cache Vercel bertahan lintas deployment dan
+ * tidak tahu kapan baris `AppConfig` berubah.
  */
-function getActivityRows(userId: number, timeZone: string, windowStart: string) {
+function getActivityRows(userId: number, timeZone: string, windowStart: string, flags: FeatureFlags) {
   return unstable_cache(
     async (): Promise<ActivityDayRow[]> => {
       const sources = activitySources(
         userId,
         timeZone,
         getUtcDateBoundary(windowStart, timeZone, "start") ?? new Date(`${windowStart}T00:00:00Z`),
+        flags,
       );
       if (sources.length === 0) return [];
 
@@ -195,7 +200,7 @@ function getActivityRows(userId: number, timeZone: string, windowStart: string) 
         GROUP BY day
       `;
     },
-    [...CACHE_KEYS.publicProfileActivity(userId), timeZone, windowStart, FLAG_SIGNATURE],
+    [...CACHE_KEYS.publicProfileActivity(userId), timeZone, windowStart, flagSignature(flags)],
     { tags: [CACHE_TAGS.profileOverview(userId)], revalidate: 600 },
   )();
 }
@@ -210,7 +215,7 @@ export type ProfileActivity = {
 export async function getProfileActivity(owner: Pick<PublicProfileOwner, "id" | "timeZone">): Promise<ProfileActivity> {
   const timeZone = isValidTimeZone(owner.timeZone) ? owner.timeZone : DEFAULT_TIME_ZONE;
   const today = getZonedCalendarDate(new Date(), timeZone);
-  const rows = await getActivityRows(owner.id, timeZone, activityWindowStart(today));
+  const rows = await getActivityRows(owner.id, timeZone, activityWindowStart(today), await getFeatures());
   return { summary: summarizeActivity(rows, today), rows, today };
 }
 
@@ -226,8 +231,9 @@ export type ProfileCommunityStats = {
 };
 
 /** Ada permukaan diskusi yang hidup, sehingga reputasi bermakna untuk ditampilkan. */
-export const COMMUNITY_STATS_ENABLED =
-  FEATURES.questionDiscussion || FEATURES.flashcardDiscussion || FEATURES.bunpouDiscussion || FEATURES.community;
+export function communityStatsEnabled(flags: FeatureFlags) {
+  return flags.questionDiscussion || flags.flashcardDiscussion || flags.bunpouDiscussion || flags.community;
+}
 
 /**
  * Hanya entri yang memang terlihat publik yang dihitung — aturan tampilnya
@@ -242,16 +248,17 @@ export const COMMUNITY_STATS_ENABLED =
  * milik user (bila komunitas aktif). Like pada postingan yang dihapus atau
  * di-takedown tidak dihitung.
  */
-export function getProfileCommunityStats(userId: number) {
+export async function getProfileCommunityStats(userId: number) {
+  const flags = await getFeatures();
   return unstable_cache(
     async (): Promise<ProfileCommunityStats> => {
       const targets: Prisma.Sql[] = [];
-      if (FEATURES.questionDiscussion) targets.push(Prisma.sql`c."questionId" IS NOT NULL`);
-      if (FEATURES.flashcardDiscussion) targets.push(Prisma.sql`c."vocabId" IS NOT NULL`);
-      if (FEATURES.bunpouDiscussion) targets.push(Prisma.sql`c."bunpouPointId" IS NOT NULL`);
-      if (FEATURES.community) targets.push(Prisma.sql`c."postId" IS NOT NULL`);
+      if (flags.questionDiscussion) targets.push(Prisma.sql`c."questionId" IS NOT NULL`);
+      if (flags.flashcardDiscussion) targets.push(Prisma.sql`c."vocabId" IS NOT NULL`);
+      if (flags.bunpouDiscussion) targets.push(Prisma.sql`c."bunpouPointId" IS NOT NULL`);
+      if (flags.community) targets.push(Prisma.sql`c."postId" IS NOT NULL`);
       if (targets.length === 0) return { entries: 0, helpful: 0 };
-      const postLikes = FEATURES.community
+      const postLikes = flags.community
         ? Prisma.sql`(SELECT count(*)::int FROM "PostLike" l JOIN "Post" ps ON ps.id = l."postId" WHERE ps."userId" = ${userId} AND ps."deletedAt" IS NULL)`
         : Prisma.sql`0`;
 
@@ -275,7 +282,7 @@ export function getProfileCommunityStats(userId: number) {
       `;
       return rows[0] ?? { entries: 0, helpful: 0 };
     },
-    [...CACHE_KEYS.publicProfileCommunity(userId), FLAG_SIGNATURE],
+    [...CACHE_KEYS.publicProfileCommunity(userId), flagSignature(flags)],
     { revalidate: 600 },
   )();
 }

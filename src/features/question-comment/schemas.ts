@@ -104,5 +104,12 @@ export type SetQuestionCommentVisibilityInput = z.infer<
 export type GetDiscussionInput = z.infer<typeof GetDiscussionSchema>;
 export type GetOwnVocabNotesInput = z.infer<typeof GetOwnVocabNotesSchema>;
 export type GetDiscussionViewerInput = z.infer<typeof GetDiscussionViewerSchema>;
+
+/** Catatan pribadi viewer pada soal-soal satu mondai di mode baca (halaman statis). */
+export const GetQuestionNotesViewerSchema = z.object({
+  questionIds: z.array(z.number().int().positive()).max(200),
+});
+
+export type GetQuestionNotesViewerInput = z.infer<typeof GetQuestionNotesViewerSchema>;
 export type VoteQuestionCommentInput = z.infer<typeof VoteQuestionCommentSchema>;
 export type CreateCommentImageUploadInput = z.infer<typeof CreateCommentImageUploadSchema>;

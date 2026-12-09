@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { getSession } from "@/lib/auth";
 import { getStudySession } from "@/features/flashcard/data";
 import { isPostingSuspended } from "@/features/question-comment/queries";
@@ -17,6 +17,7 @@ export const metadata: Metadata = privateMetadata(
 );
 
 export default async function StudyPage({ params }: Props) {
+  const features = await getFeatures();
   const { slug: rawSlug } = await params;
   const parsedSlug = FlashcardDeckSlugSchema.safeParse(rawSlug);
   if (!parsedSlug.success) notFound();
@@ -27,7 +28,7 @@ export default async function StudyPage({ params }: Props) {
 
   const [study, postingSuspended] = await Promise.all([
     getStudySession(session.userId, slug),
-    FEATURES.flashcardDiscussion ? isPostingSuspended(session.userId) : false,
+    features.flashcardDiscussion ? isPostingSuspended(session.userId) : false,
   ]);
   if (!study) notFound();
   // Belajar hanya untuk deck yang sudah ditambahkan; halaman deck menawarkan
@@ -52,7 +53,7 @@ export default async function StudyPage({ params }: Props) {
         generatedAt={study.generatedAt}
         display={study.display}
         isGuest={false}
-        reportEnabled={FEATURES.report}
+        reportEnabled={features.report}
         discussion={study.discussion}
         currentUserId={session.userId}
         postingSuspended={postingSuspended}

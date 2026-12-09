@@ -10,6 +10,7 @@ import { QUESTION_EXPLANATION_SELECT } from "@/lib/question-explanation";
 import { QUESTION_AUDIO_TRANSCRIPT_SELECT } from "@/lib/question-audio-transcript";
 import { withoutFurigana, withoutQuestionFurigana } from "@/lib/japanese-markup";
 import { getSession } from "@/lib/auth";
+import { getFeatures } from "@/lib/app-config";
 import { CACHE_KEYS, CACHE_TAGS } from "@/constants/cache-key";
 import {
   GuestPracticeCookieSchema,
@@ -182,6 +183,7 @@ function withoutPracticeFurigana<
 }
 
 export async function getPracticeSession(input: PracticeSessionIdInput) {
+  const features = await getFeatures();
   const authSession = await getSession();
   const validated = PracticeSessionIdSchema.safeParse(input);
   if (!validated.success) notFound();
@@ -369,7 +371,7 @@ export async function getPracticeSession(input: PracticeSessionIdInput) {
               correctAnswer: feedback.questionAnswer,
               explanation: feedback.explanation,
               audioTranscript: feedback.audioTranscript,
-              bunpouPoints: toBunpouPoints(feedback.bunpouLinks),
+              bunpouPoints: toBunpouPoints(feedback.bunpouLinks, features.bunpou),
             }
           : null,
         ...withoutPracticeFurigana(answer.question),
@@ -397,6 +399,7 @@ async function readGuestPracticeQuestionIds(): Promise<number[] | null> {
 }
 
 export async function submitPracticeAnswerAction(input: SubmitPracticeAnswerInput) {
+  const features = await getFeatures();
   const authSession = await getSession();
   const validated = SubmitPracticeAnswerSchema.safeParse(input);
   if (!validated.success) {
@@ -440,7 +443,7 @@ export async function submitPracticeAnswerAction(input: SubmitPracticeAnswerInpu
       correctAnswer: question.questionAnswer,
       explanation: question.explanation,
       audioTranscript: question.audioTranscript,
-      bunpouPoints: toBunpouPoints(question.bunpouLinks),
+      bunpouPoints: toBunpouPoints(question.bunpouLinks, features.bunpou),
       answeredCount: 1,
       correctCount: isCorrect ? 1 : 0,
       isComplete: false,
@@ -448,6 +451,7 @@ export async function submitPracticeAnswerAction(input: SubmitPracticeAnswerInpu
   }
 
   const result = await prisma.$transaction(async (tx) => {
+    const features = await getFeatures();
     const assignment = await tx.practiceAnswer.findUnique({
       where: {
         practiceSessionId_questionId: {
@@ -531,7 +535,7 @@ export async function submitPracticeAnswerAction(input: SubmitPracticeAnswerInpu
       correctAnswer: assignment.question.questionAnswer,
       explanation: assignment.question.explanation,
       audioTranscript: assignment.question.audioTranscript,
-      bunpouPoints: toBunpouPoints(assignment.question.bunpouLinks),
+      bunpouPoints: toBunpouPoints(assignment.question.bunpouLinks, features.bunpou),
       answeredCount,
       correctCount,
       isComplete,

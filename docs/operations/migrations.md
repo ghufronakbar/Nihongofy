@@ -33,6 +33,25 @@ contract wajib memiliki migration dan catatan ringkas di dokumen/PR perubahan. J
 
 ## Ledger
 
+### 9 Desember 2026 - Feature flag pindah ke database (AppConfig)
+
+- Status: required; diterapkan ke database production 9 Desember 2026 (`migrate deploy`,
+  49 → 50 migration). Baris id 1 dibaca balik dan cocok dengan nilai `.env` saat itu.
+- Migration: `prisma/migrations/20261209090000_app_config/migration.sql`.
+- Alasan: env `FEATURES_*` harus disalin ke setiap deployment (pindah akun Vercel) dan
+  perubahan butuh redeploy. Kini satu baris `AppConfig` dibaca lewat `getFeatures()`.
+- Object: tabel `AppConfig`, satu kolom boolean per modul, `updatedAt`, PK `id` default 1 dan
+  `CHECK ("id" = 1)` sehingga hanya ada satu baris. Tidak ada index tambahan, grant/RLS, atau
+  perubahan tabel lain.
+- Data: migrasi menyisipkan baris id 1 berisi nilai `FEATURES_*` dari `.env` per 9 Desember 2026
+  (flashcard, article, conversation, speaking, onigiriKitchen, dictionary mati; miniGames,
+  kotobaClash, kanaWordRace hidup; sisanya hidup). Baris dihapus → kembali ke default kode.
+- Risiko operasi: aditif. Kode lama (env) mengabaikan tabel ini; kode baru tanpa tabel memakai
+  default dan mencatat `app_config.load_failed`, jadi terapkan migrasi sebelum deploy.
+- Validasi: prisma validate; `src/lib/app-config.test.ts` menjaga default kode = default kolom
+  schema dan setiap kolom ada di migrasi; typecheck, lint, vitest.
+- Refresh: tidak ada cache yang perlu diinvalidasi; env `FEATURES_*` boleh dihapus dari Vercel.
+
 ### 12 November 2026 - Catatan selama mengerjakan mock exam
 
 - Status: required; belum diterapkan.

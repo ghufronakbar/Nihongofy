@@ -14,7 +14,7 @@ import { QUESTION_AUDIO_TRANSCRIPT_SELECT } from "@/lib/question-audio-transcrip
 import { clearStaleSessionHint, getSession } from "@/lib/auth";
 import { getUserTimeZone } from "@/lib/user-time-zone";
 import { CACHE_KEYS, CACHE_TAGS } from "@/constants/cache-key";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { getQuestionDiscussionCounts } from "@/features/question-comment/queries";
 import { GUEST_EXAM_COOKIE } from "@/features/exam/guest-cookie";
 import { CreateAttemptSchema, type CreateAttemptInput } from "./schemas";
@@ -186,49 +186,18 @@ const getCachedTestPackageBunpouPoints = (testPackageId: number) =>
 
 // "Mode baca" (/test-package/[id]/questions) is not an attempt, so unlike exam
 // mode there's no restriction on sending questionAnswer/explanation here.
-export async function getTestPackageQuestions(testPackageId: number) {
-  const session = await getSession();
+//
+// Rendered into static (ISR) pages for every visitor, so nothing here may depend
+// on the viewer: their own "Catatan Belajar" is fetched from the browser
+// (`getQuestionNotesViewerAction`).
+export async function getTestPackageReadingData(testPackageId: number) {
+  const features = await getFeatures();
   const testPackage = await getCachedTestPackageQuestions(testPackageId);
   if (!testPackage) notFound();
 
-  // The question bank is shared and globally cacheable; a user's own notes are
-  // not. Replies (`parentId != null`) live inside the public thread, so they are
-  // excluded here — this list is the "Catatan Belajar" panel, not the thread.
-  const comments = session
-    ? await prisma.questionComment.findMany({
-        where: {
-          userId: session.userId,
-          parentId: null,
-          deletedAt: null,
-          question: { testPackageItem: { testPackageId } },
-        },
-        orderBy: { createdAt: "desc" },
-        select: {
-          id: true,
-          questionId: true,
-          commentText: true,
-          commentImages: true,
-          visibility: true,
-          createdAt: true,
-          updatedAt: true,
-          user: { select: { displayName: true } },
-        },
-      })
-    : [];
-
-  const commentsByQuestion = new Map<number, typeof comments>();
-  for (const comment of comments) {
-    // Selalu terisi di sini (filter di atas lewat relasi soal); kolomnya nullable
-    // karena tabel yang sama juga menyimpan catatan kata flashcard.
-    if (comment.questionId === null) continue;
-    const list = commentsByQuestion.get(comment.questionId) ?? [];
-    list.push(comment);
-    commentsByQuestion.set(comment.questionId, list);
-  }
-
   // Only the count, never the threads themselves: it feeds the "Diskusi (n)"
   // button, and the thread is fetched on demand when that button is opened.
-  const bunpouLinks = FEATURES.bunpou ? await getCachedTestPackageBunpouPoints(testPackageId) : [];
+  const bunpouLinks = features.bunpou ? await getCachedTestPackageBunpouPoints(testPackageId) : [];
   const bunpouLinksByQuestion = new Map<number, { point: QuestionBunpouPointView }[]>();
   for (const link of bunpouLinks) {
     const list = bunpouLinksByQuestion.get(link.questionId) ?? [];
@@ -236,7 +205,7 @@ export async function getTestPackageQuestions(testPackageId: number) {
     bunpouLinksByQuestion.set(link.questionId, list);
   }
 
-  const discussionCounts = FEATURES.questionDiscussion
+  const discussionCounts = features.questionDiscussion
     ? await getQuestionDiscussionCounts(
         testPackage.testPackageItems.flatMap((item) =>
           item.questions.map((question) => question.id),
@@ -250,8 +219,7 @@ export async function getTestPackageQuestions(testPackageId: number) {
       ...item,
       questions: item.questions.map((question) => ({
         ...question,
-        questionComments: commentsByQuestion.get(question.id) ?? [],
-        bunpouPoints: toBunpouPoints(bunpouLinksByQuestion.get(question.id)),
+        bunpouPoints: toBunpouPoints(bunpouLinksByQuestion.get(question.id), features.bunpou),
         discussionCount: discussionCounts.get(question.id) ?? 0,
       })),
     })),

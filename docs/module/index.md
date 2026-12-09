@@ -37,36 +37,42 @@ Folder ini mendokumentasikan kondisi aplikasi berdasarkan kode, fixture, dan dat
 
 ## Feature Flag
 
-Setiap modul dapat dimatikan lewat env `FEATURES_<NAMA>` bernilai `"true"`/`"false"`. Kosong atau
-tidak diisi berarti `true`, kecuali Mini Games/Kotoba Clash/Kana Word Race dan Kamus seleksi yang default `false`. Nilai dibaca sekali saat server start melalui objek `FEATURES` di
-`src/constants/index.ts`; ubah env lalu restart atau redeploy. `robots.txt` dan `sitemap.xml`
-di-prerender saat build, jadi keduanya baru berubah setelah redeploy.
+Setiap modul dapat dimatikan lewat kolom boolean di tabel `AppConfig` (tepat satu baris, `id = 1`;
+sejak Desember 2026, menggantikan env `FEATURES_*`). Ubah barisnya di Supabase atau Prisma Studio,
+tanpa redeploy. Tanpa baris dipakai default di `src/lib/app-config.ts`: `true`, kecuali Mini
+Games/Kotoba Clash/Kana Word Race/Onigiri Kitchen dan Kamus seleksi yang default `false`.
+
+Kode membaca flag lewat `await getFeatures()`, yang menyimpan hasilnya di memori instance selama
+60 detik. Jadi perubahan berlaku paling lambat 1 menit di halaman dinamis, Server Action, dan
+route handler. Halaman statis (ISR) memakai flag saat terakhir dirender: berubah saat halamannya
+dirender ulang (1 jam untuk halaman diskusi, 24 jam untuk halaman publik lain, `robots.txt`, dan
+`sitemap.xml`) atau langsung setelah redeploy.
 
 | Key | Modul | Route yang menjadi 404 |
 |---|---|---|
-| `FEATURES_MINI_GAMES` | [Mini Games](mini-games.md) | `/mini-games/*`; default false, menu/CTA/sitemap hilang |
-| `FEATURES_KOTOBA_CLASH` | [Kotoba Clash](kotoba-clash.md) | `/mini-games/kotoba-clash/*` dan endpoint socket; action ditolak, ikut mati bila hub mati |
-| `FEATURES_DICTIONARY` | [Kamus seleksi](dictionary.md) | Tidak ada route yang dimatikan; UI kamus hilang dan Server Action menolak lookup. Default false; modul belajar tetap mengikuti flag existing |
-| `FEATURES_KANA` | [Kana](kana.md#feature-flag) | `/kana/*` |
-| `FEATURES_FLASHCARD` | [Flashcard](flashcard.md#feature-flag) | `/flashcard/*`; laporan kartu baru ditolak, laporan lama tetap di `/admin/report` |
-| `FEATURES_BUNPOU` | [Bunpou](bunpou.md#feature-flag) | `/bunpou/*` |
-| `FEATURES_BUNPOU_DISCUSSION` | [Question comments](question-comment.md#feature-flag) | `/bunpou/discussion/*`; Catatanku dan Diskusi di halaman pola tidak dirender. Ikut mati bila `FEATURES_BUNPOU` mati |
-| `FEATURES_PRACTICE` | [Latihan cepat](practice.md#feature-flag) | `/exercises/*` |
-| `FEATURES_TEST_PACKAGE` | [Paket tes](test-package.md#feature-flag), [Exam](exam.md#feature-flag), [Result](result.md#feature-flag) | `/test-package/*`, `/exam/*`, `/result/*` |
-| `FEATURES_HISTORY` | [History](history.md#feature-flag) | `/history` |
-| `FEATURES_PROGRESS` | [Progress](progress.md#feature-flag) | `/progress` |
-| `FEATURES_ANALYTICS` | [Analytics](analytics.md#feature-flag) | `/analytics` |
-| `FEATURES_ARTICLE` | [Article](article.md#feature-flag) | `/article/*` |
-| `FEATURES_QUESTION_COMMENT` | [Question comments](question-comment.md#feature-flag) | Tidak ada route; section catatan dan action-nya dinonaktifkan |
-| `FEATURES_QUESTION_DISCUSSION` | [Question comments](question-comment.md#feature-flag) | `/discussion/*`; tombol diskusi, bagikan, dan balas tidak dirender |
-| `FEATURES_REPORT` | [Report](report.md#feature-flag) | `/report`; seluruh tombol "Laporkan" tidak dirender. `/admin/report` tetap hidup |
-| `FEATURES_CONVERSATION` | [Conversation](conversation-speaking.md#feature-flag) | `/conversation/*`, `/api/conversation/*` |
-| `FEATURES_SPEAKING` | [Speaking](conversation-speaking.md#feature-flag) | `/speaking/*` |
-| `FEATURES_PUBLIC_PROFILE` | [Komunitas](community.md#feature-flag) | `/u/*`; section "Profil publik" di `/profile/privacy`, field bio/target level, banner dashboard, dan tautan nama di diskusi tidak dirender |
-| `FEATURES_COMMUNITY` | [Komunitas](community.md#feature-flag) | `/community/*`, `/post/*`, `/u/*/posts`; menu Komunitas, bagian Postingan di profil, dan action postingan/like/komentar postingan tidak dirender atau ditolak. Ikut mati bila `FEATURES_PUBLIC_PROFILE` mati |
-| `FEATURES_FOLLOW` | [Komunitas](community.md#feature-flag) | `/u/*/followers`, `/u/*/following`, `/profile/follow-requests`; tombol follow dan badge permintaan tidak dirender. Ikut mati bila `FEATURES_PUBLIC_PROFILE` mati |
-| `FEATURES_KANA_WORD_RACE` | [Kana Word Race](kana-word-race.md) | `/mini-games/kana-word-race/*`; default false, mewajibkan `FEATURES_MINI_GAMES`; action/socket ikut dijaga |
-| `FEATURES_ONIGIRI_KITCHEN` | [Onigiri Kitchen](onigiri-kitchen.md) | `/mini-games/onigiri-kitchen`; default false, mewajibkan `FEATURES_MINI_GAMES`; katalog dan metadata publik ikut flag |
+| `AppConfig.miniGames` | [Mini Games](mini-games.md) | `/mini-games/*`; default false, menu/CTA/sitemap hilang |
+| `AppConfig.kotobaClash` | [Kotoba Clash](kotoba-clash.md) | `/mini-games/kotoba-clash/*` dan endpoint socket; action ditolak, ikut mati bila hub mati |
+| `AppConfig.dictionary` | [Kamus seleksi](dictionary.md) | Tidak ada route yang dimatikan; UI kamus hilang dan Server Action menolak lookup. Default false; modul belajar tetap mengikuti flag existing |
+| `AppConfig.kana` | [Kana](kana.md#feature-flag) | `/kana/*` |
+| `AppConfig.flashcard` | [Flashcard](flashcard.md#feature-flag) | `/flashcard/*`; laporan kartu baru ditolak, laporan lama tetap di `/admin/report` |
+| `AppConfig.bunpou` | [Bunpou](bunpou.md#feature-flag) | `/bunpou/*` |
+| `AppConfig.bunpouDiscussion` | [Question comments](question-comment.md#feature-flag) | `/bunpou/discussion/*`; Catatanku dan Diskusi di halaman pola tidak dirender. Ikut mati bila `AppConfig.bunpou` mati |
+| `AppConfig.practice` | [Latihan cepat](practice.md#feature-flag) | `/exercises/*` |
+| `AppConfig.testPackage` | [Paket tes](test-package.md#feature-flag), [Exam](exam.md#feature-flag), [Result](result.md#feature-flag) | `/test-package/*`, `/exam/*`, `/result/*` |
+| `AppConfig.history` | [History](history.md#feature-flag) | `/history` |
+| `AppConfig.progress` | [Progress](progress.md#feature-flag) | `/progress` |
+| `AppConfig.analytics` | [Analytics](analytics.md#feature-flag) | `/analytics` |
+| `AppConfig.article` | [Article](article.md#feature-flag) | `/article/*` |
+| `AppConfig.questionComment` | [Question comments](question-comment.md#feature-flag) | Tidak ada route; section catatan dan action-nya dinonaktifkan |
+| `AppConfig.questionDiscussion` | [Question comments](question-comment.md#feature-flag) | `/discussion/*`; tombol diskusi, bagikan, dan balas tidak dirender |
+| `AppConfig.report` | [Report](report.md#feature-flag) | `/report`; seluruh tombol "Laporkan" tidak dirender. `/admin/report` tetap hidup |
+| `AppConfig.conversation` | [Conversation](conversation-speaking.md#feature-flag) | `/conversation/*`, `/api/conversation/*` |
+| `AppConfig.speaking` | [Speaking](conversation-speaking.md#feature-flag) | `/speaking/*` |
+| `AppConfig.publicProfile` | [Komunitas](community.md#feature-flag) | `/u/*`; section "Profil publik" di `/profile/privacy`, field bio/target level, banner dashboard, dan tautan nama di diskusi tidak dirender |
+| `AppConfig.community` | [Komunitas](community.md#feature-flag) | `/community/*`, `/post/*`, `/u/*/posts`; menu Komunitas, bagian Postingan di profil, dan action postingan/like/komentar postingan tidak dirender atau ditolak. Ikut mati bila `AppConfig.publicProfile` mati |
+| `AppConfig.follow` | [Komunitas](community.md#feature-flag) | `/u/*/followers`, `/u/*/following`, `/profile/follow-requests`; tombol follow dan badge permintaan tidak dirender. Ikut mati bila `AppConfig.publicProfile` mati |
+| `AppConfig.kanaWordRace` | [Kana Word Race](kana-word-race.md) | `/mini-games/kana-word-race/*`; default false, mewajibkan `AppConfig.miniGames`; action/socket ikut dijaga |
+| `AppConfig.onigiriKitchen` | [Onigiri Kitchen](onigiri-kitchen.md) | `/mini-games/onigiri-kitchen`; default false, mewajibkan `AppConfig.miniGames`; katalog dan metadata publik ikut flag |
 
 Aturan umum:
 
@@ -77,16 +83,16 @@ Aturan umum:
   [Public shell](public-shell.md#feature-flag), [Dashboard](dashboard.md#feature-flag), dan
   [Profile](profile.md#feature-flag).
 - Flag tidak saling mewajibkan; halaman yang menautkan modul lain menyembunyikan link tersebut.
-  Dua ketergantungan: `FEATURES_SPEAKING` ikut mati bila conversation mati, dan
-  `FEATURES_QUESTION_DISCUSSION` ikut mati bila question comment mati. `FEATURES_REPORT` berdiri
+  Dua ketergantungan: `AppConfig.speaking` ikut mati bila conversation mati, dan
+  `AppConfig.questionDiscussion` ikut mati bila question comment mati. `AppConfig.report` berdiri
   sendiri, dan mematikannya tidak ikut mematikan antrean admin-nya — lihat
   [Report](report.md#feature-flag).
 - Data milik modul yang mati tidak dihapus.
 - Conversation, question comment, report, dan Kotoba Clash memeriksa flag di sisi server action/API;
-  action laporan juga memeriksa `FEATURES_FLASHCARD` untuk laporan kartu. Server Action modul lain
+  action laporan juga memeriksa `AppConfig.flashcard` untuk laporan kartu. Server Action modul lain
   belum dijaga, sehingga tab lama yang masih terbuka tetap dapat memanggilnya.
 - Auth, dashboard, profile, dan shared utilities tidak punya flag. Admin juga tidak: aksesnya
-  ditentukan role, dan mematikannya lewat env akan mengunci operator dari alat pemulihannya.
+  ditentukan role, dan mematikannya lewat flag akan mengunci operator dari alat pemulihannya.
 
 ## Snapshot Data Development
 

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { KanaQuiz } from "@/features/kana/quiz/kana-quiz";
+import { KanaQuizFromUrl } from "@/features/kana/quiz/kana-quiz-from-url";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -8,7 +10,12 @@ export const metadata: Metadata = pageMetadata({
   path: "/kana/quiz",
 });
 
-export default async function KanaQuizPage({ searchParams }: { searchParams: Promise<{ script?: string | string[] }> }) {
-  const { script } = await searchParams;
-  return <KanaQuiz initialScript={script === "katakana" ? "katakana" : "hiragana"} quizUrl={absoluteUrl("/kana/quiz")} />;
+// Statis: `?script=` dibaca di browser oleh KanaQuizFromUrl.
+export default function KanaQuizPage() {
+  const quizUrl = absoluteUrl("/kana/quiz");
+  return (
+    <Suspense fallback={<KanaQuiz initialScript="hiragana" quizUrl={quizUrl} />}>
+      <KanaQuizFromUrl quizUrl={quizUrl} />
+    </Suspense>
+  );
 }

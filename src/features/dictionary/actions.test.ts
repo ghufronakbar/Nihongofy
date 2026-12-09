@@ -4,7 +4,8 @@ const mocks = vi.hoisted(() => ({
   features: { dictionary: true },
   limit: vi.fn(), lookup: vi.fn(), cache: vi.fn(), error: vi.fn(), headers: vi.fn(),
 }));
-vi.mock("@/constants", () => ({ FEATURES: mocks.features, env: { SESSION_SECRET: "test-dictionary-secret" } }));
+vi.mock("@/constants", () => ({ env: { SESSION_SECRET: "test-dictionary-secret" } }));
+vi.mock("@/lib/app-config", () => ({ getFeatures: async () => mocks.features }));
 vi.mock("next/headers", () => ({ headers: mocks.headers }));
 vi.mock("next/cache", () => ({ unstable_cache: mocks.cache }));
 vi.mock("@/lib/redis-rate-limit", () => ({ limitByRedis: mocks.limit }));

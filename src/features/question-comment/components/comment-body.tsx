@@ -1,12 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { formatDistanceToNow } from "date-fns";
-import { id as idLocale } from "date-fns/locale";
 import { EyeOff, Trash2 } from "lucide-react";
 import { ImageWithLightbox } from "@/components/image-with-lightbox";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
+import { RelativeTime } from "@/components/relative-time";
 import type { DiscussionAuthor, DiscussionRootState } from "../queries";
 
 export function CommentAvatar({
@@ -71,7 +70,7 @@ export function CommentAuthorLine({
       )}
       {badge}
       <span className="text-xs text-muted-foreground">
-        {formatDistanceToNow(createdAt, { addSuffix: true, locale: idLocale })}
+        <RelativeTime date={createdAt} />
         {wasEdited && " · diedit"}
       </span>
     </div>

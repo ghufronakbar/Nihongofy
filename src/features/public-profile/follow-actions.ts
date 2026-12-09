@@ -3,7 +3,8 @@
 import type { FollowStatus } from "@prisma/client";
 import { revalidatePath } from "next/cache";
 import { notFound } from "next/navigation";
-import { FEATURES, FOLLOW_RATE_LIMITS } from "@/constants";
+import { FOLLOW_RATE_LIMITS } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { formatRetryAfter } from "@/lib/rate-limit";
@@ -34,7 +35,8 @@ export type FollowManageResult = { ok: true } | { ok: false; message: string };
  * membatalkan permintaan yang masih PENDING.
  */
 export async function setFollowAction(input: SetFollowInput): Promise<FollowActionResult> {
-  if (!FEATURES.follow) notFound();
+  const features = await getFeatures();
+  if (!features.follow) notFound();
 
   const session = await getSession();
   if (!session) return { ok: false, message: "Masuk dulu untuk mengikuti akun ini." };
@@ -90,7 +92,8 @@ export async function setFollowAction(input: SetFollowInput): Promise<FollowActi
 export async function respondFollowRequestAction(
   input: FollowRequestResponseInput,
 ): Promise<FollowManageResult> {
-  if (!FEATURES.follow) notFound();
+  const features = await getFeatures();
+  if (!features.follow) notFound();
 
   const session = await getSession();
   if (!session) return { ok: false, message: "Sesi berakhir. Silakan masuk lagi." };
@@ -114,7 +117,8 @@ export async function respondFollowRequestAction(
 
 /** Pemilik akun menghapus seorang follower (atau permintaannya). */
 export async function removeFollowerAction(input: RemoveFollowerInput): Promise<FollowManageResult> {
-  if (!FEATURES.follow) notFound();
+  const features = await getFeatures();
+  if (!features.follow) notFound();
 
   const session = await getSession();
   if (!session) return { ok: false, message: "Sesi berakhir. Silakan masuk lagi." };

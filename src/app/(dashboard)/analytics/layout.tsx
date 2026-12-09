@@ -1,12 +1,13 @@
 import { notFound } from "next/navigation";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 
-export default function AnalyticsLayout({
+export default async function AnalyticsLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  if (!FEATURES.analytics) notFound();
+  const features = await getFeatures();
+  if (!features.analytics) notFound();
 
   return children;
 }

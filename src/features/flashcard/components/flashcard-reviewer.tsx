@@ -66,7 +66,7 @@ type Props = {
    */
   isGuest: boolean;
   /**
-   * Status `FEATURES.report` dari halaman: komponen client tidak boleh menarik
+   * Status `report` dari `getFeatures()` dari halaman: komponen client tidak boleh menarik
    * `@/constants` ke bundle browser. Flag flashcard tidak perlu diteruskan —
    * reviewer hanya dirender di bawah /flashcard, yang 404 saat modulnya mati.
    */

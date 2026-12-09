@@ -10,7 +10,7 @@ import {
   MONDAI_WEIGHTS,
   type ScoringSectionKey,
 } from "@/lib/jlpt-score";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { MONDAI_TYPE_LABELS } from "@/constants/jlpt";
 import { Info, TrendingUp, Trophy } from "lucide-react";
 import Link from "next/link";
@@ -28,6 +28,7 @@ export const metadata: Metadata = privateMetadata(
 );
 
 export default async function ProgressPage() {
+  const features = await getFeatures();
   const [progressLevels, timeZone] = await Promise.all([
     getProgress(),
     getCurrentUserTimeZone(),
@@ -159,7 +160,7 @@ export default async function ProgressPage() {
           <p className="mt-2 text-sm font-semibold text-muted-foreground max-w-md mx-auto">
             Selesaikan setidaknya satu mock test atau latihan per seksi untuk melihat grafik perkembangan skormu di sini.
           </p>
-          {FEATURES.testPackage && (
+          {features.testPackage && (
             <div className="mt-6">
               <Link href="/test-package" className="neo-button bg-neo-blue text-white font-black">
                 Mulai Ujian Pertama
@@ -168,7 +169,7 @@ export default async function ProgressPage() {
           )}
         </section>
       ) : (
-        <ProgressTabs levels={levels} resultLinksEnabled={FEATURES.testPackage} />
+        <ProgressTabs levels={levels} resultLinksEnabled={features.testPackage} />
       )}
     </div>
   );

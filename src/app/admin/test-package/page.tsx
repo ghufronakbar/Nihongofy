@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { JlptLevel } from "@prisma/client";
 import { Search, Upload } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { JLPT_LEVEL_ORDER } from "@/constants/jlpt";
 import { listAdminTestPackages } from "@/features/admin/test-package/queries";
 
@@ -19,6 +19,7 @@ export default async function AdminTestPackageListPage({
 }: {
   searchParams: Promise<{ level?: string; q?: string }>;
 }) {
+  const features = await getFeatures();
   await requireAdmin();
 
   const params = await searchParams;
@@ -58,7 +59,7 @@ export default async function AdminTestPackageListPage({
         </Link>
       </div>
 
-      {!FEATURES.testPackage && (
+      {!features.testPackage && (
         <p className="border-[3px] border-neo-ink bg-neo-yellow px-4 py-2.5 text-sm font-bold text-black shadow-neo-sm">
           Modul paket tes sedang nonaktif untuk publik (FEATURES_TEST_PACKAGE=false). Import dan
           perbaikan di sini tetap tersimpan.

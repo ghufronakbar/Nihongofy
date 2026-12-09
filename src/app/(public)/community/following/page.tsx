@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { ComposerSection } from "@/features/community/components/composer-section";
 import { FeedTabs, PostFeed } from "@/features/community/components/post-feed";
 import { getCommunityViewer, getFollowingFeed } from "@/features/community/queries";
@@ -21,7 +21,8 @@ export default async function FollowingFeedPage({
 }: {
   searchParams: Promise<{ before?: string | string[] }>;
 }) {
-  if (!FEATURES.follow) notFound();
+  const features = await getFeatures();
+  if (!features.follow) notFound();
 
   const { before: rawBefore } = await searchParams;
   const before = PostCursorSchema.parse(typeof rawBefore === "string" ? rawBefore : undefined) || null;
@@ -53,7 +54,7 @@ export default async function FollowingFeedPage({
             page={await getFollowingFeed(viewer.viewerId, before)}
             basePath="/community/following"
             currentUserId={viewer.viewerId}
-            reportEnabled={FEATURES.report}
+            reportEnabled={features.report}
             postingSuspended={viewer.postingSuspended}
             emptyText="Belum ada postingan dari akun yang kamu ikuti. Temukan orang untuk diikuti di feed Semua."
           />

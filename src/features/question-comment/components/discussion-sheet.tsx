@@ -148,7 +148,11 @@ export function DiscussionSheet({
 }: {
   target: CommentTarget;
   initialCount: number;
-  currentUserId: number | null;
+  /**
+   * Viewer dari server. Halaman statis (mode baca) tidak mengisinya: id viewer
+   * lalu diambil dari thread yang dimuat saat sheet dibuka.
+   */
+  currentUserId?: number | null;
   reportEnabled: boolean;
   /** Mis. reviewer flashcard mematikan pintasan keyboard selama sheet terbuka. */
   onOpenChange?: (open: boolean) => void;
@@ -180,6 +184,9 @@ export function DiscussionSheet({
     onOpenChange?.(next);
     if (next && thread === null) void load();
   }
+
+  // `undefined` = belum diketahui (halaman statis, thread belum dimuat).
+  const viewerId = currentUserId !== undefined ? currentUserId : thread?.viewerId;
 
   const count = thread
     ? thread.roots.reduce(
@@ -232,7 +239,7 @@ export function DiscussionSheet({
             ) : (
               <DiscussionThread
                 roots={thread?.roots ?? []}
-                currentUserId={currentUserId}
+                currentUserId={viewerId ?? null}
                 postingSuspended={thread?.postingSuspended ?? false}
                 onChanged={() => void load()}
                 reportEnabled={reportEnabled}
@@ -243,7 +250,7 @@ export function DiscussionSheet({
         </div>
 
         <div className="border-t px-4 py-3">
-          {currentUserId === null ? (
+          {viewerId === undefined ? null : viewerId === null ? (
             <Link
               href="/login"
               className="text-xs font-semibold text-muted-foreground hover:underline"

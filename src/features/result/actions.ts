@@ -11,7 +11,7 @@ import { QUESTION_EXPLANATION_SELECT } from "@/lib/question-explanation";
 import { QUESTION_AUDIO_TRANSCRIPT_SELECT } from "@/lib/question-audio-transcript";
 import { getSession } from "@/lib/auth";
 import { CACHE_KEYS, CACHE_TAGS } from "@/constants/cache-key";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { getQuestionDiscussionCounts } from "@/features/question-comment/queries";
 import { readGuestExamCookie, GUEST_EXAM_COOKIE } from "@/features/exam/guest-cookie";
 import { ExamAnswerSchema, type ExamAnswerInput } from "@/features/exam/schemas";
@@ -298,6 +298,7 @@ export async function importGuestAttemptAction() {
 // Not cached: includes per-user QuestionComment which must reflect new
 // comments immediately (read-your-own-writes) right after submitting one.
 export async function getAttemptDetail(attemptId: number) {
+  const features = await getFeatures();
   const authSession = await getSession();
   if (!authSession) redirect("/login");
 
@@ -371,7 +372,7 @@ export async function getAttemptDetail(attemptId: number) {
     },
   });
 
-  const discussionCounts = FEATURES.questionDiscussion
+  const discussionCounts = features.questionDiscussion
     ? await getQuestionDiscussionCounts(
         testPackageItems.flatMap((item) => item.questions.map((question) => question.id)),
       )
@@ -383,7 +384,7 @@ export async function getAttemptDetail(attemptId: number) {
       ...item,
       questions: item.questions.map(({ bunpouLinks, ...question }) => ({
         ...question,
-        bunpouPoints: toBunpouPoints(bunpouLinks),
+        bunpouPoints: toBunpouPoints(bunpouLinks, features.bunpou),
         discussionCount: discussionCounts.get(question.id) ?? 0,
       })),
     })),

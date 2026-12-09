@@ -19,7 +19,7 @@ type Props = {
   word: string;
   status: DeckWordStatus;
   hasCard: boolean;
-  /** Status `FEATURES.report` dari halaman; komponen client tidak membaca `@/constants`. */
+  /** Status `report` dari `getFeatures()` dari halaman; komponen client tidak membaca `@/constants`. */
   reportEnabled: boolean;
 };
 

@@ -2,7 +2,7 @@ import "server-only";
 
 import { cache } from "react";
 import type { Prisma } from "@prisma/client";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { prisma } from "@/lib/prisma";
 import { canViewProfileContent, isProfileUnavailable, profilePath } from "@/features/public-profile/access";
 import { getViewerFollowStatus } from "@/features/public-profile/follow-queries";
@@ -57,7 +57,8 @@ export type PostCardData = {
   commentCount: number;
 };
 
-function toPostCard(row: PostRow): PostCardData {
+/** `publicProfile`: status modul profil publik, untuk tautan nama penulis. */
+function toPostCard(row: PostRow, publicProfile: boolean): PostCardData {
   if (row.deletedAt) {
     return {
       id: row.id,
@@ -84,7 +85,7 @@ function toPostCard(row: PostRow): PostCardData {
       username: row.user.username,
       displayName: row.user.displayName,
       avatarUrl: row.user.avatarUrl,
-      profilePath: profilePath(row.user.username, FEATURES.publicProfile),
+      profilePath: profilePath(row.user.username, publicProfile),
     },
     likeCount: 0,
     viewerLiked: false,
@@ -123,6 +124,7 @@ export type PostPage = {
 };
 
 async function pageOf(where: Prisma.PostWhereInput, before: number | null, viewerId: number | null): Promise<PostPage> {
+  const { publicProfile } = await getFeatures();
   const rows = await prisma.post.findMany({
     where: { ...where, ...(before ? { id: { lt: before } } : {}) },
     // Urutan id = urutan dibuat; kursor id tidak butuh COUNT dan tidak bergeser
@@ -133,7 +135,7 @@ async function pageOf(where: Prisma.PostWhereInput, before: number | null, viewe
   });
   const page = rows.slice(0, POST_PAGE_SIZE);
   return {
-    posts: await withPostStats(page.map(toPostCard), viewerId),
+    posts: await withPostStats(page.map((row) => toPostCard(row, publicProfile)), viewerId),
     nextCursor: rows.length > POST_PAGE_SIZE ? (page.at(-1)?.id ?? null) : null,
   };
 }
@@ -227,7 +229,7 @@ export const getPostAccess = cache(async (postId: number, viewerId: number | nul
 export async function getPostDetail(postId: number, viewerId: number | null): Promise<PostCardData | null> {
   const row = await prisma.post.findUnique({ where: { id: postId }, select: postSelect });
   if (!row) return null;
-  const [card] = await withPostStats([toPostCard(row)], viewerId);
+  const [card] = await withPostStats([toPostCard(row, (await getFeatures()).publicProfile)], viewerId);
   if (!card) return null;
   if (card.state === "DELETED" && card.commentCount === 0) return null;
   return card;

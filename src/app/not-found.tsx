@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { ArrowLeft, FileQuestion, Search } from "lucide-react";
 import { PageContainer } from "@/components/marketing/page-container";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 
-export default function NotFound() {
+export default async function NotFound() {
+  const features = await getFeatures();
   return (
     <section className="neo-grid-paper relative flex min-h-[70vh] items-center overflow-hidden py-16 sm:py-24">
       <div
@@ -36,7 +37,7 @@ export default function NotFound() {
               <ArrowLeft className="size-5" aria-hidden="true" />
               Kembali ke beranda
             </Link>
-            {FEATURES.testPackage && (
+            {features.testPackage && (
               <Link href="/test-package" className="neo-button bg-neo-yellow text-black">
                 <Search className="size-5" aria-hidden="true" />
                 Cari paket JLPT

@@ -15,7 +15,7 @@ export const maxDuration = 300;
 export async function GET(request: Request) {
   let connection: ClashConnection | undefined;
   try {
-    requireClashEnabled();
+    await requireClashEnabled();
     const url = new URL(request.url);
     if (request.headers.get("origin") !== url.origin) return new Response(null, { status: 403 });
     if (request.headers.get("upgrade")?.toLowerCase() !== "websocket") return new Response(null, { status: 426 });

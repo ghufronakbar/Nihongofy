@@ -11,7 +11,8 @@ import {
   Gamepad2,
   type LucideIcon,
 } from "lucide-react";
-import { FEATURES, type FeatureName } from "@/constants";
+import { type FeatureName } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { getDashboardSummary } from "@/features/dashboard/actions";
 import { formatInTimeZone } from "@/lib/time-zone";
 import { getCurrentUserTimeZone } from "@/lib/user-time-zone";
@@ -25,6 +26,7 @@ export const metadata: Metadata = privateMetadata(
 );
 
 export default async function DashboardPage() {
+  const features = await getFeatures();
   const [{ lastAttempt, completedCount }, timeZone] = await Promise.all([
     getDashboardSummary(),
     getCurrentUserTimeZone(),
@@ -85,7 +87,7 @@ export default async function DashboardPage() {
       badge: "UJIAN",
     },
   ];
-  const quickModes = QUICK_MODES.filter((mode) => FEATURES[mode.feature]);
+  const quickModes = QUICK_MODES.filter((mode) => features[mode.feature]);
 
   return (
     <div className="flex flex-col gap-8 pb-12">
@@ -109,22 +111,22 @@ export default async function DashboardPage() {
             </span>
           </h1>
           <p className="mt-4 max-w-xl text-base sm:text-lg font-semibold text-foreground/75">
-            {FEATURES.testPackage
+            {features.testPackage
               ? "Mulai dari paket ujian baru, tuntaskan antrean flashcard, atau bedah kelemahan dari attempt sebelumnya."
-              : FEATURES.flashcard
+              : features.flashcard
                 ? "Tuntaskan antrean flashcard dan lanjutkan modul belajarmu dari sini."
                 : "Lanjutkan modul belajarmu dari sini."}
           </p>
 
-          {(FEATURES.testPackage || FEATURES.history) && (
+          {(features.testPackage || features.history) && (
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              {FEATURES.testPackage && (
+              {features.testPackage && (
                 <Link href="/test-package" className="neo-button bg-neo-blue text-white px-6 py-3">
                   Pilih Paket Ujian
                   <ArrowRight className="size-4" />
                 </Link>
               )}
-              {FEATURES.history && (
+              {features.history && (
                 <Link href="/history" className="neo-button bg-white text-black px-6 py-3">
                   Lihat Riwayat
                 </Link>
@@ -135,7 +137,7 @@ export default async function DashboardPage() {
       </section>
 
       {/* KPI Overview Cards */}
-      {FEATURES.testPackage && (
+      {features.testPackage && (
         <section className="grid gap-5 sm:grid-cols-2">
           {/* Total Attempt Selesai */}
           <div className="neo-surface bg-neo-green p-6 text-black border-[3px] border-neo-ink shadow-neo flex flex-col justify-between relative overflow-hidden">
@@ -233,7 +235,7 @@ export default async function DashboardPage() {
               </span>
               <h2 className="text-2xl sm:text-3xl font-black uppercase">Pusat Latihan</h2>
             </div>
-            {FEATURES.testPackage && (
+            {features.testPackage && (
               <Link
                 href="/test-package"
                 className="hidden sm:inline-flex items-center gap-1.5 font-bold text-sm underline decoration-2 underline-offset-4 hover:text-neo-blue"

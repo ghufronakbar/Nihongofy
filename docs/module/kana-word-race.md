@@ -248,7 +248,7 @@ akses berlalu. Field/hook account lifecycle harus tetap tersedia walau game flag
 
 ## 7. Deploy dan Operasi
 
-`FEATURES_MINI_GAMES=true` dan `FEATURES_KANA_WORD_RACE=true` diperlukan bersama. Keduanya
+`AppConfig.miniGames=true` dan `AppConfig.kanaWordRace=true` diperlukan bersama. Keduanya
 default false termasuk env kosong. Flashcard tidak harus aktif agar game dapat membaca release.
 Namespace cookie/cache/lease/channel/runtime control terpisah dari Kotoba Clash.
 

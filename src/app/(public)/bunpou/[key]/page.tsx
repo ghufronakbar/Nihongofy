@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/json-ld";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { BunpouPointView } from "@/features/bunpou/components/bunpou-point-view";
 import { getBunpouPointDetail } from "@/features/bunpou/queries";
 import type { BunpouCommunity } from "@/features/bunpou/components/bunpou-point-community";
@@ -55,18 +55,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  * isi polanya; tidak ada data viewer di sini.
  */
 async function loadCommunity(pointId: number, pointKey: string): Promise<BunpouCommunity | null> {
-  if (!FEATURES.bunpouDiscussion) return null;
+  const features = await getFeatures();
+  if (!features.bunpouDiscussion) return null;
   const roots = await getDiscussion({ type: "bunpou", bunpouPointId: pointId });
   return {
     pointId,
     pointKey,
     roots,
     entryCount: countDiscussionEntries(roots),
-    reportEnabled: FEATURES.report,
+    reportEnabled: features.report,
   };
 }
 
 export default async function BunpouPointPage({ params }: Props) {
+  const features = await getFeatures();
   const detail = await detailFromParams(params);
   if (!detail) notFound();
 
@@ -99,10 +101,10 @@ export default async function BunpouPointPage({ params }: Props) {
             commentIds={votableIds(community.roots)}
             ownNotes
           >
-            <BunpouPointView detail={detail} reportEnabled={FEATURES.report} community={community} />
+            <BunpouPointView detail={detail} reportEnabled={features.report} community={community} />
           </DiscussionViewerProvider>
         ) : (
-          <BunpouPointView detail={detail} reportEnabled={FEATURES.report} community={null} />
+          <BunpouPointView detail={detail} reportEnabled={features.report} community={null} />
         )}
       </DictionaryBoundary>
     </div>

@@ -2,7 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { Prisma, type FlashcardCardQueue, type FlashcardCardType } from "@prisma/client";
 import { z } from "zod";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { prisma } from "@/lib/prisma";
 import {
   getOwnVocabNotes,
@@ -543,7 +543,8 @@ export async function getCardDiscussionData(
   userId: number | null,
   vocabIds: number[],
 ): Promise<CardDiscussionData | null> {
-  if (!FEATURES.flashcardDiscussion) return null;
+  const features = await getFeatures();
+  if (!features.flashcardDiscussion) return null;
 
   const [notes, counts] = await Promise.all([
     userId === null ? new Map<number, OwnNote[]>() : getOwnVocabNotes(userId, vocabIds),

@@ -10,14 +10,14 @@ digenerate AI, dan user hanya memilih deck lalu mengatur penjadwalan. Konten bua
 deck, editor deck bawaan di admin) sudah dihapus.
 
 Yang masih perlu sebelum flag dinyalakan: uji manual di browser dengan data asli, lalu
-`FEATURES_FLASHCARD=true` di Vercel (checklist di Fase 8.12 `docs/plan.md`).
+`AppConfig.flashcard=true` di Vercel (checklist di Fase 8.12 `docs/plan.md`).
 
 Rancangan lama (paritas Anki penuh) tetap ada di
 [`docs/plan/anki-parity-flashcard.md`](../plan/anki-parity-flashcard.md) sebagai riwayat.
 
 ## Feature Flag
 
-`FEATURES_FLASHCARD` (default `true`). Saat `false`:
+`AppConfig.flashcard` (default `true`). Saat `false`:
 
 - Seluruh `/flashcard/*`, termasuk mode coba guest `/flashcard/try/*`, mengembalikan 404 lewat
   guard `src/app/(public)/flashcard/layout.tsx`.
@@ -29,9 +29,9 @@ Rancangan lama (paritas Anki penuh) tetap ada di
 - Kartu tidak dapat dilaporkan: tombol "Laporkan kartu" hanya ada di bawah `/flashcard`, dan
   `submitReportAction` (modul report, di luar segmen ini) mengecek flag ini sendiri untuk target
   `FLASHCARD_VOCAB`. Laporan kartu yang sudah masuk tetap dapat ditindak di `/admin/report`.
-- `FEATURES_FLASHCARD_DISCUSSION` ikut mati (lihat [Catatan dan Diskusi Kata](#catatan-dan-diskusi-kata)).
+- `AppConfig.flashcardDiscussion` ikut mati (lihat [Catatan dan Diskusi Kata](#catatan-dan-diskusi-kata)).
 
-`FEATURES_FLASHCARD_DISCUSSION` (default `true`) mengatur catatan pribadi dan diskusi publik per
+`AppConfig.flashcardDiscussion` (default `true`) mengatur catatan pribadi dan diskusi publik per
 kata. Saat `false`: blok Catatanku dan tombol Diskusi di reviewer, ikon catatan di daftar kata
 deck, tombol Diskusi di `/flashcard`, dan seluruh `/flashcard/discussion/*` (404) hilang; action
 catatan dengan target kata menolak dengan `notFound()`. Catatan yang sudah tersimpan tidak diubah.

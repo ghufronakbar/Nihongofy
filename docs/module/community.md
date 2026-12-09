@@ -120,7 +120,7 @@ tampil hanya agregat.
 ### Implementasi tahap 1
 
 - **Route:** `src/app/(public)/u/[username]/page.tsx`, dijaga `src/app/(public)/u/layout.tsx`
-  (`FEATURES_PUBLIC_PROFILE`). Param divalidasi `UsernameParamSchema` (lebih longgar dari
+  (`AppConfig.publicProfile`). Param divalidasi `UsernameParamSchema` (lebih longgar dari
   `UsernameSchema` supaya handle lama tetap terbuka), huruf besar di-redirect 308 ke lowercase.
 - **Akses:** `src/features/public-profile/access.ts` (`canViewProfileContent`,
   `isProfileUnavailable`, `profilePath`), diuji `access.test.ts`. Statistik hanya diambil setelah
@@ -211,7 +211,7 @@ pola `withViewerVotes()`.
 - **Data:** tabel `Follow` (migration `20261003150000_follow`), PK `(followerId, followingId)`,
   CHECK `Follow_not_self_check`, RLS aktif tanpa grant Data API.
 - **Akses:** `canViewProfileContent(owner, viewerId, viewerFollow)` — status follow viewer dibaca per
-  request lewat `getViewerFollowStatus`, yang mengembalikan null saat `FEATURES_FOLLOW` mati,
+  request lewat `getViewerFollowStatus`, yang mengembalikan null saat `AppConfig.follow` mati,
   sehingga follower lama tidak lagi membuka akun private ketika fitur dimatikan.
 - **Action** (`src/features/public-profile/follow-actions.ts`): `setFollowAction({ username,
   following })` dengan status awal dari `initialFollowStatus` dan `createMany` + `skipDuplicates`;
@@ -370,11 +370,11 @@ Sesuai aturan `project-rules.md`, setiap relasi baru ke `User` wajib ikut ditang
 
 | Key | Cakupan | Ketergantungan |
 |---|---|---|
-| `FEATURES_PUBLIC_PROFILE` | `/u/*`, section "Profil publik" di `/profile/privacy`, field bio dan target level di `/profile/info`, banner di dashboard, tombol "Lihat profil publik" di `/profile`, keterangan di halaman daftar, tautan username ke profil di diskusi | — (aktif sejak tahap 1) |
-| `FEATURES_FOLLOW` | Tombol Follow, jumlah dan daftar follower/following, `/profile/follow-requests`, badge permintaan | Ikut mati bila `FEATURES_PUBLIC_PROFILE` mati (aktif sejak tahap 2) |
-| `FEATURES_COMMUNITY` | `/community/*`, `/post/*`, `/u/*/posts`, bagian Postingan di profil, action postingan, like, dan komentar postingan, menu Komunitas, tab Postingan di moderasi | Ikut mati bila `FEATURES_PUBLIC_PROFILE` mati (aktif sejak tahap 3) |
+| `AppConfig.publicProfile` | `/u/*`, section "Profil publik" di `/profile/privacy`, field bio dan target level di `/profile/info`, banner di dashboard, tombol "Lihat profil publik" di `/profile`, keterangan di halaman daftar, tautan username ke profil di diskusi | — (aktif sejak tahap 1) |
+| `AppConfig.follow` | Tombol Follow, jumlah dan daftar follower/following, `/profile/follow-requests`, badge permintaan | Ikut mati bila `AppConfig.publicProfile` mati (aktif sejak tahap 2) |
+| `AppConfig.community` | `/community/*`, `/post/*`, `/u/*/posts`, bagian Postingan di profil, action postingan, like, dan komentar postingan, menu Komunitas, tab Postingan di moderasi | Ikut mati bila `AppConfig.publicProfile` mati (aktif sejak tahap 3) |
 
-Saat `FEATURES_FOLLOW` mati, konten akun private hanya terlihat oleh pemiliknya. Data tidak dihapus
+Saat `AppConfig.follow` mati, konten akun private hanya terlihat oleh pemiliknya. Data tidak dihapus
 saat flag dimatikan. Server Action yang dipanggil di luar segmen modul memeriksa flag sendiri.
 
 ## Keterbatasan yang Diterima

@@ -1,12 +1,13 @@
 import { notFound } from "next/navigation";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 
-export default function FlashcardLayout({
+export default async function FlashcardLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  if (!FEATURES.flashcard) notFound();
+  const features = await getFeatures();
+  if (!features.flashcard) notFound();
 
   return children;
 }

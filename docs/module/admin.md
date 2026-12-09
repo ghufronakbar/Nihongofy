@@ -151,7 +151,7 @@ area user.
 
 ## Feature Flag
 
-Admin **tidak** memakai `FEATURES_*`. Aksesnya ditentukan oleh role, bukan flag modul, dan
+Admin **tidak** memakai feature flag `AppConfig`. Aksesnya ditentukan oleh role, bukan flag modul, dan
 mematikan admin lewat env justru mengunci operator dari alat pemulihannya sendiri.
 
 Konsekuensi flag modul lain terhadap admin:
@@ -292,8 +292,8 @@ Bentuk data yang relevan untuk admin:
 - Isi root non-`VISIBLE` dibuang di layer query (`toDiscussionRoot()`), bukan di JSX. Query
   admin yang menampilkan konten yang sudah di-takedown harus memakai jalur sendiri dan tidak
   boleh melonggarkan helper itu.
-- `FEATURES_QUESTION_DISCUSSION` sudah menjadi kill switch terpisah dari
-  `FEATURES_QUESTION_COMMENT`, sehingga diskusi publik dapat dimatikan saat ada penyalahgunaan
+- `AppConfig.questionDiscussion` sudah menjadi kill switch terpisah dari
+  `AppConfig.questionComment`, sehingga diskusi publik dapat dimatikan saat ada penyalahgunaan
   tanpa ikut mematikan catatan pribadi user.
 
 Fitur admin yang dibutuhkan:

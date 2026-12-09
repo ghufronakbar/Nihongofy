@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { getSession } from "@/lib/auth";
 import { ConversationSignInGate } from "@/features/conversation/components/sign-in-gate";
 import { SpeakingRunner } from "@/features/conversation/components/speaking-runner";
@@ -17,7 +17,8 @@ export default async function SpeakingRunnerPage({
 }: {
   params: Promise<{ sessionId: string }>;
 }) {
-  if (!FEATURES.speaking) notFound();
+  const features = await getFeatures();
+  if (!features.speaking) notFound();
 
   const { sessionId } = await params;
   const id = Number(sessionId);

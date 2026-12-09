@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 
-export default function MiniGamesLayout({ children }: { children: React.ReactNode }) {
-  if (!FEATURES.miniGames) notFound();
+export default async function MiniGamesLayout({ children }: { children: React.ReactNode }) {
+  const features = await getFeatures();
+  if (!features.miniGames) notFound();
   return children;
 }

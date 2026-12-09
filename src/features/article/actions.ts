@@ -3,7 +3,7 @@
 import { updateTag } from "next/cache";
 import { z } from "zod";
 import { CACHE_TAGS } from "@/constants/cache-key";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { getSession, requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { recordAdminActionTx } from "@/features/admin/audit";
@@ -20,7 +20,8 @@ function invalidate(slug: string) {
 }
 
 export async function toggleArticleInteractionAction(input: unknown) {
-  if (!FEATURES.article) return { ok: false as const, message: "Artikel sedang tidak tersedia." };
+  const features = await getFeatures();
+  if (!features.article) return { ok: false as const, message: "Artikel sedang tidak tersedia." };
   const parsed = ArticleInteractionInputSchema.safeParse(input);
   if (!parsed.success) return { ok: false as const, message: "Aksi artikel tidak valid." };
   const session = await getSession();
@@ -73,7 +74,8 @@ export async function toggleArticleInteractionAction(input: unknown) {
 }
 
 export async function recordArticleViewAction(input: unknown) {
-  if (!FEATURES.article) return { ok: false as const };
+  const features = await getFeatures();
+  if (!features.article) return { ok: false as const };
   const parsed = RecordViewSchema.safeParse(input);
   if (!parsed.success) return { ok: false as const };
   const session = await getSession();
@@ -115,8 +117,9 @@ export async function recordArticleViewAction(input: unknown) {
 }
 
 export async function pinArticleCommentAction(input: unknown) {
+  const features = await getFeatures();
   const actor = await requireAdmin();
-  if (!FEATURES.article) return { ok: false as const, message: "Artikel sedang tidak tersedia." };
+  if (!features.article) return { ok: false as const, message: "Artikel sedang tidak tersedia." };
   const parsed = ArticleCommentPinSchema.safeParse(input);
   if (!parsed.success) return { ok: false as const, message: "Aksi tidak valid." };
   const comment = await prisma.questionComment.findFirst({

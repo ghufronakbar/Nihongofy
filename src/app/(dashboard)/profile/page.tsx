@@ -13,7 +13,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { FEATURES, type FeatureName } from "@/constants";
+import { type FeatureName } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import {
   getProfileAccountAction,
   getProfileOverviewAction,
@@ -50,17 +51,18 @@ function statSpan(fullLayoutSpan: string, visibleCount: number) {
 }
 
 export default async function ProfilePage() {
+  const features = await getFeatures();
   const [account, overview] = await Promise.all([
     getProfileAccountAction(),
     getProfileOverviewAction(),
   ]);
-  const quickActions = QUICK_ACTIONS.filter((item) => FEATURES[item.feature]);
+  const quickActions = QUICK_ACTIONS.filter((item) => features[item.feature]);
   // Test package menyumbang dua kartu: latihan seksi dan mock JLPT.
   const activityStatCount =
-    Number(FEATURES.kana) +
-    Number(FEATURES.flashcard) +
-    Number(FEATURES.practice) +
-    Number(FEATURES.testPackage) * 2;
+    Number(features.kana) +
+    Number(features.flashcard) +
+    Number(features.practice) +
+    Number(features.testPackage) * 2;
   const firstName = account.displayName.split(/\s+/)[0] ?? account.displayName;
   const initials = account.displayName
     .split(/\s+/)
@@ -87,7 +89,7 @@ export default async function ProfilePage() {
             <p className="mt-4 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg">
               Ini ringkasan nyata dari aktivitas akunmu—tanpa angka random dari reference UI.
             </p>
-            {FEATURES.publicProfile ? (
+            {features.publicProfile ? (
               <Link
                 href={`/u/${account.username}`}
                 className="neo-button mt-5 w-fit bg-neo-green text-sm"
@@ -110,7 +112,7 @@ export default async function ProfilePage() {
             <Link href="/profile/info" className="font-bold underline decoration-2 underline-offset-4">Edit akun</Link>
           </div>
           <div className="grid gap-4 md:grid-cols-12">
-            {FEATURES.kana && (
+            {features.kana && (
               <article className={`neo-surface bg-neo-blue p-6 ${statSpan("md:col-span-5 md:row-span-2", activityStatCount)}`}>
                 <Languages className="size-10" aria-hidden="true" />
                 <p className="mt-10 font-mono text-xs font-black tracking-widest uppercase">Kana pernah benar</p>
@@ -118,28 +120,28 @@ export default async function ProfilePage() {
                 <p className="mt-3 max-w-xs text-sm font-semibold text-black/65">Karakter unik yang sudah mendapat minimal satu rating benar.</p>
               </article>
             )}
-            {FEATURES.flashcard && (
+            {features.flashcard && (
               <article className={`neo-surface bg-white p-5 ${statSpan("md:col-span-4", activityStatCount)}`}>
                 <Brain className="size-8 text-neo-coral" aria-hidden="true" />
                 <p className="mt-5 text-4xl font-black tabular-nums">{overview.flashcardStudied}</p>
                 <p className="font-bold text-muted-foreground">Kartu dipelajari</p>
               </article>
             )}
-            {FEATURES.practice && (
+            {features.practice && (
               <article className={`neo-surface bg-neo-yellow p-5 ${statSpan("md:col-span-3", activityStatCount)}`}>
                 <Sparkles className="size-8" aria-hidden="true" />
                 <p className="mt-5 text-4xl font-black tabular-nums">{overview.quickPracticeCompleted}</p>
                 <p className="font-bold text-black/65">Latihan cepat selesai</p>
               </article>
             )}
-            {FEATURES.testPackage && (
+            {features.testPackage && (
               <article className={`neo-surface bg-white p-5 ${statSpan("md:col-span-3", activityStatCount)}`}>
                 <BookOpenCheck className="size-8 text-neo-blue" aria-hidden="true" />
                 <p className="mt-5 text-4xl font-black tabular-nums">{overview.sectionPracticeCompleted}</p>
                 <p className="font-bold text-muted-foreground">Latihan seksi selesai</p>
               </article>
             )}
-            {FEATURES.testPackage && (
+            {features.testPackage && (
               <article className={`neo-surface bg-neo-green p-5 ${statSpan("md:col-span-4", activityStatCount)}`}>
                 <div className="flex items-center justify-between gap-4">
                   <div>

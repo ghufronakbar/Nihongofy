@@ -6,7 +6,7 @@
 
 ## Feature Flag
 
-`FEATURES_KANA` (default `true`). Saat `false`:
+`AppConfig.kana` (default `true`). Saat `false`:
 
 - `/kana/hiragana`, `/kana/katakana`, `/kana/quiz`, dan `/kana/kotoba` mengembalikan 404 lewat guard `src/app/(public)/kana/layout.tsx`.
 - Menu Kana di header, kartu Kana di home, kartu Kana Lab di dashboard, quick action "Latih kana" dan statistik "Kana pernah benar" di profile tidak dirender.
@@ -20,6 +20,9 @@
 - `/kana/katakana`
 - `/kana/quiz` (opsional `?script=hiragana` atau `?script=katakana` untuk pilihan awal)
 - `/kana/kotoba` (opsional `?bab=1`–`?bab=25` untuk bab awal dan `?cakupan=inti` untuk langsung memilih kata inti)
+
+Kedua halaman quiz statis: query string dibaca di browser (`useSearchParams` di
+`kana-quiz-from-url.tsx` / `kotoba-quiz-from-url.tsx`); HTML awalnya form default (hiragana, Bab 1).
 
 ## Fitur Aktif
 

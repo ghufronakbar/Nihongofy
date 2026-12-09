@@ -6,7 +6,7 @@
 
 ## Feature Flag
 
-Tidak punya flag sendiri; ikut `FEATURES_TEST_PACKAGE` (lihat [Paket tes](test-package.md#feature-flag)). Saat `false`, `/result/*` mengembalikan 404 lewat guard `src/app/(public)/result/layout.tsx`. Catatan pribadi di result detail diatur terpisah oleh `FEATURES_QUESTION_COMMENT`.
+Tidak punya flag sendiri; ikut `AppConfig.testPackage` (lihat [Paket tes](test-package.md#feature-flag)). Saat `false`, `/result/*` mengembalikan 404 lewat guard `src/app/(public)/result/layout.tsx`. Catatan pribadi di result detail diatur terpisah oleh `AppConfig.questionComment`.
 
 ## Route
 

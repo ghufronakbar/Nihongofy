@@ -1,12 +1,8 @@
 "use server";
 
 import { notFound, redirect } from "next/navigation";
-import {
-  COMMENT_IMAGE_UPLOAD_RATE_LIMITS,
-  COMMENT_VOTE_RATE_LIMITS,
-  COMMENT_WRITE_RATE_LIMITS,
-  FEATURES,
-} from "@/constants";
+import { COMMENT_IMAGE_UPLOAD_RATE_LIMITS, COMMENT_VOTE_RATE_LIMITS, COMMENT_WRITE_RATE_LIMITS } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { prisma } from "@/lib/prisma";
 import { clearStaleSessionHint, getSession } from "@/lib/auth";
 import { createCommentImageUpload, isAllowedCommentImageUrl } from "@/lib/r2";
@@ -19,6 +15,7 @@ import {
   countVotes,
   getDiscussion,
   getOwnBunpouNotes,
+  getOwnQuestionNotes,
   getOwnVocabNotes,
   isPostingSuspended,
   withViewerVotes,
@@ -34,6 +31,7 @@ import {
   GetDiscussionSchema,
   GetOwnVocabNotesSchema,
   GetDiscussionViewerSchema,
+  GetQuestionNotesViewerSchema,
   CreateCommentImageUploadSchema,
   VoteQuestionCommentSchema,
   type AddQuestionCommentInput,
@@ -44,6 +42,7 @@ import {
   type GetDiscussionInput,
   type GetOwnVocabNotesInput,
   type GetDiscussionViewerInput,
+  type GetQuestionNotesViewerInput,
   type CreateCommentImageUploadInput,
   type VoteQuestionCommentInput,
 } from "./schemas";
@@ -62,6 +61,11 @@ export type CommentActionResult = { ok: true } | { ok: false; message: string };
 /** Thread satu target beserta status viewer yang memengaruhi form-nya. */
 export type DiscussionThreadData = {
   roots: DiscussionRoot[];
+  /**
+   * Viewer yang sedang login, atau null. Sheet diskusi di halaman statis (mode
+   * baca) tidak menerima id user dari server, jadi memakai nilai ini.
+   */
+  viewerId: number | null;
   /** Viewer login yang di-suspend admin: form diskusi diganti keterangan. */
   postingSuspended: boolean;
 };
@@ -71,36 +75,38 @@ export type DiscussionThreadData = {
 // ============================================================
 
 // Catatan dan diskusi soal punya dua flag; untuk kata flashcard dan pola
-// bunpou keduanya menumpang satu flag per modul (`FEATURES_FLASHCARD_DISCUSSION`,
-// `FEATURES_BUNPOU_DISCUSSION`).
-function notesEnabled(target: CommentTarget) {
+// bunpou keduanya menumpang satu flag per modul (`flashcardDiscussion`,
+// `bunpouDiscussion` di src/lib/app-config.ts).
+async function notesEnabled(target: CommentTarget) {
+  const flags = await getFeatures();
   switch (target.type) {
     case "question":
-      return FEATURES.questionComment;
+      return flags.questionComment;
     case "vocab":
-      return FEATURES.flashcardDiscussion;
+      return flags.flashcardDiscussion;
     case "bunpou":
-      return FEATURES.bunpouDiscussion;
+      return flags.bunpouDiscussion;
     // Postingan tidak punya catatan privat; flag ini hanya menjaga komentar publiknya.
     case "article":
-      return FEATURES.article;
+      return flags.article;
     case "post":
-      return FEATURES.community;
+      return flags.community;
   }
 }
 
-function discussionEnabled(target: CommentTarget) {
+async function discussionEnabled(target: CommentTarget) {
+  const flags = await getFeatures();
   switch (target.type) {
     case "question":
-      return FEATURES.questionDiscussion;
+      return flags.questionDiscussion;
     case "vocab":
-      return FEATURES.flashcardDiscussion;
+      return flags.flashcardDiscussion;
     case "bunpou":
-      return FEATURES.bunpouDiscussion;
+      return flags.bunpouDiscussion;
     case "article":
-      return FEATURES.article;
+      return flags.article;
     case "post":
-      return FEATURES.community;
+      return flags.community;
   }
 }
 
@@ -130,8 +136,9 @@ async function requirePostAccess(
   viewerId: number | null,
   { allowDeleted = false }: { allowDeleted?: boolean } = {},
 ) {
+  const features = await getFeatures();
   if (target.type === "article") {
-    const article = FEATURES.article
+    const article = features.article
       ? await prisma.article.findFirst({
           where: {
             id: target.articleId,
@@ -251,8 +258,8 @@ export async function addQuestionCommentAction(
   }
 
   const { target, commentText, commentImages, visibility } = validated.data;
-  if (!notesEnabled(target)) notFound();
-  if (visibility === "PUBLIC" && !discussionEnabled(target)) notFound();
+  if (!(await notesEnabled(target))) notFound();
+  if (visibility === "PUBLIC" && !(await discussionEnabled(target))) notFound();
   // Komentar postingan selalu publik: tidak ada catatan pribadi pada postingan.
   if ((target.type === "post" || target.type === "article") && visibility !== "PUBLIC") notFound();
 
@@ -299,7 +306,7 @@ export async function updateQuestionCommentAction(
   const { commentId, commentText, commentImages } = validated.data;
   requireOwnedCommentImages(commentImages, authSession.userId);
   const comment = await requireOwnLiveComment(commentId, authSession.userId);
-  if (!notesEnabled(comment.target)) notFound();
+  if (!(await notesEnabled(comment.target))) notFound();
   // Menulis di thread postingan yang sudah tidak terlihat (akun private yang
   // tidak lagi diikuti) atau sudah dihapus tidak diizinkan; menghapus tetap bisa.
   await requirePostAccess(comment.target, authSession.userId);
@@ -341,7 +348,7 @@ export async function deleteQuestionCommentAction(
 
   const { commentId } = validated.data;
   const comment = await requireOwnLiveComment(commentId, authSession.userId);
-  if (!notesEnabled(comment.target)) notFound();
+  if (!(await notesEnabled(comment.target))) notFound();
 
   await prisma.questionComment.update({
     where: { id: commentId },
@@ -359,7 +366,8 @@ export async function deleteQuestionCommentAction(
 
 /** Catatan user pada satu kata; dipakai reviewer setelah catatannya berubah. */
 export async function getOwnVocabNotesAction(input: GetOwnVocabNotesInput): Promise<OwnNote[]> {
-  if (!FEATURES.flashcardDiscussion) notFound();
+  const features = await getFeatures();
+  if (!features.flashcardDiscussion) notFound();
 
   const authSession = await getSession();
   if (!authSession) return [];
@@ -371,6 +379,45 @@ export async function getOwnVocabNotesAction(input: GetOwnVocabNotesInput): Prom
 
   const notes = await getOwnVocabNotes(authSession.userId, [validated.data.vocabId]);
   return notes.get(validated.data.vocabId) ?? [];
+}
+
+export type QuestionNotesViewer = {
+  viewerId: number;
+  postingSuspended: boolean;
+  /** Catatan pribadi per id soal; soal tanpa catatan tidak punya key. */
+  notes: Record<number, OwnNote[]>;
+};
+
+/**
+ * Catatan Belajar milik viewer untuk soal-soal satu mondai di mode baca
+ * (/test-package/[id]/questions). Halamannya dirender statis untuk semua
+ * pengunjung, jadi bagian pribadinya diminta dari browser — hanya bila ada
+ * penanda login. `null` = tamu (penanda basi ikut dihapus).
+ */
+export async function getQuestionNotesViewerAction(
+  input: GetQuestionNotesViewerInput,
+): Promise<QuestionNotesViewer | null> {
+  const validated = GetQuestionNotesViewerSchema.safeParse(input);
+  if (!validated.success) {
+    throw new Error("Data tidak valid.");
+  }
+  if (!(await getFeatures()).questionComment) notFound();
+
+  const authSession = await getSession();
+  if (!authSession) {
+    await clearStaleSessionHint();
+    return null;
+  }
+
+  const [notes, postingSuspended] = await Promise.all([
+    getOwnQuestionNotes(authSession.userId, validated.data.questionIds),
+    isPostingSuspended(authSession.userId),
+  ]);
+  return {
+    viewerId: authSession.userId,
+    postingSuspended,
+    notes: Object.fromEntries(notes),
+  };
 }
 
 // ============================================================
@@ -390,7 +437,7 @@ export async function setQuestionCommentVisibilityAction(
 
   const { commentId, visibility } = validated.data;
   const comment = await requireOwnLiveComment(commentId, authSession.userId);
-  if (!discussionEnabled(comment.target)) notFound();
+  if (!(await discussionEnabled(comment.target))) notFound();
   // Komentar postingan tidak punya versi privat.
   if (comment.target.type === "post" || comment.target.type === "article") notFound();
 
@@ -460,7 +507,7 @@ export async function replyToQuestionCommentAction(
     notFound();
   }
   const target = targetOf(root);
-  if (!target || !discussionEnabled(target)) notFound();
+  if (!target || !(await discussionEnabled(target))) notFound();
   await requirePostAccess(target, authSession.userId);
 
   // Mention hanya diterima bila menunjuk comment hidup di thread yang sama.
@@ -510,7 +557,7 @@ export async function getDiscussionAction(
   if (!validated.success) {
     throw new Error("Data tidak valid.");
   }
-  if (!discussionEnabled(validated.data.target)) notFound();
+  if (!(await discussionEnabled(validated.data.target))) notFound();
 
   // Diskusi publik terbuka untuk guest; login hanya dibutuhkan untuk menulis.
   const authSession = await getSession();
@@ -522,7 +569,7 @@ export async function getDiscussionAction(
     getDiscussion(validated.data.target),
     isPostingSuspended(viewerId),
   ]);
-  return { roots: await withViewerVotes(roots, viewerId), postingSuspended };
+  return { roots: await withViewerVotes(roots, viewerId), viewerId, postingSuspended };
 }
 
 // ============================================================
@@ -581,7 +628,7 @@ export async function getDiscussionViewerAction(
     throw new Error("Data tidak valid.");
   }
   const { target, commentIds, ownNotes, flashcardDisplay } = validated.data;
-  if (!discussionEnabled(target)) notFound();
+  if (!(await discussionEnabled(target))) notFound();
 
   const authSession = await getSession();
   if (!authSession) {
@@ -608,7 +655,7 @@ export async function getDiscussionViewerAction(
           where: { ...voteWhere, userId: viewerId },
           select: { commentId: true },
         }),
-    ownNotes && notesEnabled(target) ? ownNotesOn(target, viewerId) : [],
+    ownNotes && (await notesEnabled(target)) ? ownNotesOn(target, viewerId) : [],
     flashcardDisplay ? getFlashcardDisplay(viewerId) : null,
   ]);
 
@@ -652,7 +699,7 @@ export async function voteQuestionCommentAction(
   });
   if (!comment) notFound();
   const target = targetOf(comment);
-  if (!target || !discussionEnabled(target)) notFound();
+  if (!target || !(await discussionEnabled(target))) notFound();
 
   if (voted) {
     // Thread postingan yang dihapus adalah arsip read-only, sama seperti root
@@ -714,12 +761,13 @@ export type CommentImageUploadResult =
 export async function createCommentImageUploadAction(
   input: CreateCommentImageUploadInput,
 ): Promise<CommentImageUploadResult> {
+  const features = await getFeatures();
   // Postingan memakai uploader dan prefix object yang sama dengan komentar.
   if (
-    !FEATURES.article &&
-    !FEATURES.questionComment &&
-    !FEATURES.flashcardDiscussion &&
-    !FEATURES.community
+    !features.article &&
+    !features.questionComment &&
+    !features.flashcardDiscussion &&
+    !features.community
   )
     notFound();
 

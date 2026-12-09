@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AlertTriangle, EyeOff, Timer } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import {
   getConversationOverview,
   listFlaggedTurns,
@@ -18,6 +18,7 @@ function formatDuration(totalSeconds: number) {
 }
 
 export default async function AdminConversationPage() {
+  const features = await getFeatures();
   await requireAdmin();
 
   const [overview, flaggedTurns] = await Promise.all([
@@ -38,7 +39,7 @@ export default async function AdminConversationPage() {
         </p>
       </div>
 
-      {!FEATURES.conversation && (
+      {!features.conversation && (
         <p className="border-[3px] border-neo-ink bg-neo-yellow px-4 py-2.5 text-sm font-bold text-black shadow-neo-sm">
           Modul percakapan sedang nonaktif untuk publik (FEATURES_CONVERSATION=false). Data lama
           tetap ada dan terbaca di sini.

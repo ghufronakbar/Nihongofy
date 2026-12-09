@@ -1,7 +1,8 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { CONVERSATION_CHAT_MODEL, CONVERSATION_PROVIDER, FEATURES } from "@/constants";
+import { CONVERSATION_CHAT_MODEL, CONVERSATION_PROVIDER } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { CONVERSATION_PROMPT_VERSION, CONVERSATION_RUBRIC_VERSION } from "@/constants/conversation";
 import { z } from "zod";
 import { getSession } from "@/lib/auth";
@@ -40,14 +41,15 @@ const FeedbackCorrectionsSchema = z.array(
 // Tahap B: session dan turn kini tersimpan di database, dan pemakaian dicatat.
 
 export async function startConversationSessionAction(input: unknown) {
-  if (!FEATURES.conversation) return DENIED.disabled;
+  const features = await getFeatures();
+  if (!features.conversation) return DENIED.disabled;
 
   const session = await getSession();
   if (!session) return DENIED.unauthorized;
 
   const parsed = ConversationSetupSchema.safeParse(input);
   if (!parsed.success) return DENIED.invalid;
-  if (parsed.data.mode === "VOICE" && !FEATURES.speaking) return DENIED.disabled;
+  if (parsed.data.mode === "VOICE" && !features.speaking) return DENIED.disabled;
 
   const persona = findPersona(parsed.data.personaKey);
   if (!persona) return DENIED.invalid;
@@ -216,7 +218,8 @@ export type TurnFeedbackResult =
  * turn di database.
  */
 export async function requestTurnFeedbackAction(input: unknown): Promise<TurnFeedbackResult> {
-  if (!FEATURES.conversation) return DENIED.disabled;
+  const features = await getFeatures();
+  if (!features.conversation) return DENIED.disabled;
 
   const parsed = RequestFeedbackSchema.safeParse(input);
   if (!parsed.success) return DENIED.invalid;

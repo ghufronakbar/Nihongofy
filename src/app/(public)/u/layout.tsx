@@ -1,12 +1,13 @@
 import { notFound } from "next/navigation";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 
-export default function PublicProfileLayout({
+export default async function PublicProfileLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  if (!FEATURES.publicProfile) notFound();
+  const features = await getFeatures();
+  if (!features.publicProfile) notFound();
 
   return children;
 }

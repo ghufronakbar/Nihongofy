@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Mic2 } from "lucide-react";
-import { CONVERSATION_PROVIDER, FEATURES } from "@/constants";
+import { CONVERSATION_PROVIDER } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { getSession } from "@/lib/auth";
 import { ConversationSignInGate } from "@/features/conversation/components/sign-in-gate";
 import { SimulationNotice } from "@/features/conversation/components/simulation-notice";
@@ -17,7 +18,8 @@ export const metadata: Metadata = privateMetadata(
 );
 
 export default async function SpeakingIndexPage() {
-  if (!FEATURES.speaking) notFound();
+  const features = await getFeatures();
+  if (!features.speaking) notFound();
 
   const session = await getSession();
   const sessions = session ? await listConversationSessions("VOICE") : [];

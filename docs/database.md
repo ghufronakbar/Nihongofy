@@ -64,6 +64,17 @@ Stack: Next.js + Prisma + PostgreSQL (Supabase).
 - Update bucket rate limit harus atomik dengan `INSERT ... ON CONFLICT DO UPDATE`, bukan pola select lalu update.
 - Update profile dan password selalu mengambil user dari `session.userId`. Ganti password wajib membandingkan current password, memakai bcrypt cost 12 untuk hash baru, lalu membuat ulang cookie session.
 
+## Konfigurasi Aplikasi
+
+- `AppConfig` menyimpan feature flag modul: tepat satu baris (`id = 1`, dijaga
+  `CHECK ("id" = 1)`), satu kolom boolean per modul. Menggantikan env `FEATURES_*` sejak
+  `20261209090000_app_config`.
+- Baris tidak ada → aplikasi memakai `FEATURE_TOGGLE_DEFAULTS` di `src/lib/app-config.ts`,
+  yang wajib sama dengan `@default(...)` kolomnya (dijaga test). Modul baru = kolom baru lewat
+  migrasi dengan default yang sama di kedua tempat.
+- Dibaca hanya lewat `getFeatures()`, yang menyimpan hasilnya di memori instance 60 detik;
+  ketergantungan antarmodul (mis. speaking ikut conversation) diterapkan di kode, bukan di kolom.
+
 ## Audit Admin
 
 - `AdminAuditLog` mencatat setiap aksi admin yang bermutasi. Untuk aksi yang menulis ke database,

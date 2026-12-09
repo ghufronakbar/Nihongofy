@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { AppSidebar } from "@/components/app-sidebar";
@@ -24,6 +24,7 @@ export default async function DashboardLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const featureFlags = await getFeatures();
   const session = await getSession();
 
   if (!session) {
@@ -45,12 +46,12 @@ export default async function DashboardLayout({
     redirect("/login");
   }
 
-  const followRequestCount = FEATURES.follow ? await countPendingFollowRequests(session.userId) : 0;
+  const followRequestCount = featureFlags.follow ? await countPendingFollowRequests(session.userId) : 0;
 
   // Akun lama yang profilnya otomatis menjadi PUBLIC, sampai ditutup atau
   // sampai pemiliknya memilih visibility sendiri.
   const showPublicProfileNotice =
-    FEATURES.publicProfile &&
+    featureFlags.publicProfile &&
     user.profileVisibility === "PUBLIC" &&
     user.publicProfileNoticeDismissedAt === null;
 
@@ -60,7 +61,7 @@ export default async function DashboardLayout({
         displayName={user.displayName}
         avatarUrl={user.avatarUrl}
         followRequestCount={followRequestCount}
-        features={FEATURES}
+        features={featureFlags}
       />
       <SidebarInset className="bg-background">
         <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center justify-between border-b-[3px] border-neo-ink bg-white px-4 shadow-neo-sm md:px-6">

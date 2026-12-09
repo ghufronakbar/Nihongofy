@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BarChart3, ChevronRight, MessagesSquare, Plus, Settings2 } from "lucide-react";
-import { FEATURES } from "@/constants";
+import { getFeatures } from "@/lib/app-config";
 import { getSession } from "@/lib/auth";
 import { getDeckCatalog, getMyDecks } from "@/features/flashcard/data";
 import { DeckCatalog } from "@/features/flashcard/components/deck-catalog";
@@ -18,6 +18,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default async function FlashcardPage() {
+  const features = await getFeatures();
   const session = await getSession();
 
   // Guest tetap melihat katalog dan bisa mencoba deck tanpa akun.
@@ -58,7 +59,7 @@ export default async function FlashcardPage() {
           <Link href="/flashcard/stats" className="neo-button bg-white text-xs">
             <BarChart3 className="size-4" aria-hidden /> Statistik
           </Link>
-          {FEATURES.flashcardDiscussion ? (
+          {features.flashcardDiscussion ? (
             <Link href="/flashcard/discussion" className="neo-button bg-white text-xs">
               <MessagesSquare className="size-4" aria-hidden /> Diskusi
             </Link>

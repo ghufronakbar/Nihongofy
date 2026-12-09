@@ -12,7 +12,7 @@ import { clashCommands, clashLobby, clashState, publishClashChange } from "./ser
 import { clashPresence, limitClash, requireClashRuntime } from "./server/presence";
 
 async function actor(scope: string, allowGuest = false) {
-  requireClashEnabled();
+  await requireClashEnabled();
   await requireClashRuntime();
   const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
   const hash = createHmac("sha256", env.SESSION_SECRET).update(`kotoba:${ip}`).digest("hex");

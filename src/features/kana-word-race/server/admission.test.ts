@@ -2,7 +2,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { randomUUID } from "node:crypto";
 
 const fixtures = vi.hoisted(() => ({ enabled: true, authenticate: vi.fn(), runtime: vi.fn(), upgrade: vi.fn(), run: vi.fn(), change: vi.fn(), limit: vi.fn() }));
-vi.mock("@/constants", () => ({ FEATURES: { get kanaWordRace() { return fixtures.enabled; } }, env: { SESSION_SECRET: "fixture-only" } }));
+vi.mock("@/constants", () => ({ env: { SESSION_SECRET: "fixture-only" } }));
+vi.mock("@/lib/app-config", () => ({ getFeatures: async () => ({ get kanaWordRace() { return fixtures.enabled; } }) }));
 vi.mock("./auth", () => ({ readRacePrincipal: fixtures.authenticate, verifyRacePrincipal: async (identity: unknown) => identity }));
 vi.mock("./presence", () => ({ limitRace: fixtures.limit, racePresence: { change: fixtures.change }, requireRaceRuntime: fixtures.runtime }));
 vi.mock("./runtime", () => ({ raceRepository: { run: fixtures.run }, raceFailure: () => ({ message: "Unavailable", terminal: false }) }));
