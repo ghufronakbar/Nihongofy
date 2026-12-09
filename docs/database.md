@@ -74,6 +74,11 @@ Stack: Next.js + Prisma + PostgreSQL (Supabase).
   migrasi dengan default yang sama di kedua tempat.
 - Dibaca hanya lewat `getFeatures()`, yang menyimpan hasilnya di memori instance 60 detik;
   ketergantungan antarmodul (mis. speaking ikut conversation) diterapkan di kode, bukan di kolom.
+- Diubah admin lewat toggle di `/admin/ops` (`updateFeatureToggleAction`): kolom dan baris
+  `AdminAuditLog` (`ops.feature_toggle`) ditulis dalam satu transaksi, cache instance itu dibuang,
+  dan seluruh halaman statis dibatalkan ±65 detik kemudian (setelah cache flag di semua instance
+  kedaluwarsa). Mengubah kolom langsung di database tetap bisa, tetapi tanpa audit dan tanpa
+  pembatalan halaman statis.
 
 ## Audit Admin
 

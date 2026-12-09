@@ -79,6 +79,69 @@ describe("getFeatures", () => {
   });
 });
 
+describe("invalidateFeaturesCache", () => {
+  it("membuat pembacaan berikutnya langsung ke database", async () => {
+    mocks.findUnique.mockResolvedValue({ ...ALL_ON, article: false });
+    const { getFeatures, invalidateFeaturesCache } = await freshModule();
+    await getFeatures();
+
+    mocks.findUnique.mockResolvedValue(ALL_ON);
+    invalidateFeaturesCache();
+    expect((await getFeatures()).article).toBe(true);
+    expect(mocks.findUnique).toHaveBeenCalledTimes(2);
+  });
+
+  it("tidak menyimpan hasil pembacaan yang dimulai sebelum cache dibuang", async () => {
+    let resolveStale: (row: typeof ALL_ON) => void = () => {};
+    mocks.findUnique.mockReturnValueOnce(new Promise((resolve) => (resolveStale = resolve)));
+    const { getFeatures, invalidateFeaturesCache } = await freshModule();
+    const stale = getFeatures();
+
+    invalidateFeaturesCache();
+    resolveStale({ ...ALL_ON, article: false });
+    expect((await stale).article).toBe(false);
+
+    mocks.findUnique.mockResolvedValue(ALL_ON);
+    expect((await getFeatures()).article).toBe(true);
+    expect(mocks.findUnique).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe("readFeatureToggles", () => {
+  it("mengembalikan default dan menandai baris belum ada", async () => {
+    mocks.findUnique.mockResolvedValue(null);
+    const { readFeatureToggles, FEATURE_TOGGLE_DEFAULTS } = await freshModule();
+    expect(await readFeatureToggles()).toEqual({ toggles: FEATURE_TOGGLE_DEFAULTS, stored: false });
+  });
+
+  it("mengembalikan nilai kolom apa adanya, tanpa ketergantungan antarmodul", async () => {
+    mocks.findUnique.mockResolvedValue({ ...ALL_ON, miniGames: false });
+    const { readFeatureToggles } = await freshModule();
+    const { toggles, stored } = await readFeatureToggles();
+    expect(stored).toBe(true);
+    expect(toggles).toMatchObject({ miniGames: false, kotobaClash: true });
+  });
+});
+
+describe("FEATURE_TOGGLE_PARENTS", () => {
+  it("sama dengan aturan ketergantungan di featureFlagsFrom", async () => {
+    const { FEATURE_TOGGLE_NAMES, FEATURE_TOGGLE_PARENTS, featureFlagsFrom } = await freshModule();
+    const descendants = (name: string): string[] =>
+      FEATURE_TOGGLE_NAMES.filter((child) => FEATURE_TOGGLE_PARENTS[child] === name).flatMap(
+        (child) => [child, ...descendants(child)],
+      );
+
+    for (const name of FEATURE_TOGGLE_NAMES) {
+      const flags = featureFlagsFrom({ ...ALL_ON, [name]: false });
+      const off = Object.entries(flags)
+        .filter(([, enabled]) => !enabled)
+        .map(([key]) => key)
+        .sort();
+      expect(off, name).toEqual([name, ...descendants(name)].sort());
+    }
+  });
+});
+
 describe("featureFlagsFrom", () => {
   it("mematikan modul turunan bila induknya mati", async () => {
     const { featureFlagsFrom } = await freshModule();

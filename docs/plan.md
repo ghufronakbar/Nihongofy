@@ -1518,6 +1518,10 @@ menghasilkan ISR write baru.
   `/kana/quiz` dan `/kana/kotoba` statis (query dibaca `useSearchParams`); indeks diskusi
   `/discussion`, `/bunpou/discussion`, `/flashcard/discussion` statis per halaman (`?page=`
   di-rewrite ke `/page/[page]`, `revalidate = 600`); `robots.txt` revalidate 24 jam.
+- [x] Toggle flag di `/admin/ops` (`updateFeatureToggleAction`, audit `ops.feature_toggle`,
+  halaman statis dibatalkan ±65 detik kemudian).
+- [ ] Uji manual toggle di production: matikan lalu nyalakan satu flag yang aman, cek jejak aksi
+  admin dan halaman publiknya setelah ±1 menit.
 - [ ] Hapus seluruh `FEATURES_*` dari environment Vercel (lama dan baru); nilainya tidak dibaca lagi.
 - [ ] Uji manual: catatan belajar dan diskusi di mode baca (tamu, login, simpan/sunting/hapus),
   pindah mondai, quiz kana `?script=katakana`, kotoba `?bab=13&cakupan=inti`, paginasi indeks

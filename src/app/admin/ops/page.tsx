@@ -1,20 +1,51 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Lock } from "lucide-react";
+import { Info } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
-import { getFeatures } from "@/lib/app-config";
+import {
+  FEATURE_TOGGLE_NAMES,
+  FEATURE_TOGGLE_PARENTS,
+  featureFlagsFrom,
+  readFeatureToggles,
+} from "@/lib/app-config";
 import { INVALIDATABLE_TAGS, type InvalidatableTag } from "@/features/admin/ops/cache-tags";
 import { getAuditLogTotal, listAdminAuditLog } from "@/features/admin/ops/queries";
 import { CacheInvalidator } from "@/features/admin/ops/components/cache-invalidator";
+import {
+  FeatureToggles,
+  type FeatureToggleRow,
+} from "@/features/admin/ops/components/feature-toggles";
 
 export const metadata: Metadata = { title: "Operasional - Admin" };
 
+// Mengubah flag menjadwalkan pembatalan halaman statis ~65 detik kemudian lewat
+// `after()`; function halaman ini harus tetap hidup selama itu.
+export const maxDuration = 120;
+
 export default async function AdminOpsPage() {
-  const features = await getFeatures();
   await requireAdmin();
 
-  const [auditLog, auditTotal] = await Promise.all([listAdminAuditLog(), getAuditLogTotal()]);
-  const flags = Object.entries(features) as [string, boolean][];
+  const [auditLog, auditTotal, { toggles, stored }] = await Promise.all([
+    listAdminAuditLog(),
+    getAuditLogTotal(),
+    readFeatureToggles(),
+  ]);
+  const effective = featureFlagsFrom(toggles);
+  const flagRows: FeatureToggleRow[] = FEATURE_TOGGLE_NAMES.map((name) => {
+    const parent = FEATURE_TOGGLE_PARENTS[name];
+    let reason: string | null = null;
+    if (toggles[name] && !effective[name]) {
+      reason =
+        parent && !effective[parent] ? `butuh ${parent}` : "provider conversation produksi belum siap";
+    }
+    return {
+      name,
+      enabled: toggles[name],
+      effective: effective[name],
+      reason,
+      dependents: FEATURE_TOGGLE_NAMES.filter((other) => FEATURE_TOGGLE_PARENTS[other] === name),
+    };
+  });
   const tags = (Object.keys(INVALIDATABLE_TAGS) as InvalidatableTag[]).map((key) => ({
     key,
     value: INVALIDATABLE_TAGS[key],
@@ -34,27 +65,18 @@ export default async function AdminOpsPage() {
           Feature flag
         </h2>
         <p className="flex items-start gap-2 text-xs font-semibold text-foreground/70">
-          <Lock className="mt-0.5 size-3.5 shrink-0" />
-          Read-only. Flag dibaca sekali saat server start dari environment variable, jadi
-          mengubahnya butuh ubah env lalu restart atau redeploy. Membuatnya dapat diubah dari sini
-          berarti memindahkannya ke database atau Edge Config — perubahan arsitektur tersendiri.
+          <Info className="mt-0.5 size-3.5 shrink-0" />
+          <span>
+            Tersimpan di tabel <code className="font-mono">AppConfig</code> (satu baris). Setiap
+            perubahan tercatat di jejak aksi admin, berlaku di halaman dinamis paling lambat 1
+            menit, dan halaman publik statis dirender ulang sekitar 1 menit setelahnya. Badge
+            menunjukkan nilai efektif: flag turunan ikut mati bila induknya mati.
+            {!stored &&
+              " Baris AppConfig belum ada, jadi yang tampil nilai default; perubahan pertama membuat barisnya."}
+          </span>
         </p>
-        <div className="neo-surface grid gap-x-6 gap-y-1 border-[3px] border-neo-ink bg-white p-5 shadow-neo sm:grid-cols-2">
-          {flags.map(([name, enabled]) => (
-            <div
-              key={name}
-              className="flex items-center justify-between border-b-2 border-neo-ink/10 py-1.5"
-            >
-              <span className="font-mono text-xs font-bold">{name}</span>
-              <span
-                className={`inline-flex items-center border-2 border-neo-ink px-2 py-0 font-mono text-[10px] font-black uppercase ${
-                  enabled ? "bg-neo-paper" : "bg-neo-coral text-white"
-                }`}
-              >
-                {enabled ? "aktif" : "mati"}
-              </span>
-            </div>
-          ))}
+        <div className="neo-surface border-[3px] border-neo-ink bg-white p-5 shadow-neo">
+          <FeatureToggles rows={flagRows} />
         </div>
       </section>
 

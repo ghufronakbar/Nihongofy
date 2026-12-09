@@ -147,7 +147,7 @@ area user.
 | `/admin/user/[id]` | Detail dan aksi akun | selesai |
 | `/admin/moderation` | Antrean diskusi publik dan catatan belajar | selesai |
 | `/admin/conversation` | Pemakaian dan kuota conversation | selesai |
-| `/admin/ops` | Feature flag (read-only), cache, audit log | selesai |
+| `/admin/ops` | Toggle feature flag, cache, audit log | selesai |
 
 ## Feature Flag
 
@@ -371,10 +371,16 @@ ditegakkan.
 
 ### 9. Operasional
 
-- **Feature flag read-only.** Flag dibaca sekali saat server start dari env
-  (`src/constants/index.ts`), jadi admin hanya dapat menampilkan status aktualnya. Membuat flag
-  dapat diubah dari UI berarti memindahkannya ke database atau Edge Config — perubahan
-  arsitektur tersendiri, bukan sekadar layar baru, dan di luar scope awal.
+- **Toggle feature flag.** Sejak 9 Desember 2026 flag disimpan di tabel satu baris `AppConfig`
+  (`src/lib/app-config.ts`). Setiap baris di layar menampilkan nilai kolom (switch) dan nilai
+  efektifnya (badge, setelah ketergantungan `FEATURE_TOGGLE_PARENTS` dan
+  `CONVERSATION_PROVIDER_READY`), beserta alasannya bila flag yang dinyalakan tetap mati. Mengubah
+  switch meminta konfirmasi (mematikan menyebut modul turunan yang ikut mati), lalu
+  `updateFeatureToggleAction` menulis kolom dan audit `ops.feature_toggle` dalam satu transaksi,
+  membuang cache flag instance itu, dan lewat `after()` membatalkan seluruh halaman statis
+  (`revalidatePath("/", "layout")`) ±65 detik kemudian, setelah cache 60 detik di semua instance
+  kedaluwarsa, supaya tidak ada halaman yang dirender ulang dengan flag lama. Halaman `/admin/ops`
+  memakai `maxDuration = 120` agar jeda itu muat.
 - **Invalidasi cache manual** — tombol untuk memicu tag di
   [`src/constants/cache-key.ts`](../../src/constants/cache-key.ts) tanpa redeploy.
 - **Audit log admin** — `AdminAuditLog` mencatat aktor, aksi, target, dan ringkasan satu baris.
