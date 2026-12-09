@@ -15,6 +15,10 @@ import {
 import { reportServerError } from "@/lib/server-logger";
 import { prisma } from "@/lib/prisma";
 import { anonymizeAccount } from "@/features/auth/lib/anonymize-account";
+import {
+  getPublicDiscussionEntriesOfUser,
+  revalidateDiscussionPages,
+} from "@/features/question-comment/revalidate";
 import { cleanupClash } from "@/features/kotoba-clash/server/cleanup";
 import { cleanupRace } from "@/features/kana-word-race/server/lifecycle";
 
@@ -100,7 +104,15 @@ export async function GET(request: Request) {
 
       // Anonimisasi, bukan delete: baris User harus bertahan supaya thread
       // diskusi yang dibalas orang lain tidak ikut musnah. Lihat `anonymizeAccount`.
+      // Entri publiknya dicatat dulu: halaman diskusi statis yang memuatnya harus
+      // dibatalkan supaya tulisan dan namanya tidak tertinggal di cache.
+      const discussionEntries = await getPublicDiscussionEntriesOfUser(user.id);
       await anonymizeAccount(user.id);
+      try {
+        await revalidateDiscussionPages(discussionEntries);
+      } catch (error) {
+        reportServerError("cron.deleted_account_discussion_revalidate_failed", error);
+      }
 
       accountsDeleted += 1;
       if (user.avatarPublicId) {

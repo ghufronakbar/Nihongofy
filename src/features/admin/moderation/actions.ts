@@ -5,6 +5,10 @@ import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
 import { recordAdminActionTx } from "../audit";
 import {
+  discussionEntryRefSelect,
+  revalidateDiscussionPages,
+} from "@/features/question-comment/revalidate";
+import {
   HideDiscussionRootSchema,
   TakedownCommentSchema,
   RestoreCommentSchema,
@@ -44,7 +48,7 @@ export async function hideDiscussionRootAction(input: HideDiscussionRootInput) {
 
   const comment = await prisma.questionComment.findUnique({
     where: { id: validated.data.commentId },
-    select: { id: true, parentId: true, deletedAt: true },
+    select: { ...discussionEntryRefSelect, deletedAt: true },
   });
   if (!comment || comment.deletedAt) notFound();
 
@@ -67,6 +71,7 @@ export async function hideDiscussionRootAction(input: HideDiscussionRootInput) {
       summary: "Menarik catatan publik kembali menjadi privat.",
     });
   });
+  await revalidateDiscussionPages([comment]);
 }
 
 /**
@@ -83,7 +88,7 @@ export async function takedownCommentAction(input: TakedownCommentInput) {
 
   const comment = await prisma.questionComment.findUnique({
     where: { id: validated.data.commentId },
-    select: { id: true, deletedAt: true, sharedAt: true },
+    select: { ...discussionEntryRefSelect, deletedAt: true, sharedAt: true },
   });
   if (!comment) notFound();
 
@@ -105,6 +110,7 @@ export async function takedownCommentAction(input: TakedownCommentInput) {
       summary: "Takedown entri diskusi publik. File lampiran tidak ikut dihapus.",
     });
   });
+  await revalidateDiscussionPages([comment]);
 }
 
 /**
@@ -120,7 +126,7 @@ export async function restoreCommentAction(input: RestoreCommentInput) {
 
   const comment = await prisma.questionComment.findUnique({
     where: { id: validated.data.commentId },
-    select: { id: true, userId: true, deletedAt: true, deletedById: true },
+    select: { ...discussionEntryRefSelect, userId: true, deletedAt: true, deletedById: true },
   });
   if (!comment || !comment.deletedAt) notFound();
 
@@ -141,6 +147,7 @@ export async function restoreCommentAction(input: RestoreCommentInput) {
       summary: "Membatalkan takedown admin atas entri diskusi.",
     });
   });
+  await revalidateDiscussionPages([comment]);
 }
 
 // ============================================================

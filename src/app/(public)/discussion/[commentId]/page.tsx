@@ -1,17 +1,18 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { getSession } from "@/lib/auth";
 import { cache } from "react";
 import {
   countDiscussionEntries,
   getDiscussionPermalink,
-  isPostingSuspended,
   resolveDiscussionRootId,
-  withViewerVotes,
+  votableIds,
 } from "@/features/question-comment/queries";
 import { questionDiscussionMetadata } from "@/features/question-comment/seo";
-import { DiscussionPermalinkThread } from "@/features/question-comment/components/discussion-permalink-thread";
+import {
+  DiscussionViewerProvider,
+  ViewerPermalinkThread,
+} from "@/features/question-comment/components/discussion-viewer";
 import { DiscussionQuestionCard } from "@/features/question-comment/components/discussion-question-card";
 import { FEATURES } from "@/constants";
 import { discussionThreadHref } from "@/features/question-comment/target";
@@ -19,6 +20,16 @@ import { mondaiTypeFullLabel } from "@/constants/jlpt";
 import type { Metadata } from "next";
 import { privateMetadata } from "@/lib/seo";
 import { DictionaryBoundary } from "@/features/dictionary/components/dictionary-boundary";
+
+// Statis per thread saat pertama dikunjungi (ISR); data viewer dimuat dari
+// browser. Tulisan dan moderasi membatalkan cache-nya lewat
+// `revalidateDiscussionPages`. Pengalihan (balasan, thread kata/pola/postingan)
+// ikut di-cache: target sebuah entri tidak pernah berubah.
+export const revalidate = 3600;
+
+export function generateStaticParams() {
+  return [];
+}
 
 // Thread soal saja; balasan dan thread kata/pola dialihkan oleh halaman ini.
 const loadPermalink = cache(async (rawCommentId: string) => {
@@ -119,15 +130,10 @@ export default async function DiscussionPermalinkPage({
     redirect(`/discussion/${resolved.rootId}#comment-${commentIdNum}`);
   }
 
-  const [permalink, authSession] = await Promise.all([loadPermalink(commentId), getSession()]);
+  const permalink = await loadPermalink(commentId);
   if (!permalink) notFound();
-  const currentUserId = authSession?.userId ?? null;
-  const [postingSuspended, [root]] = await Promise.all([
-    isPostingSuspended(currentUserId),
-    withViewerVotes([permalink.root], currentUserId),
-  ]);
 
-  const { question } = permalink;
+  const { question, root } = permalink;
   const { testPackageItem } = question;
   const { testPackage } = testPackageItem;
   const questionsHref = `/test-package/${testPackage.id}/questions?mondai=${testPackageItem.id}`;
@@ -171,12 +177,12 @@ export default async function DiscussionPermalinkPage({
           <h2 className="font-mono text-xs font-black uppercase text-foreground/70">
             Catatan Pengguna ({root.replies.length + (root.state === "VISIBLE" ? 1 : 0)})
           </h2>
-          <DiscussionPermalinkThread
-            root={root}
-            currentUserId={currentUserId}
-            postingSuspended={postingSuspended}
-            reportEnabled={FEATURES.report}
-          />
+          <DiscussionViewerProvider
+            target={{ type: "question", questionId: question.id }}
+            commentIds={votableIds([root])}
+          >
+            <ViewerPermalinkThread root={root} reportEnabled={FEATURES.report} />
+          </DiscussionViewerProvider>
         </div>
       </DictionaryBoundary>
     </div>

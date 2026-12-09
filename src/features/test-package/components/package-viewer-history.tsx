@@ -5,6 +5,7 @@ import { createContext, use, useEffect, useState, type ReactNode } from "react";
 import { ArrowRight, Calendar, CheckCircle2 } from "lucide-react";
 import { JLPT_SECTION_LABELS } from "@/constants/jlpt";
 import { useSignedInHint } from "@/hooks/use-signed-in-hint";
+import { syncSessionHint } from "@/lib/session-hint";
 import { formatInTimeZone } from "@/lib/time-zone";
 import { getTestPackageViewerHistoryAction, type TestPackageViewerHistory } from "../actions";
 
@@ -41,7 +42,10 @@ export function TestPackageViewerProvider({
     let cancelled = false;
     getTestPackageViewerHistoryAction(testPackageId).then(
       (history) => {
-        if (!cancelled) setFetched({ testPackageId, history });
+        if (cancelled) return;
+        // Penanda basi: action sudah menghapus cookie-nya, samakan atribut <html>.
+        if (!history) syncSessionHint();
+        setFetched({ testPackageId, history });
       },
       () => {
         if (!cancelled) setFetched({ testPackageId, error: true });

@@ -72,6 +72,18 @@ export const GetOwnVocabNotesSchema = z.object({
   vocabId: z.number().int().positive(),
 });
 
+// Data viewer untuk halaman diskusi yang dirender statis (soal, kata, pola);
+// postingan dan artikel masih dirender per request dengan sesi.
+export const GetDiscussionViewerSchema = z.object({
+  target: CommentTargetSchema.refine(
+    (target) => target.type === "question" || target.type === "vocab" || target.type === "bunpou",
+  ),
+  // Entri yang tampil di halaman. Batasnya jauh di atas thread terbesar.
+  commentIds: z.array(z.number().int().positive()).max(2000),
+  ownNotes: z.boolean(),
+  flashcardDisplay: z.boolean(),
+});
+
 export const CreateCommentImageUploadSchema = z.object({
   contentType: z.enum(COMMENT_IMAGE_CONTENT_TYPE_LIST, "Tipe gambar tidak didukung."),
   byteLength: z
@@ -91,5 +103,6 @@ export type SetQuestionCommentVisibilityInput = z.infer<
 >;
 export type GetDiscussionInput = z.infer<typeof GetDiscussionSchema>;
 export type GetOwnVocabNotesInput = z.infer<typeof GetOwnVocabNotesSchema>;
+export type GetDiscussionViewerInput = z.infer<typeof GetDiscussionViewerSchema>;
 export type VoteQuestionCommentInput = z.infer<typeof VoteQuestionCommentSchema>;
 export type CreateCommentImageUploadInput = z.infer<typeof CreateCommentImageUploadSchema>;

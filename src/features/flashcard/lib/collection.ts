@@ -36,6 +36,18 @@ export type DeckSchedulingContext = {
  * Penjadwalan TIDAK ada di sini: setiap deck punya pengaturannya sendiri di
  * `FlashcardDeckSubscription.config`.
  */
+/**
+ * Hanya tampilan kartu, tanpa membuat koleksi: untuk halaman publik yang
+ * menampilkan kartu kepada user yang belum tentu pernah membuka flashcard.
+ */
+export async function getFlashcardDisplay(userId: number): Promise<FlashcardDisplay> {
+  const collection = await prisma.flashcardCollection.findUnique({
+    where: { userId },
+    select: { display: true },
+  });
+  return collection ? parseFlashcardDisplay(collection.display) : FLASHCARD_DEFAULT_DISPLAY;
+}
+
 export const getFlashcardSettings = cache(async (userId: number): Promise<FlashcardSettings> => {
   const [existing, timeZone] = await Promise.all([
     prisma.flashcardCollection.findUnique({ where: { userId }, select: COLLECTION_SELECT }),

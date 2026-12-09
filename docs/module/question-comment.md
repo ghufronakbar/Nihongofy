@@ -131,14 +131,43 @@ Halaman mode baca dan result detail **hanya mengambil jumlah** entri diskusi per
 
 Thread dan hitungannya sengaja **tidak** di-`unstable_cache`. Isinya berubah setiap ada balasan, jadi biaya invalidasi per mutasi lebih besar daripada biaya query groupBy yang sudah ditopang index. Bank soalnya sendiri tetap di-cache seperti sebelumnya.
 
+### Halaman diskusi statis (ISR, sejak Desember 2026)
+
+`/discussion/question/[questionId]`, `/discussion/[commentId]`, `/flashcard/discussion/[vocabId]`,
+dan `/bunpou/[key]` dirender statis saat pertama dikunjungi (`generateStaticParams` kosong,
+`revalidate = 3600`), supaya kunjungan tamu dan crawler tidak menjalankan Function (team Vercel
+Hobby sempat di-pause karena kuota Fluid Active CPU habis). Aturannya:
+
+- **Server tidak membaca sesi** di halaman-halaman itu. Thread publik tetap di HTML untuk indexing.
+- **Data viewer dimuat dari browser** oleh `DiscussionViewerProvider`
+  (`components/discussion-viewer.tsx`) lewat `getDiscussionViewerAction`, hanya bila ada penanda
+  login (`src/lib/session-hint.ts`). Isinya: `viewerId`, status suspend, jumlah suara terkini dan
+  suara milik viewer (dibatasi ke entri target itu), catatan pribadi (kata/pola), dan tampilan kartu
+  flashcard. Thread kosong tanpa catatan pribadi tidak memanggil server sama sekali.
+- Komponen di halaman statis memakai versi `Viewer*` (`ViewerDiscussionThreads`,
+  `ViewerPermalinkThread`, `ViewerOwnNotes`, `ViewerDiscussionComposer`) dan `SignedInSwitch` untuk
+  ajakan masuk vs form, bukan prop `currentUserId` dari server.
+- **Setiap tulisan yang mengubah thread publik WAJIB memanggil `revalidateDiscussionPages`**
+  (`revalidate.ts`): buat publik, sunting/hapus entri publik atau balasan, bagikan/tarik, balas,
+  moderasi admin (hide, takedown, restore), dan anonimisasi akun di cron. Penjaganya ada di
+  `revalidate.test.ts`. Suara sengaja tidak memanggilnya: jumlah terkini untuk user login datang
+  dari data viewer; untuk tamu angka di HTML boleh tertinggal sampai halaman kedaluwarsa.
+- `revalidatePath` di Server Action membuat Next merender ulang halaman yang sedang dibuka, apa pun
+  path-nya. Karena itu pembatalan hanya langsung bila penulis sedang membuka halaman yang terdampak
+  (dibaca dari Referer); dari tempat lain (reviewer flashcard, sheet di mode baca, admin) ditunda
+  dengan `after()` supaya halaman itu tidak ter-remount dan sesi belajar tidak ter-reset.
+- Yang tidak membatalkan cache (nama/avatar penulis diganti, isi soal atau kartu diedit) tampil
+  paling lambat 1 jam kemudian.
+- Postingan (`/post/[id]`) dan artikel masih dirender per request dengan `DiscussionPageThreads`.
+
 ## Halaman
 
 - `/discussion` — indeks seluruh diskusi, satu baris per soal, diurutkan dari aktivitas terbaru
   (`getDiscussionIndex`, `groupBy` + `_max.createdAt`). Paginasi mengambil satu baris lebih banyak
   dari ukuran halaman supaya `hasMore` tidak butuh `COUNT DISTINCT` terpisah.
 - `/discussion/question/[questionId]` — seluruh thread pada satu soal dalam halaman penuh,
-  pengganti sheet yang sempit.
-- `/discussion/[commentId]` — permalink satu thread.
+  pengganti sheet yang sempit. Statis (lihat "Halaman diskusi statis").
+- `/discussion/[commentId]` — permalink satu thread. Statis, termasuk pengalihannya.
 
 Ketiganya memakai `DiscussionQuestionCard` yang sama untuk merender soal, kunci, dan pembahasan.
 
@@ -222,8 +251,9 @@ kata flashcard, dan pola bunpou sekaligus karena ketiganya satu tabel.
   posting tetap boleh memberi suara.
 - **Privasi:** thread dirender server dan diindeks, jadi yang dikirim ke client hanya `voteCount`
   dan `viewerVoted` milik viewer login. `getDiscussion` sendiri tidak bergantung viewer (dipakai
-  ulang metadata lewat `cache`); status viewer ditempel `withViewerVotes()` yang hanya membaca
-  suara milik viewer dan hanya memilih `commentId`. Tombstone tidak membawa jumlah suara.
+  ulang metadata lewat `cache`). Di halaman per request status viewer ditempel `withViewerVotes()`;
+  di halaman statis `getDiscussionViewerAction` mengirim `votedIds` dan jumlah terkini, keduanya
+  hanya untuk entri pada target halaman itu. Tombstone tidak membawa jumlah suara.
 - **Tampilan:** tombol "Membantu" beserta jumlah di setiap entri (`VoteButton`). Guest melihat
   jumlah, klik mengarah ke login; catatan sendiri dan thread arsip hanya menampilkan angka.
   Pilihan urutan "Terbaru" / "Paling membantu" ada di `DiscussionThread`, jadi tampil di

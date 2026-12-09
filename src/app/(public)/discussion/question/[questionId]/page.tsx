@@ -1,16 +1,17 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { getSession } from "@/lib/auth";
 import { cache } from "react";
 import {
   countDiscussionEntries,
   getQuestionDiscussionPage,
-  isPostingSuspended,
-  withViewerVotes,
+  votableIds,
 } from "@/features/question-comment/queries";
 import { questionDiscussionMetadata } from "@/features/question-comment/seo";
-import { DiscussionPageThreads } from "@/features/question-comment/components/discussion-permalink-thread";
+import {
+  DiscussionViewerProvider,
+  ViewerDiscussionThreads,
+} from "@/features/question-comment/components/discussion-viewer";
 import { DiscussionQuestionCard } from "@/features/question-comment/components/discussion-question-card";
 import { FEATURES } from "@/constants";
 import { mondaiTypeFullLabel } from "@/constants/jlpt";
@@ -19,6 +20,15 @@ import { privateMetadata } from "@/lib/seo";
 import { DictionaryBoundary } from "@/features/dictionary/components/dictionary-boundary";
 
 type Props = { params: Promise<{ questionId: string }> };
+
+// Statis per soal saat pertama dikunjungi (ISR); data viewer dimuat dari
+// browser. Tulisan dan moderasi membatalkan cache-nya lewat
+// `revalidateDiscussionPages`; 1 jam menjaga sisanya (nama penulis, isi soal).
+export const revalidate = 3600;
+
+export function generateStaticParams() {
+  return [];
+}
 
 // Dipakai metadata dan halaman dalam satu request; `cache` mencegah query ganda.
 const loadDiscussion = cache(async (rawQuestionId: string) => {
@@ -38,15 +48,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function QuestionDiscussionPage({ params }: Props) {
   const { questionId } = await params;
 
-  const [discussion, authSession] = await Promise.all([loadDiscussion(questionId), getSession()]);
+  const discussion = await loadDiscussion(questionId);
   if (!discussion) notFound();
-  const currentUserId = authSession?.userId ?? null;
-  const [postingSuspended, roots] = await Promise.all([
-    isPostingSuspended(currentUserId),
-    withViewerVotes(discussion.roots, currentUserId),
-  ]);
 
-  const { question } = discussion;
+  const { question, roots } = discussion;
   const { testPackageItem } = question;
   const { testPackage } = testPackageItem;
 
@@ -91,12 +96,12 @@ export default async function QuestionDiscussionPage({ params }: Props) {
         <h2 className="font-mono text-xs font-black uppercase text-foreground/70">
           Catatan Pengguna ({entryCount})
         </h2>
-        <DiscussionPageThreads
-          roots={roots}
-          currentUserId={currentUserId}
-          postingSuspended={postingSuspended}
-          reportEnabled={FEATURES.report}
-        />
+        <DiscussionViewerProvider
+          target={{ type: "question", questionId: question.id }}
+          commentIds={votableIds(roots)}
+        >
+          <ViewerDiscussionThreads roots={roots} reportEnabled={FEATURES.report} />
+        </DiscussionViewerProvider>
       </div>
       </DictionaryBoundary>
     </div>

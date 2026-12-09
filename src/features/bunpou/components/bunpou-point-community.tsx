@@ -1,25 +1,23 @@
 import Link from "next/link";
 import { MessagesSquare, NotebookPen } from "lucide-react";
-import { CommentItem } from "@/features/question-comment/components/comment-item";
-import { DiscussionComposer } from "@/features/question-comment/components/discussion-composer";
-import { DiscussionPageThreads } from "@/features/question-comment/components/discussion-permalink-thread";
-import { QuestionCommentForm } from "@/features/question-comment/components/question-comment-form";
-import type { DiscussionRoot, OwnNote } from "@/features/question-comment/queries";
+import { SignedInSwitch } from "@/components/marketing/signed-in-switch";
+import {
+  ViewerDiscussionComposer,
+  ViewerDiscussionThreads,
+  ViewerOwnNotes,
+} from "@/features/question-comment/components/discussion-viewer";
+import type { DiscussionRoot } from "@/features/question-comment/queries";
 
 /**
  * Catatan pribadi dan diskusi publik untuk satu pola, memakai modul catatan soal
- * (`QuestionComment` dengan target `bunpouPointId`). Keduanya dirender server:
- * thread publik sengaja ikut di HTML halaman supaya terindeks mesin pencari
- * bersama isi polanya.
+ * (`QuestionComment` dengan target `bunpouPointId`). Halaman pola dirender
+ * statis: thread publik ikut di HTML supaya terindeks bersama isi polanya,
+ * sedangkan catatan pribadi dan form-nya dimuat dari browser untuk user login
+ * (`DiscussionViewerProvider` di halaman).
  */
 export type BunpouCommunity = {
   pointId: number;
   pointKey: string;
-  /** Null untuk guest. */
-  viewerId: number | null;
-  /** Viewer di-suspend admin: form diskusi diganti keterangan. */
-  postingSuspended: boolean;
-  notes: OwnNote[];
   roots: DiscussionRoot[];
   entryCount: number;
   reportEnabled: boolean;
@@ -37,32 +35,27 @@ export function BunpouOwnNotes({ community }: { community: BunpouCommunity }) {
       <h2 id="catatanku-title" className="inline-flex items-center gap-1.5 text-lg font-black">
         <NotebookPen className="size-5" aria-hidden /> Catatanku
       </h2>
-      {community.viewerId === null ? (
-        <p className="text-sm font-semibold text-muted-foreground">
-          Simpan catatan pribadi untuk pola ini, mis. contoh kalimat buatanmu atau cara mengingatnya.{" "}
-          <Link href={loginHref(community.pointKey, "catatanku")} className="font-black underline">
-            Masuk untuk menulis catatan
-          </Link>
-        </p>
-      ) : (
-        <>
-          <p className="text-xs font-semibold text-muted-foreground">
-            Catatan privat hanya terlihat olehmu; bagikan ke diskusi bila ingin dibaca orang lain.
+      <SignedInSwitch
+        guest={
+          <p className="text-sm font-semibold text-muted-foreground">
+            Simpan catatan pribadi untuk pola ini, mis. contoh kalimat buatanmu atau cara mengingatnya.{" "}
+            <Link href={loginHref(community.pointKey, "catatanku")} className="font-black underline">
+              Masuk untuk menulis catatan
+            </Link>
           </p>
-          {community.notes.map((note) => (
-            <CommentItem
-              key={note.id}
-              comment={note}
-              canShare
-              postingSuspended={community.postingSuspended}
+        }
+        member={
+          <>
+            <p className="text-xs font-semibold text-muted-foreground">
+              Catatan privat hanya terlihat olehmu; bagikan ke diskusi bila ingin dibaca orang lain.
+            </p>
+            <ViewerOwnNotes
+              target={target}
+              placeholder="Catatan untuk pola ini, mis. contoh kalimat buatanmu..."
             />
-          ))}
-          <QuestionCommentForm
-            target={target}
-            placeholder="Catatan untuk pola ini, mis. contoh kalimat buatanmu..."
-          />
-        </>
-      )}
+          </>
+        }
+      />
     </section>
   );
 }
@@ -81,25 +74,25 @@ export function BunpouDiscussion({ community }: { community: BunpouCommunity }) 
         Contoh lain, nuansa, dan pertanyaan dari pengguna lain. Isi pola keliru? Pakai tombol
         Laporkan pola ini.
       </p>
-      <DiscussionPageThreads
+      <ViewerDiscussionThreads
         roots={community.roots}
-        currentUserId={community.viewerId}
-        postingSuspended={community.postingSuspended}
         reportEnabled={community.reportEnabled}
         emptyText="Belum ada diskusi untuk pola ini. Jadilah yang pertama."
       />
       <div className="border-t-2 border-neo-ink/15 pt-4">
-        {community.viewerId === null ? (
-          <Link href={loginHref(community.pointKey, "diskusi")} className="text-sm font-bold underline">
-            Masuk untuk ikut berdiskusi
-          </Link>
-        ) : (
-          <DiscussionComposer
-            target={{ type: "bunpou", bunpouPointId: community.pointId }}
-            postingSuspended={community.postingSuspended}
-            placeholder="Bagikan contoh kalimat, tips mengingat, atau pertanyaan tentang pola ini..."
-          />
-        )}
+        <SignedInSwitch
+          guest={
+            <Link href={loginHref(community.pointKey, "diskusi")} className="text-sm font-bold underline">
+              Masuk untuk ikut berdiskusi
+            </Link>
+          }
+          member={
+            <ViewerDiscussionComposer
+              target={{ type: "bunpou", bunpouPointId: community.pointId }}
+              placeholder="Bagikan contoh kalimat, tips mengingat, atau pertanyaan tentang pola ini..."
+            />
+          }
+        />
       </div>
     </section>
   );

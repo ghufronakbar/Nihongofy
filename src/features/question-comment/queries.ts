@@ -213,8 +213,11 @@ function toDiscussionRoot(row: RawDiscussionRoot): DiscussionRoot {
 // SUARA "MEMBANTU"
 // ============================================================
 
-/** Id entri yang boleh membawa suara: root VISIBLE dan seluruh balasan yang tampil. */
-function votableIds(roots: DiscussionRoot[]) {
+/**
+ * Id entri yang boleh membawa suara: root VISIBLE dan seluruh balasan yang
+ * tampil. Halaman diskusi statis mengirimnya ke `getDiscussionViewerAction`.
+ */
+export function votableIds(roots: DiscussionRoot[]) {
   return roots.flatMap((root) => [
     ...(root.state === "VISIBLE" ? [root.id] : []),
     ...root.replies.map((reply) => reply.id),

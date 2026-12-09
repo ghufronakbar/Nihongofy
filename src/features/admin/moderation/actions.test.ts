@@ -16,6 +16,7 @@ const mocks = vi.hoisted(() => {
     requireAdmin: vi.fn(),
     revalidateTag: vi.fn(),
     updateTag: vi.fn(),
+    revalidateDiscussionPages: vi.fn(),
     db: { questionComment: commentDelegate(), adminAuditLog: { create: vi.fn() } },
     tx: { questionComment: commentDelegate(), adminAuditLog: { create: vi.fn() } },
     transaction: vi.fn(),
@@ -32,6 +33,10 @@ vi.mock("next/navigation", () => ({
   },
 }));
 vi.mock("next/cache", () => ({ revalidateTag: mocks.revalidateTag, updateTag: mocks.updateTag }));
+vi.mock("@/features/question-comment/revalidate", () => ({
+  discussionEntryRefSelect: {},
+  revalidateDiscussionPages: mocks.revalidateDiscussionPages,
+}));
 
 import {
   hideDiscussionRootAction,
@@ -63,6 +68,15 @@ function expectNoWrites() {
   expect(mocks.transaction).not.toHaveBeenCalled();
   expect(mocks.db.adminAuditLog.create).not.toHaveBeenCalled();
   expect(mocks.tx.adminAuditLog.create).not.toHaveBeenCalled();
+  expect(mocks.revalidateDiscussionPages).not.toHaveBeenCalled();
+}
+
+/** Halaman diskusi statis entri ini dibatalkan cache-nya setelah transaksi. */
+function expectPagesRevalidated(commentId: number) {
+  expect(mocks.revalidateDiscussionPages).toHaveBeenCalledOnce();
+  expect(mocks.revalidateDiscussionPages).toHaveBeenCalledWith([
+    expect.objectContaining({ id: commentId }),
+  ]);
 }
 
 /** Satu baris audit yang ditulis di dalam transaksi, bukan lewat klien global. */
@@ -86,8 +100,8 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  // Thread diskusi tidak di-cache (docs/module/admin.md "Pengecualian diskusi"),
-  // jadi tidak ada aksi moderasi yang perlu menginvalidasi tag apa pun.
+  // Thread diskusi tidak memakai tag cache; halaman statisnya dibatalkan per path
+  // lewat `revalidateDiscussionPages` (diperiksa per test).
   expect(mocks.revalidateTag).not.toHaveBeenCalled();
   expect(mocks.updateTag).not.toHaveBeenCalled();
   vi.clearAllMocks();
@@ -132,6 +146,7 @@ describe("takedownCommentAction", () => {
     ]);
     expect(mocks.tx.questionComment.update).toHaveBeenCalledOnce();
     expectAuditInTransaction("comment.takedown", 42);
+    expectPagesRevalidated(42);
   });
 
   it("catatan privat yang tidak pernah dibagikan bukan objek moderasi", async () => {
@@ -167,6 +182,7 @@ describe("hideDiscussionRootAction", () => {
       { method: "update", args: { where: { id: 42 }, data: { visibility: "PRIVATE" } } },
     ]);
     expectAuditInTransaction("comment.hide", 42);
+    expectPagesRevalidated(42);
   });
 
   it("balasan tidak punya visibility sendiri dan ditolak", async () => {
@@ -199,6 +215,7 @@ describe("restoreCommentAction", () => {
       { method: "update", args: { where: { id: 42 }, data: { deletedAt: null, deletedById: null } } },
     ]);
     expectAuditInTransaction("comment.restore", 42);
+    expectPagesRevalidated(42);
   });
 
   it("hapusan pemilik sendiri tidak dapat dipulihkan admin", async () => {

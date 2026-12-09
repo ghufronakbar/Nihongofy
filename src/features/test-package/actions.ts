@@ -11,7 +11,7 @@ import {
 } from "@/lib/question-bunpou-links";
 import { QUESTION_EXPLANATION_SELECT } from "@/lib/question-explanation";
 import { QUESTION_AUDIO_TRANSCRIPT_SELECT } from "@/lib/question-audio-transcript";
-import { getSession } from "@/lib/auth";
+import { clearStaleSessionHint, getSession } from "@/lib/auth";
 import { getUserTimeZone } from "@/lib/user-time-zone";
 import { CACHE_KEYS, CACHE_TAGS } from "@/constants/cache-key";
 import { FEATURES } from "@/constants";
@@ -74,7 +74,10 @@ export async function getPublicTestPackageDetail(testPackageId: number) {
 export async function getTestPackageViewerHistoryAction(testPackageId: number) {
   if (!Number.isSafeInteger(testPackageId) || testPackageId <= 0) return null;
   const session = await getSession();
-  if (!session) return null;
+  if (!session) {
+    await clearStaleSessionHint();
+    return null;
+  }
 
   const [attempts, timeZone] = await Promise.all([
     prisma.attempt.findMany({

@@ -393,9 +393,11 @@ Aturan project yang existing tetap berlaku penuh di area admin:
   `CACHE_TAGS`. Mengedit soal tanpa `revalidateTag(CACHE_TAGS.testPackageQuestions(id))` akan
   membuat halaman publik menyajikan data basi tanpa gejala yang terlihat.
 - **Pengecualian diskusi.** Thread dan hitungannya sengaja tidak di-`unstable_cache` dan tidak
-  punya entri di `CACHE_TAGS`, karena isinya berubah setiap ada balasan. Aksi moderasi karena
-  itu tidak perlu invalidasi apa pun — dan jangan menambahkan cache di jalur itu hanya supaya
-  seragam dengan modul lain.
+  punya entri di `CACHE_TAGS`, karena isinya berubah setiap ada balasan. Namun halaman diskusi
+  soal, kata, dan pola dirender statis (ISR) sejak Desember 2026, jadi setiap aksi yang mengubah
+  thread publik — termasuk hide, takedown, dan restore di sini — WAJIB memanggil
+  `revalidateDiscussionPages` (`src/features/question-comment/revalidate.ts`). Tanpa itu entri
+  yang di-takedown tetap tampil sampai halaman kedaluwarsa sendiri (maksimal 1 jam).
 - **Data-leak guard.** Admin boleh melihat `questionAnswer` dan `explanation`, tetapi query dan
   komponen admin harus terpisah dari jalur exam. Jangan menggunakan ulang select atau komponen
   milik modul exam untuk kebutuhan admin, dan jangan melonggarkan

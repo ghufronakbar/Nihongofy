@@ -249,9 +249,12 @@ export function DiscussionRootCard({
             />
           )}
           {currentUserId === null ? (
+            // Di halaman diskusi statis, user login juga dirender tanpa
+            // `currentUserId` sampai datanya tiba (discussion-viewer.tsx);
+            // `signed-in:hidden` mencegah ajakan masuk berkedip untuknya.
             <Link
               href="/login"
-              className="inline-block text-xs font-semibold text-muted-foreground hover:underline"
+              className="inline-block text-xs font-semibold text-muted-foreground hover:underline signed-in:hidden"
             >
               Masuk untuk membalas
             </Link>

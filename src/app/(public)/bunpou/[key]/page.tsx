@@ -8,17 +8,26 @@ import type { BunpouCommunity } from "@/features/bunpou/components/bunpou-point-
 import {
   countDiscussionEntries,
   getDiscussion,
-  getOwnBunpouNotes,
-  isPostingSuspended,
-  withViewerVotes,
+  votableIds,
 } from "@/features/question-comment/queries";
-import { getSession } from "@/lib/auth";
+import { DiscussionViewerProvider } from "@/features/question-comment/components/discussion-viewer";
 import { BunpouKeySchema } from "@/features/bunpou/schemas";
 import { breadcrumbJsonLd, learningResourceJsonLd } from "@/lib/json-ld";
 import { pageMetadata, privateMetadata } from "@/lib/seo";
 import { DictionaryBoundary } from "@/features/dictionary/components/dictionary-boundary";
 
 type Props = { params: Promise<{ key: string }> };
+
+// Dirender statis per pola saat pertama dikunjungi (ISR), bukan saat build:
+// sekitar 760 pola. Data viewer (catatan pribadi, suara, form) dimuat dari
+// browser. Tulisan dan moderasi diskusi membatalkan cache halaman ini lewat
+// `revalidateDiscussionPages`; batas 1 jam di bawah ini menjaga hal yang tidak
+// ikut membatalkan, seperti nama atau avatar penulis yang diganti.
+export const revalidate = 3600;
+
+export function generateStaticParams() {
+  return [];
+}
 
 async function detailFromParams(params: Props["params"]) {
   const parsed = BunpouKeySchema.safeParse((await params).key);
@@ -42,26 +51,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 /**
- * Catatan pribadi dan diskusi publik. Tidak di-cache, sama seperti diskusi di
- * tempat lain: isinya berubah setiap ada balasan. Thread ikut dirender server
- * supaya terindeks bersama isi polanya.
+ * Diskusi publik pola ini. Thread ikut dirender server supaya terindeks bersama
+ * isi polanya; tidak ada data viewer di sini.
  */
 async function loadCommunity(pointId: number, pointKey: string): Promise<BunpouCommunity | null> {
   if (!FEATURES.bunpouDiscussion) return null;
-  const target = { type: "bunpou" as const, bunpouPointId: pointId };
-  const [session, threadRoots] = await Promise.all([getSession(), getDiscussion(target)]);
-  const viewerId = session?.userId ?? null;
-  const [notes, postingSuspended, roots] = await Promise.all([
-    viewerId === null ? [] : getOwnBunpouNotes(viewerId, pointId),
-    isPostingSuspended(viewerId),
-    withViewerVotes(threadRoots, viewerId),
-  ]);
+  const roots = await getDiscussion({ type: "bunpou", bunpouPointId: pointId });
   return {
     pointId,
     pointKey,
-    viewerId,
-    postingSuspended,
-    notes,
     roots,
     entryCount: countDiscussionEntries(roots),
     reportEnabled: FEATURES.report,
@@ -95,7 +93,17 @@ export default async function BunpouPointPage({ params }: Props) {
         ]}
       />
       <DictionaryBoundary contextKey={`bunpou:${point.key}`}>
-        <BunpouPointView detail={detail} reportEnabled={FEATURES.report} community={community} />
+        {community ? (
+          <DiscussionViewerProvider
+            target={{ type: "bunpou", bunpouPointId: community.pointId }}
+            commentIds={votableIds(community.roots)}
+            ownNotes
+          >
+            <BunpouPointView detail={detail} reportEnabled={FEATURES.report} community={community} />
+          </DiscussionViewerProvider>
+        ) : (
+          <BunpouPointView detail={detail} reportEnabled={FEATURES.report} community={null} />
+        )}
       </DictionaryBoundary>
     </div>
   );

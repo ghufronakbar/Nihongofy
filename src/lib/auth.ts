@@ -293,6 +293,17 @@ export async function revokeAllUserSessions(userId: number, exceptSessionId?: st
   return revokedSessionIds.length;
 }
 
+/**
+ * Untuk Server Action data pribadi di halaman publik statis: browser masih
+ * membawa penanda login (src/lib/session-hint.ts) padahal sesinya sudah tidak
+ * berlaku. Penanda dihapus supaya halaman berikutnya kembali tampil sebagai tamu
+ * dan tidak terus meminta data yang pasti ditolak.
+ */
+export async function clearStaleSessionHint() {
+  const cookieStore = await cookies();
+  if (cookieStore.has(SESSION_HINT_COOKIE_NAME)) cookieStore.delete(SESSION_HINT_COOKIE_NAME);
+}
+
 export async function destroySession() {
   const cookieStore = await cookies();
   const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;

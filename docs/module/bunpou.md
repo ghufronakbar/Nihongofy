@@ -121,10 +121,12 @@ moderasi, laporan `COMMENT`, anonimisasi akun, dan rate limit-nya sama.
 - **Halaman pola:** tombol **Diskusi (n)** di samping "Laporkan pola ini" melompat ke section
   Diskusi; **Catatanku** tampil setelah bagian "Perhatikan"; section **Diskusi** tampil setelah pola
   terkait. Guest melihat ajakan masuk; `next` membawa anchor `#catatanku`/`#diskusi`.
-- **Dirender server dan diindeks.** Thread publik ikut di HTML halaman supaya terindeks bersama isi
-  polanya. Karena halaman sudah membaca session untuk thread (tombol milik sendiri), Catatanku ikut
-  dirender server, bukan dimuat client seperti rencana awal. Katalognya tetap di-cache;
-  catatan dan thread tidak.
+- **Dirender statis dan diindeks.** Halaman pola adalah ISR (per pola saat pertama dikunjungi,
+  `revalidate = 3600`); thread publik ikut di HTML supaya terindeks bersama isi polanya. Halaman
+  tidak membaca session: Catatanku, form diskusi, dan tombol milik sendiri dimuat dari browser
+  untuk user login (`DiscussionViewerProvider`, lihat docs/module/question-comment.md "Halaman
+  diskusi statis"). Tulisan dan moderasi diskusi membatalkan cache halaman lewat
+  `revalidateDiscussionPages`.
 - **Indeks** `/bunpou/discussion`: pola dengan aktivitas diskusi terbaru, juga tab ketiga di
   `/discussion` dan `/flashcard/discussion`.
 - **Pengalih** `/bunpou/discussion/<pointId>[?comment=<id>]` menerjemahkan id ke

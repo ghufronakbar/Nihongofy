@@ -8,14 +8,17 @@ import {
   FEATURES,
 } from "@/constants";
 import { prisma } from "@/lib/prisma";
-import { getSession } from "@/lib/auth";
+import { clearStaleSessionHint, getSession } from "@/lib/auth";
 import { createCommentImageUpload, isAllowedCommentImageUrl } from "@/lib/r2";
 import { formatRetryAfter } from "@/lib/rate-limit";
 import { limitByRedis } from "@/lib/redis-rate-limit";
 import { getPostAccess } from "@/features/community/queries";
+import { getFlashcardDisplay } from "@/features/flashcard/lib/collection";
+import type { FlashcardDisplay } from "@/features/flashcard/schemas";
 import {
   countVotes,
   getDiscussion,
+  getOwnBunpouNotes,
   getOwnVocabNotes,
   isPostingSuspended,
   withViewerVotes,
@@ -30,6 +33,7 @@ import {
   SetQuestionCommentVisibilitySchema,
   GetDiscussionSchema,
   GetOwnVocabNotesSchema,
+  GetDiscussionViewerSchema,
   CreateCommentImageUploadSchema,
   VoteQuestionCommentSchema,
   type AddQuestionCommentInput,
@@ -39,10 +43,12 @@ import {
   type SetQuestionCommentVisibilityInput,
   type GetDiscussionInput,
   type GetOwnVocabNotesInput,
+  type GetDiscussionViewerInput,
   type CreateCommentImageUploadInput,
   type VoteQuestionCommentInput,
 } from "./schemas";
-import { targetColumns, targetOf, type CommentTarget } from "./target";
+import { discussionEntryRefSelect, revalidateDiscussionPages } from "./revalidate";
+import { targetColumns, targetOf, targetWhere, type CommentTarget } from "./target";
 import { voteRejection } from "./votes";
 
 /**
@@ -264,7 +270,7 @@ export async function addQuestionCommentAction(
   const limited = await checkWriteLimit(authSession.userId);
   if (limited) return limited;
 
-  await prisma.questionComment.create({
+  const created = await prisma.questionComment.create({
     data: {
       ...targetColumns(target),
       userId: authSession.userId,
@@ -273,7 +279,9 @@ export async function addQuestionCommentAction(
       visibility,
       sharedAt: visibility === "PUBLIC" ? new Date() : null,
     },
+    select: discussionEntryRefSelect,
   });
+  if (visibility === "PUBLIC") await revalidateDiscussionPages([created]);
   return { ok: true };
 }
 
@@ -310,6 +318,9 @@ export async function updateQuestionCommentAction(
     where: { id: commentId },
     data: { commentText, commentImages },
   });
+  if (comment.parentId !== null || comment.visibility === "PUBLIC") {
+    await revalidateDiscussionPages([comment]);
+  }
   return { ok: true };
 }
 
@@ -338,6 +349,11 @@ export async function deleteQuestionCommentAction(
     // takedown admin. Hanya takedown admin yang boleh dipulihkan.
     data: { deletedAt: new Date(), deletedById: authSession.userId },
   });
+  // Root privat yang pernah dibagikan tetap tampil sebagai tombstone, jadi
+  // yang dicek `sharedAt`, bukan visibility saat ini.
+  if (comment.parentId !== null || comment.sharedAt !== null) {
+    await revalidateDiscussionPages([comment]);
+  }
   return { ok: true };
 }
 
@@ -400,6 +416,7 @@ export async function setQuestionCommentVisibilityAction(
       ...(visibility === "PUBLIC" && !comment.sharedAt ? { sharedAt: new Date() } : {}),
     },
   });
+  await revalidateDiscussionPages([comment]);
   return { ok: true };
 }
 
@@ -467,7 +484,7 @@ export async function replyToQuestionCommentAction(
   const limited = await checkWriteLimit(authSession.userId);
   if (limited) return limited;
 
-  await prisma.questionComment.create({
+  const reply = await prisma.questionComment.create({
     data: {
       // Balasan mewarisi target root, sehingga thread tidak pernah bercampur.
       ...targetColumns(target),
@@ -480,7 +497,9 @@ export async function replyToQuestionCommentAction(
       visibility: "PUBLIC",
       sharedAt: new Date(),
     },
+    select: discussionEntryRefSelect,
   });
+  await revalidateDiscussionPages([reply]);
   return { ok: true };
 }
 
@@ -523,6 +542,90 @@ export type VoteActionResult =
  * Menarik suara tidak memeriksa keadaan entri — takedown tidak menghapus suara,
  * dan pemiliknya tetap boleh menariknya.
  */
+/**
+ * Data pribadi viewer untuk halaman diskusi yang dirender statis (soal, kata,
+ * pola): siapa dia, status suspend, suara yang sudah ia berikan, catatan
+ * pribadinya, dan tampilan kartu flashcard-nya. Diminta dari browser hanya bila
+ * ada penanda login; `null` untuk tamu.
+ *
+ * Jumlah suara ikut dikirim ulang karena suara tidak membatalkan cache halaman
+ * (lihat `revalidateDiscussionPages`), sehingga angka di HTML statis bisa
+ * tertinggal dari suara viewer sendiri.
+ */
+export type DiscussionViewer = {
+  viewerId: number;
+  postingSuspended: boolean;
+  /** Jumlah suara terkini untuk setiap entri yang diminta, termasuk yang nol. */
+  voteCounts: Record<number, number>;
+  votedIds: number[];
+  notes: OwnNote[];
+  flashcardDisplay: FlashcardDisplay | null;
+};
+
+async function ownNotesOn(target: CommentTarget, userId: number): Promise<OwnNote[]> {
+  switch (target.type) {
+    case "vocab":
+      return (await getOwnVocabNotes(userId, [target.vocabId])).get(target.vocabId) ?? [];
+    case "bunpou":
+      return getOwnBunpouNotes(userId, target.bunpouPointId);
+    default:
+      return [];
+  }
+}
+
+export async function getDiscussionViewerAction(
+  input: GetDiscussionViewerInput,
+): Promise<DiscussionViewer | null> {
+  const validated = GetDiscussionViewerSchema.safeParse(input);
+  if (!validated.success) {
+    throw new Error("Data tidak valid.");
+  }
+  const { target, commentIds, ownNotes, flashcardDisplay } = validated.data;
+  if (!discussionEnabled(target)) notFound();
+
+  const authSession = await getSession();
+  if (!authSession) {
+    await clearStaleSessionHint();
+    return null;
+  }
+  const viewerId = authSession.userId;
+
+  // Suara hanya dibaca pada entri milik target ini, jadi id kiriman client
+  // tidak bisa dipakai mengintip entri di tempat lain (mis. postingan private).
+  const voteWhere = { commentId: { in: commentIds }, comment: targetWhere(target) };
+  const [postingSuspended, counts, voted, notes, display] = await Promise.all([
+    isPostingSuspended(viewerId),
+    commentIds.length === 0
+      ? []
+      : prisma.questionCommentVote.groupBy({
+          by: ["commentId"],
+          where: voteWhere,
+          _count: { _all: true },
+        }),
+    commentIds.length === 0
+      ? []
+      : prisma.questionCommentVote.findMany({
+          where: { ...voteWhere, userId: viewerId },
+          select: { commentId: true },
+        }),
+    ownNotes && notesEnabled(target) ? ownNotesOn(target, viewerId) : [],
+    flashcardDisplay ? getFlashcardDisplay(viewerId) : null,
+  ]);
+
+  return {
+    viewerId,
+    postingSuspended,
+    // Nol ikut dikirim: suara yang ditarik harus menimpa angka lama di HTML statis.
+    voteCounts: Object.fromEntries([
+      ...commentIds.map((id) => [id, 0]),
+      ...counts.map((row) => [row.commentId, row._count._all]),
+    ]),
+    votedIds: voted.map((vote) => vote.commentId),
+    notes,
+    flashcardDisplay: display,
+  };
+}
+
 export async function voteQuestionCommentAction(
   input: VoteQuestionCommentInput,
 ): Promise<VoteActionResult> {
