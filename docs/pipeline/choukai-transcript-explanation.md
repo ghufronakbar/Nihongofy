@@ -41,6 +41,11 @@ sebelum dipakai massal.
   Pilihan 概要理解/即時応答 di fixture terisi tetapi ada yang salah ketik/terpotong (「…の重」, 「デパ」), jadi
   cocokkan dengan audio. Kelima file dibuka chime + 「1番」 sehingga klip 1 mulai 00:00, dan ekor tiap file hanya
   pertanyaan/pilihan terakhir (SOURCE_END).
+- N2 2017-07: isi soal fixture bisa tertukar dengan paket lain (概要理解 1-3 berisi soal 2017-12) walaupun
+  urutan kuncinya cocok dengan tabel resmi; cocokkan juga teks pertanyaan/pilihan dengan audio, bukan hanya
+  kunci. Posisi ★ 並べ替え di fixture juga perlu dibandingkan dengan booklet. PDF transkrip punya lapisan teks
+  (bisa `pdftotext`), dan booklet memuat 听力原文 kedua untuk cek silang. File 問題3 dibuka ekor instruksi
+  dan 問題4 dibuka 「では始めます」 (bukan chime), sehingga klip 1 mulai di hening sebelum chime.
 - N2 2023-12 (format baru, 30 soal): tiap file audio dibuka 「問題N」, instruksi, dan contoh (例), lalu
   「では、始めます」 langsung disusul 「1番」 tanpa chime, jadi klip 1 dimulai di hening sesudah 「始めます」.
   Skrip PDF berasal dari grup belajar (banyak typo dan atribusi pembicara yang digabung), sehingga

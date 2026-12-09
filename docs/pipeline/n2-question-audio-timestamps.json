@@ -13,7 +13,8 @@
     "n2-2015-07: kelima file dibuka chime + 「1番」 (問題4 didahului hening 2 s), jadi klip pertama tiap mondai mulai 00:00. Chime soal di paket ini 2,0 s dengan jeda jawab 12 s (問題1/2) atau 8 s (問題3/4/5); batas = 1 detik sebelum chime. 問題2 kembali memuat bunyi 2,5 s setelah jeda baca 20 s (penanda awal percakapan), bukan batas soal. 統合理解 3番 dipotong sebelum chime 04:44 yang mengawali instruksi 3番; 質問1/2 memakai klip 3番 utuh. Ekor tiap file hanya pertanyaan/pilihan terakhir lalu hening, jadi soal terakhir memakai SOURCE_END. Diverifikasi whisper per klip: tiap klip dibuka 「N番」 sendiri dan ditutup pertanyaan/pilihan nomor yang sama.",
     "n2-2015-12: chime soal 1,90 s (jeda jawab 12 s di 問題1/2, 8 s di 問題3/4/5); batas = 1 detik sebelum chime. File 問題3 dibuka ekor instruksi 「では始めます」, jadi klip 1 mulai 00:04 di hening sebelum chime 1番. 問題2 kembali memuat bunyi 2,5 s setelah jeda baca 20 s (penanda awal percakapan), bukan batas soal. 統合理解 3番 dimulai dari chime 2,5 s di 04:52; ekor file memuat chime + pengumuman 「これで聴解試験を終わります」 sehingga 質問1/2 (klip 3番 utuh) berakhir eksplisit di 07:48. Diverifikasi whisper per klip.",
     "n2-2023-12 (format baru: 即時応答 11 soal, 統合理解 1番 + 2番 質問1/2): tiap file dibuka 「問題N」, instruksi, dan contoh (例), lalu 「では、始めます」 yang langsung disusul 「1番」 tanpa chime; klip 1 dimulai di hening sesudah 「始めます」 (02:00, 02:24, 02:24, 01:25; 問題5 00:24 sesudah intro). Chime soal 1,89 s dengan jeda jawab 9 s (問題1/2) atau 5 s (問題3/4). 問題1 5番 berakhir 09:37 sebelum bunyi penutup, 問題2 6番 berakhir 13:51 sebelum 「ここでちょっと休みましょう」, dan 統合理解 2番 dimulai dari chime 2,5 s (03:11) serta berakhir 06:12 sebelum chime + 「これで聴解試験を終わります」; 質問1/2 memakai klip 2番 utuh. Diverifikasi whisper per klip.",
-    "n2-2016-12: kelima file dibuka chime + 「1番」 (didahului hening 0-4 s), jadi klip pertama tiap mondai mulai 00:00. Chime soal 1,87 s dengan jeda jawab 12 s (問題1/2) atau 8 s (問題3/4/5); batas = 1 detik sebelum chime. 問題2 kembali memuat bunyi 2,5 s setelah jeda baca 20 s (penanda awal percakapan), bukan batas soal. Ekor tiap file hanya pertanyaan/pilihan terakhir lalu hening singkat, jadi soal terakhir memakai SOURCE_END; 統合理解 3番 dimulai di 04:46 dan 質問1 (klip 3番 utuh) berakhir 07:19, 質問2 SOURCE_END. Diverifikasi whisper per klip: tiap klip dibuka 「N番」 sendiri dan ditutup pertanyaan/pilihan nomor yang sama."
+    "n2-2016-12: kelima file dibuka chime + 「1番」 (didahului hening 0-4 s), jadi klip pertama tiap mondai mulai 00:00. Chime soal 1,87 s dengan jeda jawab 12 s (問題1/2) atau 8 s (問題3/4/5); batas = 1 detik sebelum chime. 問題2 kembali memuat bunyi 2,5 s setelah jeda baca 20 s (penanda awal percakapan), bukan batas soal. Ekor tiap file hanya pertanyaan/pilihan terakhir lalu hening singkat, jadi soal terakhir memakai SOURCE_END; 統合理解 3番 dimulai di 04:46 dan 質問1 (klip 3番 utuh) berakhir 07:19, 質問2 SOURCE_END. Diverifikasi whisper per klip: tiap klip dibuka 「N番」 sendiri dan ditutup pertanyaan/pilihan nomor yang sama.",
+    "n2-2017-07: 問題1/2/5 dibuka chime + 「1番」, jadi klip pertama mulai 00:00. 問題3 dibuka ekor instruksi 「…ます」, sehingga klip 1 mulai 00:02 di hening sebelum chime; 問題4 dibuka hening 10,9 s lalu 「では始めます」, sehingga klip 1 mulai 00:14 di hening sebelum chime. Chime soal 1,89 s dengan jeda jawab 12 s (問題1/2) atau 8 s (問題3/4/5); batas = 1 detik sebelum chime. 問題2 kembali memuat bunyi 2,5 s setelah jeda baca 20 s (penanda awal percakapan), bukan batas soal. Soal terakhir tiap file memakai SOURCE_END; 統合理解 3番 dimulai 04:43 (sebelum chime yang mengawali instruksi 3番), 質問1 (klip 3番 utuh) berakhir 07:29 sebelum 「質問2」, 質問2 SOURCE_END. Diverifikasi whisper per klip: tiap klip dibuka 「N番」 sendiri dan ditutup pertanyaan/pilihan nomor yang sama."
   ],
   "packages": [
     {
@@ -1151,6 +1152,169 @@
             ],
             [
               "04:46",
+              "SOURCE_END"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "fixture": "n2-2017-07.json",
+      "mondai": [
+        {
+          "mondaiType": "CHOUKAI_TASK_BASED",
+          "sourceUrl": "https://cdn-nihongofy.lans.my.id/jlpt-exam/test-packages/n2-2017-07/audio/b8114039c1e3-n2-2017-07-01_gr35ga.mp3",
+          "clips": [
+            [
+              "00:00",
+              "01:39"
+            ],
+            [
+              "01:39",
+              "03:13"
+            ],
+            [
+              "03:13",
+              "04:44"
+            ],
+            [
+              "04:44",
+              "06:22"
+            ],
+            [
+              "06:22",
+              "SOURCE_END"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_MAIN_POINT",
+          "sourceUrl": "https://cdn-nihongofy.lans.my.id/jlpt-exam/test-packages/n2-2017-07/audio/9d58e263f4b3-n2-2017-07-02_qifh5a.mp3",
+          "clips": [
+            [
+              "00:00",
+              "01:55"
+            ],
+            [
+              "01:55",
+              "03:48"
+            ],
+            [
+              "03:48",
+              "05:39"
+            ],
+            [
+              "05:39",
+              "07:33"
+            ],
+            [
+              "07:33",
+              "09:23"
+            ],
+            [
+              "09:23",
+              "SOURCE_END"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_OUTLINE",
+          "sourceUrl": "https://cdn-nihongofy.lans.my.id/jlpt-exam/test-packages/n2-2017-07/audio/4409f4a20f8e-n2-2017-07-03_twbipw.mp3",
+          "clips": [
+            [
+              "00:02",
+              "01:42"
+            ],
+            [
+              "01:42",
+              "03:16"
+            ],
+            [
+              "03:16",
+              "04:51"
+            ],
+            [
+              "04:51",
+              "06:30"
+            ],
+            [
+              "06:30",
+              "SOURCE_END"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_QUICK_RESPONSE",
+          "sourceUrl": "https://cdn-nihongofy.lans.my.id/jlpt-exam/test-packages/n2-2017-07/audio/d432bcec1732-n2-2017-07-04_av1p1u.mp3",
+          "clips": [
+            [
+              "00:14",
+              "00:52"
+            ],
+            [
+              "00:52",
+              "01:29"
+            ],
+            [
+              "01:29",
+              "02:05"
+            ],
+            [
+              "02:05",
+              "02:41"
+            ],
+            [
+              "02:41",
+              "03:16"
+            ],
+            [
+              "03:16",
+              "03:50"
+            ],
+            [
+              "03:50",
+              "04:22"
+            ],
+            [
+              "04:22",
+              "04:53"
+            ],
+            [
+              "04:53",
+              "05:30"
+            ],
+            [
+              "05:30",
+              "06:06"
+            ],
+            [
+              "06:06",
+              "06:41"
+            ],
+            [
+              "06:41",
+              "SOURCE_END"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_INTEGRATED",
+          "sourceUrl": "https://cdn-nihongofy.lans.my.id/jlpt-exam/test-packages/n2-2017-07/audio/0b6b370f2cae-n2-2017-07-05_f3k5on.mp3",
+          "clips": [
+            [
+              "00:00",
+              "02:36"
+            ],
+            [
+              "02:36",
+              "04:43"
+            ],
+            [
+              "04:43",
+              "07:29"
+            ],
+            [
+              "04:43",
               "SOURCE_END"
             ]
           ]

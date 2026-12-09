@@ -529,6 +529,15 @@ Batch permintaan user lanjutan dari Fase 8.5.
   概要理解 yang terpotong, 「デパ」→デパート, dll.), semua atas persetujuan user dan di-sync lewat
   `seed:question-content`. Kunci non-choukai cocok 100%. Audio per soal, transkrip dari PDF 听力原文 yang dicek
   silang audio, dan pembahasan sudah di-seed (2026-12-09)
+- [x] N2 2017-07 (32 soal CHOUKAI): 問題3 概要理解 1-3 di fixture ternyata salinan soal N2 2017-12 dan
+  4-5 bergeser satu nomor; kelima soal diganti isi resmi (会議室, pidato teman, 図書館, 町長, 景気) yang cocok
+  dengan audio dan booklet, urutan kunci 4-4-3-2-1 tetap. 問題8 並べ替え 45-47 memakai posisi ★ kotak ke-3,
+  padahal booklet resmi kotak ke-2; ★, kunci (2→1, 1→4, 1→4), dan pembahasannya disesuaikan. Plus 13 teks
+  soal/pilihan choukai yang salah ketik (チケットカ→チケット、鞄, 1つお見せ→いつお見せ, 手開いて→手空いて,
+  車内行事→社内行事, 食木→食器, dll.), semua atas persetujuan user dan di-sync lewat `seed:question-content`.
+  Kunci lainnya cocok dengan tabel resmi. Audio per soal, transkrip dari PDF (lapisan teks 解析) yang dicek
+  silang booklet dan audio, dan pembahasan (ditulis offline oleh subagent Haiku karena generator gateway
+  tidak merespons, lalu diaudit manual) sudah di-seed (2026-12-10)
 - [x] Schema `QuestionAudioTranscript`, kontrak fixture reviewed, dan importer idempotent
   `seed:question-transcript` yang tidak mengubah ID/data pengerjaan soal
 - [x] Script OCR PDF/PNG → staging ignored dan script apply reviewed → fixture; default
