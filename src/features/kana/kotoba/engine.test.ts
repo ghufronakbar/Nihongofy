@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { getKotoba, getKotobaByBabs, KOTOBA_BABS, KOTOBA_CONFLICTS, KOTOBA_ENTRIES, KOTOBA_FAMILIES, type KotobaKind } from "./data";
-import { advanceKotobaQuiz, answerKotoba, countKotobaQuestions, createKotobaQuiz, expireKotoba, formatKotobaLength, getKotobaResults, groupKotobaRows, judgeKotoba, kotobaConflict, kotobaFront, KotobaQuizSetupSchema, kotobaTimeLeft, restoreKotobaQuiz, revealKotoba, type KotobaQuizSession, type KotobaQuizSetup } from "./engine";
+import { getKotoba, getKotobaByBabs, KOTOBA_BABS, KOTOBA_BOOKS, kotobaBookTitle, KOTOBA_CONFLICTS, KOTOBA_ENTRIES, KOTOBA_FAMILIES, type KotobaKind } from "./data";
+import { advanceKotobaQuiz, answerKotoba, countKotobaQuestions, createKotobaQuiz, expireKotoba, formatBabs, formatKotobaLength, getKotobaResults, groupKotobaRows, judgeKotoba, kotobaConflict, kotobaFront, KotobaQuizSetupSchema, kotobaTimeLeft, restoreKotobaQuiz, revealKotoba, type KotobaQuizSession, type KotobaQuizSetup } from "./engine";
 
 const START = Date.parse("2026-10-29T09:00:00+07:00");
 const SETUP: KotobaQuizSetup = { nickname: "生徒 🌸", babs: [1], front: "kana", scope: "semua", mode: "choice", length: "all", timeLimit: null };
@@ -20,14 +20,24 @@ function play(session: KotobaQuizSession, wrong = false): KotobaQuizSession {
 }
 
 describe("data kotoba", () => {
-  it("memuat Bab 1-25 dengan key unik dan jumlah kata sesuai daftar", () => {
-    expect(KOTOBA_BABS).toEqual(Array.from({ length: 25 }, (_, index) => index + 1));
-    expect(KOTOBA_BABS.map((bab) => getKotobaByBabs([bab]).length)).toEqual([45, 47, 44, 59, 59, 54, 48, 57, 50, 47, 62, 50, 61, 73, 50, 51, 83, 46, 34, 16, 40, 20, 29, 17, 30]);
+  it("memuat Bab 1-50 dengan key unik dan jumlah kata sesuai daftar", () => {
+    expect(KOTOBA_BABS).toEqual(Array.from({ length: 50 }, (_, index) => index + 1));
+    expect(KOTOBA_BABS.map((bab) => getKotobaByBabs([bab]).length)).toEqual([
+      45, 47, 44, 59, 59, 54, 48, 57, 50, 47, 62, 50, 61, 73, 50, 51, 83, 46, 34, 16, 40, 20, 29, 17, 30,
+      47, 44, 54, 52, 48, 40, 57, 50, 50, 55, 40, 62, 57, 51, 62, 60, 54, 25, 45, 28, 32, 34, 22, 35, 33,
+    ]);
+    expect(KOTOBA_ENTRIES).toHaveLength(2309);
+    expect(KOTOBA_BOOKS.map((book) => book.babs.length)).toEqual([25, 25]);
+    expect(kotobaBookTitle([1, 3])).toBe("Minna no Nihongo I");
+    expect(kotobaBookTitle([26, 50])).toBe("Minna no Nihongo II");
+    expect(kotobaBookTitle([25, 26])).toBe("Minna no Nihongo I–II");
     expect(new Set(KOTOBA_ENTRIES.map((entry) => entry.key)).size).toBe(KOTOBA_ENTRIES.length);
     for (const entry of KOTOBA_ENTRIES) {
       expect(entry.kana.trim()).not.toBe("");
       expect(entry.meaning.trim()).not.toBe("");
       expect(entry.kana).not.toMatch(/^ー/);
+      // Daftar Bab 26-50 memakai ［ ］ dan ～; keduanya diseragamkan seperti Bab 1-25.
+      expect(`${entry.kana}${entry.kanji ?? ""}`).not.toMatch(/[［］～]/);
     }
   });
 
@@ -49,10 +59,16 @@ describe("data kotoba", () => {
 
   it("memisahkan kata inti dari kosakata referensi dan nama diri", () => {
     const count = (kind: KotobaKind) => KOTOBA_BABS.map((bab) => getKotobaByBabs([bab]).filter((entry) => entry.kind === kind).length);
-    expect(count("inti")).toEqual([45, 47, 41, 54, 55, 52, 46, 57, 50, 47, 61, 47, 29, 44, 22, 51, 32, 25, 21, 14, 26, 17, 28, 17, 14]);
-    expect(count("referensi")).toEqual([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 29, 28, 0, 51, 21, 13, 2, 14, 3, 0, 0, 16]);
-    expect(count("nama")).toEqual([0, 0, 3, 5, 4, 2, 2, 0, 0, 0, 1, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0]);
-    expect(getKotobaByBabs(KOTOBA_BABS, "inti")).toHaveLength(942);
+    expect(count("inti")).toEqual([
+      45, 47, 41, 54, 55, 52, 46, 57, 50, 47, 61, 47, 29, 44, 22, 51, 32, 25, 21, 14, 26, 17, 28, 17, 14,
+      45, 43, 54, 50, 48, 36, 56, 50, 50, 42, 39, 51, 54, 51, 57, 59, 48, 25, 44, 28, 32, 34, 22, 32, 31,
+    ]);
+    expect(count("referensi")).toEqual([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 29, 28, 0, 51, 21, 13, 2, 14, 3, 0, 0, 16, ...Array<number>(25).fill(0)]);
+    expect(count("nama")).toEqual([
+      0, 0, 3, 5, 4, 2, 2, 0, 0, 0, 1, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0,
+      2, 1, 0, 2, 0, 4, 1, 0, 0, 13, 1, 11, 3, 0, 5, 1, 6, 0, 1, 0, 0, 0, 0, 3, 2,
+    ]);
+    expect(getKotobaByBabs(KOTOBA_BABS, "inti")).toHaveLength(2023);
     for (const bab of KOTOBA_BABS) {
       // Kosakata referensi selalu menjadi ekor daftar bab.
       const kinds = getKotobaByBabs([bab]).map((entry) => entry.kind);
@@ -63,6 +79,9 @@ describe("data kotoba", () => {
     expect(getKotobaByBabs([1], "inti").map((entry) => entry.kana)).toContain("インドネシア");
     expect(getKotoba("bab-15-34")).toMatchObject({ kana: "べんごし", kind: "referensi", topic: "pekerjaan" });
     expect(getKotoba("bab-4-56")).toMatchObject({ kana: "ペキン", kind: "nama" });
+    expect(getKotoba("bab-26-01")).toMatchObject({ kana: "みます", kanji: "見ます、診ます", meaning: "melihat, memeriksa", note: "Kata kerja grup II.", kind: "inti" });
+    expect(KOTOBA_ENTRIES.find((entry) => entry.kana === "ドラえもん")).toMatchObject({ kind: "nama" });
+    expect(KOTOBA_ENTRIES.find((entry) => entry.kana === "（お）さら")).toMatchObject({ kanji: "（お）皿", meaning: "piring" });
   });
 
   it("menampilkan kanji bila diminta dan kembali ke kana bila kata tidak punya kanji", () => {
@@ -126,7 +145,14 @@ it("membatasi jumlah soal, menggabungkan beberapa bab, dan bisa mengulang kata t
   const retry = createKotobaQuiz({ ...SETUP, babs: [2, 5] }, START, Math.random, keys);
   expect(retry.questions.map((question) => question.key).sort()).toEqual([...keys].sort());
   expect(() => createKotobaQuiz({ ...SETUP, babs: [] }, START)).toThrow();
-  expect(() => createKotobaQuiz({ ...SETUP, babs: [26] }, START)).toThrow();
+  expect(() => createKotobaQuiz({ ...SETUP, babs: [51] }, START)).toThrow();
+});
+
+it("meringkas bab berurutan menjadi rentang", () => {
+  expect(formatBabs([3])).toBe("Bab 3");
+  expect(formatBabs([2, 1])).toBe("Bab 1, 2");
+  expect(formatBabs([...KOTOBA_BABS])).toBe("Bab 1–50");
+  expect(formatBabs([1, 2, 3, 5, 26, 27, 28, 29, 40])).toBe("Bab 1–3, 5, 26–29, 40");
 });
 
 describe("jumlah soal per bab", () => {

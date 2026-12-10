@@ -11,7 +11,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { speakJapanese } from "@/features/study/lib/tts";
 import { cn } from "@/lib/utils";
 import { formatQuizDuration } from "../quiz/engine";
-import { getKotoba, getKotobaByBabs, KOTOBA_BABS, KOTOBA_ENTRIES, type KotobaEntry, type KotobaScope } from "./data";
+import { getKotoba, getKotobaByBabs, KOTOBA_BABS, KOTOBA_BOOKS, KOTOBA_ENTRIES, type KotobaEntry, type KotobaScope } from "./data";
 import { countKotobaQuestions, formatBabs, formatKotobaLength, KOTOBA_TIME_LIMIT, kotobaFront, kotobaLengthLimit, KotobaQuizSetupSchema, type KotobaFront, type KotobaQuizSession, type KotobaQuizSetup, type KotobaVerdict } from "./engine";
 import { KotobaResults } from "./kotoba-results";
 import { useKotobaQuiz } from "./use-kotoba-quiz";
@@ -108,7 +108,7 @@ function KotobaSetupForm({ defaults, ready, onStart }: { defaults: KotobaQuizSet
     <div>
       <span className="neo-kicker">Kana lab / Tebak kotoba</span>
       <h1 className="mt-6 text-5xl leading-[1.02] tracking-tighter sm:text-7xl">Kotoba per bab.<br />Masih ingat artinya?</h1>
-      <p className="mt-5 max-w-md text-base leading-7 text-muted-foreground">Kosakata Minna no Nihongo I. Lihat katanya, tebak artinya dari empat pilihan atau cukup di kepala, lalu balik kartunya untuk melihat tulisan lengkap.</p>
+      <p className="mt-5 max-w-md text-base leading-7 text-muted-foreground">Kosakata Minna no Nihongo I dan II, Bab 1–50. Lihat katanya, tebak artinya dari empat pilihan atau cukup di kepala, lalu balik kartunya untuk melihat tulisan lengkap.</p>
       <dl className="mt-8 grid max-w-md grid-cols-3 border-y-2 border-neo-ink py-5">
         {[[String(KOTOBA_BABS.length), "bab tersedia"], [String(KOTOBA_ENTRIES.length), "kotoba"], ["2", "mode tebak"]].map(([value, label]) => <div key={label}><dt className="text-2xl font-black sm:text-3xl">{value}</dt><dd className="mt-1 text-xs text-muted-foreground">{label}</dd></div>)}
       </dl>
@@ -126,12 +126,25 @@ function KotobaSetupForm({ defaults, ready, onStart }: { defaults: KotobaQuizSet
         </div>
         <Controller control={control} name="babs" render={({ field }) => <fieldset aria-describedby={errors.babs ? "kotoba-babs-error" : undefined}>
           <legend className="mb-3 text-sm font-extrabold">Bab Minna no Nihongo</legend>
-          <div className="grid grid-cols-5 gap-2">
-            {KOTOBA_BABS.map((bab) => <label key={bab} className="relative flex cursor-pointer flex-col items-center rounded-lg border-2 border-neo-ink bg-white px-1 py-3 has-checked:bg-neo-yellow has-checked:shadow-neo-sm focus-within:outline-3 focus-within:outline-offset-3">
-              <input type="checkbox" className="sr-only" checked={field.value.includes(bab)} onBlur={field.onBlur} onChange={(event) => field.onChange(event.target.checked ? [...field.value, bab].sort((a, b) => a - b) : field.value.filter((item) => item !== bab))} />
-              <span className="text-2xl font-black">{bab}</span>
-              <span className="mt-0.5 text-[10px] font-bold text-slate-600">{getKotobaByBabs([bab], scope).length} kata</span>
-            </label>)}
+          <div className="space-y-5">
+            {KOTOBA_BOOKS.map((book) => {
+              const allChosen = book.babs.every((bab) => field.value.includes(bab));
+              return <div key={book.title} role="group" aria-labelledby={`kotoba-book-${book.short}`}>
+                <div className="mb-2 flex items-center justify-between gap-3">
+                  <p id={`kotoba-book-${book.short}`} className="text-xs font-extrabold">{book.title} <span className="font-semibold text-slate-600">· Bab {book.babs[0]}–{book.babs[book.babs.length - 1]}</span></p>
+                  <Button type="button" variant="ghost" className="min-h-9 px-2 text-xs font-bold underline underline-offset-4" onClick={() => field.onChange(allChosen
+                    ? field.value.filter((bab) => !book.babs.includes(bab))
+                    : [...new Set([...field.value, ...book.babs])].sort((a, b) => a - b))}>{allChosen ? "Kosongkan" : `Pilih semua ${book.short}`}</Button>
+                </div>
+                <div className="grid grid-cols-5 gap-2">
+                  {book.babs.map((bab) => <label key={bab} className="relative flex cursor-pointer flex-col items-center rounded-lg border-2 border-neo-ink bg-white px-1 py-3 has-checked:bg-neo-yellow has-checked:shadow-neo-sm focus-within:outline-3 focus-within:outline-offset-3">
+                    <input type="checkbox" className="sr-only" checked={field.value.includes(bab)} onBlur={field.onBlur} onChange={(event) => field.onChange(event.target.checked ? [...field.value, bab].sort((a, b) => a - b) : field.value.filter((item) => item !== bab))} />
+                    <span className="text-2xl font-black">{bab}</span>
+                    <span className="mt-0.5 text-[10px] font-bold text-slate-600">{getKotobaByBabs([bab], scope).length} kata</span>
+                  </label>)}
+                </div>
+              </div>;
+            })}
           </div>
           {errors.babs ? <p id="kotoba-babs-error" role="alert" className="mt-2 text-sm font-bold text-red-700">{errors.babs.message}</p> : <p className="mt-2 text-xs text-slate-600">Boleh pilih lebih dari satu bab.</p>}
         </fieldset>} />
@@ -142,7 +155,7 @@ function KotobaSetupForm({ defaults, ready, onStart }: { defaults: KotobaQuizSet
               <input type="radio" value={value} className="mt-0.5 size-4 shrink-0 accent-black" {...register("scope")} /><span><span className="block text-sm font-extrabold">{label}</span><span className="mt-1 block text-[11px] leading-4 text-slate-600">{hint}</span></span>
             </label>)}
           </div>
-          <p id="kotoba-scope-help" className="mt-2 text-xs leading-5 text-slate-600">Kata tambahan adalah kosakata referensi bertema di akhir Bab 13–25 (tempat di kota, stasiun, pekerjaan, tubuh, dan lainnya) serta nama kota, negara, dan tempat yang hanya muncul di latihan.</p>
+          <p id="kotoba-scope-help" className="mt-2 text-xs leading-5 text-slate-600">Kata tambahan adalah kosakata referensi bertema di akhir Bab 13–25 (tempat di kota, stasiun, pekerjaan, tubuh, dan lainnya) serta nama diri: nama kota, negara, tempat, orang, dan produk yang hanya muncul di latihan, percakapan, atau bacaan.</p>
         </fieldset>
         <fieldset>
           <legend className="mb-3 text-sm font-extrabold">Tampilan depan kartu</legend>

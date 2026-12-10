@@ -6,8 +6,8 @@ import { KotobaQuizFromUrl } from "@/features/kana/kotoba/kotoba-quiz-from-url";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Tebak Kotoba Minna no Nihongo — Bab 1–25",
-  description: "Latihan kosakata Minna no Nihongo I per bab tanpa login. Tampilkan kana atau kanji di depan kartu, tebak artinya, lalu lihat tulisan lengkap di belakang.",
+  title: "Tebak Kotoba Minna no Nihongo — Bab 1–50",
+  description: "Latihan kosakata Minna no Nihongo I dan II (Bab 1–50) per bab tanpa login. Tampilkan kana atau kanji di depan kartu, tebak artinya, lalu lihat tulisan lengkap di belakang.",
   path: "/kana/kotoba",
 });
 

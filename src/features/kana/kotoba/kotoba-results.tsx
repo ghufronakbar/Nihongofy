@@ -6,6 +6,7 @@ import { ArrowRight, Check, Download, RotateCcw, Settings2, Share2, SkipForward,
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { formatAnswerTime, formatQuizDate, formatQuizDuration } from "../quiz/engine";
+import { kotobaBookTitle } from "./data";
 import { formatBabs, formatKotobaLength, getKotobaResults, groupKotobaRows, KOTOBA_WEAK_BAB_ACCURACY, kotobaFront, kotobaLengthLimit, type KotobaQuizSession } from "./engine";
 import type { KotobaImageKind } from "./image-export";
 
@@ -97,7 +98,7 @@ export function KotobaResults({ session, quizUrl, onRetry, onRetryMistakes, onCh
           <span className="flex flex-wrap gap-2"><span className="border-2 border-neo-ink bg-neo-yellow px-2 py-1 text-xs font-black uppercase">{formatBabs(session.babs)}</span><span className="border-2 border-neo-ink bg-white px-2 py-1 text-xs font-black uppercase">{frontLabel}</span><span className="border-2 border-neo-ink bg-white px-2 py-1 text-xs font-black uppercase">{flipMode ? "Balik kartu" : "4 pilihan"}</span>{kotobaLengthLimit(session.length)?.perBab && <span className="border-2 border-neo-ink bg-white px-2 py-1 text-xs font-black uppercase">{formatKotobaLength(session.length)}</span>}{session.scope === "inti" && <span className="border-2 border-neo-ink bg-white px-2 py-1 text-xs font-black uppercase">Kata inti</span>}{session.timeLimit !== null && <span className="border-2 border-neo-ink bg-white px-2 py-1 text-xs font-black uppercase">Timer {session.timeLimit} dtk</span>}</span>
         </header>
         <div className="p-5 sm:p-8">
-          <p className="text-xs font-black tracking-widest uppercase">Laporan belajar · Minna no Nihongo I</p>
+          <p className="text-xs font-black tracking-widest uppercase">Laporan belajar · {kotobaBookTitle(session.babs)}</p>
           <h2 className="mt-2 break-words text-3xl sm:text-4xl">{session.nickname}</h2>
           <p className="mt-2 text-xs text-slate-600 sm:text-sm">{session.finishedAt !== null ? formatQuizDate(session.finishedAt) : ""}</p>
           <div className="mt-7 flex items-center justify-between gap-3 border-y-2 border-neo-ink py-6">

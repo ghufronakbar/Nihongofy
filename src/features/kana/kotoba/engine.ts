@@ -333,6 +333,16 @@ export function formatKotobaLength(length: KotobaLength): string {
   return !limit ? "Semua kata" : `${limit.count} kata${limit.perBab ? " per bab" : ""}`;
 }
 
+/** "Bab 1, 2" atau, untuk tiga bab berurutan atau lebih, rentang seperti "Bab 1–25, 30". */
 export function formatBabs(babs: readonly number[]): string {
-  return `Bab ${babs.join(", ")}`;
+  const parts: string[] = [];
+  const sorted = [...babs].sort((a, b) => a - b);
+  for (let start = 0; start < sorted.length;) {
+    let end = start;
+    while (end + 1 < sorted.length && sorted[end + 1] === sorted[end] + 1) end++;
+    if (end - start >= 2) parts.push(`${sorted[start]}–${sorted[end]}`);
+    else parts.push(...sorted.slice(start, end + 1).map(String));
+    start = end + 1;
+  }
+  return `Bab ${parts.join(", ")}`;
 }

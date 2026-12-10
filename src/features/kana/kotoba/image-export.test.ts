@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { KOTOBA_BABS } from "./data";
 import { advanceKotobaQuiz, answerKotoba, createKotobaQuiz, expireKotoba, getKotobaResults, judgeKotoba, revealKotoba, type KotobaQuizSession, type KotobaQuizSetup } from "./engine";
-import { KOTOBA_REPORT_MAX_ROWS, kotobaImageFileName, kotobaReportLabels, kotobaRowVerdict, selectKotobaReportRows } from "./image-export";
+import { kotobaImageFileName, kotobaReportMaxRows, kotobaReportLabels, kotobaRowVerdict, selectKotobaReportRows } from "./image-export";
 
 const START = Date.parse("2026-11-01T19:00:00+07:00");
 const SETUP: KotobaQuizSetup = { nickname: "Lans", babs: [1], front: "kana", scope: "semua", mode: "choice", length: "10", timeLimit: null };
@@ -30,10 +30,13 @@ describe("ekspor rapor tebak kotoba", () => {
     expect(selectKotobaReportRows(short, 4)).toEqual({ rows: short.mistakes.slice(0, 4), mistakesOnly: true, hidden: 1 });
 
     const everything = getKotobaResults(finish({ ...SETUP, babs: [...KOTOBA_BABS], length: "all", mode: "flip" }, (index) => index % 10 !== 0));
-    expect(everything.rows.length).toBeGreaterThan(KOTOBA_REPORT_MAX_ROWS);
+    // Semua 50 bab: ruang judul bab mengurangi jumlah baris yang muat.
+    expect(kotobaReportMaxRows(0)).toBe(174);
+    expect(kotobaReportMaxRows(50)).toBe(145);
+    expect(everything.rows.length).toBeGreaterThan(kotobaReportMaxRows(50));
     const report = selectKotobaReportRows(everything);
     expect(report.mistakesOnly).toBe(true);
-    expect(report.rows.length).toBeLessThanOrEqual(KOTOBA_REPORT_MAX_ROWS);
+    expect(report.rows.length).toBeLessThanOrEqual(kotobaReportMaxRows(KOTOBA_BABS.length));
     expect(report.rows.every((row) => !row.correct)).toBe(true);
     expect(report.rows.length + report.hidden).toBe(everything.mistakes.length);
   });
@@ -48,7 +51,7 @@ describe("ekspor rapor tebak kotoba", () => {
     expect(cut.mistakesOnly).toBe(true);
     expect(babsOf(cut.rows)).toEqual([...babsOf(cut.rows)].sort((a, b) => a - b));
     expect(cut.rows[0].entry.bab).toBe(Math.min(...babsOf(result.mistakes)));
-    expect(kotobaReportLabels(session)).toEqual(["Bab 1, 2, 3", "Depan kana", "4 pilihan", "10 kata per bab"]);
+    expect(kotobaReportLabels(session)).toEqual(["Bab 1–3", "Depan kana", "4 pilihan", "10 kata per bab"]);
   });
 
   it("menuliskan label pengaturan dan penilaian per kata sesuai mode", () => {
