@@ -19,11 +19,16 @@ const ROW_HEIGHT = 76;
 const GROUP_HEIGHT = 44;
 const PREVIEW_MISTAKES = 10;
 /**
- * Safari menolak canvas di atas ±16,7 juta piksel (1080 × ~15.500). Laporan lengkap dibatasi
- * sejumlah baris ini (sudah termasuk ruang judul untuk 25 bab); selebihnya dipersingkat menjadi
- * kata yang perlu diulang saja.
+ * Safari menolak canvas di atas ±16,7 juta piksel (1080 × ~15.500). Tabel laporan lengkap diberi
+ * tinggi maksimum ini (160 baris ditambah judul 25 bab); selebihnya dipersingkat menjadi kata yang
+ * perlu diulang saja.
  */
-export const KOTOBA_REPORT_MAX_ROWS = 160;
+const REPORT_TABLE_MAX_HEIGHT = 160 * ROW_HEIGHT + 25 * GROUP_HEIGHT;
+
+/** Jumlah baris yang muat di laporan lengkap setelah dikurangi ruang judul `groups` bab. */
+export function kotobaReportMaxRows(groups: number): number {
+  return Math.floor((REPORT_TABLE_MAX_HEIGHT - groups * GROUP_HEIGHT) / ROW_HEIGHT);
+}
 
 export type KotobaImageKind = "summary" | "full";
 type KotobaResult = ReturnType<typeof getKotobaResults>;
@@ -33,7 +38,7 @@ type KotobaRow = KotobaResult["rows"][number];
  * Baris yang masuk laporan lengkap. Semua kata bila muat; bila tidak, hanya kata yang perlu
  * diulang (dipotong di batas) supaya informasi untuk pengajar tetap utuh sebisa mungkin.
  */
-export function selectKotobaReportRows(result: KotobaResult, maxRows = KOTOBA_REPORT_MAX_ROWS) {
+export function selectKotobaReportRows(result: KotobaResult, maxRows = kotobaReportMaxRows(result.byBab.length > 1 ? result.byBab.length : 0)) {
   // Diurutkan per bab lebih dulu supaya bila dipotong, yang hilang adalah bab terakhir secara utuh.
   const byBab = (rows: readonly KotobaRow[]) => groupKotobaRows(rows).flatMap((group) => group.rows);
   if (result.rows.length <= maxRows) return { rows: byBab(result.rows), mistakesOnly: false, hidden: 0 };

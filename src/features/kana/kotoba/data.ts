@@ -1,4 +1,7 @@
-// Kosakata Minna no Nihongo I Bab 1-25, mengikuti daftar revisi `kosakata/kosakata-bab-01-25.md`
+// Kosakata Minna no Nihongo I Bab 1-25 ada di file ini; Bab 26-50 (Minna no Nihongo II) dibuat otomatis di
+// `data-bab-26-50.ts` dari `kosakata/kosakata-bab-26-50.md` di repo materi pengajar.
+//
+// Bab 1-25 mengikuti daftar revisi `kosakata/kosakata-bab-01-25.md`
 // di repo materi pengajar (koreksinya dicatat di `kosakata/catatan-koreksi.md`). Nomor baris, kana,
 // dan kanji sama dengan daftar itu; kata tanpa kanji tetap null dan ditampilkan dalam kana. Arti
 // diringkas agar muat sebagai pilihan jawaban, keterangan pemakaian dipindah ke `note`, dan
@@ -8,12 +11,17 @@
 // No. 5. Bab 13-25 memuat kosakata referensi yang sebagian sudah ada di bab lain; kata itu tetap
 // dicantumkan per bab dan ditandai konflik. 何曜日 dibaca なんようび (keputusan pengajar).
 
+import { MINNA_II_CONFLICTS, MINNA_II_NAMA, MINNA_II_ROWS } from "./data-bab-26-50";
+
 /**
  * Jenis kata. "inti" adalah kosakata utama bab di buku: kata baru serta ungkapan latihan dan
  * percakapan. Sisanya kata tambahan yang ikut tercantum di daftar pengajar:
  * - "referensi": kosakata referensi bertema (参考語彙) di ujung daftar Bab 13-25;
  * - "nama": nama kota, stasiun, tempat, festival, dan negara yang hanya muncul di latihan atau
  *   percakapan. Nama negara Bab 1 tetap inti karena menjadi bahan 〜じん dan 〜からきました.
+ *   Di Bab 26-50 ini adalah kata bertanda nama diri (※) di buku.
+ * Bab 26-50 tidak punya kosakata referensi; kata terkait (*), kata percakapan, dan kata bacaan tetap
+ * inti karena tercantum di daftar kosakata utama bab, dengan keterangannya di `note`.
  */
 export type KotobaKind = "inti" | "referensi" | "nama";
 export const KOTOBA_SCOPES = ["semua", "inti"] as const;
@@ -32,9 +40,9 @@ export type KotobaEntry = {
   topic: string | null;
 };
 
-type Row = readonly [number: number, kana: string, kanji: string | null, meaning: string, note?: string];
+export type KotobaRow = readonly [number: number, kana: string, kanji: string | null, meaning: string, note?: string];
 
-const BAB_ROWS: Record<number, readonly Row[]> = {
+const MINNA_I_ROWS: Record<number, readonly KotobaRow[]> = {
   1: [
     [1, "わたし", "私", "saya"],
     [2, "わたしたち", "私達", "kami"],
@@ -1263,7 +1271,21 @@ export function kotobaKey(bab: number, number: number): string {
   return `bab-${bab}-${String(number).padStart(2, "0")}`;
 }
 
-export const KOTOBA_BABS = Object.keys(BAB_ROWS).map(Number);
+const BAB_ROWS: Record<number, readonly KotobaRow[]> = { ...MINNA_I_ROWS, ...MINNA_II_ROWS };
+
+export const KOTOBA_BABS = Object.keys(BAB_ROWS).map(Number).sort((a, b) => a - b);
+
+/** Pembagian bab per jilid buku, untuk pengelompokan di form dan label rapor. */
+export const KOTOBA_BOOKS = [
+  { title: "Minna no Nihongo I", short: "I", babs: KOTOBA_BABS.filter((bab) => bab <= 25) },
+  { title: "Minna no Nihongo II", short: "II", babs: KOTOBA_BABS.filter((bab) => bab >= 26) },
+] as const;
+
+/** Nama buku untuk bab terpilih, mis. "Minna no Nihongo I" atau "Minna no Nihongo I–II". */
+export function kotobaBookTitle(babs: readonly number[]): string {
+  const books = KOTOBA_BOOKS.filter((book) => babs.some((bab) => book.babs.includes(bab)));
+  return books.length === 1 ? books[0].title : `Minna no Nihongo ${KOTOBA_BOOKS.map((book) => book.short).join("–")}`;
+}
 
 // Kosakata referensi selalu berada di ujung daftar bab: dari nomor `from` sampai baris terakhir.
 const REFERENSI: Partial<Record<number, { from: number; topic: string }>> = {
@@ -1282,6 +1304,7 @@ const REFERENSI: Partial<Record<number, { from: number; topic: string }>> = {
 // Nama diri dari latihan dan percakapan, per bab (nomor baris).
 const NAMA: Partial<Record<number, readonly number[]>> = {
   3: [42, 43, 44], 4: [55, 56, 57, 58, 59], 5: [56, 57, 58, 59], 6: [53, 54], 7: [47, 48], 11: [63], 12: [48, 49, 50], 23: [28],
+  ...MINNA_II_NAMA,
 };
 
 function kindOf(bab: number, number: number): Pick<KotobaEntry, "kind" | "topic"> {
@@ -1420,6 +1443,8 @@ export const KOTOBA_CONFLICTS: readonly (readonly string[])[] = [
   [k(25, 5), k(21, 36)], [k(25, 6), k(13, 37)], [k(25, 9), k(10, 46)], [k(25, 11), k(3, 33)], [k(25, 13), k(12, 6)],
   [k(25, 13), k(9, 37)], [k(25, 17), k(11, 36)], [k(25, 27), k(15, 23)], [k(13, 5), k(25, 28), k(25, 30)],
   ...range(22, 1, 4).map((key) => [k(14, 11), key]), [k(15, 2), k(24, 8)],
+  // Bab 26-50
+  ...MINNA_II_CONFLICTS,
 ];
 
 // Kelompok kata sejenis. Pengecoh diambil lebih dulu dari kelompok yang sama supaya siswa
