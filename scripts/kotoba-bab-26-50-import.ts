@@ -1,5 +1,5 @@
 /**
- * Membuat `src/features/kana/kotoba/data-bab-26-50.ts` dari daftar kosakata Minna no Nihongo II di repo
+ * Membuat `src/features/kotoba/data-bab-26-50.ts` dari daftar kosakata Minna no Nihongo II di repo
  * materi pengajar (`kosakata/kosakata-bab-26-50.md`).
  *
  *   node --import tsx scripts/kotoba-bab-26-50-import.ts <path/ke/kosakata-bab-26-50.md>
@@ -11,12 +11,12 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { KOTOBA_ENTRIES } from "../src/features/kana/kotoba/data";
+import { KOTOBA_ENTRIES } from "../src/features/kotoba/data";
 
 type Entry = { key: string; bab: number; number: number; kana: string; kanji: string | null; meaning: string };
 type Row = Entry & { note: string | null; nama: boolean };
 
-const OUTPUT = resolve("src/features/kana/kotoba/data-bab-26-50.ts");
+const OUTPUT = resolve("src/features/kotoba/data-bab-26-50.ts");
 /** Keterangan dalam kurung di ujung arti yang lebih panjang dari ini dipindah ke catatan. */
 const LONG = 45;
 const GROUP: Record<string, string> = { "Grup I": "Kata kerja grup I.", "Grup II": "Kata kerja grup II.", "Grup III": "Kata kerja grup III." };

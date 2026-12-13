@@ -29,6 +29,7 @@ const ERROR_RETRY_MS = 5_000;
 /** Flag mentah per kolom `AppConfig`, sebelum ketergantungan antarmodul diterapkan. */
 export const FEATURE_TOGGLE_DEFAULTS = {
   kana: true,
+  kotoba: true,
   flashcard: true,
   flashcardDiscussion: true,
   bunpou: true,
@@ -100,6 +101,9 @@ export function featureFlagsFrom(toggles: FeatureToggles) {
     kanaWordRace: toggles.kanaWordRace && toggles.miniGames,
     onigiriKitchen: toggles.onigiriKitchen && toggles.miniGames,
     kana: toggles.kana,
+    // Tebak Kotoba Minna no Nihongo (/kotoba). Berdiri sendiri, bukan turunan kana:
+    // kosakata per bab tetap bisa dibuka saat Kana Lab dimatikan, dan sebaliknya.
+    kotoba: toggles.kotoba,
     flashcard: toggles.flashcard,
     // Catatan pribadi dan diskusi publik per kata flashcard. Berdiri sendiri dari
     // catatan/diskusi soal supaya konten publik flashcard bisa dimatikan tanpa

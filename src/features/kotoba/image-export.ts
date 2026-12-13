@@ -1,4 +1,4 @@
-import { formatAnswerTime, formatQuizDate, formatQuizDuration } from "../quiz/engine";
+import { formatAnswerTime, formatQuizDate, formatQuizDuration } from "@/features/kana/quiz/engine";
 import { formatBabs, formatKotobaLength, getKotobaResults, groupKotobaRows, KOTOBA_WEAK_BAB_ACCURACY, kotobaLengthLimit, type KotobaQuizSession } from "./engine";
 
 const INK = "#111111";
@@ -295,7 +295,8 @@ export async function createKotobaImage(session: KotobaQuizSession, kind: Kotoba
   const footerY = canvas.height - footerHeight;
   ctx.fillStyle = YELLOW;
   ctx.fillRect(0, footerY + 24, WIDTH, 4);
-  text(`${new URL(quizUrl).host}/kana/kotoba`, LEFT, footerY + 62, 20, 800);
+  const pageUrl = new URL(quizUrl);
+  text(`${pageUrl.host}${pageUrl.pathname}`, LEFT, footerY + 62, 20, 800);
   ctx.textAlign = "right";
   text(flip ? "Waktu dihitung sampai kartu dibalik." : "Waktu dihitung sampai arti dipilih.", LEFT + INNER, footerY + 62, 18, 500, MUTED);
   ctx.textAlign = "left";
@@ -306,4 +307,4 @@ export async function createKotobaImage(session: KotobaQuizSession, kind: Kotoba
   return new File([blob], kotobaImageFileName(session, kind), { type: "image/png" });
 }
 
-export { downloadQuizImage as downloadKotobaImage } from "../quiz/image-export";
+export { downloadQuizImage as downloadKotobaImage } from "@/features/kana/quiz/image-export";

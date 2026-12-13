@@ -49,6 +49,7 @@ Playable dan aktif pada preview lokal, default-off di kode; belum deployment pro
 | Route | Deskripsi |
 |---|---|
 | `/` | Home publik neo-brutalist dengan CTA kontekstual, kana/vocab/latihan cepat/mock JLPT aktif, conversation/speaking preview, dan featured article nyata. |
+| `/kotoba` | Tebak Kotoba Minna no Nihongo Bab 1–50: pilih bab, tebak arti kata dari kana/kanji, lalu lihat rapor per bab. Tanpa login; `/kana/kotoba` dialihkan ke sini. |
 | `/article` | Index artikel publik dengan featured story, pencarian, tag, kategori, dan terbit terbaru. |
 | `/article/search` | Pencarian server-side berdasarkan query, kategori, multi-tag, sort, dan cursor pagination. |
 | `/article/[slug]` | Detail artikel dengan body terstruktur, related article, save/favorite, dan share/copy fallback. |

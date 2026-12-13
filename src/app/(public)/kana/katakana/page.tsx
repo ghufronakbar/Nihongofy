@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { KanaPage } from "@/features/kana/components/kana-page";
 import { JsonLd } from "@/components/seo/json-ld";
+import { getFeatures } from "@/lib/app-config";
 import { breadcrumbJsonLd, learningResourceJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/seo";
 
@@ -11,7 +12,8 @@ export const metadata: Metadata = pageMetadata({
   path: "/kana/katakana",
 });
 
-export default function KatakanaPage() {
+export default async function KatakanaPage() {
+  const { kotoba } = await getFeatures();
   return (
     <>
       <JsonLd
@@ -30,7 +32,7 @@ export default function KatakanaPage() {
           ]),
         ]}
       />
-      <KanaPage script="katakana" />
+      <KanaPage script="katakana" kotobaEnabled={kotoba} />
     </>
   );
 }

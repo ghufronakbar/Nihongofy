@@ -27,6 +27,7 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
         ...(features.kanaWordRace ? ["/mini-games/kana-word-race$"] : []),
         ...(features.onigiriKitchen ? ["/mini-games/onigiri-kitchen$"] : []),
         ...(features.kana ? ["/kana", "/kana/"] : []),
+        ...(features.kotoba ? ["/kotoba"] : []),
         ...(features.flashcard ? ["/flashcard", "/flashcard/try/"] : []),
         ...(features.bunpou ? ["/bunpou", "/bunpou/"] : []),
         // Diskusi pengguna diindeks sejak 2 Oktober 2026 supaya ikut membantu

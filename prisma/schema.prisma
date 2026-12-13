@@ -102,6 +102,7 @@ model KanaRaceMatch {
 model AppConfig {
   id                  Int      @id @default(1)
   kana                Boolean  @default(true)
+  kotoba              Boolean  @default(true)
   flashcard           Boolean  @default(true)
   flashcardDiscussion Boolean  @default(true)
   bunpou              Boolean  @default(true)

@@ -28,7 +28,7 @@ const STATIC_ENTRIES: StaticEntry[] = [
   { path: "/kana/hiragana", changeFrequency: "monthly", priority: 0.8, feature: "kana" },
   { path: "/kana/katakana", changeFrequency: "monthly", priority: 0.8, feature: "kana" },
   { path: "/kana/quiz", changeFrequency: "monthly", priority: 0.8, feature: "kana" },
-  { path: "/kana/kotoba", changeFrequency: "monthly", priority: 0.8, feature: "kana" },
+  { path: "/kotoba", changeFrequency: "monthly", priority: 0.8, feature: "kotoba" },
   { path: "/flashcard", changeFrequency: "weekly", priority: 0.8, feature: "flashcard" },
   { path: "/bunpou", changeFrequency: "weekly", priority: 0.8, feature: "bunpou" },
   { path: "/article", changeFrequency: "weekly", priority: 0.8, feature: "article" },

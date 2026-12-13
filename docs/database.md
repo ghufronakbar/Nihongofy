@@ -71,7 +71,8 @@ Stack: Next.js + Prisma + PostgreSQL (Supabase).
   `20261209090000_app_config`.
 - Baris tidak ada → aplikasi memakai `FEATURE_TOGGLE_DEFAULTS` di `src/lib/app-config.ts`,
   yang wajib sama dengan `@default(...)` kolomnya (dijaga test). Modul baru = kolom baru lewat
-  migrasi dengan default yang sama di kedua tempat.
+  migrasi dengan default yang sama di kedua tempat (contoh: `kotoba`, ditambah
+  `20261213090000_app_config_kotoba`).
 - Dibaca hanya lewat `getFeatures()`, yang menyimpan hasilnya di memori instance 60 detik;
   ketergantungan antarmodul (mis. speaking ikut conversation) diterapkan di kode, bukan di kolom.
 - Diubah admin lewat toggle di `/admin/ops` (`updateFeatureToggleAction`): kolom dan baris

@@ -5,12 +5,12 @@ import Link from "next/link";
 import { ArrowRight, Check, Download, RotateCcw, Settings2, Share2, SkipForward, TimerOff, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { formatAnswerTime, formatQuizDate, formatQuizDuration } from "../quiz/engine";
+import { formatAnswerTime, formatQuizDate, formatQuizDuration } from "@/features/kana/quiz/engine";
 import { kotobaBookTitle } from "./data";
 import { formatBabs, formatKotobaLength, getKotobaResults, groupKotobaRows, KOTOBA_WEAK_BAB_ACCURACY, kotobaFront, kotobaLengthLimit, type KotobaQuizSession } from "./engine";
 import type { KotobaImageKind } from "./image-export";
 
-export function KotobaResults({ session, quizUrl, onRetry, onRetryMistakes, onChangeSettings }: { session: KotobaQuizSession; quizUrl: string; onRetry: () => void; onRetryMistakes: (keys: string[]) => void; onChangeSettings: () => void }) {
+export function KotobaResults({ session, quizUrl, kanaEnabled, onRetry, onRetryMistakes, onChangeSettings }: { session: KotobaQuizSession; quizUrl: string; kanaEnabled: boolean; onRetry: () => void; onRetryMistakes: (keys: string[]) => void; onChangeSettings: () => void }) {
   const result = useMemo(() => getKotobaResults(session), [session]);
   const [filter, setFilter] = useState<"all" | "wrong">("all");
   const title = useRef<HTMLHeadingElement>(null);
@@ -184,7 +184,7 @@ export function KotobaResults({ session, quizUrl, onRetry, onRetryMistakes, onCh
         </div>
         <p className="mt-3 text-xs leading-5 text-muted-foreground">{flipMode ? "Waktu dihitung sejak kartu tampil sampai kartu dibalik. Waktu menilai benar/salah tidak ikut dihitung." : "Waktu dihitung sejak kartu tampil sampai arti dipilih atau kata dilewati. Waktu membaca bagian belakang kartu tidak ikut dihitung."}</p>
       </section>
-      <Link className="inline-flex items-center gap-2 text-sm font-bold underline underline-offset-4" href="/kana/quiz">Uji hafalan kana juga<ArrowRight className="size-4" /></Link>
+      {kanaEnabled && <Link className="inline-flex items-center gap-2 text-sm font-bold underline underline-offset-4" href="/kana/quiz">Uji hafalan kana juga<ArrowRight className="size-4" /></Link>}
     </div>
   );
 }

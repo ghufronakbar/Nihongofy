@@ -21,6 +21,7 @@ import { cn } from "@/lib/utils";
 const NAV_ITEMS: { label: string; href: string; feature?: FeatureName }[] = [
   { label: "Beranda", href: "/" },
   { label: "Kana", href: "/kana/hiragana", feature: "kana" },
+  { label: "Kotoba", href: "/kotoba", feature: "kotoba" },
   { label: "Flashcard", href: "/flashcard", feature: "flashcard" },
   { label: "Bunpou", href: "/bunpou", feature: "bunpou" },
   { label: "Latihan Cepat", href: "/exercises", feature: "practice" },

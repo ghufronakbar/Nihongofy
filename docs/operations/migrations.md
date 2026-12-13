@@ -33,6 +33,24 @@ contract wajib memiliki migration dan catatan ringkas di dokumen/PR perubahan. J
 
 ## Ledger
 
+### 13 Desember 2026 - Flag sendiri untuk Tebak Kotoba (AppConfig.kotoba)
+
+- Status: required; diterapkan ke database production 13 Desember 2026 (`migrate deploy`,
+  50 → 51 migration). Baris id 1 dibaca balik: `kana = true`, `kotoba = true`.
+- Migration: `prisma/migrations/20261213090000_app_config_kotoba/migration.sql`.
+- Alasan: Tebak Kotoba Minna no Nihongo keluar dari modul Kana menjadi menu `/kotoba` dan butuh
+  flag sendiri.
+- Object: kolom `AppConfig.kotoba BOOLEAN NOT NULL DEFAULT true`. Tidak ada index, grant/RLS, atau
+  perubahan tabel lain.
+- Data: baris yang ada menyalin nilai `kana` (`UPDATE ... SET "kotoba" = "kana"`) supaya status
+  halaman tidak berubah.
+- Risiko operasi: aditif. Kode lama tidak memilih kolom ini; kode baru memilih `kotoba` di
+  `getFeatures()`, jadi terapkan migrasi sebelum deploy (tanpa kolom → `app_config.load_failed`
+  dan fallback ke default).
+- Validasi: prisma validate; `src/lib/app-config.test.ts` kini memeriksa kolom flag di semua
+  migrasi yang menyentuh `AppConfig`; `migrate status` up to date.
+- Refresh: tidak ada cache yang perlu diinvalidasi.
+
 ### 9 Desember 2026 - Feature flag pindah ke database (AppConfig)
 
 - Status: required; diterapkan ke database production 9 Desember 2026 (`migrate deploy`,

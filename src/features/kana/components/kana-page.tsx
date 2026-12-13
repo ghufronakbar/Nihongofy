@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, BookOpenText, ScanLine } from "lucide-react";
 import { getKanaByScript, type KanaScript } from "../data/kana";
 import { KanaStudyGrid } from "./kana-study-grid";
 
-export function KanaPage({ script }: { script: KanaScript }) {
+export function KanaPage({ script, kotobaEnabled }: { script: KanaScript; kotobaEnabled: boolean }) {
   const cards = getKanaByScript(script);
   const isHiragana = script === "hiragana";
 
@@ -28,9 +28,11 @@ export function KanaPage({ script }: { script: KanaScript }) {
             <Link href={`/kana/quiz?script=${script}`} className="neo-button bg-neo-yellow">
               <ScanLine className="size-5" aria-hidden="true" />Quiz 46 Kana
             </Link>
-            <Link href="/kana/kotoba" className="neo-button bg-neo-green">
-              <BookOpenText className="size-5" aria-hidden="true" />Tebak Kotoba
-            </Link>
+            {kotobaEnabled && (
+              <Link href="/kotoba" className="neo-button bg-neo-green">
+                <BookOpenText className="size-5" aria-hidden="true" />Tebak Kotoba
+              </Link>
+            )}
             <Link href={isHiragana ? "/kana/katakana" : "/kana/hiragana"} className="neo-button bg-white">
               {isHiragana ? "Lanjut Katakana" : "Kembali Hiragana"}
               <ArrowRight className="size-5" aria-hidden="true" />

@@ -1551,6 +1551,21 @@ menghasilkan ISR write baru.
 - [ ] Postingan komunitas `/post/[id]` dan profil publik masih dinamis.
 - [ ] Pantau Usage akun Vercel baru seminggu pertama (Fluid Active CPU, invocations, ISR writes).
 
+## Fase 8.17 — Kotoba Menjadi Menu Sendiri (13 Desember 2026)
+
+Tebak Kotoba Minna no Nihongo (Bab 1–50) bukan bagian latihan huruf, jadi keluar dari modul Kana.
+Rancangan dan status di [module/kotoba.md](module/kotoba.md).
+
+- [x] Flag `AppConfig.kotoba` (default `true`, berdiri sendiri), migration
+  `20261213090000_app_config_kotoba` diterapkan ke production; nilainya menyalin `kana`.
+- [x] Route `/kotoba` dengan guard layout sendiri; `/kana/kotoba` redirect permanen (query ikut).
+- [x] Kode pindah dari `src/features/kana/kotoba` ke `src/features/kotoba`.
+- [x] Menu "Kotoba" di header setelah Kana; tombol "Tebak Kotoba" di Kana Lab dan tautan "Uji
+  hafalan kana juga" di hasil quiz hanya tampil bila flag tujuannya hidup.
+- [x] Sitemap dan robots mengikuti `kotoba`.
+- [ ] Deploy (migrasi sudah di production) lalu uji manual: menu, `/kana/kotoba?bab=13&cakupan=inti`
+  mendarat di `/kotoba` dengan Bab 13 inti, toggle `kotoba` di `/admin/ops`.
+
 ## Fase 9 — Verifikasi & Polish
 
 - [ ] `npm run build` setelah tiap perubahan struktural/server action/caching

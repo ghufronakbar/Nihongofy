@@ -38,6 +38,14 @@ const nextConfig: NextConfig = {
         destination: "/register",
         permanent: true,
       },
+      {
+        // Tebak Kotoba pindah dari modul Kana ke menu sendiri (13 Desember 2026).
+        // Query `?bab=` dan `?cakupan=` ikut terbawa, jadi tautan lama tetap
+        // membuka bab yang sama.
+        source: "/kana/kotoba",
+        destination: "/kotoba",
+        permanent: true,
+      },
     ];
   },
 };

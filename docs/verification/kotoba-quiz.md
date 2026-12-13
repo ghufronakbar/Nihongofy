@@ -2,6 +2,7 @@
 
 ## Implementasi
 
+- **13 Desember 2026:** route pindah ke `/kotoba` dengan flag `AppConfig.kotoba` sendiri; `/kana/kotoba` dialihkan permanen. Lihat [modul Kotoba](../module/kotoba.md). Catatan di bawah adalah riwayat saat masih di `/kana/kotoba`.
 - Route publik `/kana/kotoba` (opsional `?bab=1`–`?bab=5`), CTA "Tebak Kotoba" di hero halaman hiragana/katakana, dan entri sitemap. Route mengikuti `FEATURES.kana` dari layout induk; tidak ada flag baru.
 - 253 kosakata Bab 1–5 ditranskripsi dari "Kosakata minna no nihongo 1 Bab 1-25.pdf". Teks PDF memakai encoding font rusak, sehingga transkripsi dibaca dari render halaman 1–9 dan koreksinya dicatat di kepala `src/features/kana/kotoba/data.ts`.
 - Pengaturan: nickname, satu atau beberapa bab, depan kartu kana atau kanji, dan 10/20/semua soal. Depan kartu menampilkan kata; setelah memilih satu dari empat arti, kartu dibalik ke bagian belakang lengkap (kana, kanji, arti, catatan, TTS).

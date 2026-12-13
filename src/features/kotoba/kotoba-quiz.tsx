@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { speakJapanese } from "@/features/study/lib/tts";
 import { cn } from "@/lib/utils";
-import { formatQuizDuration } from "../quiz/engine";
+import { formatQuizDuration } from "@/features/kana/quiz/engine";
 import { getKotoba, getKotobaByBabs, KOTOBA_BABS, KOTOBA_BOOKS, KOTOBA_ENTRIES, type KotobaEntry, type KotobaScope } from "./data";
 import { countKotobaQuestions, formatBabs, formatKotobaLength, KOTOBA_TIME_LIMIT, kotobaFront, kotobaLengthLimit, KotobaQuizSetupSchema, type KotobaFront, type KotobaQuizSession, type KotobaQuizSetup, type KotobaVerdict } from "./engine";
 import { KotobaResults } from "./kotoba-results";
@@ -348,7 +348,7 @@ function KotobaRound({ session, onAnswer, onReveal, onJudge, onAdvance, onReset 
   </div>;
 }
 
-export function KotobaQuiz({ initialBabs, initialScope, quizUrl }: { initialBabs: number[]; initialScope: KotobaScope; quizUrl: string }) {
+export function KotobaQuiz({ initialBabs, initialScope, quizUrl, kanaEnabled }: { initialBabs: number[]; initialScope: KotobaScope; quizUrl: string; kanaEnabled: boolean }) {
   const quiz = useKotobaQuiz();
   const [defaults, setDefaults] = useState<KotobaQuizSetup>({ nickname: "", babs: initialBabs, front: "kana", scope: initialScope, mode: "choice", length: "all", timeLimit: null });
 
@@ -373,14 +373,14 @@ export function KotobaQuiz({ initialBabs, initialScope, quizUrl }: { initialBabs
 
   return <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 sm:py-8 lg:px-8">
     <nav aria-label="Navigasi tebak kotoba" className="mb-6 flex items-center justify-between gap-3">
-      <Link href="/kana/hiragana" className="inline-flex min-h-10 items-center gap-2 text-sm font-bold"><ArrowLeft className="size-4" />Kana Lab</Link>
+      <Link href="/" className="inline-flex min-h-10 items-center gap-2 text-sm font-bold"><ArrowLeft className="size-4" />Beranda</Link>
       <span className="font-mono text-[10px] font-bold tracking-widest text-muted-foreground uppercase">Lihat. Tebak. Balik.</span>
     </nav>
     {quiz.storageWarning && <p role="status" className="mx-auto mb-5 max-w-4xl border-2 border-neo-ink bg-neo-yellow px-4 py-3 text-sm text-neo-ink">Penyimpanan tab tidak tersedia. Kartu tetap bisa dimainkan; hindari refresh sebelum selesai.</p>}
     {quiz.restored && active && <p role="status" className="mx-auto mb-5 max-w-2xl text-xs leading-5 text-muted-foreground">Sesi sebelumnya dipulihkan. Waktu soal tetap berjalan saat refresh.</p>}
     {quiz.session
       ? (quiz.session.finishedAt !== null
-        ? <KotobaResults session={quiz.session} quizUrl={quizUrl} onRetry={() => restart()} onRetryMistakes={(keys) => restart(keys)} onChangeSettings={changeSettings} />
+        ? <KotobaResults session={quiz.session} quizUrl={quizUrl} kanaEnabled={kanaEnabled} onRetry={() => restart()} onRetryMistakes={(keys) => restart(keys)} onChangeSettings={changeSettings} />
         : <KotobaRound session={quiz.session} onAnswer={quiz.answer} onReveal={quiz.reveal} onJudge={quiz.judge} onAdvance={quiz.advance} onReset={changeSettings} />)
       : <KotobaSetupForm key={JSON.stringify(defaults)} defaults={defaults} ready={quiz.ready} onStart={(setup) => { quiz.start(setup); window.scrollTo({ top: 0, behavior: "instant" }); }} />}
   </div>;

@@ -38,6 +38,7 @@ const PUBLIC_PATHS = [
   "/article/cara-belajar",
   "/discussion/question/q1",
   "/kana/hiragana",
+  "/kotoba",
   "/mini-games/kotoba-clash",
   "/mini-games/kotoba-clash/room/ABCD",
   "/flashcard",

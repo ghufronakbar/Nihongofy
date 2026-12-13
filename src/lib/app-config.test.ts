@@ -1,4 +1,5 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -27,7 +28,7 @@ async function freshModule() {
 }
 
 const ALL_ON = {
-  kana: true, flashcard: true, flashcardDiscussion: true, bunpou: true, bunpouDiscussion: true,
+  kana: true, kotoba: true, flashcard: true, flashcardDiscussion: true, bunpou: true, bunpouDiscussion: true,
   practice: true, testPackage: true, history: true, progress: true, analytics: true, article: true,
   questionComment: true, questionDiscussion: true, report: true, conversation: true, speaking: true,
   publicProfile: true, follow: true, community: true, miniGames: true, kotobaClash: true,
@@ -187,10 +188,14 @@ describe("default AppConfig", () => {
 
   it("migrasinya memuat setiap kolom flag", async () => {
     const { FEATURE_TOGGLE_DEFAULTS } = await freshModule();
-    const sql = readFileSync(
-      fileURLToPath(new URL("../../prisma/migrations/20261209090000_app_config/migration.sql", import.meta.url)),
-      "utf8",
-    );
+    // Kolom flag ditambah lewat migrasi baru (CREATE TABLE awal atau ADD COLUMN
+    // sesudahnya), jadi periksa gabungan semua migrasi yang menyentuh AppConfig.
+    const migrations = fileURLToPath(new URL("../../prisma/migrations/", import.meta.url));
+    const sql = readdirSync(migrations, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => readFileSync(join(migrations, entry.name, "migration.sql"), "utf8"))
+      .filter((content) => content.includes('"AppConfig"'))
+      .join("\n");
     for (const key of Object.keys(FEATURE_TOGGLE_DEFAULTS)) expect(sql).toContain(`"${key}" BOOLEAN NOT NULL`);
   });
 });
