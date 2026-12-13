@@ -44,21 +44,23 @@ export function ArticleDiscussion({
     <section
       id="diskusi"
       aria-labelledby="article-discussion-title"
-      className="scroll-mt-28 rounded-xl border border-slate-200 bg-white p-5 sm:p-8"
+      className="neo-surface scroll-mt-28 bg-white p-5 text-neo-ink sm:p-8"
     >
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h2
             id="article-discussion-title"
-            className="flex items-center gap-3 text-2xl"
+            className="flex items-center gap-3 text-2xl font-black sm:text-3xl"
           >
-            <MessageCircle className="size-6" />
-            Ruang pembaca{" "}
-            <span className="text-base font-normal text-slate-500">
+            <span className="grid size-11 shrink-0 place-items-center border-[3px] border-neo-ink bg-neo-yellow shadow-neo-sm">
+              <MessageCircle className="size-5" aria-hidden="true" />
+            </span>
+            Ruang pembaca
+            <span className="border-2 border-neo-ink bg-neo-paper px-2 py-0.5 font-mono text-sm font-bold tracking-normal">
               {total}
             </span>
           </h2>
-          <p className="mt-2 text-sm leading-6 text-slate-600">
+          <p className="mt-3 text-sm leading-6 font-semibold text-foreground/70">
             Ada yang ingin ditanyakan? Bahasa Indonesia dan Jepang sama-sama
             boleh.
           </p>
@@ -66,26 +68,26 @@ export function ArticleDiscussion({
         {isAdmin && (
           <Link
             href="/admin/moderation"
-            className="text-xs font-semibold underline underline-offset-4"
+            className="text-xs font-black underline decoration-2 underline-offset-4"
           >
             Kelola diskusi
           </Link>
         )}
       </div>
-      <div className="my-7 border-b border-slate-200 pb-7">
+      <div className="my-7 border-b-[3px] border-neo-ink pb-7">
         {!enabled ? (
-          <p className="text-sm text-slate-600">
+          <p className="border-2 border-neo-ink bg-neo-paper p-4 text-sm font-semibold">
             Diskusi artikel ini ditutup. Percakapan sebelumnya tetap dapat
             dibaca.
           </p>
         ) : currentUserId === null ? (
-          <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg bg-slate-50 p-5">
-            <p className="text-sm text-slate-600">
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border-2 border-neo-ink bg-neo-paper p-5">
+            <p className="text-sm font-semibold">
               Punya pengalaman atau pertanyaan? Ikut percakapannya.
             </p>
             <Link
               href={`/login?next=${encodeURIComponent(`/article/${slug}#diskusi`)}`}
-              className="neo-button bg-white text-xs"
+              className="neo-button bg-neo-yellow text-xs"
             >
               Masuk untuk berkomentar
             </Link>
@@ -107,7 +109,7 @@ export function ArticleDiscussion({
         <div
           role="group"
           aria-label="Urutkan komentar"
-          className="mb-5 flex gap-4 text-xs"
+          className="mb-6 flex flex-wrap gap-2 text-xs"
         >
           {(
             [
@@ -120,7 +122,7 @@ export function ArticleDiscussion({
               type="button"
               aria-pressed={sort === item.value}
               onClick={() => setSort(item.value)}
-              className={`py-2 ${sort === item.value ? "font-bold text-slate-900 underline underline-offset-8" : "text-slate-500"}`}
+              className={`min-h-9 rounded-md border-2 border-neo-ink px-3 py-1.5 font-bold transition-colors ${sort === item.value ? "bg-neo-yellow shadow-neo-sm" : "bg-white hover:bg-neo-paper"}`}
             >
               {item.label}
             </button>
@@ -128,12 +130,12 @@ export function ArticleDiscussion({
         </div>
       )}
       {roots.length === 0 ? (
-        <div className="py-8 text-center">
-          <MessageCircle className="mx-auto mb-3 size-7 text-slate-400" />
-          <p className="text-sm font-semibold">
+        <div className="rounded-lg border-2 border-dashed border-neo-ink py-8 text-center">
+          <MessageCircle className="mx-auto mb-3 size-7" aria-hidden="true" />
+          <p className="text-sm font-black">
             Percakapan bisa dimulai darimu.
           </p>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs font-semibold text-foreground/65">
             Bagian mana dari bacaan ini yang paling menarik?
           </p>
         </div>
@@ -142,8 +144,8 @@ export function ArticleDiscussion({
           {sorted.map((root) => (
             <div key={root.id}>
               {root.isPinned && (
-                <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-blue-700">
-                  <Pin className="size-3" />
+                <p className="mb-2 inline-flex items-center gap-1.5 border-2 border-neo-ink bg-neo-yellow px-2 py-0.5 font-mono text-xs font-bold uppercase">
+                  <Pin className="size-3" aria-hidden="true" />
                   Disematkan redaksi
                 </p>
               )}
@@ -161,7 +163,7 @@ export function ArticleDiscussion({
                 <button
                   type="button"
                   disabled={pending}
-                  className="mt-2 text-xs text-slate-600 underline underline-offset-4"
+                  className="mt-2 text-xs font-bold underline decoration-2 underline-offset-4 disabled:opacity-50"
                   onClick={() =>
                     startTransition(async () => {
                       const result = await pinArticleCommentAction({

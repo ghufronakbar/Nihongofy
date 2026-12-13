@@ -193,9 +193,9 @@ export function ArticleReader({
         </details>
       </div>
       <div className="article-reader-inner">
-        <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-current/10 pb-5 text-sm">
-          <span className="inline-flex items-center gap-2 opacity-70">
-            <BookOpen className="size-4" />
+        <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b-2 border-dashed border-current/30 pb-5 text-sm">
+          <span className="inline-flex items-center gap-2 font-semibold opacity-75">
+            <BookOpen className="size-4" aria-hidden="true" />
             {mode === "bilingual"
               ? "Coba baca Jepang, buka arti saat perlu."
               : mode === "ja"
@@ -210,9 +210,9 @@ export function ArticleReader({
                 dismissDictionary?.();
                 setShowTranslations((v) => !v);
               }}
-              className="inline-flex items-center gap-2 font-semibold underline underline-offset-4"
+              className="inline-flex items-center gap-2 font-extrabold underline decoration-2 underline-offset-4"
             >
-              <Languages className="size-4" />
+              <Languages className="size-4" aria-hidden="true" />
               {showTranslations ? "Tutup semua arti" : "Buka semua arti"}
             </button>
           )}
@@ -254,12 +254,12 @@ export function ArticleReader({
               >
                 <div className="mb-6 flex items-center gap-3">
                   <span className="article-section-icon">
-                    <Languages className="size-5" />
+                    <Languages className="size-5" aria-hidden="true" />
                   </span>
                   <div>
                     <h2
                       id={`glossary-${contextKey}`}
-                      className="text-xl font-bold"
+                      className="text-xl font-black"
                     >
                       Bawa pulang kata baru
                     </h2>
@@ -272,7 +272,7 @@ export function ArticleReader({
                   {glossary.map((entry) => (
                     <div
                       key={entry.word}
-                      className="border-b border-current/10 py-4"
+                      className="border-b-2 border-current/15 py-4"
                     >
                       <dt
                         lang="ja"
@@ -295,9 +295,11 @@ export function ArticleReader({
             )}
           </div>
         </DictionaryScope>
-        <div className="mt-12 flex items-center justify-center gap-2 text-xs font-medium opacity-60">
-          <Check className="size-4" />
-          Kamu sudah sampai di akhir bacaan.
+        <div className="mt-12 flex justify-center">
+          <p className="inline-flex -rotate-1 items-center gap-2 border-2 border-neo-ink bg-neo-green px-3 py-1.5 font-mono text-xs font-bold text-neo-ink shadow-neo-sm">
+            <Check className="size-4" aria-hidden="true" />
+            Kamu sudah sampai di akhir bacaan.
+          </p>
         </div>
       </div>
     </div>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Search, SlidersHorizontal } from "lucide-react";
+import { PageContainer } from "@/components/marketing/page-container";
 import { ARTICLE_LEVELS } from "@/features/article/schemas";
 import { ArticleCard } from "@/features/article/components/article-card";
 import {
@@ -18,8 +19,8 @@ export const metadata: Metadata = pageMetadata({
   noindex: "follow",
 });
 
-const fieldClass =
-  "mt-2 min-h-11 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20";
+const fieldClass = "neo-input mt-2 h-11 px-3 text-sm";
+const labelClass = "font-mono text-xs font-bold uppercase";
 export default async function ArticleSearchPage({
   searchParams,
 }: {
@@ -37,36 +38,32 @@ export default async function ArticleSearchPage({
   );
 
   return (
-    <div className="bg-[#f5f7fb] pb-16 text-slate-900">
-      <div className="mx-auto max-w-6xl px-4 pt-8 sm:px-6 lg:px-8">
-        <Link
-          href="/article"
-          className="inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-slate-600 hover:text-slate-900"
-        >
+    <div className="pb-16">
+      <PageContainer className="pt-8">
+        <Link href="/article" className="neo-button min-h-10 bg-white px-4 py-2 text-xs">
           <ArrowLeft className="size-4" aria-hidden="true" />
           Semua bacaan
         </Link>
-        <header className="mt-5 mb-8">
-          <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Temukan bacaanmu</h1>
-          <p className="mt-3 text-sm leading-7 text-slate-600">
+        <header className="mt-7 mb-10">
+          <p className="neo-kicker -rotate-1">Ruang baca</p>
+          <h1 className="mt-5 text-4xl font-black sm:text-6xl">Temukan bacaanmu</h1>
+          <p className="mt-3 max-w-xl text-lg leading-8 font-semibold text-foreground/75">
             Ikuti rasa ingin tahu, atau mulai dari level yang terasa nyaman.
           </p>
         </header>
 
-        <div className="grid items-start gap-8 lg:grid-cols-[260px_minmax(0,1fr)]">
-          <form
-            action="/article/search"
-            method="get"
-            className="rounded-xl border border-slate-200 bg-white p-5"
-          >
+        <div className="grid items-start gap-8 lg:grid-cols-[280px_minmax(0,1fr)]">
+          <form action="/article/search" method="get" className="neo-surface bg-white p-5">
             <details open>
-              <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-bold">
-                <SlidersHorizontal className="size-4" aria-hidden="true" />
+              <summary className="flex cursor-pointer list-none items-center gap-2 text-base font-black">
+                <span className="grid size-8 place-items-center border-2 border-neo-ink bg-neo-yellow">
+                  <SlidersHorizontal className="size-4" aria-hidden="true" />
+                </span>
                 Sesuaikan bacaan
               </summary>
               <div className="mt-5 grid gap-5">
                 <div>
-                  <label htmlFor="article-search-query" className="text-xs font-semibold">
+                  <label htmlFor="article-search-query" className={labelClass}>
                     Kata kunci
                   </label>
                   <input
@@ -80,7 +77,7 @@ export default async function ArticleSearchPage({
                   />
                 </div>
                 <div>
-                  <label htmlFor="article-level" className="text-xs font-semibold">
+                  <label htmlFor="article-level" className={labelClass}>
                     Level bacaan Jepang
                   </label>
                   <select
@@ -97,7 +94,7 @@ export default async function ArticleSearchPage({
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="article-language" className="text-xs font-semibold">
+                  <label htmlFor="article-language" className={labelClass}>
                     Bahasa tersedia
                   </label>
                   <select
@@ -112,7 +109,7 @@ export default async function ArticleSearchPage({
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="article-category" className="text-xs font-semibold">
+                  <label htmlFor="article-category" className={labelClass}>
                     Kategori
                   </label>
                   <select
@@ -130,7 +127,7 @@ export default async function ArticleSearchPage({
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="article-sort" className="text-xs font-semibold">
+                  <label htmlFor="article-sort" className={labelClass}>
                     Urutkan
                   </label>
                   <select
@@ -147,8 +144,8 @@ export default async function ArticleSearchPage({
                 </div>
                 {facets.tags.length > 0 && (
                   <fieldset>
-                    <legend className="text-xs font-semibold">Tag topik</legend>
-                    <p className="mt-1 text-[11px] leading-5 text-slate-500">
+                    <legend className={labelClass}>Tag topik</legend>
+                    <p className="mt-1 text-[11px] leading-5 font-semibold text-foreground/60">
                       Bacaan memuat semua tag yang dipilih.
                     </p>
                     <div className="mt-3 flex flex-wrap gap-2">
@@ -161,7 +158,7 @@ export default async function ArticleSearchPage({
                             defaultChecked={input.tags.includes(tag.slug)}
                             className="peer sr-only"
                           />
-                          <span className="block rounded-md border border-slate-200 px-2.5 py-2 text-xs text-slate-600 peer-checked:border-blue-600 peer-checked:bg-blue-50 peer-checked:text-blue-900 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-blue-600">
+                          <span className="block border-2 border-neo-ink bg-white px-2.5 py-1.5 font-mono text-xs font-bold transition-colors hover:bg-neo-paper peer-checked:bg-neo-yellow peer-checked:shadow-neo-sm peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-neo-ink">
                             #{tag.label}
                           </span>
                         </label>
@@ -171,7 +168,7 @@ export default async function ArticleSearchPage({
                 )}
                 <button
                   type="submit"
-                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-700"
+                  className="neo-button w-full bg-neo-blue"
                 >
                   <Search className="size-4" aria-hidden="true" />
                   Terapkan filter
@@ -179,7 +176,7 @@ export default async function ArticleSearchPage({
                 {hasFilters && (
                   <Link
                     href="/article/search"
-                    className="text-center text-xs font-semibold text-slate-600 underline underline-offset-4"
+                    className="text-center text-xs font-black underline decoration-2 underline-offset-4"
                   >
                     Bersihkan filter
                   </Link>
@@ -189,29 +186,31 @@ export default async function ArticleSearchPage({
           </form>
 
           <section aria-labelledby="article-search-results" className="min-w-0">
-            <h2 id="article-search-results" className="text-xl">
+            <h2 id="article-search-results" className="text-2xl font-black">
               Hasil pencarian
             </h2>
-            <p className="mt-2 text-sm leading-6 text-slate-600">
+            <p className="mt-2 font-mono text-sm font-bold text-foreground/70">
               {results.total.toLocaleString("id-ID")} bacaan ditemukan
               {input.query ? ` untuk “${input.query}”` : ""}.
             </p>
             {results.articles.length > 0 ? (
-              <div className="mt-6 grid gap-5">
+              <div className="mt-6 grid gap-7">
                 {results.articles.map((article) => (
                   <ArticleCard key={article.id} article={article} />
                 ))}
               </div>
             ) : (
-              <div className="mt-6 rounded-xl border border-slate-200 bg-white px-6 py-14 text-center">
-                <Search className="mx-auto size-7 text-slate-400" aria-hidden="true" />
-                <h3 className="mt-5 text-xl">Belum ada bacaan yang cocok</h3>
-                <p className="mx-auto mt-3 max-w-sm text-sm leading-7 text-slate-600">
+              <div className="neo-surface mt-6 bg-white px-6 py-14 text-center">
+                <span className="mx-auto grid size-14 place-items-center border-[3px] border-neo-ink bg-neo-yellow shadow-neo-sm">
+                  <Search className="size-7" aria-hidden="true" />
+                </span>
+                <h3 className="mt-6 text-2xl font-black">Belum ada bacaan yang cocok</h3>
+                <p className="mx-auto mt-3 max-w-sm text-sm leading-7 font-semibold text-foreground/70">
                   Coba ganti level atau kurangi tag. Bacaan baru akan terus ditambahkan.
                 </p>
                 <Link
                   href="/article/search"
-                  className="mt-5 inline-flex min-h-10 items-center gap-2 text-sm font-semibold underline underline-offset-4"
+                  className="neo-button mt-6 bg-white"
                 >
                   Lihat semua bacaan
                   <ArrowRight className="size-4" />
@@ -223,7 +222,7 @@ export default async function ArticleSearchPage({
                 href={buildArticleSearchHref(input, {
                   cursor: results.nextCursor,
                 })}
-                className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-md border border-slate-300 bg-white px-5 text-sm font-semibold"
+                className="neo-button mt-8 bg-neo-yellow"
               >
                 Bacaan berikutnya
                 <ArrowRight className="size-4" aria-hidden="true" />
@@ -231,7 +230,7 @@ export default async function ArticleSearchPage({
             )}
           </section>
         </div>
-      </div>
+      </PageContainer>
     </div>
   );
 }

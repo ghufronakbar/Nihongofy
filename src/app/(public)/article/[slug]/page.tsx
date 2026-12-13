@@ -88,7 +88,7 @@ export default async function ArticleDetailPage({
   ]);
   const threads = await withViewerVotes(roots.slice(0, ARTICLE_COMMENT_PAGE_SIZE), currentUserId);
   return (
-    <div className="bg-[#f5f7fb] pb-16 text-slate-900">
+    <div className="pb-16">
       <JsonLd
         data={[
           articleJsonLd({
@@ -114,73 +114,70 @@ export default async function ArticleDetailPage({
       <div className="mx-auto max-w-6xl px-4 pt-7 sm:px-6 lg:px-8">
         <nav
           aria-label="Navigasi artikel"
-          className="flex flex-wrap items-center justify-between gap-4 text-xs font-semibold text-slate-600"
+          className="flex flex-wrap items-center justify-between gap-3"
         >
-          <Link
-            href="/article"
-            className="inline-flex min-h-10 items-center gap-2 hover:text-slate-900"
-          >
-            <ArrowLeft className="size-4" />
+          <Link href="/article" className="neo-button min-h-10 bg-white px-4 py-2 text-xs">
+            <ArrowLeft className="size-4" aria-hidden="true" />
             Semua bacaan
           </Link>
-          <Link
-            href="/article/saved"
-            className="inline-flex min-h-10 items-center gap-2 hover:text-slate-900"
-          >
-            <Bookmark className="size-4" />
+          <Link href="/article/saved" className="neo-button min-h-10 bg-white px-4 py-2 text-xs">
+            <Bookmark className="size-4" aria-hidden="true" />
             Artikel tersimpan
           </Link>
         </nav>
         <article>
-          <header className="mx-auto max-w-4xl py-7 sm:py-10">
-            <div className="flex flex-wrap items-center gap-3 text-xs font-semibold">
+          <header className="mx-auto max-w-4xl py-8 sm:py-12">
+            <div className="flex flex-wrap items-center gap-3 font-mono text-xs font-bold">
               <Link
                 href={`/article/search?category=${article.categorySlug}`}
-                className="rounded border border-blue-200 bg-blue-50 px-2.5 py-1.5 text-blue-800"
+                className="border-2 border-neo-ink bg-neo-yellow px-2.5 py-1 tracking-wide uppercase shadow-neo-sm transition-transform hover:-translate-y-0.5"
               >
                 {article.category}
               </Link>
               {article.readingLevel && (
                 <span
-                  className="rounded border border-slate-300 bg-white px-2.5 py-1.5"
+                  className="border-2 border-neo-ink bg-neo-green px-2.5 py-1 shadow-neo-sm"
                   title="Perkiraan tingkat kesulitan bacaan Jepang"
                 >
                   Bacaan {article.readingLevel}
                 </span>
               )}
-              <span className="text-slate-500">
+              <span className="text-foreground/65">
                 {article.hasJapanese ? "Indonesia & 日本語" : "Bahasa Indonesia"}
               </span>
             </div>
-            <h1 className="mt-5 max-w-[25ch] text-4xl leading-[1.15] font-extrabold tracking-[-0.04em] sm:text-5xl">
+            <h1 className="mt-6 max-w-[25ch] text-4xl leading-[1.05] font-black tracking-[-0.05em] text-neo-ink sm:text-6xl">
               {article.title}
             </h1>
             {article.titleJa && (
               <p
                 lang="ja"
-                className="mt-4 font-[family-name:var(--font-article-japanese)] text-lg leading-10 text-slate-600 [&_rt]:hidden"
+                className="mt-4 font-[family-name:var(--font-article-japanese)] text-lg leading-10 font-bold text-foreground/70 [&_rt]:hidden"
               >
                 <JapaneseText text={article.titleJa} />
               </p>
             )}
-            <p className="mt-5 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
+            <p className="mt-5 max-w-2xl text-base leading-8 font-semibold text-foreground/75 sm:text-lg">
               {article.excerpt}
             </p>
-            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-500">
-              <span className="font-semibold text-slate-800">{article.authorName}</span>
+            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 border-t-[3px] border-neo-ink pt-5 font-mono text-xs font-bold text-foreground/70">
+              <span className="text-neo-ink">{article.authorName}</span>
               <span>{formatArticleDate(article.publishedAt ?? article.updatedAt)}</span>
               <span className="inline-flex items-center gap-1.5">
-                <Clock3 className="size-3.5" />
+                <Clock3 className="size-3.5" aria-hidden="true" />
                 {article.readTime} menit baca
               </span>
-              <a href="#diskusi" className="inline-flex items-center gap-1.5 hover:text-slate-900">
-                <MessageCircle className="size-3.5" />
+              <a
+                href="#diskusi"
+                className="inline-flex items-center gap-1.5 underline decoration-2 underline-offset-4 hover:text-neo-blue"
+              >
+                <MessageCircle className="size-3.5" aria-hidden="true" />
                 {commentCount} komentar
               </a>
             </div>
           </header>
-          <figure className="mb-8">
-            <div className="relative aspect-[16/8] overflow-hidden rounded-xl border border-slate-200 sm:aspect-[16/6.5]">
+          <figure className="mb-10">
+            <div className="relative aspect-[16/8] overflow-hidden rounded-lg border-[3px] border-neo-ink bg-neo-blue shadow-neo sm:aspect-[16/6.5]">
               <Image
                 src={article.coverImage}
                 alt={article.coverAlt}
@@ -192,7 +189,7 @@ export default async function ArticleDetailPage({
               />
             </div>
             {article.coverCredit && (
-              <figcaption className="mt-2 text-right text-[11px] leading-5 text-slate-500">
+              <figcaption className="mt-3 text-right font-mono text-[11px] leading-5 text-foreground/60">
                 {article.coverCreditUrl ? (
                   <a
                     href={article.coverCreditUrl}
@@ -208,7 +205,7 @@ export default async function ArticleDetailPage({
               </figcaption>
             )}
           </figure>
-          <div className="mx-auto mb-5 max-w-5xl">
+          <div className="mx-auto mb-6 max-w-5xl">
             <ArticleActions
               key={article.slug}
               slug={article.slug}
@@ -231,17 +228,17 @@ export default async function ArticleDetailPage({
               />
             </DictionaryBoundary>
           ) : (
-            <p className="rounded-xl border border-slate-200 bg-white p-8">
+            <p className="neo-surface bg-white p-8 font-semibold">
               Isi bacaan sedang diperbaiki. Silakan kembali beberapa saat lagi.
             </p>
           )}
-          <footer className="mx-auto mt-7 flex max-w-5xl flex-wrap items-center justify-between gap-5 text-xs">
+          <footer className="mx-auto mt-8 flex max-w-5xl flex-wrap items-center justify-between gap-5 text-xs">
             <div className="flex flex-wrap gap-2">
               {article.tags.map((tag) => (
                 <Link
                   key={tag.slug}
                   href={`/article/search?tags=${encodeURIComponent(tag.slug)}`}
-                  className="rounded-md border border-slate-200 bg-white px-3 py-2 text-slate-600 hover:border-slate-400"
+                  className="border-2 border-neo-ink bg-white px-3 py-1.5 font-mono font-bold shadow-neo-sm transition-colors hover:bg-neo-yellow"
                 >
                   #{tag.label}
                 </Link>
@@ -256,7 +253,7 @@ export default async function ArticleDetailPage({
             )}
           </footer>
         </article>
-        <div className="mx-auto mt-12 max-w-5xl">
+        <div className="mx-auto mt-14 max-w-5xl">
           <ArticleDiscussion
             key={article.id}
             articleId={article.id}
@@ -269,37 +266,46 @@ export default async function ArticleDetailPage({
             reportEnabled={features.report}
             total={commentCount}
           />
-          <nav
-            aria-label="Halaman komentar"
-            className="mt-5 flex justify-between gap-4 text-sm font-semibold"
-          >
-            {page > 1 ? (
-              <Link href={`/article/${slug}?comments=${page - 1}#diskusi`}>
-                Komentar sebelumnya
-              </Link>
-            ) : (
-              <span />
-            )}
-            {roots.length > ARTICLE_COMMENT_PAGE_SIZE && (
-              <Link href={`/article/${slug}?comments=${page + 1}#diskusi`}>
-                Komentar berikutnya →
-              </Link>
-            )}
-          </nav>
+          {(page > 1 || roots.length > ARTICLE_COMMENT_PAGE_SIZE) && (
+            <nav aria-label="Halaman komentar" className="mt-6 flex justify-between gap-4">
+              {page > 1 ? (
+                <Link
+                  href={`/article/${slug}?comments=${page - 1}#diskusi`}
+                  className="neo-button bg-white text-xs"
+                >
+                  <ArrowLeft className="size-4" aria-hidden="true" />
+                  Komentar sebelumnya
+                </Link>
+              ) : (
+                <span />
+              )}
+              {roots.length > ARTICLE_COMMENT_PAGE_SIZE && (
+                <Link
+                  href={`/article/${slug}?comments=${page + 1}#diskusi`}
+                  className="neo-button bg-white text-xs"
+                >
+                  Komentar berikutnya
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+              )}
+            </nav>
+          )}
         </div>
         {article.related.length > 0 && (
-          <section className="mt-16">
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-              <h2 className="text-2xl">Masih ingin membaca?</h2>
+          <section className="mt-16 border-t-[3px] border-neo-ink pt-10" aria-labelledby="related-articles">
+            <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+              <h2 id="related-articles" className="text-3xl font-black md:text-4xl">
+                Masih ingin membaca?
+              </h2>
               <Link
                 href="/article"
-                className="inline-flex items-center gap-2 text-xs font-semibold"
+                className="inline-flex items-center gap-2 text-sm font-black underline decoration-2 underline-offset-4 hover:text-neo-blue"
               >
                 Jelajahi bacaan
-                <ArrowRight className="size-4" />
+                <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
             </div>
-            <div className="grid gap-5 md:grid-cols-3">
+            <div className="grid gap-7 md:grid-cols-3">
               {article.related.map((related) => (
                 <ArticleCard key={related.id} article={related} variant="compact" />
               ))}

@@ -20,18 +20,18 @@ export function ArticleCard({
   return (
     <article
       className={cn(
-        "group overflow-hidden rounded-xl border border-slate-200 bg-white transition-colors hover:border-slate-400",
-        isFeatured && "grid lg:grid-cols-[1.08fr_0.92fr]",
-        variant === "row" && "grid sm:grid-cols-[14rem_1fr]",
+        "group neo-surface neo-interactive flex flex-col overflow-hidden bg-white",
+        isFeatured && "lg:grid lg:grid-cols-[1.08fr_0.92fr]",
+        variant === "row" && "sm:grid sm:grid-cols-[14rem_1fr]",
       )}
     >
       <Link
         href={`/article/${article.slug}`}
         className={cn(
-          "relative block overflow-hidden border-slate-200 bg-neo-blue",
-          isFeatured && "min-h-72 border-b lg:min-h-[22rem] lg:border-r lg:border-b-0",
-          variant === "row" && "min-h-48 border-b sm:border-r sm:border-b-0",
-          isCompact && "aspect-[16/10] border-b",
+          "relative block shrink-0 overflow-hidden border-neo-ink bg-neo-blue",
+          isFeatured && "min-h-72 border-b-[3px] lg:min-h-[22rem] lg:border-r-[3px] lg:border-b-0",
+          variant === "row" && "min-h-48 border-b-[3px] sm:border-r-[3px] sm:border-b-0",
+          isCompact && "aspect-[16/10] border-b-[3px]",
         )}
         aria-label={`Baca ${article.title}`}
       >
@@ -52,24 +52,29 @@ export function ArticleCard({
         />
       </Link>
 
-      <div className={cn("flex flex-col p-5 sm:p-6", isFeatured && "justify-center sm:p-8")}>
+      <div
+        className={cn(
+          "flex flex-1 flex-col p-5 text-neo-ink sm:p-6",
+          isFeatured && "justify-center sm:p-8",
+        )}
+      >
         <div className="flex flex-wrap items-center gap-2 font-mono text-xs font-bold">
-          <span className="rounded border border-blue-100 bg-blue-50 px-2.5 py-1 text-blue-800">
+          <span className="border-2 border-neo-ink bg-neo-yellow px-2 py-0.5 tracking-wide uppercase">
             {article.category}
           </span>
           {article.readingLevel && (
-            <span className="rounded border border-slate-200 px-2 py-1 text-slate-700">
+            <span className="border-2 border-neo-ink bg-neo-green px-2 py-0.5">
               {article.readingLevel}
             </span>
           )}
-          <span className="text-foreground/60">
+          <span className="text-neo-ink/60">
             {formatArticleDate(article.publishedAt ?? article.updatedAt)}
           </span>
         </div>
 
         <h3
           className={cn(
-            "mt-4 leading-[1.02] group-hover:text-neo-blue",
+            "mt-4 leading-[1.05] font-black transition-colors group-hover:text-neo-blue",
             isFeatured ? "text-3xl sm:text-4xl" : isCompact ? "text-xl" : "text-2xl",
           )}
         >
@@ -77,14 +82,19 @@ export function ArticleCard({
         </h3>
         <p
           className={cn(
-            "mt-3 leading-7 text-foreground/70",
+            "mt-3 leading-7 font-medium text-neo-ink/70",
             isCompact && "line-clamp-2 text-sm leading-6",
           )}
         >
           {article.excerpt}
         </p>
 
-        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-bold text-foreground/65">
+        <div
+          className={cn(
+            "flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs font-bold text-neo-ink/70",
+            isCompact ? "mt-auto pt-5" : "mt-5",
+          )}
+        >
           <span className="inline-flex items-center gap-1.5">
             <Clock3 className="size-4" aria-hidden="true" />
             {article.readTime} menit
@@ -102,12 +112,12 @@ export function ArticleCard({
           </span>
         </div>
 
-        {!isCompact ? (
+        {!isCompact && article.tags.length > 0 ? (
           <div className="mt-5 flex flex-wrap gap-2">
             {article.tags.slice(0, 3).map((tag) => (
               <span
                 key={tag.slug}
-                className="border border-slate-200/25 bg-background px-2 py-1 text-xs font-bold"
+                className="border-2 border-neo-ink bg-neo-paper px-2 py-0.5 font-mono text-xs font-bold"
               >
                 #{tag.label}
               </span>

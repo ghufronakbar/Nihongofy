@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowLeft, Bookmark } from "lucide-react";
+import { ArrowLeft, ArrowRight, Bookmark } from "lucide-react";
 import { getSession } from "@/lib/auth";
 import { privateMetadata } from "@/lib/seo";
 import { getSavedArticles } from "@/features/article/queries";
@@ -23,46 +23,47 @@ export default async function SavedArticlePage({
     Number.isSafeInteger(cursor) && cursor > 0 ? cursor : undefined,
   );
   return (
-    <div className="min-h-[60dvh] bg-[#f5f7fb] py-10">
+    <div className="min-h-[60dvh] py-10">
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
-        <Link
-          href="/article"
-          className="mb-7 inline-flex items-center gap-2 text-sm font-semibold"
-        >
-          <ArrowLeft className="size-4" />
+        <Link href="/article" className="neo-button min-h-10 bg-white px-4 py-2 text-xs">
+          <ArrowLeft className="size-4" aria-hidden="true" />
           Ruang baca
         </Link>
-        <h1 className="flex items-center gap-3 text-3xl">
-          <Bookmark className="size-7" />
-          Disimpan untuk nanti
-        </h1>
-        <p className="mt-3 text-sm leading-7 text-slate-600">
-          Bacaan pilihanmu, siap saat kamu punya waktu.
-        </p>
+        <header className="mt-7">
+          <p className="neo-kicker -rotate-1">
+            <Bookmark className="mr-1.5 size-3.5" aria-hidden="true" />
+            Koleksi pribadi
+          </p>
+          <h1 className="mt-5 text-4xl font-black sm:text-5xl">Disimpan untuk nanti</h1>
+          <p className="mt-3 text-lg leading-8 font-semibold text-foreground/75">
+            Bacaan pilihanmu, siap saat kamu punya waktu.
+          </p>
+        </header>
         {articles.length ? (
-          <div className="mt-8 grid gap-5">
+          <div className="mt-10 grid gap-7">
             {articles.map((article) => (
               <ArticleCard key={article.id} article={article} />
             ))}
           </div>
         ) : (
-          <div className="mt-8 rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center">
-            <Bookmark className="mx-auto mb-4 size-10 text-slate-400" />
-            <h2 className="text-xl">Belum ada bacaan tersimpan.</h2>
-            <p className="mt-3 text-sm text-slate-600">
+          <div className="neo-surface mt-10 bg-white p-10 text-center">
+            <span className="mx-auto mb-5 grid size-16 place-items-center border-[3px] border-neo-ink bg-neo-yellow shadow-neo-sm">
+              <Bookmark className="size-8" aria-hidden="true" />
+            </span>
+            <h2 className="text-2xl font-black">Belum ada bacaan tersimpan.</h2>
+            <p className="mt-3 text-sm font-semibold text-foreground/70">
               Tekan Simpan di artikel yang ingin kamu baca kembali.
             </p>
-            <Link href="/article" className="neo-button mt-6 bg-white text-sm">
+            <Link href="/article" className="neo-button mt-6 bg-neo-blue">
               Temukan bacaan
+              <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
         )}
         {nextCursor && (
-          <Link
-            href={`/article/saved?cursor=${nextCursor}`}
-            className="mt-7 inline-block text-sm font-semibold underline underline-offset-4"
-          >
+          <Link href={`/article/saved?cursor=${nextCursor}`} className="neo-button mt-8 bg-neo-yellow">
             Bacaan tersimpan berikutnya
+            <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         )}
       </div>

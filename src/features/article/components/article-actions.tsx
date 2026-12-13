@@ -3,8 +3,11 @@
 import Link from "next/link";
 import { useEffect, useState, useTransition } from "react";
 import { Bookmark, Heart, Share2 } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { recordArticleViewAction, toggleArticleInteractionAction } from "../actions";
 import { formatArticleCount } from "../lib/format";
+
+const actionClass = "neo-button min-h-11 px-3 text-xs text-neo-ink sm:px-4 sm:text-sm";
 
 async function copyUrl(url: string) {
   if (navigator.clipboard?.writeText) {
@@ -112,43 +115,44 @@ export function ArticleActions({
 
   return (
     <div>
-      <div className="flex flex-wrap gap-2 sm:gap-3">
+      <div className="flex flex-wrap gap-3">
         <button
           type="button"
           onClick={() => toggle("favorited")}
           disabled={isPending}
           aria-pressed={favorited}
-          className={`inline-flex min-h-11 items-center gap-2 rounded-lg border px-3 py-2 text-xs sm:px-4 sm:text-sm font-semibold transition-colors disabled:opacity-50 ${favorited ? "border-rose-200 bg-rose-50 text-rose-800" : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`}
+          className={cn(actionClass, favorited ? "bg-neo-coral" : "bg-white hover:bg-neo-paper")}
         >
-          <Heart className={`size-5 ${favorited ? "fill-current" : ""}`} aria-hidden="true" />
-          {favorited ? "Disukai" : "Sukai"} {formatArticleCount(favoriteCount)}
+          <Heart className={cn("size-5", favorited && "fill-current")} aria-hidden="true" />
+          {favorited ? "Disukai" : "Sukai"}
+          <span className="font-mono">{formatArticleCount(favoriteCount)}</span>
         </button>
         <button
           type="button"
           onClick={() => toggle("saved")}
           disabled={isPending}
           aria-pressed={saved}
-          className={`inline-flex min-h-11 items-center gap-2 rounded-lg border px-3 py-2 text-xs sm:px-4 sm:text-sm font-semibold transition-colors disabled:opacity-50 ${saved ? "border-blue-200 bg-blue-50 text-blue-800" : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}`}
+          className={cn(actionClass, saved ? "bg-neo-blue" : "bg-white hover:bg-neo-paper")}
         >
-          <Bookmark className={`size-5 ${saved ? "fill-current" : ""}`} aria-hidden="true" />
+          <Bookmark className={cn("size-5", saved && "fill-current")} aria-hidden="true" />
           {saved ? "Tersimpan" : "Simpan"}
         </button>
         <button
           type="button"
           onClick={shareArticle}
-          className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs sm:px-4 sm:text-sm font-semibold text-slate-700 hover:bg-slate-50"
+          className={cn(actionClass, "bg-white hover:bg-neo-paper")}
         >
           <Share2 className="size-5" aria-hidden="true" />
           Bagikan
         </button>
       </div>
 
-      <div className="mt-2 min-h-5 text-xs text-slate-600" aria-live="polite">
+      <div className="mt-3 min-h-5 text-xs font-semibold text-foreground/70" aria-live="polite">
         {notice}
         {requiresAuth ? (
           <>
             {" "}
-            <Link href={loginHref} className="underline decoration-2 underline-offset-4">
+            <Link href={loginHref} className="font-black underline decoration-2 underline-offset-4">
               Masuk sekarang
             </Link>
           </>
