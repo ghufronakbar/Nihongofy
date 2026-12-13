@@ -274,6 +274,29 @@ Permalink memakai id, bukan username, supaya tetap valid saat username diganti. 
 tidak di-`unstable_cache`, dengan alasan yang sama seperti thread diskusi; status like milik viewer
 ditempel terpisah.
 
+### Tampilan feed dan permalink
+
+Sejak 2026-12-13 UI dibuat lebih dekat ke media sosial:
+
+- **Kartu feed bisa diklik.** Klik di mana saja pada `PostCard` membuka `/post/<id>`; Ctrl/Cmd+klik
+  atau klik tengah membuka tab baru. Klik pada tautan, tombol, input, dan gambar (lightbox) tetap
+  menjalankan aksinya sendiri, klik dari portal (dialog, menu, lightbox) diabaikan lewat
+  `currentTarget.contains(target)`, dan blok teks tidak memicu navigasi. Untuk keyboard, waktu
+  postingan adalah tautan ke permalink (`CommentAuthorLine` prop `timeHref`). Teks lebih dari 480
+  karakter atau 8 baris dipotong dengan "Tampilkan selengkapnya".
+- **Aksi** berupa ikon: komentar (ke `/post/<id>#balas`), suka, dan bagikan (lembar bagikan bawaan
+  di perangkat sentuh, salin tautan di desktop). Sunting/Hapus ada di menu "⋯" postingan sendiri;
+  postingan orang lain menampilkan ikon lapor.
+- **Kotak tulis** `ComposeBox` (`src/features/question-comment/components/compose-box.tsx`):
+  avatar viewer, textarea tanpa bingkai yang tumbuh mengikuti isi, ikon gambar, sisa karakter
+  muncul saat mendekati batas, Ctrl/Cmd+Enter mengirim. Dipakai `PostComposer` dan
+  `PostReplyComposer` (balasan langsung ke postingan, menggantikan form "Kirim ke Diskusi").
+  Logika upload gambar dibagi lewat hook `useCommentImageUpload`.
+- **Thread di permalink** memakai `DiscussionThread` `variant="feed"`: balasan bersambung dengan
+  garis pemisah, dan form balas inline memakai `ReplyForm` `variant="compose"`. Modul lain tetap
+  memakai varian `card` bawaan.
+- `#balas` di URL permalink memfokuskan kotak balasan.
+
 ### Pengaman
 
 - **Laporan:** `ReportTargetType.POST` dan `Report.postId` (`SetNull`), kategori `ABUSE` dan

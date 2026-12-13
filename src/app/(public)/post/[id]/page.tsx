@@ -5,10 +5,11 @@ import { ArrowLeft, LockKeyhole } from "lucide-react";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getFeatures } from "@/lib/app-config";
 import { PostCard } from "@/features/community/components/post-card";
+import { PostReplyComposer } from "@/features/community/components/post-reply-composer";
 import { getCommunityViewer, getPostAccess, getPostDetail } from "@/features/community/queries";
 import { PostIdParamSchema } from "@/features/community/schemas";
-import { DiscussionComposer } from "@/features/question-comment/components/discussion-composer";
 import { DiscussionPageThreads } from "@/features/question-comment/components/discussion-permalink-thread";
+import { PostingSuspendedNotice } from "@/features/question-comment/components/posting-suspended-notice";
 import { getDiscussion, withViewerVotes } from "@/features/question-comment/queries";
 import { getSession } from "@/lib/auth";
 import { socialMediaPostingJsonLd } from "@/lib/json-ld";
@@ -102,9 +103,10 @@ export default async function PostPage({ params }: Props) {
   if (!post) notFound();
   const threads = await withViewerVotes(roots, viewerId);
   const archived = post.state === "DELETED";
+  const loginHref = `/login?next=${encodeURIComponent(`/post/${postId}`)}`;
 
   return (
-    <div className="mx-auto grid w-full max-w-3xl grid-cols-1 gap-6 px-4 py-10">
+    <div className="mx-auto grid w-full max-w-3xl grid-cols-1 gap-5 px-4 py-8 sm:py-10">
       {post.state === "VISIBLE" && post.author && post.text !== null ? (
         <JsonLd
           data={socialMediaPostingJsonLd({
@@ -120,13 +122,17 @@ export default async function PostPage({ params }: Props) {
           })}
         />
       ) : null}
-      <Link
-        href="/community"
-        className="inline-flex w-fit items-center gap-2 font-bold underline decoration-2 underline-offset-4"
-      >
-        <ArrowLeft className="size-4" aria-hidden="true" />
-        Komunitas
-      </Link>
+      <div className="flex items-center gap-3">
+        <Link href="/community" aria-label="Kembali ke Komunitas" className="neo-button size-10 bg-white p-0">
+          <ArrowLeft className="size-5" aria-hidden="true" />
+        </Link>
+        <div>
+          <h1 className="text-2xl leading-tight">Postingan</h1>
+          <Link href="/community" className="font-mono text-xs font-bold text-black/55 hover:underline">
+            Komunitas
+          </Link>
+        </div>
+      </div>
 
       <PostCard
         post={post}
@@ -136,31 +142,42 @@ export default async function PostPage({ params }: Props) {
         isPermalink
       />
 
-      <section id="komentar" aria-labelledby="komentar-heading" className="grid scroll-mt-24 gap-4">
-        <h2 id="komentar-heading" className="text-2xl">
-          Komentar
+      <section
+        id="komentar"
+        aria-labelledby="komentar-heading"
+        className="neo-surface scroll-mt-24 overflow-hidden bg-white"
+      >
+        <h2 id="komentar-heading" className="sr-only">
+          Balasan
         </h2>
-        {archived ? null : viewerId === null ? (
-          <Link
-            href={`/login?next=${encodeURIComponent(`/post/${postId}`)}`}
-            className="text-sm font-bold underline decoration-2 underline-offset-4"
-          >
-            Masuk untuk berkomentar
-          </Link>
-        ) : (
-          <DiscussionComposer
-            target={target}
-            placeholder="Tulis komentar..."
-            postingSuspended={viewer.postingSuspended}
-          />
+        {archived ? null : (
+          <div className="border-b-2 border-neo-ink/10 p-4 sm:p-5">
+            {viewerId === null ? (
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <p className="font-semibold text-black/70">Punya tanggapan? Masuk untuk ikut membalas.</p>
+                <Link href={loginHref} className="neo-button bg-neo-blue text-sm">
+                  Masuk
+                </Link>
+              </div>
+            ) : viewer.postingSuspended ? (
+              <PostingSuspendedNotice className="text-sm" />
+            ) : (
+              <PostReplyComposer
+                postId={postId}
+                author={viewer.displayName ? { displayName: viewer.displayName, avatarUrl: viewer.avatarUrl } : null}
+                replyingTo={post.author?.username ?? null}
+              />
+            )}
+          </div>
         )}
         <DiscussionPageThreads
           roots={threads}
           currentUserId={viewerId}
           postingSuspended={viewer.postingSuspended}
           reportEnabled={features.report}
-          emptyText="Belum ada komentar."
+          emptyText="Belum ada balasan. Jadilah yang pertama membalas!"
           archived={archived}
+          variant="feed"
         />
       </section>
     </div>

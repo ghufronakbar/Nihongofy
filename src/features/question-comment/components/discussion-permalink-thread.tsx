@@ -13,6 +13,7 @@ export function DiscussionPageThreads({
   reportEnabled,
   emptyText,
   archived = false,
+  variant,
 }: {
   roots: DiscussionRoot[];
   currentUserId: number | null;
@@ -20,6 +21,7 @@ export function DiscussionPageThreads({
   reportEnabled: boolean;
   emptyText?: string;
   archived?: boolean;
+  variant?: "card" | "feed";
 }) {
   const router = useRouter();
 
@@ -33,6 +35,7 @@ export function DiscussionPageThreads({
       reportEnabled={reportEnabled}
       emptyText={emptyText}
       archived={archived}
+      variant={variant}
     />
   );
 }

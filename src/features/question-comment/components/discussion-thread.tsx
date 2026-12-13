@@ -14,6 +14,8 @@ import { ReportButton } from "@/features/report/components/report-button";
 import { ReplyForm } from "./reply-form";
 import { VoteButton, type VoteButtonMode } from "./vote-button";
 
+type DiscussionVariant = "card" | "feed";
+
 type ReplyTarget = {
   parentId: number;
   repliedTo: { id: number; username: string } | null;
@@ -39,8 +41,10 @@ function ReplyRow({
   manageOwn = false,
   canEdit = true,
   onChanged,
+  variant = "card",
 }: {
   reply: DiscussionReply;
+  variant?: DiscussionVariant;
   manageOwn?: boolean;
   canEdit?: boolean;
   onChanged?: () => void;
@@ -56,8 +60,8 @@ function ReplyRow({
   // dan action pun menolaknya.
   const canReport = reportEnabled && currentUserId !== reply.author.id;
   return (
-    <div id={`comment-${reply.id}`} className="flex gap-2 scroll-mt-24">
-      <CommentAvatar author={reply.author} />
+    <div id={`comment-${reply.id}`} className={cn("flex scroll-mt-24", variant === "feed" ? "gap-3" : "gap-2")}>
+      <CommentAvatar author={reply.author} size={variant === "feed" ? "default" : "sm"} />
       <div className="min-w-0 flex-1">
         <CommentAuthorLine
           displayName={reply.author.displayName}
@@ -78,7 +82,14 @@ function ReplyRow({
             </a>
           </p>
         )}
-        <p className="mt-1 text-sm break-words whitespace-pre-wrap">{reply.commentText}</p>
+        <p
+          className={cn(
+            "mt-1 break-words whitespace-pre-wrap",
+            variant === "feed" ? "text-[15px] leading-6" : "text-sm",
+          )}
+        >
+          {reply.commentText}
+        </p>
         <CommentImages images={reply.commentImages} />
         {manageOwn && currentUserId === reply.author.id && onChanged && (
           <PublicCommentManage
@@ -124,9 +135,15 @@ export function DiscussionRootCard({
   reportEnabled,
   archived = false,
   manageOwn = false,
+  variant = "card",
 }: {
   root: DiscussionRoot;
   manageOwn?: boolean;
+  /**
+   * `card`: setiap thread dalam kotak sendiri (default). `feed`: daftar balasan
+   * bersambung dengan garis pemisah, seperti balasan di media sosial.
+   */
+  variant?: DiscussionVariant;
   currentUserId: number | null;
   /** Viewer di-suspend admin: tombol balas diganti keterangan, server pun menolak. */
   postingSuspended?: boolean;
@@ -156,11 +173,16 @@ export function DiscussionRootCard({
   return (
     <div
       id={`comment-${root.id}`}
-      className="scroll-mt-24 rounded-lg border-2 border-neo-ink/20 bg-background p-3 shadow-neo-sm"
+      className={cn(
+        "scroll-mt-24",
+        variant === "feed"
+          ? "border-t-2 border-neo-ink/10 px-4 py-4 first:border-t-0 sm:px-5"
+          : "rounded-lg border-2 border-neo-ink/20 bg-background p-3 shadow-neo-sm",
+      )}
     >
       {root.state === "VISIBLE" && root.author ? (
-        <div className="flex gap-2">
-          <CommentAvatar author={root.author} />
+        <div className={cn("flex", variant === "feed" ? "gap-3" : "gap-2")}>
+          <CommentAvatar author={root.author} size={variant === "feed" ? "lg" : "sm"} />
           <div className="min-w-0 flex-1">
             <div className="flex items-start justify-between gap-2">
               <CommentAuthorLine
@@ -181,7 +203,14 @@ export function DiscussionRootCard({
                 </Link>
               )}
             </div>
-            <p className="mt-1 text-sm break-words whitespace-pre-wrap">{root.commentText}</p>
+            <p
+              className={cn(
+                "mt-1 break-words whitespace-pre-wrap",
+                variant === "feed" ? "text-base leading-7" : "text-sm",
+              )}
+            >
+              {root.commentText}
+            </p>
             <CommentImages images={root.commentImages} />
             {manageOwn && currentUserId === root.author.id && (
               <PublicCommentManage
@@ -199,11 +228,17 @@ export function DiscussionRootCard({
       )}
 
       {root.replies.length > 0 && (
-        <div className="mt-3 flex flex-col gap-3 border-l-2 border-neo-ink/15 pl-3">
+        <div
+          className={cn(
+            "mt-3 flex flex-col gap-3 border-l-2 border-neo-ink/15",
+            variant === "feed" ? "ml-5 pl-5" : "pl-3",
+          )}
+        >
           {root.replies.map((reply) => (
             <ReplyRow
               key={reply.id}
               reply={reply}
+              variant={variant}
               manageOwn={manageOwn}
               canEdit={!postingSuspended && !archived}
               onChanged={onChanged}
@@ -225,20 +260,24 @@ export function DiscussionRootCard({
       )}
 
       {replyTarget ? (
-        <ReplyForm
-          parentId={replyTarget.parentId}
-          repliedTo={replyTarget.repliedTo}
-          onDone={() => {
-            setReplyTarget(null);
-            onChanged();
-          }}
-          onCancel={() => setReplyTarget(null)}
-        />
+        // Di varian feed, form sejajar dengan teks komentar (avatar 40px + jarak 12px).
+        <div className={cn(variant === "feed" && "pl-13")}>
+          <ReplyForm
+            parentId={replyTarget.parentId}
+            repliedTo={replyTarget.repliedTo}
+            onDone={() => {
+              setReplyTarget(null);
+              onChanged();
+            }}
+            onCancel={() => setReplyTarget(null)}
+            variant={variant === "feed" ? "compose" : "default"}
+          />
+        </div>
       ) : threadLive ? (
         // Guest tidak dapat membalas, tetapi tetap boleh melaporkan: entri inilah
         // yang ia lihat, dan menuntut akun dulu berarti penyalahgunaan dibiarkan
         // lebih lama.
-        <div className="mt-1 flex flex-wrap items-center gap-3">
+        <div className={cn("mt-1 flex flex-wrap items-center gap-3", variant === "feed" && "pl-13")}>
           {root.author && (
             <VoteButton
               key={`${root.id}-${root.voteCount}-${root.viewerVoted}`}
@@ -292,8 +331,10 @@ export function DiscussionThread({
   reportEnabled,
   emptyText = "Belum ada catatan yang dibagikan untuk soal ini.",
   archived = false,
+  variant = "card",
 }: {
   roots: DiscussionRoot[];
+  variant?: DiscussionVariant;
   currentUserId: number | null;
   postingSuspended?: boolean;
   onChanged: () => void;
@@ -314,9 +355,13 @@ export function DiscussionThread({
   }
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className={cn("flex flex-col", variant === "feed" ? "gap-0" : "gap-3")}>
       {roots.length > 1 && (
-        <div role="group" aria-label="Urutan diskusi" className="flex gap-1.5 self-end">
+        <div
+          role="group"
+          aria-label="Urutan diskusi"
+          className={cn("flex gap-1.5 self-end", variant === "feed" && "px-4 pt-3 pb-1 sm:px-5")}
+        >
           {(Object.keys(DISCUSSION_SORT_LABELS) as DiscussionSort[]).map((value) => (
             <button
               key={value}
@@ -343,6 +388,7 @@ export function DiscussionThread({
           showPermalink={showPermalink}
           reportEnabled={reportEnabled}
           archived={archived}
+          variant={variant}
         />
       ))}
     </div>

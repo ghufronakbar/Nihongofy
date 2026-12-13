@@ -3,12 +3,9 @@
 import { useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Send } from "lucide-react";
 import { useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
-import { Field, FieldError } from "@/components/ui/field";
-import { Textarea } from "@/components/ui/textarea";
-import { CommentImageUploader } from "@/features/question-comment/components/comment-image-uploader";
+import { ComposeBox } from "@/features/question-comment/components/compose-box";
 import { createPostAction, updatePostAction } from "../actions";
 import { CreatePostSchema, POST_TEXT_MAX_LENGTH, type CreatePostInput } from "../schemas";
 
@@ -19,12 +16,15 @@ import { CreatePostSchema, POST_TEXT_MAX_LENGTH, type CreatePostInput } from "..
 export function PostComposer({
   postId,
   initial,
+  author,
   isPrivateAccount,
   onDone,
   onCancel,
 }: {
   postId?: number;
   initial?: CreatePostInput;
+  /** Viewer yang menulis, untuk avatar di samping kotak tulis. */
+  author?: { displayName: string; avatarUrl: string | null } | null;
   /** Akun penulis private: diberi tahu bahwa postingannya tidak masuk feed global. */
   isPrivateAccount?: boolean;
   onDone?: () => void;
@@ -32,6 +32,7 @@ export function PostComposer({
 }) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
+  const isNew = postId === undefined;
   const empty: CreatePostInput = initial ?? { text: "", images: [] };
   const {
     register,
@@ -49,54 +50,41 @@ export function PostComposer({
 
   function onSubmit(values: CreatePostInput) {
     startTransition(async () => {
-      const result =
-        postId === undefined ? await createPostAction(values) : await updatePostAction({ postId, ...values });
+      const result = isNew ? await createPostAction(values) : await updatePostAction({ postId, ...values });
       if (!result.ok) {
         toast.error(result.message);
         return;
       }
-      if (postId === undefined) reset({ text: "", images: [] });
-      toast.success(postId === undefined ? "Postingan terbit." : "Postingan disunting.");
+      if (isNew) reset({ text: "", images: [] });
+      toast.success(isNew ? "Postingan terbit." : "Postingan disunting.");
       onDone?.();
       router.refresh();
     });
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="grid gap-3">
-      <Field>
-        <Textarea
-          rows={postId === undefined ? 3 : 4}
-          maxLength={POST_TEXT_MAX_LENGTH}
-          placeholder="Bagikan progres, pertanyaan, atau tips belajar bahasa Jepang..."
-          aria-label="Isi postingan"
-          aria-invalid={Boolean(errors.text)}
-          className="min-h-24 border-2 border-black bg-white text-base"
-          {...register("text")}
-        />
-        <FieldError errors={[errors.text]} className="font-semibold" />
-      </Field>
-      <CommentImageUploader value={images} onChange={(urls) => setValue("images", urls, { shouldDirty: true })} />
-      <FieldError errors={[errors.images]} className="font-semibold" />
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-xs font-semibold text-black/60">
-          {text.length}/{POST_TEXT_MAX_LENGTH}
-          {isPrivateAccount
-            ? " · Akunmu private: hanya kamu dan follower yang disetujui yang melihat postingan ini."
-            : " · Teks polos; tautan tidak dapat diklik."}
-        </p>
-        <div className="flex gap-2">
-          {onCancel ? (
-            <button type="button" onClick={onCancel} disabled={isPending} className="neo-button bg-white text-sm">
-              Batal
-            </button>
-          ) : null}
-          <button type="submit" disabled={isPending} className="neo-button bg-neo-blue text-sm">
-            <Send className="size-4" aria-hidden="true" />
-            {isPending ? "Mengirim..." : postId === undefined ? "Posting" : "Simpan"}
-          </button>
-        </div>
-      </div>
+    <form onSubmit={handleSubmit(onSubmit)} noValidate>
+      <ComposeBox
+        author={author}
+        textarea={register("text")}
+        text={text}
+        maxLength={POST_TEXT_MAX_LENGTH}
+        placeholder={isNew ? "Lagi belajar apa hari ini?" : "Sunting postingan..."}
+        label="Isi postingan"
+        images={images}
+        onImagesChange={(urls) => setValue("images", urls, { shouldDirty: true })}
+        submitLabel={isNew ? "Posting" : "Simpan"}
+        isPending={isPending}
+        error={errors.text?.message ?? errors.images?.message}
+        hint={
+          isNew && isPrivateAccount
+            ? "Akunmu private: hanya kamu dan follower yang disetujui yang melihatnya."
+            : undefined
+        }
+        onCancel={onCancel}
+        autoFocus={!isNew}
+        size={isNew ? "large" : "default"}
+      />
     </form>
   );
 }

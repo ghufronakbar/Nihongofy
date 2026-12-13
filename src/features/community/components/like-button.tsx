@@ -14,8 +14,11 @@ import { likePostAction } from "../actions";
  */
 export type LikeButtonMode = "active" | "own" | "guest";
 
-const baseClass =
-  "inline-flex min-h-9 items-center gap-1.5 rounded-md border-2 border-transparent px-2 text-sm font-bold tabular-nums";
+/** Gaya bersama tombol aksi postingan (komentar, suka, bagikan). */
+export const postActionClass =
+  "inline-flex min-h-9 min-w-9 items-center justify-center gap-1.5 rounded-full px-2.5 text-sm font-bold tabular-nums text-black/60 transition-colors";
+
+const likeHover = "hover:bg-neo-coral/15 hover:text-neo-coral";
 
 /** Pasang `key` yang memuat jumlah dari server supaya state lokal ikut diganti saat dimuat ulang. */
 export function LikeButton({
@@ -36,7 +39,7 @@ export function LikeButton({
 
   const content = (
     <>
-      <Heart className={cn("size-4", state.viewerLiked && "fill-neo-coral text-neo-coral")} aria-hidden />
+      <Heart className={cn("size-[18px]", state.viewerLiked && "fill-neo-coral text-neo-coral")} aria-hidden />
       {state.likeCount > 0 ? state.likeCount : null}
       <span className="sr-only">{`${state.likeCount} suka`}</span>
     </>
@@ -44,7 +47,7 @@ export function LikeButton({
 
   if (mode === "guest") {
     return (
-      <Link href={loginHref} className={cn(baseClass, "hover:border-black")} title="Masuk untuk menyukai">
+      <Link href={loginHref} className={cn(postActionClass, likeHover)} title="Masuk untuk menyukai">
         {content}
       </Link>
     );
@@ -52,7 +55,7 @@ export function LikeButton({
 
   if (mode === "own") {
     return (
-      <span className={cn(baseClass, "text-black/60")} title="Postingan Anda">
+      <span className={postActionClass} title="Postingan Anda">
         {content}
       </span>
     );
@@ -81,7 +84,7 @@ export function LikeButton({
       disabled={isPending}
       aria-pressed={state.viewerLiked}
       title={state.viewerLiked ? "Batal suka" : "Suka"}
-      className={cn(baseClass, "hover:border-black")}
+      className={cn(postActionClass, likeHover, state.viewerLiked && "text-neo-coral")}
     >
       {content}
     </button>

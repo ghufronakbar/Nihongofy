@@ -6,6 +6,8 @@ export type CommunityViewer = {
   viewerId: number | null;
   postingSuspended: boolean;
   isPrivateAccount: boolean;
+  displayName: string | null;
+  avatarUrl: string | null;
 };
 
 /** Kotak tulis postingan di atas feed, sesuai keadaan viewer. */
@@ -30,8 +32,11 @@ export function ComposerSection({ viewer, nextPath }: { viewer: CommunityViewer;
   }
 
   return (
-    <section className="neo-surface bg-white p-5" aria-label="Buat postingan">
-      <PostComposer isPrivateAccount={viewer.isPrivateAccount} />
+    <section className="neo-surface bg-white p-4 sm:p-5" aria-label="Buat postingan">
+      <PostComposer
+        isPrivateAccount={viewer.isPrivateAccount}
+        author={viewer.displayName ? { displayName: viewer.displayName, avatarUrl: viewer.avatarUrl } : null}
+      />
     </section>
   );
 }

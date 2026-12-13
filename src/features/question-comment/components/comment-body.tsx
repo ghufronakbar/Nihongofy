@@ -13,7 +13,7 @@ export function CommentAvatar({
   size = "sm",
 }: {
   author: Pick<DiscussionAuthor, "displayName" | "avatarUrl">;
-  size?: "sm" | "default";
+  size?: "sm" | "default" | "lg";
 }) {
   return (
     <Avatar size={size}>
@@ -31,6 +31,7 @@ export function CommentAuthorLine({
   updatedAt,
   isOwn,
   badge,
+  timeHref,
 }: {
   displayName: string;
   // Handle publik. displayName tidak unik, jadi ini yang membedakan dua orang
@@ -43,6 +44,8 @@ export function CommentAuthorLine({
   updatedAt?: Date | null;
   isOwn?: boolean;
   badge?: React.ReactNode;
+  /** Waktu menjadi tautan ke permalink, seperti di media sosial. */
+  timeHref?: string;
 }) {
   const wasEdited = Boolean(updatedAt && updatedAt.getTime() !== createdAt.getTime());
 
@@ -70,7 +73,13 @@ export function CommentAuthorLine({
       )}
       {badge}
       <span className="text-xs text-muted-foreground">
-        <RelativeTime date={createdAt} />
+        {timeHref ? (
+          <Link href={timeHref} className="hover:underline">
+            <RelativeTime date={createdAt} />
+          </Link>
+        ) : (
+          <RelativeTime date={createdAt} />
+        )}
         {wasEdited && " · diedit"}
       </span>
     </div>

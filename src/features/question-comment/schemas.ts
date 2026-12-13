@@ -12,11 +12,12 @@ import { CommentTargetSchema } from "./target";
 const commentImagesSchema = z
   .array(z.url().max(2048, "URL gambar terlalu panjang."))
   .max(COMMENT_IMAGE_MAX_COUNT, `Maksimal ${COMMENT_IMAGE_MAX_COUNT} gambar.`);
+export const COMMENT_TEXT_MAX_LENGTH = 2000;
 const commentTextSchema = z
   .string()
   .trim()
   .min(1, "Komentar tidak boleh kosong.")
-  .max(2000);
+  .max(COMMENT_TEXT_MAX_LENGTH);
 
 export const CommentVisibilitySchema = z.enum(["PRIVATE", "PUBLIC"]);
 

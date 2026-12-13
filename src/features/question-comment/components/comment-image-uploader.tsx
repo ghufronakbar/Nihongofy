@@ -43,7 +43,12 @@ async function uploadToR2(file: File): Promise<string> {
   return url;
 }
 
-export function CommentImageUploader({
+/**
+ * Logika upload gambar komentar/postingan tanpa tampilan, supaya form bergaya
+ * lain (mis. kotak tulis ala sosmed) memakai validasi dan alur R2 yang sama.
+ * Render `input` yang dikembalikan di mana saja di dalam form.
+ */
+export function useCommentImageUpload({
   value,
   onChange,
 }: {
@@ -100,6 +105,42 @@ export function CommentImageUploader({
     onChange(value.filter((existing) => existing !== url));
   }
 
+  const input = (
+    <input
+      ref={inputRef}
+      type="file"
+      accept={COMMENT_IMAGE_ACCEPT}
+      multiple
+      className="hidden"
+      onChange={(event) => {
+        void handleFiles(event.target.files);
+        event.target.value = "";
+      }}
+    />
+  );
+
+  return {
+    input,
+    isUploading,
+    error,
+    canAddMore: value.length < MAX_IMAGES,
+    openPicker: () => inputRef.current?.click(),
+    removeImage,
+  };
+}
+
+export function CommentImageUploader({
+  value,
+  onChange,
+}: {
+  value: string[];
+  onChange: (urls: string[]) => void;
+}) {
+  const { input, isUploading, error, canAddMore, openPicker, removeImage } = useCommentImageUpload({
+    value,
+    onChange,
+  });
+
   return (
     <div className="flex flex-col gap-2">
       <div className="flex flex-wrap gap-3">
@@ -117,10 +158,10 @@ export function CommentImageUploader({
             </button>
           </div>
         ))}
-        {value.length < MAX_IMAGES && (
+        {canAddMore && (
           <button
             type="button"
-            onClick={() => inputRef.current?.click()}
+            onClick={openPicker}
             disabled={isUploading}
             className="neo-button size-16 border-dashed bg-neo-paper p-0 text-foreground"
             aria-label="Tambah gambar"
@@ -134,17 +175,7 @@ export function CommentImageUploader({
         )}
       </div>
       {error && <p className="text-xs text-destructive">{error}</p>}
-      <input
-        ref={inputRef}
-        type="file"
-        accept={COMMENT_IMAGE_ACCEPT}
-        multiple
-        className="hidden"
-        onChange={(event) => {
-          void handleFiles(event.target.files);
-          event.target.value = "";
-        }}
-      />
+      {input}
     </div>
   );
 }

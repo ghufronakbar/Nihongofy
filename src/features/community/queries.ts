@@ -242,13 +242,18 @@ export function countUserPosts(userId: number) {
 
 /** Keadaan viewer yang memengaruhi kotak tulis dan tombol di feed. */
 export async function getCommunityViewer(viewerId: number | null) {
-  if (viewerId === null) return { viewerId, postingSuspended: false, isPrivateAccount: false };
+  if (viewerId === null) {
+    return { viewerId, postingSuspended: false, isPrivateAccount: false, displayName: null, avatarUrl: null };
+  }
   const user = await prisma.user.findUnique({
     where: { id: viewerId },
-    select: { profileVisibility: true, postingSuspendedAt: true },
+    select: { profileVisibility: true, postingSuspendedAt: true, displayName: true, avatarUrl: true },
   });
   return {
     viewerId,
+    // Untuk avatar di samping kotak tulis; hanya milik viewer sendiri.
+    displayName: user?.displayName ?? null,
+    avatarUrl: user?.avatarUrl ?? null,
     // Dibaca langsung, tidak di-cache, sama seperti `isPostingSuspended`.
     postingSuspended: Boolean(user?.postingSuspendedAt),
     isPrivateAccount: user?.profileVisibility === "PRIVATE",
