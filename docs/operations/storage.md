@@ -39,11 +39,9 @@ start bila ada yang kosong.
    Nilai ini harus sama persis dengan `R2_PUBLIC_BASE_URL`, tanpa trailing slash, karena server
    membandingkan URL yang dikirim client dengan URL yang disusunnya sendiri.
 
-   Domain lama `cdn-nihongofy.lans.my.id` **tetap terpasang** pada bucket yang sama sejak pindah ke
-   nihongofy.id (Desember 2026): URL lama yang masih tersimpan atau tersebar (deck Anki, tautan
-   lama) tetap terbuka, dan `LEGACY_R2_PUBLIC_BASE_URLS` di `src/lib/storage-keys.ts` membuat
-   gambar komentar/postingan ber-domain lama tetap diterima saat disunting. Jangan lepas domain itu
-   tanpa menghapus entrinya di sana dan memastikan tidak ada lagi baris DB yang memakainya.
+   Domain lama `cdn-nihongofy.lans.my.id` dilepas dari bucket saat pindah ke nihongofy.id
+   (14 Desember 2026), setelah seluruh URL di database ditulis ulang lewat
+   `npm run rewrite:r2-base`. URL lama tidak lagi terbuka dan tidak diterima server.
 3. **Set CORS pada bucket.** Browser melakukan `PUT` langsung ke endpoint R2; tanpa CORS semua
    upload gagal di preflight:
 

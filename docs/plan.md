@@ -1586,7 +1586,8 @@ Rancangan dan status di [module/kotoba.md](module/kotoba.md).
 
 Domain produksi pindah dari `nihongofy.lans.my.id` ke `nihongofy.id`; aset R2 dari
 `cdn-nihongofy.lans.my.id` ke `assets.nihongofy.id` (bucket yang sama, object tidak disalin). Domain
-lama tetap hidup: app di-redirect per route, CDN lama tetap terpasang di bucket.
+app lama tetap hidup sebagai redirect per route. Domain CDN lama dilepas dari bucket (keputusan
+pemilik project, 14 Desember 2026): URL lama yang tersebar di luar aplikasi ikut mati.
 
 Sudah dipasang pemilik project (14 Desember 2026):
 
@@ -1625,8 +1626,12 @@ Tersisa:
 - [x] `/admin/ops` → invalidasi `testPackageQuestionBank`: halaman soal kini memakai
   `assets.nihongofy.id`. URL CDN lama tetap terbuka (200) karena domainnya sengaja dipertahankan.
 - [ ] Bersih-bersih setelah redirect aktif: hapus entri `nihongofy.lans.my.id` di Google OAuth
-  (origin, redirect URI, lalu authorized domain `lans.my.id`), Turnstile, dan CORS. Domain lama di
-  Vercel/DNS dan custom domain R2 `cdn-nihongofy.lans.my.id` tetap dipertahankan.
+  (origin, redirect URI, lalu authorized domain `lans.my.id`), Turnstile, dan CORS. Domain app lama
+  di Vercel/DNS tetap dipertahankan karena dialah yang menjalankan redirect.
+- [x] `LEGACY_R2_PUBLIC_BASE_URLS` dihapus dari kode: server hanya menerima URL `R2_PUBLIC_BASE_URL`.
+- [ ] Lepas custom domain R2 `cdn-nihongofy.lans.my.id` (R2 → `nihongofy-media` → Custom Domains).
+  Sisa referensi yang ikut mati: 2 snapshot `KotobaClashRound` (room lama, tidak tampil lagi) dan
+  1 `Report.message`.
 - [ ] Uji manual: login email + Google, register (Turnstile), upload avatar, gambar komentar, audio
   choukai, sitemap/robots/OG memakai domain baru, Kotoba Clash.
 - [ ] Search Console: property baru + sitemap, Change of Address dari property lama.

@@ -174,15 +174,14 @@ describe("r2KeyFromPublicUrl", () => {
   const base = "https://assets.nihongofy.id";
   const key = `jlpt-exam/comments/42/${UUID}.webp`;
 
-  it("mengambil object key dari base aktif maupun domain CDN lama", () => {
+  it("mengambil object key dari base aktif", () => {
     expect(r2KeyFromPublicUrl(`${base}/${key}`, base)).toBe(key);
-    expect(r2KeyFromPublicUrl(`https://cdn-nihongofy.lans.my.id/${key}`, base)).toBe(key);
   });
 
-  it("menolak host lain, termasuk yang hanya mirip awalannya", () => {
+  it("menolak host lain, termasuk domain CDN lama dan yang hanya mirip awalannya", () => {
+    expect(r2KeyFromPublicUrl(`https://cdn-nihongofy.lans.my.id/${key}`, base)).toBeNull();
     expect(r2KeyFromPublicUrl(`https://evil.example/${key}`, base)).toBeNull();
     expect(r2KeyFromPublicUrl(`https://assets.nihongofy.id.evil.example/${key}`, base)).toBeNull();
-    expect(r2KeyFromPublicUrl(`https://cdn-nihongofy.lans.my.id.evil.example/${key}`, base)).toBeNull();
     expect(r2KeyFromPublicUrl(`http://assets.nihongofy.id/${key}`, base)).toBeNull();
   });
 });

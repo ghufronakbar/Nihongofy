@@ -258,9 +258,8 @@ export async function createCommentImageUpload({
 
 /**
  * Gambar komentar disimpan sebagai URL, jadi server wajib menolak URL yang tidak
- * berasal dari upload user ini. URL Cloudinary lama dan URL ber-domain CDN lama
- * (`LEGACY_R2_PUBLIC_BASE_URLS`) tetap diterima supaya komentar dan postingan
- * sebelum migrasi masih bisa disunting.
+ * berasal dari upload user ini. URL Cloudinary lama tetap diterima supaya
+ * komentar sebelum migrasi masih bisa disunting.
  */
 export function isAllowedCommentImageUrl(url: string, userId: number) {
   if (isLegacyCloudinaryUrl(url)) return true;
