@@ -1648,7 +1648,17 @@ Tersisa:
   1 `Report.message`.
 - [ ] Uji manual: login email + Google, register (Turnstile), upload avatar, gambar komentar, audio
   choukai, sitemap/robots/OG memakai domain baru, Kotoba Clash.
-- [ ] Search Console: property baru + sitemap, Change of Address dari property lama.
+- [x] Audit SEO teknis setelah cutover (14 Desember 2026), tidak ada yang perlu diubah di kode:
+  `nihongofy.lans.my.id`, `www`, dan `http` → 308 ke `https://nihongofy.id` (path + query ikut);
+  `robots.txt` menunjuk sitemap domain baru; sitemap 928 URL (816 bunpou, 94 paket soal); sampel 33
+  URL sitemap semuanya 200, canonical = URL-nya sendiri, tanpa `noindex`, satu `<h1>`; 404 asli; OG
+  image, ikon, dan manifest terbuka; JSON-LD ada di tiap halaman.
+- [ ] Search Console: Domain property `nihongofy.id` (TXT di Cloudflare), kirim
+  `https://nihongofy.id/sitemap.xml`, Request Indexing untuk halaman utama (kuota ±10/hari). Change of
+  Address tidak diperlukan karena domain lama belum pernah terindeks; redirect 308 tetap dipertahankan.
+- [ ] Bing Webmaster Tools: impor dari Search Console (juga dipakai DuckDuckGo, Yahoo, pencarian
+  ChatGPT/Copilot).
+- [ ] Backlink pertama: profil media sosial, situs/portofolio pribadi, komunitas belajar Jepang.
 - [ ] `contact@lans.my.id` di `LEGAL_FACTS` tetap sampai mailbox `@nihongofy.id` (Email Routing) ada.
 
 ## Fase 9 — Verifikasi & Polish
