@@ -116,3 +116,12 @@ export function discussionThreadHref(
     ? `/discussion/${root.id}`
     : `/discussion/${root.id}#comment-${commentId}`;
 }
+
+/**
+ * Alamat halaman ke-`page` sebuah indeks diskusi (`/discussion`,
+ * `/bunpou/discussion`, `/flashcard/discussion`). Halaman 1 adalah indeks itu
+ * sendiri; halaman berikutnya `<indeks>/page/<n>` (statis per nomor halaman).
+ */
+export function discussionIndexHref(indexPath: string, page: number) {
+  return page <= 1 ? indexPath : `${indexPath}/page/${page}`;
+}

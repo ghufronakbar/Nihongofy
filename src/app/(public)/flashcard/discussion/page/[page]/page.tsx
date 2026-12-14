@@ -4,7 +4,8 @@ import { VocabDiscussionIndex, vocabDiscussionIndexMetadata } from "@/features/q
 
 type Props = { params: Promise<{ page: string }> };
 
-// Tujuan rewrite `/flashcard/discussion?page=<n>` (next.config.ts): satu halaman statis per nomor halaman.
+// Halaman ke-n indeks diskusi, satu halaman statis per nomor halaman. URL lama
+// `/flashcard/discussion?page=<n>` diarahkan ke sini (redirect di next.config.ts).
 export const revalidate = 600;
 
 export function generateStaticParams() {

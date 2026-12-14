@@ -234,12 +234,13 @@ export default async function ResultDetailPage({
         </Link>
       </div>
 
-      <QuestionNavMobile
-        items={navItems}
-        activeId={selectedItem.id}
-        buildHref={(itemId) => `/result/${attempt.id}/detail?mondai=${itemId}`}
-      >
+      <QuestionNavMobile>
         {lembarJawabanSection}
+        <QuestionNavList
+          items={navItems}
+          activeId={selectedItem.id}
+          buildHref={(itemId) => `/result/${attempt.id}/detail?mondai=${itemId}`}
+        />
       </QuestionNavMobile>
 
       <div className="flex items-start gap-6">

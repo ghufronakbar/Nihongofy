@@ -36,30 +36,28 @@ const nextConfig: NextConfig = {
       "./node_modules/@img/**/*",
     ],
   },
-  async rewrites() {
-    return {
-      // Sebelum filesystem: `/test-package/[id]/questions` sendiri adalah page,
-      // jadi rewrite `afterFiles` tidak akan pernah dicoba.
-      beforeFiles: [
-        {
-          // Mode baca per mondai tetap beralamat `?mondai=<id>`, tetapi dilayani
-          // halaman statis per mondai (query string membuat page dinamis).
-          source: "/test-package/:id(\\d{1,9})/questions",
-          has: [{ type: "query", key: "mondai", value: "(?<mondai>\\d{1,9})" }],
-          destination: "/test-package/:id/questions/mondai/:mondai",
-        },
-        // Indeks diskusi: `?page=<n>` dilayani halaman statis per nomor halaman.
-        // Nomor tidak valid (0, huruf) tidak cocok dan jatuh ke halaman pertama.
-        ...["/discussion", "/bunpou/discussion", "/flashcard/discussion"].map((source) => ({
-          source,
-          has: [{ type: "query" as const, key: "page", value: "(?<page>[1-9]\\d{0,3})" }],
-          destination: `${source}/page/:page`,
-        })),
-      ],
-    };
-  },
   async redirects() {
     return [
+      // Mode baca per mondai dan indeks diskusi per halaman dulu beralamat query
+      // (`?mondai=<id>`, `?page=<n>`) yang di-rewrite ke route statis. Router
+      // Next 16 menebak route dari pathname saja dan mem-prefetch URL tanpa
+      // query sebagai templat, sehingga klik ke mondai/halaman yang belum
+      // ter-prefetch menampilkan mondai pertama/halaman 1. Alamatnya kini path;
+      // URL lama (bookmark, tautan bagikan) diarahkan permanen. Query aslinya
+      // ikut terbawa ke tujuan (perilaku redirect Next) dan diabaikan halaman.
+      {
+        source: "/test-package/:id(\\d{1,9})/questions",
+        has: [{ type: "query", key: "mondai", value: "(?<mondai>\\d{1,9})" }],
+        destination: "/test-package/:id/questions/mondai/:mondai",
+        permanent: true,
+      },
+      // `?page=1` tidak diarahkan: indeksnya sendiri adalah halaman 1.
+      ...["/discussion", "/bunpou/discussion", "/flashcard/discussion"].map((source) => ({
+        source,
+        has: [{ type: "query" as const, key: "page", value: "(?<page>[2-9]|[1-9]\\d{1,3})" }],
+        destination: `${source}/page/:page`,
+        permanent: true,
+      })),
       {
         source: "/first-time-setup",
         destination: "/register",

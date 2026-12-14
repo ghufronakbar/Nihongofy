@@ -33,12 +33,28 @@
   transkrip CHOUKAI yang dapat ditampilkan/disembunyikan per soal. Copy question dan comment user
   login tetap tersedia.
 - Mode baca dirender statis per mondai (ISR, `revalidate = 3600`) dan tidak membaca sesi.
-  `/test-package/[id]/questions` menampilkan mondai pertama; `?mondai=<id>` tetap alamat publiknya,
-  tetapi `next.config.ts` me-rewrite-nya (`beforeFiles`) ke
-  `/test-package/[id]/questions/mondai/[mondaiId]` supaya tetap statis. Id mondai yang tidak ada di
-  paket dialihkan ke halaman dasar. Canonical kedua route menunjuk `/test-package/[id]/questions`.
-  Halamannya dirender `components/reading-mode-view.tsx`; data paket lewat
-  `getTestPackageReadingData` (tanpa sesi, tanpa catatan).
+  `/test-package/[id]/questions` menampilkan mondai pertama; mondai lain beralamat
+  `/test-package/[id]/questions/mondai/[mondaiId]` (`readingModeHref` di `reading-mode.ts`). Id
+  mondai yang tidak ada di paket dialihkan ke halaman dasar. Canonical kedua route menunjuk
+  `/test-package/[id]/questions`. URL lama `?mondai=<id>` diarahkan permanen oleh `redirects` di
+  `next.config.ts`.
+- Jangan kembali ke alamat berbasis query yang di-rewrite: router Next 16 menebak route dari
+  pathname saja (optimistic routing) dan mem-prefetch URL tanpa query sebagai templat, sehingga
+  klik ke mondai yang belum ter-prefetch menampilkan mondai pertama (bug 14 Desember 2026).
+- Header paket dan Daftar Mondai ada di `questions/layout.tsx` (`ReadingModeShell`) supaya tidak
+  ikut dipasang ulang saat pindah mondai (posisi scroll sidebar tetap); mondai aktif dibaca dari
+  URL oleh `ReadingModeNavList` (`useParams`). Halaman merender `ReadingModeMondai`; keduanya di
+  `components/reading-mode-view.tsx`, data paket lewat `getTestPackageReadingData` (tanpa sesi,
+  tanpa catatan). Tautan mondai memakai `prefetch={true}` karena prefetch bawaan tidak mengambil
+  apa pun untuk route ini (router sudah mengenal polanya dan memperlakukannya seperti route
+  dinamis); prefetch penuh dilayani dari cache prerender `.rsc` di CDN. Di layar lebar semua mondai
+  di-prefetch penuh saat browser senggang (`ReadingModePrefetch`), jadi perpindahan biasanya
+  instan. Bila belum ter-prefetch, `ReadingModeNavigation` langsung
+  memindahkan sorotan ke mondai tujuan dan `ReadingModeContent` meredupkan isi lama dengan label
+  "Memuat mondai…" sampai halaman baru tiba; tautan juga memberi tanda pending
+  (`NavLinkPendingHint`, `useLinkStatus`).
+- Sengaja tanpa `loading.tsx` di route mode baca: batas Suspense-nya membuat `redirect()` (id
+  mondai tidak valid) dan `notFound()` terkirim dengan status 200.
 - Catatan Belajar milik viewer pada mondai yang tampil diminta dari browser lewat
   `getQuestionNotesViewerAction` (`QuestionNotesViewerProvider`), hanya bila ada penanda login.
   Jumlah "Diskusi (n)" di HTML boleh tertinggal paling lama 1 jam; angka terkininya tampil saat

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { JlptSection, MondaiType } from "@prisma/client";
 import { JLPT_SECTION_LABELS, MONDAI_TYPE_LABELS, mondaiTypeFullLabel } from "@/constants/jlpt";
+import { NavLinkPendingHint } from "@/components/nav-link-pending-hint";
 import { cn } from "@/lib/utils";
 
 export type NavMondaiItem = {
@@ -13,18 +14,21 @@ export type NavMondaiItem = {
   correctCount?: number;
 };
 
-// Pure Server Component (just <Link>s) — reused by both the desktop sticky
-// sidebar and the mobile Sheet content (question-nav-mobile.tsx), and by both
-// /result/[attemptId]/detail (attempt review) and /test-package/[id]/questions
-// (mode baca).
+// Shared (no "use client"): rendered as a Server Component by
+// /result/[attemptId]/detail (attempt review), and from the client
+// ReadingModeNavList in mode baca (/test-package/[id]/questions), which works
+// out the active mondai from the URL so the list can live in a layout.
 export function QuestionNavList({
   items,
   activeId,
   buildHref,
+  prefetch,
 }: {
   items: NavMondaiItem[];
   activeId: number;
   buildHref: (itemId: number) => string;
+  /** Diteruskan ke <Link>; mode baca memakai `true` (lihat ReadingModeNavList). */
+  prefetch?: boolean;
 }) {
   const grouped = new Map<JlptSection, NavMondaiItem[]>();
   for (const item of items) {
@@ -47,7 +51,9 @@ export function QuestionNavList({
                 <Link
                   key={item.id}
                   href={buildHref(item.id)}
+                  prefetch={prefetch}
                   title={mondaiTypeFullLabel(item.mondaiType)}
+                  aria-current={isActive ? "page" : undefined}
                   className={cn(
                     "flex items-center justify-between gap-2 rounded-md border-2 px-2.5 py-1.5 text-xs font-bold transition-all",
                     isActive
@@ -55,7 +61,10 @@ export function QuestionNavList({
                       : "border-transparent text-foreground hover:border-neo-ink hover:bg-neo-paper",
                   )}
                 >
-                  <span className="truncate">{MONDAI_TYPE_LABELS[item.mondaiType]}</span>
+                  <span className="flex min-w-0 items-center gap-1.5">
+                    <span className="truncate">{MONDAI_TYPE_LABELS[item.mondaiType]}</span>
+                    <NavLinkPendingHint />
+                  </span>
                   <span
                     className={cn(
                       "shrink-0 font-mono text-[10px] px-1.5 py-0.5 rounded border",
@@ -78,11 +87,7 @@ export function QuestionNavList({
   );
 }
 
-export function QuestionNavSidebar(props: {
-  items: NavMondaiItem[];
-  activeId: number;
-  buildHref: (itemId: number) => string;
-}) {
+export function QuestionNavSidebar({ children }: { children: React.ReactNode }) {
   return (
     <aside className="sticky top-20 hidden max-h-[calc(100vh-6rem)] w-60 shrink-0 self-start overflow-y-auto rounded-lg border-[3px] border-neo-ink bg-white p-3.5 shadow-neo lg:block">
       <div className="border-b-2 border-neo-ink pb-2 mb-3">
@@ -90,7 +95,7 @@ export function QuestionNavSidebar(props: {
           DAFTAR MONDAI
         </span>
       </div>
-      <QuestionNavList {...props} />
+      {children}
     </aside>
   );
 }

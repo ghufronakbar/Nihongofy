@@ -1538,6 +1538,20 @@ menghasilkan ISR write baru.
   `/kana/quiz` dan `/kana/kotoba` statis (query dibaca `useSearchParams`); indeks diskusi
   `/discussion`, `/bunpou/discussion`, `/flashcard/discussion` statis per halaman (`?page=`
   di-rewrite ke `/page/[page]`, `revalidate = 600`); `robots.txt` revalidate 24 jam.
+- [x] Perbaikan Tahap 3 (14 Desember 2026): klik mondai yang belum ter-prefetch (choukai di bawah
+  area scroll sidebar) menampilkan mondai pertama, dan sidebar Daftar Mondai kembali ke atas tiap
+  pindah mondai. Penyebab: rewrite berbasis query bertabrakan dengan optimistic routing Next 16
+  (route ditebak dari pathname saja, URL tanpa query di-prefetch sebagai templat), dan sidebar
+  dirender di dalam halaman per mondai yang dipasang ulang. Perbaikan: alamat path
+  `/questions/mondai/[mondaiId]` dan `<indeks diskusi>/page/[n]` (URL `?mondai=`/`?page=` lama
+  diarahkan permanen), header + sidebar pindah ke `questions/layout.tsx`, tautan mondai
+  `prefetch={true}` (prefetch bawaan tidak mengambil apa pun untuk route ini) plus prefetch penuh
+  semua mondai saat senggang (layar lebar), dan selama mondai tujuan belum tiba sorotan sidebar langsung pindah,
+  isi lama diredupkan dengan label "Memuat mondai…", dan tautannya memberi tanda pending.
+  `loading.tsx` sengaja tidak dipakai (membuat redirect/404 id tidak valid berstatus 200). Sheet mobile
+  menutup sendiri saat tautan diklik (juga di `/result/[attemptId]/detail`).
+- [ ] Uji manual perbaikan mode baca setelah deploy: klik mondai choukai tanpa scroll lama, posisi
+  scroll sidebar tetap, URL lama `?mondai=` teralih, sheet mobile tertutup setelah memilih mondai.
 - [x] Toggle flag di `/admin/ops` (`updateFeatureToggleAction`, audit `ops.feature_toggle`,
   halaman statis dibatalkan ±65 detik kemudian).
 - [ ] Uji manual toggle di production: matikan lalu nyalakan satu flag yang aman, cek jejak aksi

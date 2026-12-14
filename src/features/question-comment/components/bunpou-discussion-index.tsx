@@ -8,6 +8,7 @@ import { RelativeTime } from "@/components/relative-time";
 import { getBunpouDiscussionIndex } from "@/features/question-comment/queries";
 import { DiscussionTabs } from "./discussion-tabs";
 import { discussionIndexMetadata } from "@/features/question-comment/seo";
+import { discussionIndexHref } from "@/features/question-comment/target";
 
 /** Halaman 2 dst. `noindex, follow`; canonical tetap /bunpou/discussion. */
 export function bunpouDiscussionIndexMetadata(currentPage: number): Metadata {
@@ -24,8 +25,8 @@ export function bunpouDiscussionIndexMetadata(currentPage: number): Metadata {
 }
 
 /**
- * Indeks diskusi, dirender statis per halaman (ISR). URL publiknya `/bunpou/discussion?page=<n>`;
- * next.config.ts me-rewrite-nya ke `/bunpou/discussion/page/<n>`.
+ * Indeks diskusi, dirender statis per halaman (ISR): `/bunpou/discussion` lalu
+ * `/bunpou/discussion/page/<n>`.
  */
 export async function BunpouDiscussionIndex({ currentPage }: { currentPage: number }) {
   const features = await getFeatures();
@@ -33,7 +34,7 @@ export async function BunpouDiscussionIndex({ currentPage }: { currentPage: numb
   const { entries, hasMore } = await getBunpouDiscussionIndex(currentPage);
   // Halaman di luar jangkauan: 404, bukan halaman kosong baru di cache statis.
   if (currentPage > 1 && entries.length === 0) notFound();
-  const pageHref = (target: number) => `/bunpou/discussion?page=${target}`;
+  const pageHref = (target: number) => discussionIndexHref("/bunpou/discussion", target);
 
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-10">

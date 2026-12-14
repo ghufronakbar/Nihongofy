@@ -17,6 +17,7 @@ import { DiscussionQuestionCard } from "@/features/question-comment/components/d
 import { getFeatures } from "@/lib/app-config";
 import { discussionThreadHref } from "@/features/question-comment/target";
 import { mondaiTypeFullLabel } from "@/constants/jlpt";
+import { readingModeHref } from "@/features/test-package/reading-mode";
 import type { Metadata } from "next";
 import { privateMetadata } from "@/lib/seo";
 import { DictionaryBoundary } from "@/features/dictionary/components/dictionary-boundary";
@@ -137,7 +138,7 @@ export default async function DiscussionPermalinkPage({
   const { question, root } = permalink;
   const { testPackageItem } = question;
   const { testPackage } = testPackageItem;
-  const questionsHref = `/test-package/${testPackage.id}/questions?mondai=${testPackageItem.id}`;
+  const questionsHref = readingModeHref(testPackage.id, testPackageItem.id);
 
   return (
     <div className="mx-auto w-full max-w-3xl px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-6">

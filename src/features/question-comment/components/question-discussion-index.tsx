@@ -10,6 +10,7 @@ import { FuriganaScope } from "@/components/furigana-scope";
 import { mondaiTypeFullLabel } from "@/constants/jlpt";
 import type { Metadata } from "next";
 import { discussionIndexMetadata } from "@/features/question-comment/seo";
+import { discussionIndexHref } from "@/features/question-comment/target";
 
 /** Halaman 2 dst. `noindex, follow`; canonical tetap /discussion. */
 export function questionDiscussionIndexMetadata(currentPage: number): Metadata {
@@ -26,8 +27,8 @@ export function questionDiscussionIndexMetadata(currentPage: number): Metadata {
 }
 
 /**
- * Indeks diskusi, dirender statis per halaman (ISR). URL publiknya `/discussion?page=<n>`;
- * next.config.ts me-rewrite-nya ke `/discussion/page/<n>`.
+ * Indeks diskusi, dirender statis per halaman (ISR): `/discussion` lalu
+ * `/discussion/page/<n>`.
  */
 export async function QuestionDiscussionIndex({ currentPage }: { currentPage: number }) {
   const features = await getFeatures();
@@ -118,7 +119,7 @@ export async function QuestionDiscussionIndex({ currentPage }: { currentPage: nu
       <div className="flex items-center justify-between gap-3">
         {currentPage > 1 ? (
           <Link
-            href={`/discussion?page=${currentPage - 1}`}
+            href={discussionIndexHref("/discussion", currentPage - 1)}
             className="neo-button bg-white text-black font-extrabold text-xs sm:text-sm"
           >
             <ArrowLeft className="size-4" />
@@ -133,7 +134,7 @@ export async function QuestionDiscussionIndex({ currentPage }: { currentPage: nu
 
         {hasMore ? (
           <Link
-            href={`/discussion?page=${currentPage + 1}`}
+            href={discussionIndexHref("/discussion", currentPage + 1)}
             className="neo-button bg-neo-yellow text-black font-black text-xs sm:text-sm"
           >
             Selanjutnya

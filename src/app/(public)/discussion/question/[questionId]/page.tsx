@@ -18,6 +18,7 @@ import { mondaiTypeFullLabel } from "@/constants/jlpt";
 import type { Metadata } from "next";
 import { privateMetadata } from "@/lib/seo";
 import { DictionaryBoundary } from "@/features/dictionary/components/dictionary-boundary";
+import { readingModeHref } from "@/features/test-package/reading-mode";
 
 type Props = { params: Promise<{ questionId: string }> };
 
@@ -82,7 +83,7 @@ export default async function QuestionDiscussionPage({ params }: Props) {
             Semua Diskusi
           </Link>
           <Link
-            href={`/test-package/${testPackage.id}/questions?mondai=${testPackageItem.id}`}
+            href={readingModeHref(testPackage.id, testPackageItem.id)}
             className="neo-button bg-white text-black font-extrabold text-xs"
           >
             Buka Mode Baca

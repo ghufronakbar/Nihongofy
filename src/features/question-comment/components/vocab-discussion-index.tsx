@@ -7,6 +7,7 @@ import { RelativeTime } from "@/components/relative-time";
 import { getVocabDiscussionIndex } from "@/features/question-comment/queries";
 import { DiscussionTabs } from "./discussion-tabs";
 import { discussionIndexMetadata } from "@/features/question-comment/seo";
+import { discussionIndexHref } from "@/features/question-comment/target";
 
 /** Halaman 2 dst. `noindex, follow`; canonical tetap /flashcard/discussion. */
 export function vocabDiscussionIndexMetadata(currentPage: number): Metadata {
@@ -23,8 +24,8 @@ export function vocabDiscussionIndexMetadata(currentPage: number): Metadata {
 }
 
 /**
- * Indeks diskusi, dirender statis per halaman (ISR). URL publiknya `/flashcard/discussion?page=<n>`;
- * next.config.ts me-rewrite-nya ke `/flashcard/discussion/page/<n>`.
+ * Indeks diskusi, dirender statis per halaman (ISR): `/flashcard/discussion`
+ * lalu `/flashcard/discussion/page/<n>`.
  */
 export async function VocabDiscussionIndex({ currentPage }: { currentPage: number }) {
   const features = await getFeatures();
@@ -32,7 +33,7 @@ export async function VocabDiscussionIndex({ currentPage }: { currentPage: numbe
   const { entries, hasMore } = await getVocabDiscussionIndex(currentPage);
   // Halaman di luar jangkauan: 404, bukan halaman kosong baru di cache statis.
   if (currentPage > 1 && entries.length === 0) notFound();
-  const pageHref = (target: number) => `/flashcard/discussion?page=${target}`;
+  const pageHref = (target: number) => discussionIndexHref("/flashcard/discussion", target);
 
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-10">

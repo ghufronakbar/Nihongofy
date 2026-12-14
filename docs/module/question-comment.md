@@ -160,8 +160,9 @@ Hobby sempat di-pause karena kuota Fluid Active CPU habis). Aturannya:
   paling lambat 1 jam kemudian.
 - Indeks diskusi (`/discussion`, `/flashcard/discussion`, `/bunpou/discussion`) juga statis dengan
   `revalidate = 600` karena urutannya mengikuti aktivitas terbaru; indeks tidak ikut
-  `revalidateDiscussionPages`. `?page=<n>` (1–9999) di-rewrite ke `<indeks>/page/[page]`
-  (`next.config.ts`); halaman di luar jangkauan 404. Tampilannya di
+  `revalidateDiscussionPages`. Halaman 2 dst. beralamat `<indeks>/page/[page]`
+  (`discussionIndexHref` di `target.ts`); URL lama `?page=<n>` diarahkan permanen oleh `redirects`
+  di `next.config.ts`; halaman di luar jangkauan 404. Tampilannya di
   `components/{question,vocab,bunpou}-discussion-index.tsx`.
 - Waktu relatif ("3 jam lalu") di halaman statis memakai `src/components/relative-time.tsx`: server
   dan hydration merender tanggal absolut (zona waktu tetap), browser menggantinya dengan waktu
@@ -204,7 +205,7 @@ rate limit tulis sudah aktif sebagai penahannya.
 - Metadata per halaman disusun `src/features/question-comment/seo.ts`: judul dan deskripsi dari soal
   atau kata, canonical ke halaman diskusi target.
 - Halaman diskusi soal atau kata **tanpa entri tampil** diberi `noindex, follow`, karena isinya hanya
-  duplikat soal/kartu yang sudah terindeks di tempat lain. Halaman indeks lanjutan (`?page=2`, dst.)
+  duplikat soal/kartu yang sudah terindeks di tempat lain. Halaman indeks lanjutan (`/page/2`, dst.)
   juga `noindex, follow`, dengan canonical tetap ke halaman indeks pertama.
 - Sitemap memuat ketiga halaman indeks dan halaman diskusi soal/kata yang punya entri
   (`getDiscussionSitemapTargets`, di-cache 1 jam). Diskusi pola tidak didaftarkan terpisah karena

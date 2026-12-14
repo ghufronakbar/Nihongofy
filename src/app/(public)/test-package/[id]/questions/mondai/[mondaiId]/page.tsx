@@ -1,14 +1,14 @@
 import { notFound } from "next/navigation";
 import {
-  ReadingModeView,
+  ReadingModeMondai,
   readingModeMetadata,
 } from "@/features/test-package/components/reading-mode-view";
 
 type Props = { params: Promise<{ id: string; mondaiId: string }> };
 
-// Tujuan rewrite `/test-package/[id]/questions?mondai=<id>` (next.config.ts):
-// satu halaman statis per mondai. URL publiknya tetap yang ber-query; canonical
-// menunjuk ke halaman paket tanpa `?mondai=`.
+// Satu halaman statis per mondai: `/test-package/[id]/questions/mondai/[mondaiId]`.
+// URL lama `?mondai=<id>` diarahkan ke sini (redirect di next.config.ts).
+// Canonical menunjuk ke halaman paket.
 export const revalidate = 3600;
 
 export function generateStaticParams() {
@@ -24,5 +24,5 @@ export default async function TestPackageMondaiPage({ params }: Props) {
   const testPackageId = Number(id);
   const selected = Number(mondaiId);
   if (!Number.isInteger(testPackageId) || !Number.isInteger(selected)) notFound();
-  return <ReadingModeView testPackageId={testPackageId} mondaiId={selected} />;
+  return <ReadingModeMondai testPackageId={testPackageId} mondaiId={selected} />;
 }
