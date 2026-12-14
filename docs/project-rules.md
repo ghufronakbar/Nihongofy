@@ -63,6 +63,8 @@ provider OAuth lain dan MFA tetap memerlukan persetujuan terpisah.
 
 ## 6. Server Actions & Caching
 * Use Server Actions for both data fetching (`get`) and data mutations (`mutate`).
+  * **Pengecualian Route Handler** (`src/app/api/**/route.ts`) hanya bila Server Action tidak cocok, dan alasannya wajib ditulis di kepala file: streaming (`/api/conversation/[sessionId]/turn`), unduhan file (`/api/account/export`, `/api/progress/report`), callback/cron/WebSocket, serta **lookup yang membaca file server berukuran besar** (`/api/dictionary/lookup`). Server Action berjalan di function halaman pemanggilnya, jadi file yang dibacanya harus dibundel ke setiap halaman itu; Route Handler cukup membundelnya sekali. Guard tetap sama dengan Server Action: flag fitur, zod, session/kepemilikan bila perlu, dan limiter.
+  * Route Handler baru di bawah `/api/` otomatis diminta session oleh `src/proxy.ts`. API publik wajib didaftarkan eksplisit di pengecualian proxy beserta `src/proxy.test.ts`.
 * **Caching for 'get' actions:** Implement caching for data-fetching Server Actions using Next.js caching mechanisms (such as `unstable_cache` with tags).
 * **Centralized Cache Keys:** All cache keys and tags MUST be defined in `./src/constants/cache-key.ts`. Never hardcode cache key strings inside actions. This ensures easy invalidation (e.g., via `revalidateTag`) from a single source of truth.
 * **Data leak guard:** actions that serve exam-mode data MUST NOT include `questionAnswer` or `explanation` in their return payload (see `database.md`). Use explicit Prisma `select` — never return full models by default.

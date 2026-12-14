@@ -105,3 +105,19 @@ Isi hasil bersama perangkat/browser, akun/data, evidence dan tanggal. Gate ini m
 
 Tidak ada deployment, aktivasi production, automation update bulanan, atau commit yang dilakukan
 oleh tugas implementasi ini.
+
+## Pembaruan 14 Desember 2026: lookup lewat Route Handler
+
+Lookup dipindah dari Server Action ke `POST /api/dictionary/lookup` supaya shard kamus tidak lagi
+dibundel ke semua function halaman (lihat [modul](../module/dictionary.md) dan bagian "Ukuran
+Bundle Function" di [engineering baseline](../operations/engineering-baseline.md)). Tester: Claude,
+lokal macOS arm64, Node 20.19.6, Next 16.3.5 (Turbopack).
+
+| Pemeriksaan | Hasil |
+| --- | --- |
+| Typecheck, lint penuh, Vitest | PASS: 77 file (1 di-skip), 1103 test lulus / 9 di-skip. Test baru: service (flag, zod, limiter, cache, timeout/concurrency), route (status 200/400/404/429/503, `Retry-After`, `no-store`, body rusak), client (POST tanpa query di URL, respons rusak menjadi `unavailable`), proxy (route terdaftar sebagai API publik). |
+| `npm run build` dan trace | PASS: hanya trace `/api/dictionary/lookup` yang membawa 514 file kamus (512 shard + manifest + NOTICE); bundle route itu 42,7 MB, median route lain 29,9 MB. |
+| Build standalone sementara (tidak di-commit) | PASS: `POST` dengan body rusak dan flag mati → 404 `disabled`; `GET` → 405. Reader + lookup asli membaca shard dari salinan standalone (hash SHA-256 tiap shard dicek): 勉強 → 勉強【べんきょう】 study, 食べました → 食べる (deinflected), たべる → 食べる. |
+| Popup end-to-end dengan flag hidup | NOT RUN: flag `dictionary` di `AppConfig` production mati dan database lokal berbagi dengan production, jadi tidak dinyalakan untuk uji ini. Jalankan saat flag akan diaktifkan. |
+
+Keputusan rilis tidak berubah: flag tetap mati sampai gate aktivasi di atas selesai.

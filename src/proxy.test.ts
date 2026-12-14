@@ -135,6 +135,7 @@ describe("proxy handler", () => {
     "/api/mini-games/kotoba-clash/ws",
     "/api/mini-games/kana-word-race/ws",
     "/api/internal/kotoba-clash-probe",
+    "/api/dictionary/lookup",
   ])("tidak meminta sesi untuk API publik %s", async (path) => {
     const response = await proxy(new NextRequest(`https://example.test${path}`));
     expect(getRedirectUrl(response)).toBeNull();

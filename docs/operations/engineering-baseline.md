@@ -19,6 +19,44 @@ GitHub Actions menjalankan gate yang sama dan `prisma validate` pada pull reques
 `main` melalui `.github/workflows/quality.yml`. Placeholder environment di workflow hanya dipakai
 untuk validasi/build dan tidak memiliki akses ke layanan production.
 
+## Ukuran Bundle Function
+
+Vercel Hobby membatasi **Functions Storage** 10 GB. Angka itu adalah total bundle function dari
+semua deployment yang masih disimpan (deployment production disimpan 30 hari). Per 14 Desember
+2026 tercatat 2,41 GB setelah 7 deploy, kira-kira 345 MB per deploy. Melewati batas bisa memblokir
+deploy baru. Menghapus deployment lama menghentikan pertambahan, tetapi angka hari yang sudah
+lewat tidak turun.
+
+Hasil pemangkasan 14 Desember 2026, diukur dari `.next/server/**/*.nft.json` setelah `npm run build`:
+
+| Bundle | Sebelum | Sesudah |
+| --- | --- | --- |
+| Halaman/route (median; ±57 MB runtime Prisma, 27 MB sharp lokal, 16,5 MB kamus) | ±128 MB | 29,9 MB |
+| Terbesar sesudahnya (`/api/progress/report`, membawa font PDF) | tidak diukur terpisah | 45,5 MB |
+| `/api/dictionary/lookup` (satu-satunya pembawa shard kamus) | — | 42,7 MB |
+| Proxy (`middleware.js.nft.json`) | 80,7 MB | 1,9 MB |
+
+Aturan yang menjaga angka ini:
+
+- `outputFileTracingExcludes["/*"]` di `next.config.ts` membuang varian wasm/edge/react-native
+  runtime Prisma (client memakai engine `library`) serta `sharp`/`@img` (optimasi `/_next/image` di
+  Vercel dijalankan layanan gambar Vercel). Tinjau ulang daftar Prisma bila pindah ke driver
+  adapter, `engineType = "client"`, atau Prisma 7.
+- Exclude itu **tidak berlaku untuk trace proxy** (Turbopack, sudah dicoba dengan key `/proxy`,
+  `/middleware`, `**`). Proxy hanya boleh mengimpor modul ringan: `@/lib/session` (tanpa Prisma),
+  bukan `@/lib/auth`.
+- File server besar yang dibaca lewat `fs` di-include hanya ke route yang membacanya, jangan dengan
+  key `"/*"`. Bila datanya dipakai dari banyak halaman, layani lewat satu Route Handler (contoh:
+  kamus) karena Server Action ikut dibundel ke function setiap halaman pemanggilnya.
+- Setelah mengubah dependency server, cek ulang trace hasil build: tidak boleh ada
+  `@prisma/client/runtime/query_*`, `sharp`, atau `assets/dictionary` di luar route lookup.
+  Sebelum mengubah daftar exclude, jalankan build `output: "standalone"` sementara (tanpa commit)
+  dan uji route yang memakai database. Build standalone hanya berisi file hasil trace, jadi file
+  yang ternyata dibutuhkan akan gagal di sana. `next start` biasa memakai `node_modules` lengkap
+  dan tidak bisa menangkap masalah ini.
+- Kumpulkan perubahan sebelum push. Setiap deploy menambah satu salinan bundle ke Functions
+  Storage, mengosongkan cache ISR yang tidak dibuat saat build, dan mengganti nama chunk JS/CSS.
+
 ## Handoff Perubahan
 
 Setiap fase/perubahan harus menyertakan:

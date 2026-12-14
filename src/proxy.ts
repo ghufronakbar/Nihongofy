@@ -56,6 +56,9 @@ export async function proxy(request: NextRequest) {
     // Guest game auth, Origin, membership and capacity are verified by this exact handler.
     pathname === "/api/mini-games/kotoba-clash/ws" ||
     pathname === "/api/mini-games/kana-word-race/ws" ||
+    // Kamus seleksi dipakai guest di halaman publik; flag, zod, dan limiter
+    // per IP dijalankan handler-nya sendiri.
+    pathname === "/api/dictionary/lookup" ||
     pathname.startsWith("/api/cron/") ||
     pathname.startsWith("/api/auth/google/")
   ) {

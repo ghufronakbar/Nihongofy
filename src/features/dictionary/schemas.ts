@@ -13,6 +13,11 @@ export const dictionaryQuerySchema = z.string().max(160).trim()
     /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(value) &&
     !/[\p{Cc}\p{Cf}]/u.test(value), "Pilih kata Jepang.");
 
+// Body `POST /api/dictionary/lookup`. Isi `query` divalidasi
+// `dictionaryQuerySchema` di service setelah flag fitur dicek, jadi di sini
+// cukup bentuk objeknya.
+export const dictionaryLookupBodySchema = z.object({ query: z.unknown() });
+
 const strings = z.array(z.string());
 const spelling = z.object({ text: z.string().min(1), common: z.boolean(), tags: strings });
 const rawSense = z.object({

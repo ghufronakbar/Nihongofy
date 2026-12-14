@@ -7,8 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTitle } from "@/components/ui/popover";
 import { Drawer, DrawerContent, DrawerTitle } from "@/components/ui/drawer";
 import { DICTIONARY_LIMITS, DICTIONARY_PREFERENCE_EVENT, DICTIONARY_PREFERENCE_KEY } from "@/constants/dictionary";
-import { lookupDictionaryAction } from "../actions";
 import { cachedDictionaryResult, cacheDictionaryResult } from "../client-cache";
+import { requestDictionaryLookup } from "../client-lookup";
 import { readDictionarySelection, sameDictionarySelection, selectedBaseText, type DictionarySelection } from "../selection";
 import type { DictionaryResponse } from "../types";
 import { DictionaryResults } from "./dictionary-results";
@@ -94,16 +94,12 @@ export function DictionaryProvider({ children, version, contextKey }: {
     const cached = !retry && cachedDictionaryResult(version, value.selection.query);
     if (cached) { publish({ ...value, response: { ok: true, result: cached } }); return; }
     publish({ ...value, response: null });
-    let timer: ReturnType<typeof setTimeout> | undefined;
+    // Batas di client sedikit di atas timeout server; request yang lewat batas
+    // dibatalkan dan tampil sebagai "unavailable".
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), DICTIONARY_LIMITS.timeoutMs + 2_000);
     let response: DictionaryResponse;
-    try {
-      response = await Promise.race([
-        lookupDictionaryAction(value.selection.query),
-        new Promise<DictionaryResponse>((resolve) => {
-          timer = setTimeout(() => resolve({ ok: false, code: "unavailable", message: "Kamus belum dapat dimuat. Coba lagi." }), DICTIONARY_LIMITS.timeoutMs + 2_000);
-        }),
-      ]);
-    } catch { response = { ok: false, code: "unavailable", message: "Kamus belum dapat dimuat. Coba lagi." }; }
+    try { response = await requestDictionaryLookup(value.selection.query, controller.signal); }
     finally { clearTimeout(timer); }
     if (sequence.current !== request || !sourceIsCurrent(value) || !active.current || active.current.providerKey !== value.providerKey) return;
     if (response.ok) cacheDictionaryResult(response.result);

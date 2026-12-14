@@ -1550,6 +1550,18 @@ menghasilkan ISR write baru.
   komentar + sesi). Dikerjakan saat `AppConfig.article` akan dinyalakan.
 - [ ] Postingan komunitas `/post/[id]` dan profil publik masih dinamis.
 - [ ] Pantau Usage akun Vercel baru seminggu pertama (Fluid Active CPU, invocations, ISR writes).
+  Cek 14 Desember 2026 (6 hari, 7 deploy, 365 user login): Active CPU 23m14s (±1j56m per 30 hari),
+  lainnya ≤40% bila diproyeksikan, kecuali Functions Storage 2,41 GB/10 GB (±345 MB per deploy).
+- [x] Bundle function dipangkas (14 Desember 2026), lihat "Ukuran Bundle Function" di
+  [operations/engineering-baseline.md](operations/engineering-baseline.md): exclude runtime
+  wasm/edge Prisma dan `sharp` di `next.config.ts`; lookup kamus pindah dari Server Action ke
+  `POST /api/dictionary/lookup` sehingga shard 16,5 MB hanya di route itu; `getSession` pindah ke
+  `src/lib/session.ts` (tanpa Prisma) sehingga proxy turun dari 80,7 MB ke 1,9 MB. Median bundle
+  route ±128 MB → 29,9 MB. Diverifikasi dengan build standalone sementara (Prisma, proxy, reader
+  kamus).
+- [ ] Setelah deploy berikutnya: cek pertambahan Functions Storage per deploy (harapannya jauh di
+  bawah ±345 MB), lalu hapus deployment lama di dashboard (sisakan 2–3 terakhir). Uji manual:
+  halaman berdatabase, login/redirect proxy, dan popup kamus bila flag `dictionary` dinyalakan.
 
 ## Fase 8.17 — Kotoba Menjadi Menu Sendiri (13 Desember 2026)
 

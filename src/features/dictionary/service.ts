@@ -1,7 +1,6 @@
-"use server";
+import "server-only";
 
 import { createHmac } from "node:crypto";
-import { headers } from "next/headers";
 import { unstable_cache } from "next/cache";
 import { env } from "@/constants";
 import { getFeatures } from "@/lib/app-config";
@@ -14,11 +13,16 @@ import { lookupDictionary } from "./lookup";
 import { dictionaryManifest, dictionaryReader, dictionaryReaderMetrics } from "./reader";
 import type { DictionaryResponse } from "./types";
 
+// Dipanggil HANYA oleh Route Handler `POST /api/dictionary/lookup`. Sebelumnya
+// ini Server Action; Server Action berjalan di function halaman pemanggilnya,
+// sehingga 16,5 MB shard kamus harus ikut dibundel ke semua route. Dengan satu
+// Route Handler, shard hanya ada di function route itu.
+
 let active = 0;
 let completed = 0;
 let totalMs = 0;
 
-export async function lookupDictionaryAction(input: unknown): Promise<DictionaryResponse> {
+export async function lookupDictionaryRequest(input: unknown, forwardedFor: string | null): Promise<DictionaryResponse> {
   const features = await getFeatures();
   if (!features.dictionary) return { ok: false, code: "disabled", message: "Kamus seleksi belum tersedia." };
   const parsed = dictionaryQuerySchema.safeParse(input);
@@ -29,9 +33,9 @@ export async function lookupDictionaryAction(input: unknown): Promise<Dictionary
   const controller = new AbortController();
   let timer: ReturnType<typeof setTimeout> | undefined;
   // Keep the capacity slot until the actual work finishes, including work that
-  // outlives the UI timeout. Closing a popup never cancels a Server Action.
+  // outlives the UI timeout. A client abort never cancels the lookup itself.
   const work = (async (): Promise<DictionaryResponse> => {
-    const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+    const ip = forwardedFor?.split(",")[0]?.trim() || "unknown";
     const subject = createHmac("sha256", env.SESSION_SECRET).update(`dictionary:${ip}`).digest("hex");
     const limit = await limitByRedis(CACHE_KEYS.dictionaryRateLimit, subject, [DICTIONARY_LIMITS.rateLimit]);
     controller.signal.throwIfAborted();

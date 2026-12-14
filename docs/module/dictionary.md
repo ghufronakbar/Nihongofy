@@ -1,6 +1,7 @@
 # Kamus seleksi JMdict
 
-Diperbarui 18 Oktober 2026. Implementasi tahap 1–3 tersedia di kode; **default-off**.
+Diperbarui 14 Desember 2026 (lookup pindah ke Route Handler). Implementasi tahap 1–3 tersedia di
+kode; **default-off**.
 Aktivasi publik menunggu [UAT dan budget hosting](../verification/dictionary-popup-uat.md).
 Kontrak produk: [rencana](../plan/dictionary-popup.md). Sumber dan alternatif:
 [riset](../research/dictionary-popup.md). Pemutakhiran: [runbook](../operations/dictionary.md).
@@ -64,10 +65,21 @@ Kode berada di `src/features/dictionary/`:
 - `reader.ts`: server-only, lazy filesystem/gzip, hash tiap shard sebelum parsing, deduplikasi
   inflight, empat pembacaan disk bersamaan, LRU dengan estimasi memori 16 MiB. Data cache sudah
   tervalidasi sehingga tidak diparsing ulang pada hit. Batas LRU bukan batas RSS proses Node.
-- `actions.ts`: Server Action publik, flag dan zod sebelum infrastruktur, limiter Redis HMAC-IP,
-  cache Next versi/bahasa/kueri, timeout, batas concurrency, dan error generik.
+- `service.ts`: server-only `lookupDictionaryRequest`; flag dan zod sebelum infrastruktur,
+  limiter Redis HMAC-IP, cache Next versi/bahasa/kueri, timeout, batas concurrency, dan error generik.
+- `src/app/api/dictionary/lookup/route.ts`: satu-satunya pemanggil service. `POST` dengan body
+  JSON `{ query }`; status 200, atau 404 (flag mati), 400 (input), 429 + `Retry-After` (busy/rate
+  limit), 503 (gagal). Body selalu `DictionaryResponse` dan `Cache-Control: no-store`. Terdaftar
+  sebagai API publik di `src/proxy.ts`, jadi guest bisa memakainya.
+- `client-lookup.ts`: `fetch` ke route itu dari provider; respons divalidasi bentuknya, dan error
+  jaringan, abort, atau body non-JSON menjadi `unavailable`.
 - `selection.ts`, `client-cache.ts`, `components/`: ekstraksi DOM, cache hasil terbatas, preference,
   koordinator, Popover/Drawer Base UI existing, dan hasil kamus.
+
+Sejak 14 Desember 2026 lookup memakai Route Handler, bukan Server Action. Server Action berjalan
+di function halaman pemanggilnya, sehingga shard 16,5 MB dulu dibundel ke semua route lewat
+`outputFileTracingIncludes["/*"]`. Sekarang shard hanya di-include untuk `/api/dictionary/lookup`.
+Kata yang dipilih dikirim di body POST, tidak di URL, jadi tetap tidak tercatat di log request.
 
 `DictionaryBoundary` adalah Server Component; hanya versi indeks yang diteruskan ke provider
 client. `scope={false}` dipakai runner yang mengatur region reveal sendiri. Tidak ada listener
@@ -98,7 +110,7 @@ beberapa pasangan valid untuk bacaan ambigu.
 Missing/corrupt shard dan timeout menghasilkan kegagalan, bukan hasil kosong yang dicache.
 Redis gagal juga menghasilkan error generik. Busy memberi cooldown retry. Aplikasi melaporkan
 error yang disanitasi dan metrik agregat per 100 lookup tanpa query, isi catatan, atau IP mentah.
-Tracing Server Action bawaan Next pada **development** dapat mencetak argumen; gunakan teks
+Log request development dan alat jaringan browser tetap memperlihatkan body POST; gunakan teks
 contoh publik saat QA dan jangan menganggap log dev sebagai log produksi yang anonim.
 
 ## Data dan lisensi
@@ -114,23 +126,25 @@ contoh publik saat QA dan jangan menganggap log dev sebagai log produksi yang an
 | SHA-256 arsip | `9a04fc1d0facf87645f8ec7cdaa370647d4a8f59131f6e2a614bcd680f855b85` |
 | Lisensi data turunan | CC BY-SA 4.0, terpisah dari kode aplikasi |
 
-Artefak read-only di `assets/dictionary/` ikut version control dan output file tracing server.
+Artefak read-only di `assets/dictionary/` ikut version control dan output file tracing, hanya untuk
+route `/api/dictionary/lookup`.
 Arsip sumber berada di `data/sources/dictionary/` yang diabaikan Git. Runtime tidak mengunduh
 arsip, memakai API kamus eksternal, memuat seluruh dataset ke client/RSC, atau melakukan import.
 NOTICE mencatat sumber, lisensi, versi, checksum, dan modifikasi. Sumber/lisensi selalu tampil
 pada footer popup; versi/tanggal tersedia pada rincian hasil.
 
 Pilihan awal penyimpanan adalah shard gzip dalam deployment Node. Ini sudah terukur secara
-lokal; budget paket function, cold start, RSS dan biaya Redis pada hosting target tetap menjadi
-gate aktivasi. Jika hosting tidak memenuhi budget, pindahkan **versi shard yang sama** ke object
+lokal: bundle function `/api/dictionary/lookup` 42,7 MB (14 Desember 2026), dan halaman lain tidak
+lagi membawa shard. Cold start, RSS dan biaya Redis pada hosting target tetap menjadi gate aktivasi. Jika hosting tidak memenuhi budget, pindahkan **versi shard yang sama** ke object
 storage existing melalui perubahan reader yang diverifikasi tersendiri; jangan fallback ke API arti.
 
 ## Feature flag dan operasi
 
 `AppConfig.dictionary=true` mengaktifkan provider pada area yang sudah diintegrasikan. Kosong,
 tidak diisi, atau `false` berarti nonaktif. Baca hanya dari `getFeatures().dictionary`; tidak ada env
-client. Modul induk tetap mengikuti flag/aksesnya sendiri. Perubahan env memerlukan restart atau
-redeploy dan refresh tab; action selalu memeriksa flag server, termasuk dari tab lama.
+client. Modul induk tetap mengikuti flag/aksesnya sendiri. Flag diubah di `/admin/ops` dan berlaku
+paling lambat ±60 detik tanpa redeploy; refresh tab setelahnya. Route lookup selalu memeriksa flag
+server, termasuk untuk request dari tab lama. Per 14 Desember 2026 flag ini **mati** di production.
 
 Tidak ada migration, seed database, atau perubahan data aplikasi. Import adalah build artefak
 kamus offline. Jangan mengganti manifest/shard dalam proses server yang masih berjalan.

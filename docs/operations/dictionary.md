@@ -56,7 +56,9 @@ Karena itu lakukan hanya offline dan distribusikan satu image/deployment lengkap
    publik. Pisahkan cache client, Next Data Cache, cache shard, dan cold process.
 5. Commit/distribusikan manifest, NOTICE, dan semua shard sebagai satu versi kode. Jangan
    mengunggah manifest lebih dulu atau memakai shard dari rilis lain. Next output tracing harus
-   menyertakan `assets/dictionary/**/*`; tidak ada arsip sumber atau dataset di static client.
+   menyertakan `assets/dictionary/**/*` **hanya** pada route `/api/dictionary/lookup`
+   (`outputFileTracingIncludes` di `next.config.ts`); trace halaman lain tidak boleh membawa shard,
+   dan tidak ada arsip sumber atau dataset di static client.
 6. Deploy kandidat dengan flag false, lakukan smoke pada preview berflag true dan checklist UAT.
    Release Owner mengaktifkan flag hanya setelah gate disetujui. Perubahan ini tidak menjalankan
    deployment atau mengubah env aktif.
@@ -70,8 +72,10 @@ versi lama; tidak perlu flush seluruh Redis. Restart/redeploy membuang cache sha
   valid sebelumnya. Jangan menandai kegagalan sebagai kamus kosong.
 - Bila proses import mati di antara rename: pulihkan direktori `.previous-*` lengkap pada
   workspace offline atau checkout ulang commit rilis valid. Validasi sebelum membuat deployment.
-- Bila lookup produksi gagal atau budget terlampaui: set `FEATURES_DICTIONARY=false`, redeploy,
-  dan refresh tab. Action dari tab lama ditolak. Halaman belajar tetap berfungsi.
+- Bila lookup produksi gagal atau budget terlampaui: matikan flag `dictionary` di `/admin/ops`
+  (tersimpan di `AppConfig`; berlaku paling lambat ±60 detik, tanpa redeploy) lalu refresh tab.
+  Request dari tab lama ditolak `/api/dictionary/lookup` dengan `disabled` (HTTP 404). Halaman
+  belajar tetap berfungsi.
 - Untuk rollback data/kode: redeploy image/commit sebelumnya secara utuh. Jangan menyalin satu
   manifest atau shard ke instance yang masih hidup. Kembalikan flag sesuai keputusan Release Owner.
 - Pantau `dictionary.lookup.failed` dan `dictionary.lookup.metrics`. Hindari payload/query/IP mentah
