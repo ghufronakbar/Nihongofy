@@ -1609,19 +1609,24 @@ Kode (14 Desember 2026, belum di-deploy):
 
 Tersisa:
 
-- [x] Vercel: `nihongofy.id` domain utama, `www` redirect ke apex (dicek 14 Desember: masih 307,
-  sebaiknya diganti 308 supaya dianggap permanen).
+- [x] Vercel: `nihongofy.id` domain utama, `www` redirect 308 ke apex.
 - [x] CORS R2 aktif untuk `nihongofy.id` dan `staging.nihongofy.id` (preflight 204). `www` masih 403,
   tidak masalah karena `www` selalu redirect ke apex.
 - [x] Google OAuth: origin dan redirect URI `www` ikut ditambahkan.
 - [ ] Google Auth Platform → Branding: authorized domain `nihongofy.id`, URL homepage/privacy/terms.
-- [ ] Deploy kode ini (aman sebelum cutover: env lama tetap dipakai).
-- [ ] Env Production Vercel: `APP_URL=https://nihongofy.id`, `R2_PUBLIC_BASE_URL=https://assets.nihongofy.id`,
-  `NEXT_PUBLIC_GENTSUKI_DECK_URL` (bila diisi), redeploy; begitu live, ubah `nihongofy.lans.my.id`
-  menjadi redirect 308 ke `nihongofy.id` (path + query ikut).
-- [ ] Setelah env baru live: `npm run rewrite:r2-base -- --apply`. Jangan sebelumnya: selama
-  `R2_PUBLIC_BASE_URL` masih domain lama, URL `assets.nihongofy.id` di gambar postingan ditolak saat
-  disunting. URL lama tetap terbuka, jadi halaman yang masih ter-cache tidak rusak.
+- [x] Deploy `1b008a2` dengan env Production baru (`APP_URL=https://nihongofy.id`,
+  `R2_PUBLIC_BASE_URL=https://assets.nihongofy.id`), live 14 Desember 14:00. Dicek: canonical,
+  `og:url`, sitemap, robots, halaman Ketentuan, link deck Gentsuki, dan `redirect_uri` Google memakai
+  domain baru.
+- [x] `npm run rewrite:r2-base -- --apply` (14 Desember): 1.239 baris diubah, dry-run ulang 0 baris.
+  Sisa `lans.my.id` di DB hanya `KotobaClashRound.snapshot` (2) dan `Report.message` (1), sengaja.
+- [x] `nihongofy.lans.my.id` → redirect 308 ke `nihongofy.id`, path + query ikut (dicek: halaman soal,
+  `/verify-email/<token>`, callback Google, sitemap).
+- [x] `/admin/ops` → invalidasi `testPackageQuestionBank`: halaman soal kini memakai
+  `assets.nihongofy.id`. URL CDN lama tetap terbuka (200) karena domainnya sengaja dipertahankan.
+- [ ] Bersih-bersih setelah redirect aktif: hapus entri `nihongofy.lans.my.id` di Google OAuth
+  (origin, redirect URI, lalu authorized domain `lans.my.id`), Turnstile, dan CORS. Domain lama di
+  Vercel/DNS dan custom domain R2 `cdn-nihongofy.lans.my.id` tetap dipertahankan.
 - [ ] Uji manual: login email + Google, register (Turnstile), upload avatar, gambar komentar, audio
   choukai, sitemap/robots/OG memakai domain baru, Kotoba Clash.
 - [ ] Search Console: property baru + sitemap, Change of Address dari property lama.
