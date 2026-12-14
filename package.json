@@ -45,6 +45,7 @@
     "choukai:explanation:apply": "node prisma/apply-choukai-explanations.mjs",
     "migrate:test-media:r2": "node --env-file-if-exists=.env --env-file-if-exists=.env.local prisma/migrate-test-package-media-r2.mjs",
     "segment:question-audio": "node --env-file-if-exists=.env --env-file-if-exists=.env.local prisma/segment-question-audio-r2.mjs",
+    "rewrite:r2-base": "node --env-file-if-exists=.env --env-file-if-exists=.env.local prisma/rewrite-r2-public-base.mjs",
     "seed:question-explanation": "node --env-file-if-exists=.env prisma/seed-question-explanation.mjs",
     "seed:question-explanation:check": "node --env-file-if-exists=.env prisma/seed-question-explanation.mjs --validate-only",
     "test-package:delete": "node --env-file-if-exists=.env prisma/delete-test-package.mjs",

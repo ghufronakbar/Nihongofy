@@ -13,8 +13,8 @@ import type { LegalDocument } from "../types";
 
 // Naikkan VERSION dan ganti LAST_UPDATED setiap kali isi ketentuan berubah
 // secara berarti. Riwayatnya cukup lewat git.
-export const VERSION = "1.2";
-export const LAST_UPDATED = "2026-10-03";
+export const VERSION = "1.3";
+export const LAST_UPDATED = "2026-12-14";
 export const EFFECTIVE_DATE = "2026-10-03";
 
 const operator = <LegalValue value={LEGAL_FACTS.operatorName} />;
@@ -30,7 +30,7 @@ export const TERMS: LegalDocument = {
   effectiveDate: EFFECTIVE_DATE,
   summary: (
     <p>
-      Ketentuan ini mengatur penggunaan Nihongofy (jlpt.lans.my.id). Dengan mendaftar atau memakai
+      Ketentuan ini mengatur penggunaan Nihongofy (nihongofy.id). Dengan mendaftar atau memakai
       layanan, Anda menyetujui ketentuan ini dan{" "}
       <LegalLink href={PRIVACY_PATH}>Kebijakan Privasi</LegalLink>. Bila tidak setuju, mohon tidak
       memakai layanan.

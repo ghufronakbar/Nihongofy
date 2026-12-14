@@ -6,7 +6,7 @@ const optionalEnvString = z.preprocess(
 );
 
 const DEFAULT_GENTSUKI_DECK_URL =
-  "https://cdn-nihongofy.lans.my.id/gentsuki/SIM_Gentsuki_Jepang_Lengkap_Vision.apkg";
+  "https://assets.nihongofy.id/gentsuki/SIM_Gentsuki_Jepang_Lengkap_Vision.apkg";
 
 const gentsukiDeckUrl = z.preprocess(
   (value) => (value === "" ? undefined : value),

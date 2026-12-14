@@ -52,7 +52,7 @@ function pkg(items: PrintItem[], jlptLevel: JlptLevel = "N5"): PrintPackage {
 
 const render = (value: PrintPackage, branded = false) =>
   renderPrintableTestPackage(value, {
-    branding: branded ? { name: "Nihongofy", host: "jlpt.lans.my.id" } : null,
+    branding: branded ? { name: "Nihongofy", host: "nihongofy.id" } : null,
   });
 
 // Kunci jawaban dari fixture lembar soal; `answers` per id soal, default 1.
@@ -75,7 +75,7 @@ const renderKey = (value: PrintPackage, answers: Record<number, number> = {}, br
     })),
   };
   return renderAnswerKey(answerKey, {
-    branding: branded ? { name: "Nihongofy", host: "jlpt.lans.my.id" } : null,
+    branding: branded ? { name: "Nihongofy", host: "nihongofy.id" } : null,
   });
 };
 
@@ -172,15 +172,14 @@ describe("branding", () => {
   it("tanpa branding: nama dan domain situs tidak muncul di mana pun, termasuk <title>", () => {
     const html = render(sample());
     expect(html).not.toMatch(/nihongofy/i);
-    expect(html).not.toContain("lans.my.id");
     expect(html).toContain("<title>JLPT N5 - 2024年07月</title>");
   });
 
   it("dengan branding: judul, kepala halaman, kaki halaman, dan lembar jawab", () => {
     const html = render(sample(), true);
     expect(html).toContain("<title>JLPT N5 - 2024年07月 | Nihongofy</title>");
-    expect(html).toContain('@bottom-left { content: "Nihongofy · jlpt.lans.my.id"');
-    expect(bodyOf(html).match(/class="brand">Nihongofy<small>jlpt\.lans\.my\.id<\/small>/g)).toHaveLength(2);
+    expect(html).toContain('@bottom-left { content: "Nihongofy · nihongofy.id"');
+    expect(bodyOf(html).match(/class="brand">Nihongofy<small>nihongofy\.id<\/small>/g)).toHaveLength(2);
   });
 
   it("selalu mengisi margin box atas dan bawah supaya Chrome tidak mencetak URL/tanggal", () => {

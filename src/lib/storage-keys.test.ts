@@ -4,6 +4,7 @@ import {
   isLegacyCloudinaryUrl,
   isManagedAvatarKey,
   isManagedCommentImageKey,
+  r2KeyFromPublicUrl,
   readWebpDimensions,
   testPackageStorageSlug,
 } from "./storage-keys";
@@ -166,6 +167,23 @@ describe("aset Cloudinary lama", () => {
   it("mengenali avatarPublicId warisan yang tidak bisa dihapus dari R2", () => {
     expect(isLegacyCloudinaryAvatarPublicId(`jlpt-exam/avatars/42/${UUID}`)).toBe(true);
     expect(isLegacyCloudinaryAvatarPublicId(`jlpt-exam/avatars/42/${UUID}.webp`)).toBe(false);
+  });
+});
+
+describe("r2KeyFromPublicUrl", () => {
+  const base = "https://assets.nihongofy.id";
+  const key = `jlpt-exam/comments/42/${UUID}.webp`;
+
+  it("mengambil object key dari base aktif maupun domain CDN lama", () => {
+    expect(r2KeyFromPublicUrl(`${base}/${key}`, base)).toBe(key);
+    expect(r2KeyFromPublicUrl(`https://cdn-nihongofy.lans.my.id/${key}`, base)).toBe(key);
+  });
+
+  it("menolak host lain, termasuk yang hanya mirip awalannya", () => {
+    expect(r2KeyFromPublicUrl(`https://evil.example/${key}`, base)).toBeNull();
+    expect(r2KeyFromPublicUrl(`https://assets.nihongofy.id.evil.example/${key}`, base)).toBeNull();
+    expect(r2KeyFromPublicUrl(`https://cdn-nihongofy.lans.my.id.evil.example/${key}`, base)).toBeNull();
+    expect(r2KeyFromPublicUrl(`http://assets.nihongofy.id/${key}`, base)).toBeNull();
   });
 });
 

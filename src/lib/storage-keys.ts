@@ -33,6 +33,25 @@ export function isLegacyCloudinaryUrl(url: string) {
   return LEGACY_CLOUDINARY_URL_PATTERN.test(url);
 }
 
+// Custom domain bucket yang sama sebelum aplikasi pindah ke nihongofy.id
+// (Desember 2026). Domain ini sengaja tetap terpasang di R2 supaya URL yang sudah
+// tersimpan atau tersebar tetap terbuka, jadi URL berawalan domain ini tetap
+// diakui sebagai object bucket kita (mis. gambar postingan lama yang disunting).
+export const LEGACY_R2_PUBLIC_BASE_URLS = ["https://cdn-nihongofy.lans.my.id"] as const;
+
+/**
+ * Object key dari URL publik R2, atau null bila URL bukan milik bucket ini.
+ * `publicBaseUrl` (base aktif, tanpa trailing slash) dicoba lebih dulu, lalu
+ * domain lama di `LEGACY_R2_PUBLIC_BASE_URLS`.
+ */
+export function r2KeyFromPublicUrl(url: string, publicBaseUrl: string) {
+  for (const base of [publicBaseUrl, ...LEGACY_R2_PUBLIC_BASE_URLS]) {
+    const prefix = `${base}/`;
+    if (url.startsWith(prefix)) return url.slice(prefix.length);
+  }
+  return null;
+}
+
 /**
  * Object key hanya diakui bila cocok pola penuh
  * `jlpt-exam/avatars/<userId>/<uuid v4>.webp`. Tanpa `userId`, pemeriksaan tetap

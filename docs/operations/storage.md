@@ -25,7 +25,7 @@ R2_ACCOUNT_ID=          # Account ID Cloudflare (bukan nama bucket)
 R2_ACCESS_KEY_ID=       # R2 API token, izin Object Read & Write
 R2_SECRET_ACCESS_KEY=
 R2_BUCKET=
-R2_PUBLIC_BASE_URL=https://cdn-nihongofy.lans.my.id
+R2_PUBLIC_BASE_URL=https://assets.nihongofy.id
 ```
 
 Endpoint S3 disusun otomatis menjadi `https://{R2_ACCOUNT_ID}.r2.cloudflarestorage.com`, region
@@ -35,16 +35,22 @@ start bila ada yang kosong.
 ## Setup bucket
 
 1. Buat bucket R2, lalu buat API token bertipe **Object Read & Write** yang dibatasi ke bucket itu.
-2. Sambungkan bucket ke custom domain `cdn-nihongofy.lans.my.id` (R2 → Settings → Public access →
-   Custom domain). Nilai ini harus sama persis dengan `R2_PUBLIC_BASE_URL`, tanpa trailing slash,
-   karena server membandingkan URL yang dikirim client dengan URL yang disusunnya sendiri.
+2. Sambungkan bucket ke custom domain `assets.nihongofy.id` (R2 → Settings → Custom Domains).
+   Nilai ini harus sama persis dengan `R2_PUBLIC_BASE_URL`, tanpa trailing slash, karena server
+   membandingkan URL yang dikirim client dengan URL yang disusunnya sendiri.
+
+   Domain lama `cdn-nihongofy.lans.my.id` **tetap terpasang** pada bucket yang sama sejak pindah ke
+   nihongofy.id (Desember 2026): URL lama yang masih tersimpan atau tersebar (deck Anki, tautan
+   lama) tetap terbuka, dan `LEGACY_R2_PUBLIC_BASE_URLS` di `src/lib/storage-keys.ts` membuat
+   gambar komentar/postingan ber-domain lama tetap diterima saat disunting. Jangan lepas domain itu
+   tanpa menghapus entrinya di sana dan memastikan tidak ada lagi baris DB yang memakainya.
 3. **Set CORS pada bucket.** Browser melakukan `PUT` langsung ke endpoint R2; tanpa CORS semua
    upload gagal di preflight:
 
    ```json
    [
      {
-       "AllowedOrigins": ["https://jlpt.lans.my.id", "http://localhost:3000"],
+       "AllowedOrigins": ["https://nihongofy.id", "https://staging.nihongofy.id", "http://localhost:3000"],
        "AllowedMethods": ["PUT"],
        "AllowedHeaders": ["content-type"],
        "MaxAgeSeconds": 3600

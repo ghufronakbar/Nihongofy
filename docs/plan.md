@@ -1582,6 +1582,51 @@ Rancangan dan status di [module/kotoba.md](module/kotoba.md).
   per bab jadi centang kontekstual, cakupan kata dan timer pindah ke "Pengaturan lain". Detail di
   [module/kotoba.md](module/kotoba.md). Dicek di dev (1440, 768, 375 px); uji manual di production belum.
 
+## Fase 8.18 — Pindah Domain ke nihongofy.id (Desember 2026)
+
+Domain produksi pindah dari `nihongofy.lans.my.id` ke `nihongofy.id`; aset R2 dari
+`cdn-nihongofy.lans.my.id` ke `assets.nihongofy.id` (bucket yang sama, object tidak disalin). Domain
+lama tetap hidup: app di-redirect per route, CDN lama tetap terpasang di bucket.
+
+Sudah dipasang pemilik project (14 Desember 2026):
+
+- [x] Zone `nihongofy.id` di akun Cloudflare yang sama dengan bucket R2; DNS ke Vercel (DNS only).
+- [x] Vercel: `nihongofy.id`, `www.nihongofy.id`, `nihongofy.lans.my.id` terpasang.
+- [x] Turnstile: hostname `nihongofy.id`, `www.nihongofy.id`, `nihongofy.lans.my.id`.
+- [x] Google OAuth: JS origin dan redirect URI `https://nihongofy.id/api/auth/google/callback`.
+- [x] R2: custom domain `assets.nihongofy.id` aktif; 1.239 URL aset di DB dicek terbuka di sana.
+
+Kode (14 Desember 2026, belum di-deploy):
+
+- [x] `LEGACY_R2_PUBLIC_BASE_URLS` + `r2KeyFromPublicUrl` (`src/lib/storage-keys.ts`): gambar
+  komentar/postingan ber-domain CDN lama tetap diterima saat disunting.
+- [x] Domain di Ketentuan (v1.3) dan Kebijakan Privasi (v1.8) jadi `nihongofy.id`; default deck
+  Gentsuki, 1.229 URL di `src/test-package-data`, manifest `docs/pipeline`, dan dokumen
+  memakai `assets.nihongofy.id`. `publicBaseUrl` di `r2-media-migration.json` dibiarkan (catatan
+  historis).
+- [x] `npm run rewrite:r2-base` (`prisma/rewrite-r2-public-base.mjs`): dry-run default, cek HEAD semua
+  URL di domain baru, `--apply` satu transaksi. Dry-run 14 Desember: 1.239 baris di 6 kolom.
+
+Tersisa:
+
+- [x] Vercel: `nihongofy.id` domain utama, `www` redirect ke apex (dicek 14 Desember: masih 307,
+  sebaiknya diganti 308 supaya dianggap permanen).
+- [x] CORS R2 aktif untuk `nihongofy.id` dan `staging.nihongofy.id` (preflight 204). `www` masih 403,
+  tidak masalah karena `www` selalu redirect ke apex.
+- [x] Google OAuth: origin dan redirect URI `www` ikut ditambahkan.
+- [ ] Google Auth Platform → Branding: authorized domain `nihongofy.id`, URL homepage/privacy/terms.
+- [ ] Deploy kode ini (aman sebelum cutover: env lama tetap dipakai).
+- [ ] Env Production Vercel: `APP_URL=https://nihongofy.id`, `R2_PUBLIC_BASE_URL=https://assets.nihongofy.id`,
+  `NEXT_PUBLIC_GENTSUKI_DECK_URL` (bila diisi), redeploy; begitu live, ubah `nihongofy.lans.my.id`
+  menjadi redirect 308 ke `nihongofy.id` (path + query ikut).
+- [ ] Setelah env baru live: `npm run rewrite:r2-base -- --apply`. Jangan sebelumnya: selama
+  `R2_PUBLIC_BASE_URL` masih domain lama, URL `assets.nihongofy.id` di gambar postingan ditolak saat
+  disunting. URL lama tetap terbuka, jadi halaman yang masih ter-cache tidak rusak.
+- [ ] Uji manual: login email + Google, register (Turnstile), upload avatar, gambar komentar, audio
+  choukai, sitemap/robots/OG memakai domain baru, Kotoba Clash.
+- [ ] Search Console: property baru + sitemap, Change of Address dari property lama.
+- [ ] `contact@lans.my.id` di `LEGAL_FACTS` tetap sampai mailbox `@nihongofy.id` (Email Routing) ada.
+
 ## Fase 9 — Verifikasi & Polish
 
 - [ ] `npm run build` setelah tiap perubahan struktural/server action/caching

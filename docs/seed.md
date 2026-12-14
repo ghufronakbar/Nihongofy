@@ -408,7 +408,7 @@ Contoh paket CHOUKAI selama transisi (audio context dipertahankan sebagai fallba
 ```json
 {
   "id": "ctx-choukai-task-based",
-  "storyAudio": "https://cdn-nihongofy.lans.my.id/.../choukai-mondai1.mp3"
+  "storyAudio": "https://assets.nihongofy.id/.../choukai-mondai1.mp3"
 }
 ```
 
@@ -423,7 +423,7 @@ Contoh paket CHOUKAI selama transisi (audio context dipertahankan sebagai fallba
     {
       "order": 1,
       "questionText": "女の人は壊れたパソコンをどうしますか?",
-      "questionAudio": "https://cdn-nihongofy.lans.my.id/.../question-01.mp3",
+      "questionAudio": "https://assets.nihongofy.id/.../question-01.mp3",
       "questionAnswer": 2,
       "questionContextRef": "ctx-choukai-task-based",
       "questionChoices": [

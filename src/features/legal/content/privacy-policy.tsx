@@ -15,8 +15,8 @@ import type { LegalDocument } from "../types";
 // Setiap klaim di dokumen ini harus dapat ditunjuk dasar kodenya. Saat alur data
 // berubah (cookie baru, pemroses baru, retensi baru), perbarui bagian yang
 // relevan, naikkan VERSION, dan ganti LAST_UPDATED. Riwayatnya cukup lewat git.
-export const VERSION = "1.7";
-export const LAST_UPDATED = "2026-11-08";
+export const VERSION = "1.8";
+export const LAST_UPDATED = "2026-12-14";
 export const EFFECTIVE_DATE = "2026-10-10";
 
 const operator = <LegalValue value={LEGAL_FACTS.operatorName} />;
@@ -33,7 +33,7 @@ export const PRIVACY_POLICY: LegalDocument = {
   summary: (
     <>
       <p>
-        Kebijakan ini menjelaskan data pribadi yang diproses Nihongofy (jlpt.lans.my.id), sesuai
+        Kebijakan ini menjelaskan data pribadi yang diproses Nihongofy (nihongofy.id), sesuai
         dengan cara aplikasi ini benar-benar bekerja. Ringkasnya:
       </p>
       <ul className="mt-3 grid list-disc gap-1.5 pl-5 text-base leading-7">

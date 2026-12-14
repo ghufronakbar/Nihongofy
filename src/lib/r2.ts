@@ -37,6 +37,7 @@ import {
   isLegacyCloudinaryUrl,
   isManagedAvatarKey,
   isManagedCommentImageKey,
+  r2KeyFromPublicUrl,
   readWebpDimensions,
 } from "@/lib/storage-keys";
 
@@ -257,16 +258,15 @@ export async function createCommentImageUpload({
 
 /**
  * Gambar komentar disimpan sebagai URL, jadi server wajib menolak URL yang tidak
- * berasal dari upload user ini. URL Cloudinary lama tetap diterima supaya
- * komentar sebelum migrasi masih bisa disunting.
+ * berasal dari upload user ini. URL Cloudinary lama dan URL ber-domain CDN lama
+ * (`LEGACY_R2_PUBLIC_BASE_URLS`) tetap diterima supaya komentar dan postingan
+ * sebelum migrasi masih bisa disunting.
  */
 export function isAllowedCommentImageUrl(url: string, userId: number) {
   if (isLegacyCloudinaryUrl(url)) return true;
 
-  const base = `${env.R2_PUBLIC_BASE_URL}/`;
-  if (!url.startsWith(base)) return false;
-
-  return isManagedCommentImageKey(url.slice(base.length), userId);
+  const key = r2KeyFromPublicUrl(url, env.R2_PUBLIC_BASE_URL);
+  return key !== null && isManagedCommentImageKey(key, userId);
 }
 
 function safeMediaBasename(originalFileName: string) {
