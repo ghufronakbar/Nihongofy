@@ -9,7 +9,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 // invocation Vercel di setiap kunjungan.
 
 const mocks = vi.hoisted(() => ({ getSession: vi.fn() }));
-vi.mock("@/lib/auth", () => ({ getSession: mocks.getSession }));
+vi.mock("@/lib/session", () => ({ getSession: mocks.getSession }));
 
 const { config, proxy, PROTECTED_PREFIXES, PROTECTED_ROUTES } = await import("./proxy");
 

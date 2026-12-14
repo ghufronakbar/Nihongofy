@@ -66,6 +66,10 @@ versi ketentuan yang disetujui).
 - Redis key `auth:session:{sessionId}` menyimpan label browser/perangkat serta timestamp.
 - Sorted set `auth:user-sessions:{userId}` menjadi indeks daftar perangkat.
 - `getSession()` memverifikasi signature JWT dan keberadaan session Redis. Redis outage fail-closed.
+  Sejak 14 Desember 2026 fungsi ini (beserta `revalidateSession`, schema payload/metadata, dan
+  enkripsi JWT) tinggal di `src/lib/session.ts`, modul tanpa Prisma, lalu di-re-export oleh
+  `src/lib/auth.ts`. `src/proxy.ts` mengimpor langsung dari `@/lib/session`, sehingga bundle
+  function proxy tidak membawa client Prisma (turun dari ±80 MB ke ±2 MB). Perilakunya tidak berubah.
 - Aktivitas terakhir hanya diperbarui maksimal sekali per 15 menit untuk menjaga kuota command.
 - Maksimal 20 session aktif per akun; session tertua dicabut jika batas terlewati.
 - Password change/reset mencabut seluruh session. Password change lalu membuat session baru untuk
@@ -171,6 +175,7 @@ Yang dilakukan saat jatuh tempo:
 - `src/app/api/auth/google/start/route.ts`
 - `src/app/api/auth/google/callback/route.ts`
 - `src/lib/auth.ts`
+- `src/lib/session.ts`
 - `src/lib/redis.ts`
 - `src/features/profile/actions.ts`
 - `src/proxy.ts`
