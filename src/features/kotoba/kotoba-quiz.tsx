@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode, type Ref } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode, type Ref } from "react";
 import Link from "next/link";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowLeft, ArrowRight, Check, Clock3, Eye, RefreshCw, RotateCcw, SkipForward, Timer, TimerOff, Volume2, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ChevronDown, Clock3, Eye, ListChecks, RefreshCw, RotateCcw, SkipForward, Timer, TimerOff, Volume2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
@@ -12,15 +12,41 @@ import { speakJapanese } from "@/features/study/lib/tts";
 import { cn } from "@/lib/utils";
 import { formatQuizDuration } from "@/features/kana/quiz/engine";
 import { getKotoba, getKotobaByBabs, KOTOBA_BABS, KOTOBA_BOOKS, KOTOBA_ENTRIES, type KotobaEntry, type KotobaScope } from "./data";
-import { countKotobaQuestions, formatBabs, formatKotobaLength, KOTOBA_TIME_LIMIT, kotobaFront, kotobaLengthLimit, KotobaQuizSetupSchema, type KotobaFront, type KotobaQuizSession, type KotobaQuizSetup, type KotobaVerdict } from "./engine";
+import { countKotobaQuestions, formatBabs, KOTOBA_TIME_LIMIT, kotobaFront, kotobaLengthLimit, KotobaQuizSetupSchema, type KotobaFront, type KotobaLength, type KotobaQuizSession, type KotobaQuizSetup, type KotobaVerdict } from "./engine";
 import { KotobaResults } from "./kotoba-results";
 import { useKotobaQuiz } from "./use-kotoba-quiz";
 
-const LENGTH_OPTION = "flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border-2 border-neo-ink bg-white px-1.5 py-3 text-xs font-extrabold sm:gap-2 sm:px-2 sm:text-sm has-checked:bg-neo-yellow has-checked:shadow-neo-sm focus-within:outline-3 focus-within:outline-offset-3";
-const SCOPE_OPTIONS = [
-  ["semua", "Semua kata", "Kosakata utama bab beserta kata tambahan."],
-  ["inti", "Inti saja", "Hanya kosakata utama bab, termasuk ungkapan percakapannya."],
-] as const;
+// Tombol pilihan bergaya neo: input radio/checkbox disembunyikan, label yang terpilih berwarna kuning.
+const CHOICE = "flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-md border-2 border-neo-ink bg-white px-3 py-2 text-center text-sm font-extrabold transition-colors hover:bg-neo-yellow/25 has-checked:bg-neo-yellow has-checked:shadow-neo-sm has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2";
+const SCOPE_OPTIONS = [["semua", "Semua kata"], ["inti", "Inti saja"]] as const;
+const MODE_OPTIONS = [["choice", "4 pilihan", ListChecks], ["flip", "Balik kartu", RefreshCw]] as const;
+const FRONT_OPTIONS = [["kana", "わたし", "Kana"], ["kanji", "私", "Kanji"]] as const;
+
+// Form memecah `length` menjadi jumlah (10/20/semua) dan centang "per bab" yang hanya muncul untuk beberapa bab.
+type LengthCount = "10" | "20" | "all";
+const LENGTH_COUNTS: readonly LengthCount[] = ["10", "20", "all"];
+
+function lengthParts(length: KotobaLength): { count: LengthCount; perBab: boolean } {
+  switch (length) {
+    case "10": return { count: "10", perBab: false };
+    case "20": return { count: "20", perBab: false };
+    case "10-bab": return { count: "10", perBab: true };
+    case "20-bab": return { count: "20", perBab: true };
+    case "all": return { count: "all", perBab: false };
+  }
+}
+
+function lengthOf(count: LengthCount, perBab: boolean): KotobaLength {
+  if (count === "all") return "all";
+  if (count === "10") return perBab ? "10-bab" : "10";
+  return perBab ? "20-bab" : "20";
+}
+
+function StepTitle({ step, children }: { step: number; children: ReactNode }) {
+  return <span className="flex items-center gap-2.5 text-base font-black">
+    <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-full border-2 border-neo-ink bg-neo-yellow font-mono text-xs">{step}</span>{children}
+  </span>;
+}
 
 function extraLabel(entry: KotobaEntry): string {
   return entry.kind === "referensi" ? `Kata tambahan · referensi: ${entry.topic}` : "Kata tambahan · nama diri";
@@ -67,23 +93,21 @@ function speakableKana(entry: KotobaEntry): string {
   return entry.kana.replace(/[〜（）「」？／…]/g, " ").trim();
 }
 
-const TIMER_OPTION = "relative flex min-h-16 cursor-pointer items-center gap-2 rounded-lg border-2 border-neo-ink bg-white px-3 py-2 text-sm font-extrabold has-checked:bg-neo-yellow has-checked:shadow-neo-sm focus-within:outline-3 focus-within:outline-offset-3";
-
 function TimerField({ value, onChange, onBlur, error }: { value: number | null; onChange: (value: number | null) => void; onBlur: () => void; error?: string }) {
   const [text, setText] = useState(String(value ?? KOTOBA_TIME_LIMIT.default));
   // Teks kosong menjadi NaN supaya schema menampilkan pesan, bukan diam-diam kembali ke nol.
   const seconds = (raw: string) => (raw.trim() === "" ? Number.NaN : Number(raw));
 
   return <fieldset aria-describedby={error ? "kotoba-timer-error" : "kotoba-timer-help"}>
-    <legend className="mb-3 text-sm font-extrabold">Timer per kata</legend>
-    <div className="grid grid-cols-2 gap-3">
-      <label className={TIMER_OPTION}>
-        <input type="radio" name="kotoba-timer" className="size-4 shrink-0 accent-black" checked={value === null} onChange={() => onChange(null)} onBlur={onBlur} />Tanpa batas
+    <legend className="mb-2 text-sm font-extrabold">Timer per kata</legend>
+    <div className="grid grid-cols-2 gap-2">
+      <label className={CHOICE}>
+        <input type="radio" name="kotoba-timer" className="sr-only" checked={value === null} onChange={() => onChange(null)} onBlur={onBlur} />Tanpa batas
       </label>
-      <label className={TIMER_OPTION}>
-        <input type="radio" name="kotoba-timer" className="size-4 shrink-0 accent-black" checked={value !== null} onChange={() => onChange(seconds(text))} onBlur={onBlur} />
+      <label className={cn(CHOICE, "gap-1.5 px-2 py-1.5")}>
+        <input type="radio" name="kotoba-timer" className="sr-only" aria-label="Pakai batas waktu" checked={value !== null} onChange={() => onChange(seconds(text))} onBlur={onBlur} />
         <Input type="number" inputMode="numeric" min={KOTOBA_TIME_LIMIT.min} max={KOTOBA_TIME_LIMIT.max} step={1} value={text} aria-label="Batas waktu per kata dalam detik" aria-invalid={Boolean(error)}
-          className="h-10 w-18 border-2 border-neo-ink bg-white px-2 text-center text-base font-extrabold text-black dark:bg-white"
+          className="h-8 w-16 border-2 border-neo-ink bg-white px-1 text-center text-sm font-extrabold text-black md:text-sm dark:bg-white"
           onFocus={() => { if (value === null) onChange(seconds(text)); }}
           onChange={(event) => { setText(event.target.value); onChange(seconds(event.target.value)); }} onBlur={onBlur} />
         detik
@@ -93,108 +117,151 @@ function TimerField({ value, onChange, onBlur, error }: { value: number | null; 
   </fieldset>;
 }
 
+function LengthField({ value, onChange, onBlur, babs, scope }: { value: KotobaLength; onChange: (value: KotobaLength) => void; onBlur: () => void; babs: readonly number[]; scope: KotobaScope }) {
+  const { count, perBab } = lengthParts(value);
+  const many = babs.length > 1;
+  const total = countKotobaQuestions(babs, scope, value);
+  const limit = kotobaLengthLimit(value);
+  // Bab yang katanya kurang dari jumlah per bab memakai semua katanya; beri tahu sebelum mulai.
+  const shortBabs = limit?.perBab && many ? babs.filter((bab) => getKotobaByBabs([bab], scope).length < limit.count) : [];
+
+  return <fieldset aria-describedby="kotoba-length-help">
+    <legend className="mb-2 text-sm font-extrabold">Jumlah soal</legend>
+    <div className="grid grid-cols-3 gap-2">
+      {LENGTH_COUNTS.map((option) => <label key={option} className={CHOICE}>
+        <input type="radio" name="kotoba-length" className="sr-only" checked={count === option} onChange={() => onChange(lengthOf(option, perBab))} onBlur={onBlur} />{option === "all" ? "Semua" : option}
+      </label>)}
+    </div>
+    {many && count !== "all" && <label className="mt-3 flex cursor-pointer items-center gap-2.5 text-sm font-bold">
+      <input type="checkbox" className="size-4 shrink-0 accent-black" checked={perBab} onChange={(event) => onChange(lengthOf(count, event.target.checked))} onBlur={onBlur} />
+      Ambil {count} kata dari setiap bab
+    </label>}
+    <p id="kotoba-length-help" className="mt-2 text-xs leading-5 text-slate-600">{babs.length === 0
+      ? "Pilih bab dulu untuk melihat jumlah soal."
+      : perBab && many
+        ? `${babs.length} bab × ${count} kata = ${total} soal, diacak lintas bab. Hasilnya dirinci per bab.${shortBabs.length ? ` ${formatBabs(shortBabs)} memakai semua katanya karena kurang dari ${count}.` : ""}`
+        : `${total} soal dengan urutan acak.`}</p>
+  </fieldset>;
+}
+
 function KotobaSetupForm({ defaults, ready, onStart }: { defaults: KotobaQuizSetup; ready: boolean; onStart: (setup: KotobaQuizSetup) => void }) {
   const { register, control, handleSubmit, formState: { errors } } = useForm<KotobaQuizSetup>({ resolver: zodResolver(KotobaQuizSetupSchema), defaultValues: defaults });
   const babs = useWatch({ control, name: "babs" });
   const scope = useWatch({ control, name: "scope" });
   const mode = useWatch({ control, name: "mode" });
   const length = useWatch({ control, name: "length" });
-  const poolSize = getKotobaByBabs(babs, scope).length;
-  const perBabLimit = kotobaLengthLimit(length);
-  // Bab yang katanya kurang dari jumlah per bab memakai semua katanya; beri tahu sebelum mulai.
-  const shortBabs = perBabLimit?.perBab ? babs.filter((bab) => getKotobaByBabs([bab], scope).length < perBabLimit.count) : [];
+  const timeLimit = useWatch({ control, name: "timeLimit" });
+  const [moreOpen, setMoreOpen] = useState(false);
+  // Pengaturan lain dibuka paksa bila isinya bermasalah, supaya pesan galatnya terlihat.
+  const showMore = moreOpen || Boolean(errors.timeLimit);
+  const babCounts = useMemo(() => new Map(KOTOBA_BABS.map((bab) => [bab, getKotobaByBabs([bab], scope).length])), [scope]);
+  const poolSize = babs.reduce((sum, bab) => sum + (babCounts.get(bab) ?? 0), 0);
+  const total = countKotobaQuestions(babs, scope, length);
 
-  return <div className="grid items-center gap-10 py-5 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-12">
-    <div>
-      <span className="neo-kicker">Kana lab / Tebak kotoba</span>
-      <h1 className="mt-6 text-5xl leading-[1.02] tracking-tighter sm:text-7xl">Kotoba per bab.<br />Masih ingat artinya?</h1>
-      <p className="mt-5 max-w-md text-base leading-7 text-muted-foreground">Kosakata Minna no Nihongo I dan II, Bab 1–50. Lihat katanya, tebak artinya dari empat pilihan atau cukup di kepala, lalu balik kartunya untuk melihat tulisan lengkap.</p>
-      <dl className="mt-8 grid max-w-md grid-cols-3 border-y-2 border-neo-ink py-5">
-        {[[String(KOTOBA_BABS.length), "bab tersedia"], [String(KOTOBA_ENTRIES.length), "kotoba"], ["2", "mode tebak"]].map(([value, label]) => <div key={label}><dt className="text-2xl font-black sm:text-3xl">{value}</dt><dd className="mt-1 text-xs text-muted-foreground">{label}</dd></div>)}
-      </dl>
-      <p className="mt-5 max-w-md text-sm leading-6 text-muted-foreground">Tanpa login. Kata yang salah bisa langsung diulang setelah selesai.</p>
-    </div>
-    <section className="relative rounded-lg border-[3px] border-neo-ink bg-white text-neo-ink shadow-neo-lg" aria-labelledby="kotoba-setup-title">
+  // Dengan satu bab, "per bab" sama dengan jumlah biasa; simpan bentuk biasanya supaya label hasil tidak menyesatkan.
+  function submit(setup: KotobaQuizSetup) {
+    onStart(setup.babs.length > 1 ? setup : { ...setup, length: lengthOf(lengthParts(setup.length).count, false) });
+  }
+
+  return <div className="pb-6">
+    <header className="grid gap-6 pb-8 sm:pb-10 lg:grid-cols-[1.15fr_1fr] lg:items-end lg:gap-14">
+      <div>
+        <span className="neo-kicker">Minna no Nihongo / Tebak kotoba</span>
+        <h1 className="mt-5 text-4xl leading-[1.02] tracking-tighter sm:text-6xl">Kotoba per bab.<br />Masih ingat artinya?</h1>
+      </div>
+      <div className="max-w-md">
+        <p className="text-base leading-7 text-muted-foreground">Kosakata Minna no Nihongo I dan II, Bab 1–50. Pilih bab, tebak artinya, lalu balik kartu untuk melihat kana, kanji, dan arti. Tanpa login.</p>
+        <dl className="mt-5 grid grid-cols-3 border-y-2 border-neo-ink py-4">
+          {[[String(KOTOBA_BABS.length), "bab tersedia"], [String(KOTOBA_ENTRIES.length), "kotoba"], ["2", "mode tebak"]].map(([value, label]) => <div key={label}><dt className="text-2xl font-black sm:text-3xl">{value}</dt><dd className="mt-1 text-xs text-muted-foreground">{label}</dd></div>)}
+        </dl>
+      </div>
+    </header>
+    <section className="overflow-hidden rounded-lg border-[3px] border-neo-ink bg-white text-neo-ink shadow-neo-lg" aria-labelledby="kotoba-setup-title">
       <div className="flex items-center justify-between gap-4 border-b-[3px] border-neo-ink bg-neo-blue px-5 py-4 sm:px-7">
         <h2 id="kotoba-setup-title" className="text-2xl">Atur kartumu</h2><span lang="ja" className="font-japanese text-4xl" aria-hidden="true">語</span>
       </div>
-      <form noValidate className="space-y-6 p-5 sm:p-7" onSubmit={handleSubmit(onStart)}>
-        <div>
-          <label htmlFor="kotoba-nickname" className="block text-sm font-extrabold">Nickname kamu</label>
-          <Input id="kotoba-nickname" className="neo-input mt-2 h-12 bg-white text-black dark:bg-white md:text-base" placeholder="Nama yang akan tampil di hasil" autoComplete="nickname" maxLength={32} aria-invalid={Boolean(errors.nickname)} aria-describedby={errors.nickname ? "kotoba-nickname-error" : undefined} {...register("nickname")} />
-          {errors.nickname && <p id="kotoba-nickname-error" role="alert" className="mt-2 text-sm font-bold text-red-700">{errors.nickname.message}</p>}
+      <form noValidate className="grid lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]" onSubmit={handleSubmit(submit)}>
+        <div className="min-w-0 p-5 sm:p-7">
+          <Controller control={control} name="babs" render={({ field }) => <fieldset aria-describedby="kotoba-babs-status">
+            <legend><h3><StepTitle step={1}>Pilih bab</StepTitle></h3></legend>
+            <p className="mt-1.5 pl-9.5 text-xs text-slate-600">Boleh lebih dari satu bab.</p>
+            <div className="mt-5 space-y-5">
+              {KOTOBA_BOOKS.map((book) => {
+                const allChosen = book.babs.every((bab) => field.value.includes(bab));
+                return <div key={book.title} role="group" aria-labelledby={`kotoba-book-${book.short}`}>
+                  <div className="mb-2 flex items-center justify-between gap-3">
+                    <p id={`kotoba-book-${book.short}`} className="text-xs font-extrabold">{book.title} <span className="font-semibold text-slate-600">· Bab {book.babs[0]}–{book.babs[book.babs.length - 1]}</span></p>
+                    <Button type="button" variant="ghost" className="min-h-9 px-2 text-xs font-bold underline underline-offset-4" onClick={() => field.onChange(allChosen
+                      ? field.value.filter((bab) => !book.babs.includes(bab))
+                      : [...new Set([...field.value, ...book.babs])].sort((a, b) => a - b))}>{allChosen ? `Kosongkan ${book.short}` : `Pilih semua ${book.short}`}</Button>
+                  </div>
+                  <div className="grid grid-cols-5 gap-1.5 sm:grid-cols-10">
+                    {book.babs.map((bab) => <label key={bab} title={`Bab ${bab} · ${babCounts.get(bab) ?? 0} kata`} className={cn(CHOICE, "px-0 text-base font-black tabular-nums")}>
+                      <input type="checkbox" className="sr-only" aria-label={`Bab ${bab}, ${babCounts.get(bab) ?? 0} kata`} checked={field.value.includes(bab)} onBlur={field.onBlur} onChange={(event) => field.onChange(event.target.checked ? [...field.value, bab].sort((a, b) => a - b) : field.value.filter((item) => item !== bab))} />{bab}
+                    </label>)}
+                  </div>
+                </div>;
+              })}
+            </div>
+            {errors.babs
+              ? <p id="kotoba-babs-status" role="alert" className="mt-5 text-sm font-bold text-red-700">{errors.babs.message}</p>
+              : <p id="kotoba-babs-status" className="mt-5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 rounded-md border-2 border-dashed border-neo-ink/40 px-3 py-2 text-sm"><span className="font-extrabold">{field.value.length ? formatBabs(field.value) : "Belum ada bab dipilih"}</span><span className="text-xs font-bold text-slate-600">{poolSize} kata</span></p>}
+          </fieldset>} />
         </div>
-        <Controller control={control} name="babs" render={({ field }) => <fieldset aria-describedby={errors.babs ? "kotoba-babs-error" : undefined}>
-          <legend className="mb-3 text-sm font-extrabold">Bab Minna no Nihongo</legend>
-          <div className="space-y-5">
-            {KOTOBA_BOOKS.map((book) => {
-              const allChosen = book.babs.every((bab) => field.value.includes(bab));
-              return <div key={book.title} role="group" aria-labelledby={`kotoba-book-${book.short}`}>
-                <div className="mb-2 flex items-center justify-between gap-3">
-                  <p id={`kotoba-book-${book.short}`} className="text-xs font-extrabold">{book.title} <span className="font-semibold text-slate-600">· Bab {book.babs[0]}–{book.babs[book.babs.length - 1]}</span></p>
-                  <Button type="button" variant="ghost" className="min-h-9 px-2 text-xs font-bold underline underline-offset-4" onClick={() => field.onChange(allChosen
-                    ? field.value.filter((bab) => !book.babs.includes(bab))
-                    : [...new Set([...field.value, ...book.babs])].sort((a, b) => a - b))}>{allChosen ? "Kosongkan" : `Pilih semua ${book.short}`}</Button>
-                </div>
-                <div className="grid grid-cols-5 gap-2">
-                  {book.babs.map((bab) => <label key={bab} className="relative flex cursor-pointer flex-col items-center rounded-lg border-2 border-neo-ink bg-white px-1 py-3 has-checked:bg-neo-yellow has-checked:shadow-neo-sm focus-within:outline-3 focus-within:outline-offset-3">
-                    <input type="checkbox" className="sr-only" checked={field.value.includes(bab)} onBlur={field.onBlur} onChange={(event) => field.onChange(event.target.checked ? [...field.value, bab].sort((a, b) => a - b) : field.value.filter((item) => item !== bab))} />
-                    <span className="text-2xl font-black">{bab}</span>
-                    <span className="mt-0.5 text-[10px] font-bold text-slate-600">{getKotobaByBabs([bab], scope).length} kata</span>
+        <div className="min-w-0 space-y-6 border-t-[3px] border-neo-ink bg-slate-50 p-5 sm:p-7 lg:border-t-0 lg:border-l-[3px]">
+          <h3><StepTitle step={2}>Cara main</StepTitle></h3>
+          <fieldset aria-describedby="kotoba-mode-help">
+            <legend className="mb-2 text-sm font-extrabold">Cara menebak</legend>
+            <div className="grid grid-cols-2 gap-2">
+              {MODE_OPTIONS.map(([value, label, Icon]) => <label key={value} className={CHOICE}>
+                <input type="radio" value={value} className="sr-only" {...register("mode")} /><Icon className="size-4 shrink-0" aria-hidden="true" />{label}
+              </label>)}
+            </div>
+            <p id="kotoba-mode-help" className="mt-2 text-xs leading-5 text-slate-600">{mode === "flip" ? "Tebak artinya dalam hati, balik kartu, lalu nilai sendiri benar atau salah." : "Pilih arti yang tepat dari empat pilihan. Kata yang belum tahu boleh dilewati."}</p>
+          </fieldset>
+          <fieldset aria-describedby="kotoba-front-help">
+            <legend className="mb-2 text-sm font-extrabold">Depan kartu</legend>
+            <div className="grid grid-cols-2 gap-2">
+              {FRONT_OPTIONS.map(([value, sample, label]) => <label key={value} className={CHOICE}>
+                <input type="radio" value={value} className="sr-only" {...register("front")} /><span lang="ja" aria-hidden="true" className="font-japanese text-lg leading-none font-normal">{sample}</span>{label}
+              </label>)}
+            </div>
+            <p id="kotoba-front-help" className="mt-2 text-xs leading-5 text-slate-600">Belakang kartu selalu lengkap: kana, kanji, dan arti. Kata tanpa kanji tetap tampil dalam kana.</p>
+          </fieldset>
+          <Controller control={control} name="length" render={({ field }) => <LengthField value={field.value} onChange={field.onChange} onBlur={field.onBlur} babs={babs} scope={scope} />} />
+          <div className="rounded-md border-2 border-neo-ink bg-white">
+            <button type="button" aria-expanded={showMore} aria-controls="kotoba-more" onClick={() => setMoreOpen(!showMore)} className="flex min-h-12 w-full cursor-pointer items-center justify-between gap-3 rounded-md px-3 py-2 text-left focus-visible:outline-3 focus-visible:outline-offset-2">
+              <span>
+                <span className="block text-sm font-extrabold">Pengaturan lain</span>
+                <span className="block text-xs text-slate-600">{scope === "inti" ? "Inti saja" : "Semua kata"} · {timeLimit === null ? "tanpa timer" : Number.isFinite(timeLimit) ? `timer ${timeLimit} detik` : "timer belum diisi"}</span>
+              </span>
+              <ChevronDown aria-hidden="true" className={cn("size-4 shrink-0 transition-transform motion-reduce:transition-none", showMore && "rotate-180")} />
+            </button>
+            <div id="kotoba-more" hidden={!showMore} className="space-y-5 border-t-2 border-neo-ink px-3 py-4">
+              <fieldset aria-describedby="kotoba-scope-help">
+                <legend className="mb-2 text-sm font-extrabold">Kata yang diuji</legend>
+                <div className="grid grid-cols-2 gap-2">
+                  {SCOPE_OPTIONS.map(([value, label]) => <label key={value} className={CHOICE}>
+                    <input type="radio" value={value} className="sr-only" {...register("scope")} />{label}
                   </label>)}
                 </div>
-              </div>;
-            })}
+                <p id="kotoba-scope-help" className="mt-2 text-xs leading-5 text-slate-600">{scope === "inti"
+                  ? "Hanya kosakata utama bab, termasuk ungkapan percakapannya."
+                  : "Kosakata utama bab beserta kata tambahan: kosakata referensi di akhir Bab 13–25 dan nama diri seperti nama kota, negara, atau orang."}</p>
+              </fieldset>
+              <Controller control={control} name="timeLimit" render={({ field }) => <TimerField value={field.value} onChange={field.onChange} onBlur={field.onBlur} error={errors.timeLimit?.message} />} />
+            </div>
           </div>
-          {errors.babs ? <p id="kotoba-babs-error" role="alert" className="mt-2 text-sm font-bold text-red-700">{errors.babs.message}</p> : <p className="mt-2 text-xs text-slate-600">Boleh pilih lebih dari satu bab.</p>}
-        </fieldset>} />
-        <fieldset aria-describedby="kotoba-scope-help">
-          <legend className="mb-3 text-sm font-extrabold">Kata yang diuji</legend>
-          <div className="grid grid-cols-2 gap-3">
-            {SCOPE_OPTIONS.map(([value, label, hint]) => <label key={value} className="relative flex cursor-pointer items-start gap-2 rounded-lg border-2 border-neo-ink bg-white px-3 py-3 has-checked:bg-neo-yellow has-checked:shadow-neo-sm focus-within:outline-3 focus-within:outline-offset-3 sm:gap-3">
-              <input type="radio" value={value} className="mt-0.5 size-4 shrink-0 accent-black" {...register("scope")} /><span><span className="block text-sm font-extrabold">{label}</span><span className="mt-1 block text-[11px] leading-4 text-slate-600">{hint}</span></span>
-            </label>)}
+          <div className="space-y-4 border-t-2 border-dashed border-neo-ink/30 pt-6">
+            <h3><StepTitle step={3}>Siap main</StepTitle></h3>
+            <div>
+              <label htmlFor="kotoba-nickname" className="block text-sm font-extrabold">Nickname kamu</label>
+              <Input id="kotoba-nickname" className="neo-input mt-2 h-12 bg-white text-black dark:bg-white md:text-base" placeholder="Nama yang tampil di hasil" autoComplete="nickname" maxLength={32} aria-invalid={Boolean(errors.nickname)} aria-describedby={errors.nickname ? "kotoba-nickname-error" : "kotoba-nickname-help"} {...register("nickname")} />
+              {errors.nickname ? <p id="kotoba-nickname-error" role="alert" className="mt-2 text-sm font-bold text-red-700">{errors.nickname.message}</p> : <p id="kotoba-nickname-help" className="mt-2 text-xs text-slate-600">Tampil di halaman dan gambar hasil.</p>}
+            </div>
+            <Button type="submit" disabled={!ready} className="neo-button h-13 w-full border-[3px] border-neo-ink bg-neo-yellow text-base font-extrabold text-neo-ink">{!ready ? "Menyiapkan kartu…" : total ? `Mulai tebak ${total} kata` : "Mulai tebak kotoba"}<ArrowRight className="size-5" /></Button>
           </div>
-          <p id="kotoba-scope-help" className="mt-2 text-xs leading-5 text-slate-600">Kata tambahan adalah kosakata referensi bertema di akhir Bab 13–25 (tempat di kota, stasiun, pekerjaan, tubuh, dan lainnya) serta nama diri: nama kota, negara, tempat, orang, dan produk yang hanya muncul di latihan, percakapan, atau bacaan.</p>
-        </fieldset>
-        <fieldset>
-          <legend className="mb-3 text-sm font-extrabold">Tampilan depan kartu</legend>
-          <div className="grid grid-cols-2 gap-3">
-            {([["kana", "わたし", "Hiragana / katakana"], ["kanji", "私", "Kanji"]] as const).map(([value, sample, label]) => <label key={value} className="relative flex cursor-pointer items-center gap-2 rounded-lg border-2 border-neo-ink bg-white px-3 py-4 has-checked:bg-neo-yellow has-checked:shadow-neo-sm focus-within:outline-3 focus-within:outline-offset-3 sm:gap-3">
-              <input type="radio" value={value} className="size-4 shrink-0 accent-black" {...register("front")} /><span><span lang="ja" className="font-japanese block text-2xl">{sample}</span><span className="mt-1 block text-xs font-extrabold sm:text-sm">{label}</span></span>
-            </label>)}
-          </div>
-          <p className="mt-2 text-xs leading-5 text-slate-600">Bagian belakang selalu lengkap: kana, kanji, dan arti. Kata tanpa kanji tetap tampil dalam kana.</p>
-        </fieldset>
-        <fieldset>
-          <legend className="mb-3 text-sm font-extrabold">Cara menebak</legend>
-          <div className="grid grid-cols-2 gap-3">
-            {([["choice", "4 pilihan", "Pilih arti yang tepat"], ["flip", "Balik kartu", "Tebak sendiri, nilai benar/salah"]] as const).map(([value, label, help]) => <label key={value} className="relative flex cursor-pointer items-center gap-2 rounded-lg border-2 border-neo-ink bg-white px-3 py-3 has-checked:bg-neo-yellow has-checked:shadow-neo-sm focus-within:outline-3 focus-within:outline-offset-3 sm:gap-3">
-              <input type="radio" value={value} className="size-4 shrink-0 accent-black" {...register("mode")} /><span><span className="block text-sm font-extrabold">{label}</span><span className="mt-0.5 block text-[11px] leading-4 text-slate-600 sm:text-xs">{help}</span></span>
-            </label>)}
-          </div>
-          <p className="mt-2 text-xs leading-5 text-slate-600">{mode === "flip" ? "Tebak artinya dalam hati, balik kartu, lalu tandai benar atau salah. Setiap kata muncul sekali saja, tanpa diulang." : "Setiap kata punya empat pilihan arti. Kata yang belum tahu boleh dilewati."}</p>
-        </fieldset>
-        <fieldset aria-describedby="kotoba-length-help">
-          <legend className="mb-3 text-sm font-extrabold">Jumlah soal</legend>
-          <div className="grid grid-cols-3 gap-3">
-            {(["10", "20", "all"] as const).map((value) => <label key={value} className={LENGTH_OPTION}>
-              <input type="radio" value={value} className="size-4 accent-black" {...register("length")} />{value === "all" ? `Semua (${poolSize})` : formatKotobaLength(value)}
-            </label>)}
-          </div>
-          <p className="mt-3 mb-2 text-xs font-bold text-slate-700">Atau ambil sama rata dari setiap bab</p>
-          <div className="grid grid-cols-2 gap-3">
-            {(["10-bab", "20-bab"] as const).map((value) => <label key={value} className={LENGTH_OPTION}>
-              <input type="radio" value={value} className="size-4 accent-black" {...register("length")} /><span>{formatKotobaLength(value)} <span className="font-semibold text-slate-600">({countKotobaQuestions(babs, scope, value)})</span></span>
-            </label>)}
-          </div>
-          <p id="kotoba-length-help" className="mt-2 text-xs leading-5 text-slate-600">{perBabLimit?.perBab
-            ? `${babs.length} bab × ${perBabLimit.count} kata = ${countKotobaQuestions(babs, scope, length)} soal, diacak lintas bab. Hasilnya dirinci per bab.${shortBabs.length ? ` ${formatBabs(shortBabs)} memakai semua katanya karena kurang dari ${perBabLimit.count}.` : ""}`
-            : "Pilihan per bab mengambil jumlah kata yang sama dari setiap bab, cocok untuk ulangan beberapa bab sekaligus."}</p>
-        </fieldset>
-        <Controller control={control} name="timeLimit" render={({ field }) => <TimerField value={field.value} onChange={field.onChange} onBlur={field.onBlur} error={errors.timeLimit?.message} />} />
-        <Button type="submit" disabled={!ready} className="neo-button h-13 w-full border-[3px] border-neo-ink bg-neo-yellow text-base font-extrabold text-neo-ink">{ready ? "Mulai tebak kotoba" : "Menyiapkan kartu…"}<ArrowRight className="size-5" /></Button>
-        <p className="text-[11px] leading-5 text-slate-500">{mode === "flip" ? "Urutan kata diacak. Waktu dihitung sampai kartu dibalik; menilai benar/salah tidak ikut dihitung." : "Urutan kata dan pilihan diacak. Pengecoh diambil dari kata sejenis di bab yang dipilih, misalnya sesama nama hari atau tanggal."}</p>
+        </div>
       </form>
     </section>
   </div>;

@@ -1565,6 +1565,10 @@ Rancangan dan status di [module/kotoba.md](module/kotoba.md).
 - [x] Sitemap dan robots mengikuti `kotoba`.
 - [ ] Deploy (migrasi sudah di production) lalu uji manual: menu, `/kana/kotoba?bab=13&cakupan=inti`
   mendarat di `/kotoba` dengan Bab 13 inti, toggle `kotoba` di `/admin/ops`.
+- [x] Form `/kotoba` dirapikan (14 Desember 2026): judul tidak lagi ikut ke tengah form yang panjang,
+  pengaturan jadi satu kartu tiga langkah (bab · cara main · nickname), petak bab ringkas, jumlah
+  per bab jadi centang kontekstual, cakupan kata dan timer pindah ke "Pengaturan lain". Detail di
+  [module/kotoba.md](module/kotoba.md). Dicek di dev (1440, 768, 375 px); uji manual di production belum.
 
 ## Fase 9 — Verifikasi & Polish
 
