@@ -9,6 +9,31 @@ const nextConfig: NextConfig = {
     // Only compressed, prebuilt shards are packaged, never the source archive.
     "/*": ["./assets/dictionary/**/*"],
   },
+  // Buang file yang ikut ter-trace tetapi tidak pernah dimuat, supaya bundle
+  // function kecil (Functions Storage Vercel Hobby dibatasi 10 GB). Diukur dari
+  // build 9 Desember 2026: satu route ±130 MB, ±57 MB-nya runtime Prisma ini.
+  // Daftar ini diverifikasi dengan build standalone; lihat bagian "Ukuran Bundle
+  // Function" di docs/operations/engineering-baseline.md.
+  outputFileTracingExcludes: {
+    "/*": [
+      // Prisma: client hasil generate memakai engineType "library" (engine native
+      // `.prisma/client/*.node` + `runtime/library.js`), engineWasm/compilerWasm
+      // undefined. Varian wasm, edge, dan react-native tidak pernah dimuat.
+      // WAJIB ditinjau ulang bila pindah ke driver adapter, engineType "client",
+      // atau Prisma 7 — mereka membutuhkan file wasm ini.
+      "./node_modules/@prisma/client/runtime/query_engine_bg.*",
+      "./node_modules/@prisma/client/runtime/query_compiler_bg.*",
+      "./node_modules/@prisma/client/runtime/wasm-*",
+      "./node_modules/@prisma/client/runtime/edge*",
+      "./node_modules/@prisma/client/runtime/react-native*",
+      // sharp hanya dipakai pengoptimal `/_next/image`. Di Vercel optimasi gambar
+      // dijalankan layanan gambar Vercel, bukan function kita, dan kode kita tidak
+      // mengimpor sharp. `@img/sharp-wasm32` tidak punya batasan platform, jadi
+      // tanpa baris ini ikut terpasang dan terbundel juga di Vercel.
+      "./node_modules/sharp/**/*",
+      "./node_modules/@img/**/*",
+    ],
+  },
   async rewrites() {
     return {
       // Sebelum filesystem: `/test-package/[id]/questions` sendiri adalah page,
