@@ -23,6 +23,7 @@ import type { JlptLevel } from "@prisma/client";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbJsonLd, testPackageJsonLd } from "@/lib/json-ld";
 import { pageMetadata, privateMetadata } from "@/lib/seo";
+import { testPackageSearchName } from "@/features/test-package/seo";
 
 const LEVEL_BADGE_STYLES: Record<JlptLevel, string> = {
   N5: "bg-neo-green text-black",
@@ -50,11 +51,12 @@ export async function generateMetadata({
     );
   }
 
+  const { label, officialName } = testPackageSearchName(testPackage.name, testPackage.jlptLevel);
   return pageMetadata({
-    title: `${testPackage.name} — Mock Test JLPT ${testPackage.jlptLevel}`,
-    description: `Simulasi ujian JLPT ${testPackage.jlptLevel} "${testPackage.name}" berstandar resmi: ${testPackage.questionCount} soal dalam ${testPackage.sessionCount} sesi (total ${testPackage.totalMinutes} menit). Bisa dikerjakan sebagai mock test penuh, latihan per seksi, atau dibaca bersama pembahasannya.`,
+    title: `Mock Test ${label}: Simulasi Online`,
+    description: `Kerjakan soal ${label}${officialName ? ` (${officialName})` : ""} sebagai simulasi ujian berstandar resmi: ${testPackage.questionCount} soal dalam ${testPackage.sessionCount} sesi, total ${testPackage.totalMinutes} menit. Bisa mock test penuh, latihan per seksi, atau dibaca bersama kunci jawaban dan pembahasannya.`,
     path: `/test-package/${testPackage.id}`,
-    ogTitle: `Mock Test JLPT ${testPackage.jlptLevel} — ${testPackage.name}`,
+    ogTitle: `Mock Test ${label}`,
     ogDescription: `${testPackage.questionCount} soal, ${testPackage.sessionCount} sesi, durasi resmi ${testPackage.totalMinutes} menit. Kerjakan gratis di Nihongofy.`,
     ownSegmentImage: true,
   });
@@ -93,6 +95,7 @@ export default async function TestPackageDetailPage({
     (total, session) => total + session.durationMinutes,
     0,
   );
+  const searchLabel = testPackageSearchName(testPackage.name, testPackage.jlptLevel).label;
 
   return (
     <TestPackageViewerProvider testPackageId={testPackage.id}>
@@ -101,7 +104,7 @@ export default async function TestPackageDetailPage({
           data={[
             testPackageJsonLd({
               id: testPackage.id,
-              name: testPackage.name,
+              name: searchLabel,
               jlptLevel: testPackage.jlptLevel,
               sessionCount: timing.length,
               totalMinutes,
@@ -109,7 +112,7 @@ export default async function TestPackageDetailPage({
             breadcrumbJsonLd([
               { name: "Beranda", path: "/" },
               { name: "Mock Test JLPT", path: "/test-package" },
-              { name: testPackage.name, path: `/test-package/${testPackage.id}` },
+              { name: searchLabel, path: `/test-package/${testPackage.id}` },
             ]),
           ]}
         />

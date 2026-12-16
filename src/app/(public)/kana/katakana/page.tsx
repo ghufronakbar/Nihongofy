@@ -6,9 +6,9 @@ import { breadcrumbJsonLd, learningResourceJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Belajar Katakana",
+  title: "Tabel Katakana Lengkap: Romaji, Audio & Flashcard",
   description:
-    "Flashcard katakana interaktif dengan romaji, variasi bunyi, audio, dan review di Nihongofy.",
+    "Tabel 46 huruf katakana lengkap dengan romaji, dakuten dan handakuten (ga, za, da, ba, pa), audio pelafalan, dan flashcard untuk review. Gratis di Nihongofy.",
   path: "/kana/katakana",
 });
 
@@ -20,7 +20,7 @@ export default async function KatakanaPage() {
         data={[
           learningResourceJsonLd({
             path: "/kana/katakana",
-            name: "Belajar Katakana",
+            name: "Tabel Katakana Lengkap",
             description:
               "Flashcard katakana lengkap dengan romaji, variasi bunyi, audio, dan sesi review.",
             resourceType: "Flashcard",

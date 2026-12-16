@@ -6,9 +6,9 @@ import { breadcrumbJsonLd, learningResourceJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Belajar Hiragana",
+  title: "Tabel Hiragana Lengkap: Romaji, Audio & Flashcard",
   description:
-    "Flashcard hiragana interaktif dengan romaji, variasi bunyi, audio, dan review di Nihongofy.",
+    "Tabel 46 huruf hiragana lengkap dengan romaji, dakuten dan handakuten (ga, za, da, ba, pa), audio pelafalan, dan flashcard untuk review. Gratis di Nihongofy.",
   path: "/kana/hiragana",
 });
 
@@ -20,7 +20,7 @@ export default async function HiraganaPage() {
         data={[
           learningResourceJsonLd({
             path: "/kana/hiragana",
-            name: "Belajar Hiragana",
+            name: "Tabel Hiragana Lengkap",
             description:
               "Flashcard hiragana lengkap dengan romaji, variasi bunyi, audio, dan sesi review.",
             resourceType: "Flashcard",

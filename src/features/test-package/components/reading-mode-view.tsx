@@ -21,6 +21,7 @@ import {
   ReadingModePrefetch,
 } from "@/features/test-package/components/reading-mode-nav";
 import { readingModeHref } from "@/features/test-package/reading-mode";
+import { testPackageSearchName } from "@/features/test-package/seo";
 import { JapaneseText } from "@/components/japanese-text";
 import { QuestionBunpouPoints } from "@/components/question-bunpou-points";
 import { QuestionExplanationBody } from "@/components/question-explanation";
@@ -62,11 +63,12 @@ export async function readingModeMetadata(id: string): Promise<Metadata> {
   // Canonical sengaja ke halaman paket, juga untuk halaman per mondai: setiap
   // blok mondai adalah potongan dari satu dokumen yang sama, bukan halaman
   // berdiri sendiri.
+  const { label, officialName } = testPackageSearchName(testPackage.name, testPackage.jlptLevel);
   return pageMetadata({
-    title: `Soal & Pembahasan ${testPackage.name} (JLPT ${testPackage.jlptLevel})`,
-    description: `Baca ${testPackage.questionCount} soal JLPT ${testPackage.jlptLevel} dari paket "${testPackage.name}" beserta jawaban dan pembahasannya, dibagi ke ${testPackage.mondaiCount} blok mondai.`,
+    title: `Soal ${label}: Kunci Jawaban & Pembahasan`,
+    description: `Baca ${testPackage.questionCount} soal ${label}${officialName ? ` (${officialName})` : ""} lengkap dengan kunci jawaban dan pembahasan per nomor, dibagi ke ${testPackage.mondaiCount} blok mondai. Gratis, tanpa perlu login.`,
     path: `/test-package/${testPackage.id}/questions`,
-    ogTitle: `Soal & Pembahasan JLPT ${testPackage.jlptLevel} — ${testPackage.name}`,
+    ogTitle: `Soal & Pembahasan ${label}`,
     ogDescription: `${testPackage.questionCount} soal lengkap dengan kunci dan pembahasan per nomor.`,
     ownSegmentImage: true,
   });
@@ -104,7 +106,10 @@ export async function ReadingModeShell({
         data={breadcrumbJsonLd([
           { name: "Beranda", path: "/" },
           { name: "Mock Test JLPT", path: "/test-package" },
-          { name: testPackage.name, path: `/test-package/${testPackage.id}` },
+          {
+            name: testPackageSearchName(testPackage.name, testPackage.jlptLevel).label,
+            path: `/test-package/${testPackage.id}`,
+          },
           {
             name: "Soal & Pembahasan",
             path: `/test-package/${testPackage.id}/questions`,

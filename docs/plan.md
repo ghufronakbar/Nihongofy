@@ -1659,6 +1659,25 @@ Tersisa:
 - [ ] Bing Webmaster Tools: impor dari Search Console (juga dipakai DuckDuckGo, Yahoo, pencarian
   ChatGPT/Copilot).
 - [ ] Backlink pertama: profil media sosial, situs/portofolio pribadi, komunitas belajar Jepang.
+  Akun dibuat pemilik project 16 Desember 2026 (Instagram/Threads `@nihongofy.id`, TikTok
+  `@nihongofy.id`, X `@nihongofy`), masih kosong; pasang `https://nihongofy.id` di bio tiap akun.
+- [x] Search Console: Domain property terverifikasi lewat TXT (16 Desember 2026); homepage sudah muncul
+  untuk pencarian "nihongofy", tetapi favicon dan nama situs belum (diproses Google terpisah).
+- [x] Penguatan SEO on-page (16 Desember 2026, belum di-deploy):
+  - `<link rel="icon">` PNG 192 px (`/app-icon/192`) sebelum SVG; logo Organization jadi PNG 512 px.
+    Huruf 語 di `icon.svg` digambar dari font sistem yang belum tentu ada di renderer Google.
+  - `SOCIAL_PROFILES` (`src/lib/seo.ts`) → `sameAs` di JSON-LD Organization dan tautan di footer
+    (`rel="me"`); `twitter:site` `@nihongofy` di root dan `pageMetadata()`; WebSite `alternateName`.
+  - Judul paket soal memakai bulan berbahasa Indonesia lewat `testPackageSearchName`
+    (`src/features/test-package/seo.ts`): "Mock Test JLPT N1 Desember 2016: Simulasi Online" dan
+    "Soal JLPT N1 Desember 2016: Kunci Jawaban & Pembahasan"; nama asli (2016年12月) tetap di deskripsi
+    dan tampilan halaman.
+  - Judul bunpou "〜ことに: Arti & Contoh Kalimat – Bunpou JLPT N2", deskripsinya diawali huruf
+    kapital. Romaji tidak dipakai karena `titleRomaji` dibuat mekanis per kana ("hamotoyori").
+  - Judul kana "Tabel Hiragana/Katakana Lengkap: Romaji, Audio & Flashcard"; mini games "Mini Game
+    Belajar Bahasa Jepang".
+- [ ] Setelah deploy: Search Console → URL Inspection `https://nihongofy.id/` → Request Indexing supaya
+  favicon dan nama situs diambil ulang; cek Rich Results Test untuk homepage dan satu paket soal.
 - [ ] `contact@lans.my.id` di `LEGAL_FACTS` tetap sampai mailbox `@nihongofy.id` (Email Routing) ada.
 
 ## Fase 9 — Verifikasi & Polish

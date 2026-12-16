@@ -3,6 +3,21 @@ import { SITE_URL } from "@/constants";
 
 export const SITE_NAME = "Nihongofy";
 
+/** Akun X resmi, untuk `twitter:site`. */
+export const X_HANDLE = "@nihongofy";
+
+/**
+ * Akun media sosial resmi. Dipakai untuk `sameAs` di JSON-LD Organization
+ * (supaya Google mengaitkan merek "Nihongofy" dengan akun-akun ini) dan
+ * tautan di footer. Tambahkan akun baru di sini, bukan di masing-masing tempat.
+ */
+export const SOCIAL_PROFILES = [
+  { label: "Instagram", url: "https://www.instagram.com/nihongofy.id" },
+  { label: "TikTok", url: "https://www.tiktok.com/@nihongofy.id" },
+  { label: "X", url: "https://x.com/nihongofy" },
+  { label: "Threads", url: "https://www.threads.com/@nihongofy.id" },
+] as const;
+
 export const DEFAULT_OG_LOCALE = "id_ID";
 
 export const OG_SIZE = {
@@ -134,6 +149,8 @@ export function pageMetadata({
       : { ...sharedOg, type: "website" },
     twitter: {
       card: "summary_large_image",
+      // Ditulis ulang di sini karena objek `twitter` halaman menimpa milik root.
+      site: X_HANDLE,
       title: ogTitle ?? `${title} | ${SITE_NAME}`,
       description: ogDescription ?? description,
       ...(resolvedImages

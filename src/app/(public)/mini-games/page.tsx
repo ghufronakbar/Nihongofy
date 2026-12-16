@@ -5,7 +5,12 @@ import { getFeatures } from "@/lib/app-config";
 import { availableMiniGames } from "@/features/mini-games/registry";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata({ title: "Mini Games", description: "Selingan bermain dengan sedikit bahasa Jepang. Main sendiri atau tantang teman di Nihongofy.", path: "/mini-games" });
+export const metadata = pageMetadata({
+  title: "Mini Game Belajar Bahasa Jepang",
+  description:
+    "Mini game belajar bahasa Jepang: adu cepat kosakata dan kana bersama teman, atau main santai sendiri. Selingan seru di sela latihan JLPT di Nihongofy.",
+  path: "/mini-games",
+});
 
 export default async function MiniGamesPage() {
   const features = await getFeatures();

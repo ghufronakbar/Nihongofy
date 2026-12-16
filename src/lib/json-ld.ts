@@ -1,4 +1,4 @@
-import { SITE_NAME, absoluteUrl } from "@/lib/seo";
+import { SITE_NAME, SOCIAL_PROFILES, absoluteUrl } from "@/lib/seo";
 
 export type JsonLdObject = Record<string, unknown>;
 
@@ -12,7 +12,10 @@ export function organizationJsonLd(): JsonLdObject {
     "@id": ORGANIZATION_ID,
     name: SITE_NAME,
     url: absoluteUrl("/"),
-    logo: absoluteUrl("/icon.svg"),
+    // PNG raster, bukan `/icon.svg`: huruf 語 di SVG digambar dari font sistem
+    // yang belum tentu ada di renderer Google, sedangkan PNG ini sudah jadi.
+    logo: absoluteUrl("/app-icon/512"),
+    sameAs: SOCIAL_PROFILES.map((profile) => profile.url),
     description: "Platform belajar bahasa Jepang dan simulasi JLPT (N5 - N1) berbahasa Indonesia.",
     inLanguage: "id-ID",
   };
@@ -24,7 +27,10 @@ export function websiteJsonLd(articleEnabled: boolean): JsonLdObject {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": WEBSITE_ID,
+    // `name` dan `alternateName` adalah sumber nama situs yang tampil di hasil
+    // Google; tanpa keduanya Google memakai domain ("nihongofy.id").
     name: SITE_NAME,
+    alternateName: "Nihongofy.id",
     url: absoluteUrl("/"),
     inLanguage: "id-ID",
     publisher: { "@id": ORGANIZATION_ID },
@@ -102,6 +108,7 @@ export function articleJsonLd(article: ArticleJsonLdInput): JsonLdObject {
 
 type TestPackageJsonLdInput = {
   id: number;
+  /** Label pencarian yang sudah memuat level, dari `testPackageSearchName`. */
   name: string;
   jlptLevel: string;
   sessionCount: number;
@@ -116,7 +123,7 @@ export function testPackageJsonLd(testPackage: TestPackageJsonLdInput): JsonLdOb
     "@type": "Quiz",
     "@id": `${url}#quiz`,
     url,
-    name: `${testPackage.name} — Mock Test JLPT ${testPackage.jlptLevel}`,
+    name: `Mock Test ${testPackage.name}`,
     description: `Simulasi ujian JLPT ${testPackage.jlptLevel} berstandar resmi: ${testPackage.sessionCount} sesi, total ${testPackage.totalMinutes} menit, lengkap dengan pembahasan per soal.`,
     inLanguage: "ja",
     educationalLevel: `JLPT ${testPackage.jlptLevel}`,

@@ -5,6 +5,7 @@ import { getFeatures } from "@/lib/app-config";
 import { JsonLd } from "@/components/seo/json-ld";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/json-ld";
 import { SESSION_HINT_SCRIPT } from "@/lib/session-hint";
+import { X_HANDLE } from "@/lib/seo";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -72,12 +73,18 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: X_HANDLE,
     title: "Nihongofy - Belajar Bahasa Jepang & Simulasi JLPT",
     description:
       "Platform belajar bahasa Jepang dan simulasi JLPT (N5 - N1) dengan cara yang menyenangkan, tegas, dan terarah.",
   },
   icons: {
+    // `favicon.ico` (16–64 px) ditambahkan otomatis oleh file convention.
+    // PNG 192 px (kelipatan 48 px, sesuai panduan favicon Google Search) dipasang
+    // sebelum SVG: huruf 語 di SVG bergantung pada font sistem yang belum tentu
+    // ada di mesin Google, sedangkan PNG dari `/app-icon` sudah dirender jadi.
     icon: [
+      { url: "/app-icon/192", sizes: "192x192", type: "image/png" },
       { url: "/icon.svg", type: "image/svg+xml" },
     ],
     apple: [

@@ -34,6 +34,12 @@ async function detailFromParams(params: Props["params"]) {
   return parsed.success ? getBunpouPointDetail(parsed.data) : null;
 }
 
+// `meaningId` ditulis sebagai lanjutan kalimat ("menyoroti …"); sebagai awal
+// snippet hasil pencarian ia perlu huruf kapital.
+function capitalizeFirst(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const detail = await detailFromParams(params);
   if (!detail) {
@@ -43,8 +49,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { point, content } = detail;
   const sense = content.senseLabel ? ` (${content.senseLabel})` : "";
   return pageMetadata({
-    title: `${point.titlePlain}${sense} – Bunpou JLPT ${point.level}`,
-    description: `${content.meaningId.trim().replace(/[.。]?$/, ".")} Arti, sambungan, penjelasan, dan contoh kalimat pola ${point.titlePlain} untuk JLPT ${point.level}.`,
+    // "Arti" dan "contoh kalimat" adalah kata yang paling sering menyertai
+    // pencarian pola kalimat. Romaji sengaja tidak dipakai: `titleRomaji`
+    // dibuat mekanis per kana (mis. "hamotoyori" untuk 〜はもとより).
+    title: `${point.titlePlain}${sense}: Arti & Contoh Kalimat – Bunpou JLPT ${point.level}`,
+    description: `${capitalizeFirst(content.meaningId.trim().replace(/[.。]?$/, "."))} Arti, sambungan, penjelasan, dan contoh kalimat pola ${point.titlePlain} untuk JLPT ${point.level}.`,
     path: `/bunpou/${point.key}`,
     keywords: [point.titlePlain, point.titleReading, point.titleRomaji, `JLPT ${point.level}`, "bunpou", "文法"],
   });
