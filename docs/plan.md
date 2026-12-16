@@ -1654,8 +1654,15 @@ Tersisa:
   URL sitemap semuanya 200, canonical = URL-nya sendiri, tanpa `noindex`, satu `<h1>`; 404 asli; OG
   image, ikon, dan manifest terbuka; JSON-LD ada di tiap halaman.
 - [ ] Search Console: Domain property `nihongofy.id` (TXT di Cloudflare), kirim
-  `https://nihongofy.id/sitemap.xml`, Request Indexing untuk halaman utama (kuota ±10/hari). Change of
-  Address tidak diperlukan karena domain lama belum pernah terindeks; redirect 308 tetap dipertahankan.
+  `https://nihongofy.id/sitemap.xml`, Request Indexing untuk halaman utama (kuota ±10/hari). Redirect
+  308 domain lama tetap dipertahankan (minimal setahun, sebaiknya permanen).
+- [ ] Change of Address dari domain lama. Koreksi 16 Desember 2026: domain lama ternyata SUDAH terindeks
+  (homepage dan `/privacy` muncul untuk "nihongofy" dengan favicon), bukan belum seperti catatan
+  sebelumnya. `nihongofy.lans.my.id` adalah CNAME ke Vercel sehingga tidak bisa diberi TXT sendiri:
+  verifikasi Domain property `lans.my.id` (TXT di apex, zone Cloudflare), tambah URL-prefix property
+  `https://nihongofy.lans.my.id/` (otomatis terverifikasi), lalu Settings → Change of address →
+  `nihongofy.id`. Jangan pakai Removals untuk URL lama dan jangan blokir domain lama di robots.txt:
+  Google harus merayapinya untuk melihat redirect. Hasil lama hilang bertahap (minggu–bulan).
 - [ ] Bing Webmaster Tools: impor dari Search Console (juga dipakai DuckDuckGo, Yahoo, pencarian
   ChatGPT/Copilot).
 - [ ] Backlink pertama: profil media sosial, situs/portofolio pribadi, komunitas belajar Jepang.
@@ -1663,7 +1670,7 @@ Tersisa:
   `@nihongofy.id`, X `@nihongofy`), masih kosong; pasang `https://nihongofy.id` di bio tiap akun.
 - [x] Search Console: Domain property terverifikasi lewat TXT (16 Desember 2026); homepage sudah muncul
   untuk pencarian "nihongofy", tetapi favicon dan nama situs belum (diproses Google terpisah).
-- [x] Penguatan SEO on-page (16 Desember 2026, belum di-deploy):
+- [x] Penguatan SEO on-page (16 Desember 2026, deploy `7043568` live hari yang sama):
   - `<link rel="icon">` PNG 192 px (`/app-icon/192`) sebelum SVG; logo Organization jadi PNG 512 px.
     Huruf 語 di `icon.svg` digambar dari font sistem yang belum tentu ada di renderer Google.
   - `SOCIAL_PROFILES` (`src/lib/seo.ts`) → `sameAs` di JSON-LD Organization dan tautan di footer
@@ -1676,8 +1683,10 @@ Tersisa:
     kapital. Romaji tidak dipakai karena `titleRomaji` dibuat mekanis per kana ("hamotoyori").
   - Judul kana "Tabel Hiragana/Katakana Lengkap: Romaji, Audio & Flashcard"; mini games "Mini Game
     Belajar Bahasa Jepang".
-- [ ] Setelah deploy: Search Console → URL Inspection `https://nihongofy.id/` → Request Indexing supaya
-  favicon dan nama situs diambil ulang; cek Rich Results Test untuk homepage dan satu paket soal.
+- [x] Setelah deploy: Search Console → URL Inspection `https://nihongofy.id/` → Request Indexing supaya
+  favicon dan nama situs diambil ulang (dilakukan pemilik project, 16 Desember 2026).
+- [ ] Pantau hasil Google: favicon dan nama situs "Nihongofy" tampil, judul paket soal/bunpou baru
+  terbaca, laporan Pages dan Performance di Search Console.
 - [ ] `contact@lans.my.id` di `LEGAL_FACTS` tetap sampai mailbox `@nihongofy.id` (Email Routing) ada.
 
 ## Fase 9 — Verifikasi & Polish
