@@ -2,7 +2,7 @@ import "server-only";
 
 import { cache } from "react";
 import { unstable_cache } from "next/cache";
-import { CACHE_KEYS, CACHE_TAGS } from "@/constants/cache-key";
+import { BUNPOU_REVALIDATE_SECONDS, CACHE_KEYS, CACHE_TAGS } from "@/constants/cache-key";
 import { prisma } from "@/lib/prisma";
 import {
   compareComparisonLinks,
@@ -21,15 +21,18 @@ import type {
 /**
  * Query katalog bunpou. Katalognya milik aplikasi dan hanya berubah lewat
  * `npm run seed:bunpou`, jadi semuanya di-cache dengan satu tag
- * (`CACHE_TAGS.bunpouCatalog`) dan direvalidasi tiap jam. Daftar ringkas seluruh
- * pola dimuat sekali lalu dipakai ulang untuk family, pola terkait, dan navigasi
- * sebelum/sesudah, alih-alih query terpisah per halaman.
+ * (`CACHE_TAGS.bunpouCatalog`) selama `BUNPOU_REVALIDATE_SECONDS`; sesudah seed,
+ * tag itu diinvalidasi di /admin/ops. Daftar ringkas seluruh pola dimuat sekali
+ * lalu dipakai ulang untuk family, pola terkait, dan navigasi sebelum/sesudah,
+ * alih-alih query terpisah per halaman.
  */
 
-const REVALIDATE_SECONDS = 3600;
 const RELATED_LIMIT = 6;
 
-const CACHE_OPTIONS = { tags: [CACHE_TAGS.bunpouCatalog], revalidate: REVALIDATE_SECONDS };
+const CACHE_OPTIONS = {
+  tags: [CACHE_TAGS.bunpouCatalog],
+  revalidate: BUNPOU_REVALIDATE_SECONDS,
+};
 
 function levelRank(level: BunpouPointSummary["level"]) {
   return BUNPOU_LEVELS.indexOf(level);

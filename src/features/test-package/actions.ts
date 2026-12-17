@@ -13,7 +13,7 @@ import { QUESTION_EXPLANATION_SELECT } from "@/lib/question-explanation";
 import { QUESTION_AUDIO_TRANSCRIPT_SELECT } from "@/lib/question-audio-transcript";
 import { clearStaleSessionHint, getSession } from "@/lib/auth";
 import { getUserTimeZone } from "@/lib/user-time-zone";
-import { CACHE_KEYS, CACHE_TAGS } from "@/constants/cache-key";
+import { BUNPOU_REVALIDATE_SECONDS, CACHE_KEYS, CACHE_TAGS } from "@/constants/cache-key";
 import { getFeatures } from "@/lib/app-config";
 import { getQuestionDiscussionCounts } from "@/features/question-comment/queries";
 import { GUEST_EXAM_COOKIE } from "@/features/exam/guest-cookie";
@@ -164,8 +164,6 @@ const getCachedTestPackageQuestions = (testPackageId: number) =>
     },
   )(testPackageId);
 
-const BUNPOU_POINTS_REVALIDATE_SECONDS = 3600;
-
 // Tautan "Pola yang diuji" mode baca, per soal. Cache terpisah dari soal: datanya
 // berasal dari seed:bunpou yang berjalan di luar app, jadi mengikuti tag dan
 // revalidate katalog bunpou, bukan tag paket soal.
@@ -181,7 +179,7 @@ const getCachedTestPackageBunpouPoints = (testPackageId: number) =>
         select: { questionId: true, ...QUESTION_BUNPOU_LINKS_SELECT.select },
       }),
     CACHE_KEYS.testPackageBunpouPoints(testPackageId),
-    { tags: [CACHE_TAGS.bunpouCatalog], revalidate: BUNPOU_POINTS_REVALIDATE_SECONDS },
+    { tags: [CACHE_TAGS.bunpouCatalog], revalidate: BUNPOU_REVALIDATE_SECONDS },
   )(testPackageId);
 
 // "Mode baca" (/test-package/[id]/questions) is not an attempt, so unlike exam

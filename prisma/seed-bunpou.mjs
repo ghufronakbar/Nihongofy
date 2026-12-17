@@ -394,6 +394,7 @@ async function main() {
     );
     for (const skipped of linkSummary.skipped) log(`  tautan dilewati: ${skipped}`);
     for (const missing of linkSummary.missing.slice(0, 40)) log(`  soal tidak ditemukan: ${missing}`);
+    log("langkah berikutnya: invalidasi cache `bunpouCatalog` di /admin/ops (tanpa itu halaman publik bisa tertinggal 7 hari)");
   } finally {
     await prisma.$disconnect();
   }

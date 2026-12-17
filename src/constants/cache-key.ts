@@ -21,6 +21,19 @@ export const CACHE_TAGS = {
   bunpouCatalog: "bunpou-catalog",
 } as const;
 
+/**
+ * Umur cache data bunpou: 7 hari. Datanya hanya berubah lewat `seed:bunpou`, dan
+ * sesudah seed tag `bunpouCatalog` diinvalidasi di /admin/ops.
+ *
+ * `revalidate` milik `unstable_cache` ikut menurunkan umur halaman ISR yang
+ * membacanya, jadi nilai ini menentukan seberapa sering ±800 halaman /bunpou
+ * dirender ulang. Nilai 1 jam (sampai 17 Desember 2026) memakan separuh Fluid
+ * Active CPU. Harus sama dengan `revalidate` di (public)/layout.tsx dan
+ * bunpou/[key]/page.tsx, yang wajib literal (dijaga
+ * src/features/bunpou/static-pages.test.ts).
+ */
+export const BUNPOU_REVALIDATE_SECONDS = 604800;
+
 export const CACHE_KEYS = {
   dictionaryLookup: (version: string, query: string) => ["dictionary-lookup-v1", version, "eng", query],
   dictionaryRateLimit: "dictionary-lookup-v1",

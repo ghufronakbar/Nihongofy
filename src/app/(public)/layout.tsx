@@ -9,10 +9,12 @@ import { getFeatures } from "@/lib/app-config";
 // src/lib/session-hint.ts. Halaman yang memang butuh sesi membacanya sendiri dan
 // tetap dinamis.
 //
-// Batas atas umur cache halaman publik yang bisa dirender statis. Halaman boleh
-// menyetel nilai lebih kecil; perubahan konten sebaiknya memanggil
-// revalidatePath/revalidateTag supaya tidak menunggu selama ini.
-export const revalidate = 86400;
+// Batas atas umur cache halaman publik yang bisa dirender statis (7 hari). Next
+// memakai nilai TERKECIL dari layout, halaman, dan setiap `unstable_cache` yang
+// dibaca, jadi halaman boleh menyetel nilai lebih kecil tetapi tidak lebih besar.
+// Perubahan konten wajib memanggil revalidatePath/updateTag supaya tidak menunggu
+// selama ini; flag modul diubah lewat /admin/ops, yang membatalkan semuanya.
+export const revalidate = 604800;
 
 export default async function PublicLayout({
   children,

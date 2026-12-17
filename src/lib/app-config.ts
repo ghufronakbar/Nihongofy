@@ -16,8 +16,9 @@ import { logServerEvent, reportServerError } from "@/lib/server-logger";
  *   ada query tambahan per request. Perubahan baris berlaku paling lambat
  *   selama itu di halaman dinamis, Server Action, dan route handler.
  * - Halaman statis (ISR) memakai flag saat terakhir dirender: berubah saat
- *   halamannya dirender ulang (1 jam untuk halaman diskusi, 24 jam untuk
- *   halaman publik lain) atau setelah redeploy.
+ *   halamannya dirender ulang. /admin/ops membatalkan semuanya ±1 menit setelah
+ *   flag diubah; mengubah barisnya langsung di database tidak, sehingga halaman
+ *   publik bisa tertinggal sampai 7 hari atau sampai redeploy.
  */
 
 export const APP_CONFIG_ID = 1;

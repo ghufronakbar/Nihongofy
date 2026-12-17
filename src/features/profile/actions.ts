@@ -23,6 +23,10 @@ import {
 import { prisma } from "@/lib/prisma";
 import { consumeGoogleOAuthReauthProof } from "@/features/auth/lib/google-oauth-state";
 import { RevokeSessionSchema } from "@/features/auth/schemas";
+import {
+  getPublicDiscussionEntriesOfUser,
+  revalidateDiscussionPages,
+} from "@/features/question-comment/revalidate";
 import { reportServerError } from "@/lib/server-logger";
 import { getProfileOverview } from "./overview";
 import {
@@ -145,6 +149,8 @@ export async function updateProfileAction(
   const currentUser = await prisma.user.findUnique({
     where: { id: session.userId },
     select: {
+      displayName: true,
+      username: true,
       avatarUrl: true,
       avatarPublicId: true,
       avatarFormat: true,
@@ -253,6 +259,20 @@ export async function updateProfileAction(
 
   updateTag(CACHE_TAGS.profileAccount(session.userId));
   revalidatePath("/(dashboard)", "layout");
+
+  // Halaman diskusi statis mencetak nama, avatar, dan tautan profil penulis.
+  // Profilnya sudah tersimpan, jadi kegagalan di sini tidak menggagalkan action.
+  if (
+    avatarChanged ||
+    values.displayName !== currentUser.displayName ||
+    values.username !== currentUser.username
+  ) {
+    try {
+      await revalidateDiscussionPages(await getPublicDiscussionEntriesOfUser(session.userId));
+    } catch (error) {
+      reportServerError("profile.discussion_revalidate_failed", error);
+    }
+  }
 
   return { ok: true, message: "Profil berhasil diperbarui.", values };
 }

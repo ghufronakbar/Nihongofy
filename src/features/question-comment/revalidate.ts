@@ -11,7 +11,7 @@ import { targetOf, type CommentTargetColumns } from "./target";
  * tamu dan crawler tidak menjalankan Function. Akibatnya setiap perubahan yang
  * terlihat di thread publik WAJIB membatalkan cache halamannya di sini; tanpa
  * itu tulisan baru (atau takedown admin) baru tampil saat halaman kedaluwarsa
- * sendiri (`revalidate` di halamannya, maksimal 1 jam).
+ * sendiri (`revalidate` di halamannya: 1 jam, 7 hari untuk halaman pola bunpou).
  *
  * Suara "membantu" sengaja tidak memanggil ini: jumlah terkini untuk user login
  * datang dari `getDiscussionViewerAction`, sehingga satu klik suara tidak
@@ -109,7 +109,10 @@ async function discussionPagePaths(entries: DiscussionEntryRef[]) {
   return paths;
 }
 
-/** Entri publik milik satu user; dipakai sebelum akunnya dianonimkan. */
+/**
+ * Entri publik milik satu user; dipakai sebelum akunnya dianonimkan dan setelah
+ * nama, username, atau avatarnya diganti (ketiganya tercetak di HTML statis).
+ */
 export function getPublicDiscussionEntriesOfUser(userId: number) {
   return prisma.questionComment.findMany({
     where: {

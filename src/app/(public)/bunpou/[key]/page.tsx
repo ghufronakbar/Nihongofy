@@ -21,9 +21,12 @@ type Props = { params: Promise<{ key: string }> };
 // Dirender statis per pola saat pertama dikunjungi (ISR), bukan saat build:
 // sekitar 760 pola. Data viewer (catatan pribadi, suara, form) dimuat dari
 // browser. Tulisan dan moderasi diskusi membatalkan cache halaman ini lewat
-// `revalidateDiscussionPages`; batas 1 jam di bawah ini menjaga hal yang tidak
-// ikut membatalkan, seperti nama atau avatar penulis yang diganti.
-export const revalidate = 3600;
+// `revalidateDiscussionPages`, begitu juga perubahan nama, username, dan avatar
+// penulisnya. Umurnya sengaja panjang: crawler menyapu seluruh pola beberapa kali
+// sehari, dan dengan batas 1 jam setiap sapuan merender ulang semuanya. Yang boleh
+// tertinggal sampai batas ini hanya jumlah suara yang dilihat tamu. Nilainya
+// mengikuti BUNPOU_REVALIDATE_SECONDS (harus literal di sini).
+export const revalidate = 604800;
 
 export function generateStaticParams() {
   return [];
