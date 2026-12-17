@@ -57,6 +57,29 @@ Aturan yang menjaga angka ini:
 - Kumpulkan perubahan sebelum push. Setiap deploy menambah satu salinan bundle ke Functions
   Storage, mengosongkan cache ISR yang tidak dibuat saat build, dan mengganti nama chunk JS/CSS.
 
+## Menjaga Fluid Active CPU dan ISR Writes
+
+Vercel Hobby memberi 4 jam Active CPU dan 200 ribu ISR write per 30 hari. Pengukuran 17 Desember
+2026 (12 jam, 88 detik CPU): `/bunpou/[key]` 41%, `/login` + `/register` + `/report` 13%, gambar OG
+paket soal ±2 detik per permintaan. Aturan yang menjaganya tetap turun:
+
+- **Umur ISR = nilai terkecil** dari `revalidate` di layout, di halaman, dan di setiap
+  `unstable_cache` yang dibaca halaman itu. Menaikkan satu saja tidak berpengaruh. Cek kolom
+  Revalidate di tabel route `npm run build`, atau `x-nextjs-cache`/`Cache-Control` lewat
+  `next start`. Halaman publik tanpa nilai sendiri memakai 7 hari; kesegaran datang dari `updateTag`/`revalidatePath`,
+  bukan dari umur pendek.
+- **Tautan ke route dinamis yang ada di banyak halaman memakai `prefetch={false}`.** Prefetch
+  bawaan `<Link>` menjalankan Function setiap kali tautannya terlihat. Untuk `/login`, `/register`,
+  dan `/report` dijaga `src/components/marketing/auth-link-prefetch.test.ts`.
+- **`opengraph-image.tsx` di route `[param]` wajib mengekspor `generateStaticParams`** (boleh
+  `[]`). Tanpa itu gambarnya dirender ulang setiap permintaan, dan `public, max-age=0` membuat CDN
+  tidak menyimpannya.
+- **Setiap deployment memulai cache ISR dari nol**, jadi push adalah biaya. `ignoreCommand` di
+  `vercel.json` (`scripts/vercel-ignore-build.sh`) melewati build bila yang berubah sejak deployment
+  terakhir hanya `docs/`, `plan/`, `.claude/`, dan Markdown di root. Commit kosong tetap di-build.
+  Build yang dilewati tampil sebagai *Canceled* di dashboard; untuk memaksa build, pakai Redeploy
+  dan hilangkan centang "Use project's Ignore Build Step".
+
 ## Handoff Perubahan
 
 Setiap fase/perubahan harus menyertakan:

@@ -135,7 +135,7 @@ Thread dan hitungannya sengaja **tidak** di-`unstable_cache`. Isinya berubah set
 
 `/discussion/question/[questionId]`, `/discussion/[commentId]`, `/flashcard/discussion/[vocabId]`,
 dan `/bunpou/[key]` dirender statis saat pertama dikunjungi (`generateStaticParams` kosong,
-`revalidate = 3600`), supaya kunjungan tamu dan crawler tidak menjalankan Function (team Vercel
+`revalidate = 3600`; `/bunpou/[key]` 7 hari), supaya kunjungan tamu dan crawler tidak menjalankan Function (team Vercel
 Hobby sempat di-pause karena kuota Fluid Active CPU habis). Aturannya:
 
 - **Server tidak membaca sesi** di halaman-halaman itu. Thread publik tetap di HTML untuk indexing.
@@ -149,15 +149,16 @@ Hobby sempat di-pause karena kuota Fluid Active CPU habis). Aturannya:
   ajakan masuk vs form, bukan prop `currentUserId` dari server.
 - **Setiap tulisan yang mengubah thread publik WAJIB memanggil `revalidateDiscussionPages`**
   (`revalidate.ts`): buat publik, sunting/hapus entri publik atau balasan, bagikan/tarik, balas,
-  moderasi admin (hide, takedown, restore), dan anonimisasi akun di cron. Penjaganya ada di
+  moderasi admin (hide, takedown, restore), anonimisasi akun di cron, dan perubahan nama, username,
+  atau avatar penulis (`updateProfileAction`; semua halaman tempat ia menulis). Penjaganya ada di
   `revalidate.test.ts`. Suara sengaja tidak memanggilnya: jumlah terkini untuk user login datang
   dari data viewer; untuk tamu angka di HTML boleh tertinggal sampai halaman kedaluwarsa.
 - `revalidatePath` di Server Action membuat Next merender ulang halaman yang sedang dibuka, apa pun
   path-nya. Karena itu pembatalan hanya langsung bila penulis sedang membuka halaman yang terdampak
   (dibaca dari Referer); dari tempat lain (reviewer flashcard, sheet di mode baca, admin) ditunda
   dengan `after()` supaya halaman itu tidak ter-remount dan sesi belajar tidak ter-reset.
-- Yang tidak membatalkan cache (nama/avatar penulis diganti, isi soal atau kartu diedit) tampil
-  paling lambat 1 jam kemudian.
+- Yang tidak membatalkan cache (isi soal atau kartu diedit) tampil paling lambat 1 jam kemudian.
+  Di `/bunpou/[key]`, jumlah suara yang dilihat tamu bisa tertinggal sampai 7 hari.
 - Indeks diskusi (`/discussion`, `/flashcard/discussion`, `/bunpou/discussion`) juga statis dengan
   `revalidate = 600` karena urutannya mengikuti aktivitas terbaru; indeks tidak ikut
   `revalidateDiscussionPages`. Halaman 2 dst. beralamat `<indeks>/page/[page]`

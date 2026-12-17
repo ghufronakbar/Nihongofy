@@ -403,7 +403,8 @@ Aturan project yang existing tetap berlaku penuh di area admin:
   soal, kata, dan pola dirender statis (ISR) sejak Desember 2026, jadi setiap aksi yang mengubah
   thread publik — termasuk hide, takedown, dan restore di sini — WAJIB memanggil
   `revalidateDiscussionPages` (`src/features/question-comment/revalidate.ts`). Tanpa itu entri
-  yang di-takedown tetap tampil sampai halaman kedaluwarsa sendiri (maksimal 1 jam).
+  yang di-takedown tetap tampil sampai halaman kedaluwarsa sendiri (1 jam; 7 hari di
+  halaman pola bunpou).
 - **Data-leak guard.** Admin boleh melihat `questionAnswer` dan `explanation`, tetapi query dan
   komponen admin harus terpisah dari jalur exam. Jangan menggunakan ulang select atau komponen
   milik modul exam untuk kebutuhan admin, dan jangan melonggarkan

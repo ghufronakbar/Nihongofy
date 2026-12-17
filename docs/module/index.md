@@ -39,15 +39,14 @@ Folder ini mendokumentasikan kondisi aplikasi berdasarkan kode, fixture, dan dat
 ## Feature Flag
 
 Setiap modul dapat dimatikan lewat kolom boolean di tabel `AppConfig` (tepat satu baris, `id = 1`;
-sejak Desember 2026, menggantikan env `FEATURES_*`). Ubah barisnya di Supabase atau Prisma Studio,
-tanpa redeploy. Tanpa baris dipakai default di `src/lib/app-config.ts`: `true`, kecuali Mini
+sejak Desember 2026, menggantikan env `FEATURES_*`). Ubah lewat `/admin/ops`, tanpa redeploy. Tanpa baris dipakai default di `src/lib/app-config.ts`: `true`, kecuali Mini
 Games/Kotoba Clash/Kana Word Race/Onigiri Kitchen dan Kamus seleksi yang default `false`.
 
 Kode membaca flag lewat `await getFeatures()`, yang menyimpan hasilnya di memori instance selama
 60 detik. Jadi perubahan berlaku paling lambat 1 menit di halaman dinamis, Server Action, dan
-route handler. Halaman statis (ISR) memakai flag saat terakhir dirender: berubah saat halamannya
-dirender ulang (1 jam untuk halaman diskusi, 24 jam untuk halaman publik lain, `robots.txt`, dan
-`sitemap.xml`) atau langsung setelah redeploy.
+route handler. Halaman statis (ISR) memakai flag saat terakhir dirender. `/admin/ops` membatalkan
+semuanya ±1 menit setelah flag diubah; bila barisnya diubah langsung di database, halaman publik
+bisa tertinggal sampai 7 hari (halaman diskusi 1 jam, `robots.txt` 24 jam) atau sampai redeploy.
 
 | Key | Modul | Route yang menjadi 404 |
 |---|---|---|

@@ -77,8 +77,10 @@ Metadata memakai `pageMetadata()`, structured data `LearningResource`, dan halam
   (`getBunpouCatalog`) dan dipakai ulang untuk katalog, family, pola terkait, serta navigasi
   sebelum/sesudah. Isi lengkap per pola dan per perbandingan diambil terpisah.
 - Semua query memakai `unstable_cache` dengan satu tag `CACHE_TAGS.bunpouCatalog` dan
-  `revalidate` 1 jam. `seed:bunpou` berjalan di luar app, jadi setelah seed hasilnya muncul paling
-  lambat sejam kemudian, atau segera setelah tag `bunpouCatalog` diinvalidasi di `/admin/ops`.
+  `revalidate` 7 hari (`BUNPOU_REVALIDATE_SECONDS`). `seed:bunpou` berjalan di luar app, jadi
+  **setelah seed, tag `bunpouCatalog` wajib diinvalidasi di `/admin/ops`**; tanpa itu hasilnya baru
+  muncul paling lambat 7 hari kemudian. Sampai 17 Desember 2026 nilainya 1 jam: setiap sapuan
+  crawler merender ulang ratusan halaman pola dan memakan separuh Fluid Active CPU.
 - Kolom JSONB dibaca lewat skema zod longgar di `schemas.ts`; validasi ketat tetap milik seed.
 - Katalog (`components/bunpou-catalog.tsx`) memilih level lewat tombol dan menyimpannya di
   `?level=` dengan `history.replaceState`, sehingga tautan breadcrumb dari halaman detail kembali
@@ -122,7 +124,7 @@ moderasi, laporan `COMMENT`, anonimisasi akun, dan rate limit-nya sama.
   Diskusi; **Catatanku** tampil setelah bagian "Perhatikan"; section **Diskusi** tampil setelah pola
   terkait. Guest melihat ajakan masuk; `next` membawa anchor `#catatanku`/`#diskusi`.
 - **Dirender statis dan diindeks.** Halaman pola adalah ISR (per pola saat pertama dikunjungi,
-  `revalidate = 3600`); thread publik ikut di HTML supaya terindeks bersama isi polanya. Halaman
+  `revalidate = 604800`, 7 hari); thread publik ikut di HTML supaya terindeks bersama isi polanya. Halaman
   tidak membaca session: Catatanku, form diskusi, dan tombol milik sendiri dimuat dari browser
   untuk user login (`DiscussionViewerProvider`, lihat docs/module/question-comment.md "Halaman
   diskusi statis"). Tulisan dan moderasi diskusi membatalkan cache halaman lewat

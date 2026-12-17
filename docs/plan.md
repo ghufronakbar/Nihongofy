@@ -1566,6 +1566,24 @@ menghasilkan ISR write baru.
 - [ ] Pantau Usage akun Vercel baru seminggu pertama (Fluid Active CPU, invocations, ISR writes).
   Cek 14 Desember 2026 (6 hari, 7 deploy, 365 user login): Active CPU 23m14s (±1j56m per 30 hari),
   lainnya ≤40% bila diproyeksikan, kecuali Functions Storage 2,41 GB/10 GB (±345 MB per deploy).
+  Cek 17 Desember 2026: Active CPU 53m40s/4 jam, ISR Writes 54K/200K (keduanya mepet bila
+  diproyeksikan), Functions Storage 3,31 GB/10 GB.
+- [x] Tahap 4 (17 Desember 2026), aturannya di
+  [operations/engineering-baseline.md](operations/engineering-baseline.md) "Menjaga Fluid Active CPU
+  dan ISR Writes":
+  - Umur cache bunpou dan layout publik 1 jam/24 jam → 7 hari (`BUNPOU_REVALIDATE_SECONDS`);
+    perubahan nama, username, dan avatar kini membatalkan halaman diskusi penulisnya.
+  - Tautan ke `/login`, `/register`, `/report` tanpa prefetch.
+  - Gambar OG paket soal di-cache (ISR), batal bersama tag `testPackageDetail`.
+  - Build dilewati bila hanya dokumentasi yang berubah (`scripts/vercel-ignore-build.sh`).
+  - Diverifikasi dengan test, `npm run build`, dan `next start`; perilaku di Vercel belum.
+- [ ] Setelah deploy Tahap 4: bandingkan Active CPU `/bunpou/[key]`, `/login`, `/register`, `/report`
+  per 12 jam dengan angka 17 Desember (36 / 4,94 / 3,43 / 2,72 detik), dan pastikan push docs-only
+  berikutnya berstatus *Canceled*.
+- [ ] Uji manual: ganti nama/username lalu cek namanya di halaman diskusi tempat akun itu menulis.
+- [ ] Vercel Firewall (pemilik project): Bot Protection mulai dari mode Log; AI Bots Deny bila konten
+  tidak ingin diambil layanan AI. Indikasi bot: 46 panggilan `/api/auth/google/start` dalam 12 jam
+  dengan 2 callback, padahal dilarang `robots.txt`.
 - [x] Bundle function dipangkas (14 Desember 2026), lihat "Ukuran Bundle Function" di
   [operations/engineering-baseline.md](operations/engineering-baseline.md): exclude runtime
   wasm/edge Prisma dan `sharp` di `next.config.ts`; lookup kamus pindah dari Server Action ke
