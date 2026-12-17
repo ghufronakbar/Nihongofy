@@ -7,13 +7,21 @@ import { getFeatures } from "@/lib/app-config";
 import { SOCIAL_PROFILES } from "@/lib/seo";
 import { PRIVACY_PATH, TERMS_PATH } from "@/features/legal/constants";
 
-const FOOTER_LINKS: { label: string; href: string; feature?: FeatureName }[] = [
+// `prefetch: false` untuk route yang dirender per request: footer tampil di setiap
+// halaman publik, jadi prefetch-nya menjalankan Function di setiap kunjungan tanpa
+// mempercepat apa pun (route-nya tidak punya loading.tsx untuk di-prefetch).
+const FOOTER_LINKS: {
+  label: string;
+  href: string;
+  feature?: FeatureName;
+  prefetch?: false;
+}[] = [
   { label: "Beranda", href: "/" },
   { label: "Artikel", href: "/article", feature: "article" },
   { label: "Mock JLPT", href: "/test-package", feature: "testPackage" },
-  { label: "Masuk", href: "/login" },
-  { label: "Daftar", href: "/register" },
-  { label: "Laporkan masalah", href: "/report", feature: "report" },
+  { label: "Masuk", href: "/login", prefetch: false },
+  { label: "Daftar", href: "/register", prefetch: false },
+  { label: "Laporkan masalah", href: "/report", feature: "report", prefetch: false },
   // Dokumen hukum sengaja tanpa feature flag: keduanya tidak boleh bisa dimatikan.
   { label: "Kebijakan Privasi", href: PRIVACY_PATH },
   { label: "Syarat & Ketentuan", href: TERMS_PATH },
@@ -54,6 +62,7 @@ export async function PublicFooter() {
             <Link
               key={item.href}
               href={item.href}
+              prefetch={item.prefetch}
               className="inline-flex items-center gap-1.5 font-bold underline decoration-2 underline-offset-4 hover:decoration-neo-blue"
             >
               {item.label}

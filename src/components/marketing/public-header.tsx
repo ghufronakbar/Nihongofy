@@ -77,6 +77,7 @@ function HeaderAuthLinkView({
         </Link>
         <Link
           href={loginHref}
+          prefetch={false}
           onClick={onItemClick}
           className="neo-button mt-3 bg-neo-blue py-3 signed-in:hidden"
         >
@@ -98,6 +99,7 @@ function HeaderAuthLinkView({
       </Link>
       <Link
         href={loginHref}
+        prefetch={false}
         className="neo-button min-h-10 bg-white px-4 py-2 signed-in:hidden"
       >
         <LogIn />

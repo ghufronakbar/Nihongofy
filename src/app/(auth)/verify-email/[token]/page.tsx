@@ -34,7 +34,7 @@ export default async function ConfirmEmailPage({
         </p>
         <div className="mt-8 grid gap-3">
           <Link href="/verify-email" className="neo-button w-full bg-neo-yellow">Kirim ulang verifikasi</Link>
-          <Link href="/login" className="neo-button w-full bg-white">Kembali ke login</Link>
+          <Link href="/login" prefetch={false} className="neo-button w-full bg-white">Kembali ke login</Link>
         </div>
       </section>
     );

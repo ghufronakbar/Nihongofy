@@ -22,7 +22,7 @@ export default function ForgotPasswordPage() {
       <div className="mt-8"><ForgotPasswordForm /></div>
       <p className="mt-7 border-t-2 border-neo-ink pt-5 text-center text-sm text-foreground/70">
         Ingat password?{" "}
-        <Link href="/login" className="font-extrabold text-foreground underline decoration-2 decoration-neo-blue underline-offset-4">
+        <Link href="/login" prefetch={false} className="font-extrabold text-foreground underline decoration-2 decoration-neo-blue underline-offset-4">
           Kembali ke login
         </Link>
       </p>

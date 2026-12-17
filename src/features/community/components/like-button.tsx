@@ -47,7 +47,7 @@ export function LikeButton({
 
   if (mode === "guest") {
     return (
-      <Link href={loginHref} className={cn(postActionClass, likeHover)} title="Masuk untuk menyukai">
+      <Link href={loginHref} prefetch={false} className={cn(postActionClass, likeHover)} title="Masuk untuk menyukai">
         {content}
       </Link>
     );

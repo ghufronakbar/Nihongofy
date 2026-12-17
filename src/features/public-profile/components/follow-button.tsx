@@ -39,6 +39,7 @@ export function FollowButton({
     return (
       <Link
         href={`/login?next=${encodeURIComponent(`/u/${username}`)}`}
+        prefetch={false}
         className="neo-button bg-neo-blue text-sm"
       >
         <UserPlus className="size-4" aria-hidden="true" />

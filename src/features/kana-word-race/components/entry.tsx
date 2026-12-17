@@ -37,7 +37,7 @@ export function RaceEntry({ authenticated, displayName }: { authenticated: boole
         {authenticated ? <><label className="block text-sm font-bold" htmlFor="race-nickname">{solo ? "Nickname" : "Nickname dalam room"}</label>
         <Input id="race-nickname" className="race-input" placeholder="Nama andalanmu" autoComplete="nickname" maxLength={24} {...create.register("nickname")} aria-invalid={Boolean(create.formState.errors.nickname)} />
         {create.formState.errors.nickname && <p role="alert" className="text-sm">Gunakan 2-24 huruf, angka, spasi, titik, garis, atau underscore.</p>}
-        <Button className="race-button w-full" disabled={create.formState.isSubmitting} type="submit">{create.formState.isSubmitting ? "Menyiapkan sesi..." : solo ? "Siapkan latihan solo" : "Buat Room"}<ArrowRight /></Button></> : <Link className="race-button w-full" href="/login?next=%2Fmini-games%2Fkana-word-race">{solo ? "Masuk untuk main solo" : "Masuk dan buat room"}<ArrowRight className="size-5" /></Link>}
+        <Button className="race-button w-full" disabled={create.formState.isSubmitting} type="submit">{create.formState.isSubmitting ? "Menyiapkan sesi..." : solo ? "Siapkan latihan solo" : "Buat Room"}<ArrowRight /></Button></> : <Link className="race-button w-full" href="/login?next=%2Fmini-games%2Fkana-word-race" prefetch={false}>{solo ? "Masuk untuk main solo" : "Masuk dan buat room"}<ArrowRight className="size-5" /></Link>}
       </form>
       {error && <p role="alert" className="mt-4 text-sm">{error}</p>}
       <p className="mt-4 text-xs leading-5 opacity-65">{solo ? "Mode solo memakai akun. Progres tetap tersimpan saat memuat ulang halaman." : "Host memakai akun. Temanmu boleh main sebagai guest."}</p>

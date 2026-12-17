@@ -43,7 +43,7 @@ export default async function FollowingFeedPage({
       {viewer.viewerId === null ? (
         <section className="neo-surface grid justify-items-start gap-3 bg-neo-paper p-6">
           <p className="font-semibold">Masuk untuk melihat postingan dari akun yang kamu ikuti.</p>
-          <Link href="/login?next=%2Fcommunity%2Ffollowing" className="neo-button bg-neo-blue text-sm">
+          <Link href="/login?next=%2Fcommunity%2Ffollowing" prefetch={false} className="neo-button bg-neo-blue text-sm">
             Masuk
           </Link>
         </section>

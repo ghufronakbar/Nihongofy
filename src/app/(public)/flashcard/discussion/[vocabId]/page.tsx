@@ -149,6 +149,7 @@ export default async function VocabDiscussionPage({ params }: Props) {
             guest={
               <Link
                 href={`/login?next=/flashcard/discussion/${vocabId}`}
+                prefetch={false}
                 className="text-sm font-bold underline"
               >
                 Masuk untuk ikut berdiskusi

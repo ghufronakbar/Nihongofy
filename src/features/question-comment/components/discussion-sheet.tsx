@@ -253,6 +253,7 @@ export function DiscussionSheet({
           {viewerId === undefined ? null : viewerId === null ? (
             <Link
               href="/login"
+              prefetch={false}
               className="text-xs font-semibold text-muted-foreground hover:underline"
             >
               Masuk untuk ikut berdiskusi

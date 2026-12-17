@@ -96,6 +96,7 @@ export default async function LoginPage({
         Belum punya akun?{" "}
         <Link
           href={{ pathname: "/register", query: nextPath === "/dashboard" ? undefined : { next: nextPath } }}
+          prefetch={false}
           className="font-extrabold text-foreground underline decoration-2 decoration-neo-blue underline-offset-4"
         >
           Daftar sekarang

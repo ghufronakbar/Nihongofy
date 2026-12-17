@@ -25,11 +25,11 @@ export function ConversationSignInGate({ next }: { next: string }) {
       </ul>
 
       <div className="mt-7 flex flex-wrap gap-3">
-        <Link href={`/login?next=${encodeURIComponent(next)}`} className="neo-button">
+        <Link href={`/login?next=${encodeURIComponent(next)}`} prefetch={false} className="neo-button">
           <LogIn className="size-5" aria-hidden="true" />
           Masuk
         </Link>
-        <Link href="/register" className="neo-button bg-white">
+        <Link href="/register" prefetch={false} className="neo-button bg-white">
           Buat akun
           <ArrowRight className="size-5" aria-hidden="true" />
         </Link>

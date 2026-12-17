@@ -33,10 +33,10 @@ export default async function FlashcardPage() {
           Anki.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link href="/login?next=/flashcard" className="neo-button bg-neo-yellow">
+          <Link href="/login?next=/flashcard" prefetch={false} className="neo-button bg-neo-yellow">
             Masuk
           </Link>
-          <Link href="/register" className="neo-button bg-white">
+          <Link href="/register" prefetch={false} className="neo-button bg-white">
             Daftar
           </Link>
         </div>

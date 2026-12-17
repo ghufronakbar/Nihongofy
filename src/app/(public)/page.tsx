@@ -155,11 +155,11 @@ export default async function HomePage() {
               <SignedInSwitch
                 guest={
                   <>
-                    <Link href="/register" className="neo-button bg-neo-blue px-7 py-3.5 text-base">
+                    <Link href="/register" prefetch={false} className="neo-button bg-neo-blue px-7 py-3.5 text-base">
                       Buat akun
                       <ArrowRight className="size-5" aria-hidden="true" />
                     </Link>
-                    <Link href="/login" className="neo-button bg-white px-7 py-3.5 text-base">
+                    <Link href="/login" prefetch={false} className="neo-button bg-white px-7 py-3.5 text-base">
                       Masuk ke akun
                     </Link>
                   </>
@@ -611,11 +611,11 @@ export default async function HomePage() {
             <SignedInSwitch
               guest={
                 <>
-                  <Link href="/register" className="neo-button w-full bg-white px-8 py-4 text-base lg:w-auto">
+                  <Link href="/register" prefetch={false} className="neo-button w-full bg-white px-8 py-4 text-base lg:w-auto">
                     Buat akun
                     <ArrowRight className="size-5" aria-hidden="true" />
                   </Link>
-                  <Link href="/login" className="neo-button w-full bg-neo-yellow px-8 py-4 text-base lg:w-auto">
+                  <Link href="/login" prefetch={false} className="neo-button w-full bg-neo-yellow px-8 py-4 text-base lg:w-auto">
                     Sudah punya akun
                   </Link>
                 </>

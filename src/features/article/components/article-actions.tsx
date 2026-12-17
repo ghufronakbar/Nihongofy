@@ -152,7 +152,7 @@ export function ArticleActions({
         {requiresAuth ? (
           <>
             {" "}
-            <Link href={loginHref} className="font-black underline decoration-2 underline-offset-4">
+            <Link href={loginHref} prefetch={false} className="font-black underline decoration-2 underline-offset-4">
               Masuk sekarang
             </Link>
           </>

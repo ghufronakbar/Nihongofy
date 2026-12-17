@@ -88,6 +88,7 @@ export default async function RegisterPage({
         Sudah punya akun?{" "}
         <Link
           href={{ pathname: "/login", query: nextPath === "/dashboard" ? undefined : { next: nextPath } }}
+          prefetch={false}
           className="font-extrabold text-foreground underline decoration-2 decoration-neo-blue underline-offset-4"
         >
           Masuk di sini

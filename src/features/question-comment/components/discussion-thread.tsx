@@ -293,6 +293,7 @@ export function DiscussionRootCard({
             // `signed-in:hidden` mencegah ajakan masuk berkedip untuknya.
             <Link
               href="/login"
+              prefetch={false}
               className="inline-block text-xs font-semibold text-muted-foreground hover:underline signed-in:hidden"
             >
               Masuk untuk membalas

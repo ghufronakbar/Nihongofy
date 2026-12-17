@@ -54,7 +54,7 @@ export default function AuthError({ error, reset, retry }: AuthErrorProps) {
           <RotateCcw className="size-4" aria-hidden="true" />
           Coba lagi
         </button>
-        <Link href="/login" className="neo-button bg-neo-blue text-white">
+        <Link href="/login" prefetch={false} className="neo-button bg-neo-blue text-white">
           <ArrowLeft className="size-4" aria-hidden="true" />
           Halaman masuk
         </Link>

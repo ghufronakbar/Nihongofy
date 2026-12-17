@@ -49,7 +49,7 @@ export function ClashEntry({ authenticated, displayName }: { authenticated: bool
             <Input id="host-nickname" className="clash-input" placeholder="Nama andalanmu" autoComplete="nickname" defaultValue={clashProfileNickname(displayName)} maxLength={24} {...create.register("nickname")} aria-invalid={Boolean(create.formState.errors.nickname)} />
             {create.formState.errors.nickname && <p role="alert" className="text-sm">Gunakan 2-24 huruf, angka, spasi, titik, garis, atau underscore.</p>}
             <ClashButton type="submit" tone="yellow" className="w-full" disabled={create.formState.isSubmitting}>{create.formState.isSubmitting ? "Menyiapkan sesi..." : solo ? "Siapkan latihan solo" : "Buat Room"}<ArrowRight className="size-5" /></ClashButton></>
-            : <Link href="/login?next=%2Fmini-games%2Fkotoba-clash" className="clash-button w-full" data-tone="yellow"><DoorOpen className="size-5" />{solo ? "Masuk untuk main solo" : "Masuk dan buat room"}</Link>}
+            : <Link href="/login?next=%2Fmini-games%2Fkotoba-clash" prefetch={false} className="clash-button w-full" data-tone="yellow"><DoorOpen className="size-5" />{solo ? "Masuk untuk main solo" : "Masuk dan buat room"}</Link>}
           </form>
         {message && <p role="alert" className="mt-4 text-sm font-semibold">{message}</p>}
         <p className="mt-4 text-xs leading-5 text-neo-ink/60">{solo ? "Mode solo memakai akun. Progres tetap tersimpan saat memuat ulang halaman." : "Host memakai akun. Temanmu boleh main sebagai guest."}</p>

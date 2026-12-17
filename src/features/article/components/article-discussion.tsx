@@ -87,6 +87,7 @@ export function ArticleDiscussion({
             </p>
             <Link
               href={`/login?next=${encodeURIComponent(`/article/${slug}#diskusi`)}`}
+              prefetch={false}
               className="neo-button bg-neo-yellow text-xs"
             >
               Masuk untuk berkomentar

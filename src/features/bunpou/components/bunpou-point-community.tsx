@@ -39,7 +39,7 @@ export function BunpouOwnNotes({ community }: { community: BunpouCommunity }) {
         guest={
           <p className="text-sm font-semibold text-muted-foreground">
             Simpan catatan pribadi untuk pola ini, mis. contoh kalimat buatanmu atau cara mengingatnya.{" "}
-            <Link href={loginHref(community.pointKey, "catatanku")} className="font-black underline">
+            <Link href={loginHref(community.pointKey, "catatanku")} prefetch={false} className="font-black underline">
               Masuk untuk menulis catatan
             </Link>
           </p>
@@ -82,7 +82,7 @@ export function BunpouDiscussion({ community }: { community: BunpouCommunity }) 
       <div className="border-t-2 border-neo-ink/15 pt-4">
         <SignedInSwitch
           guest={
-            <Link href={loginHref(community.pointKey, "diskusi")} className="text-sm font-bold underline">
+            <Link href={loginHref(community.pointKey, "diskusi")} prefetch={false} className="text-sm font-bold underline">
               Masuk untuk ikut berdiskusi
             </Link>
           }

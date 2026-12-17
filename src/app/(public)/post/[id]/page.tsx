@@ -155,7 +155,7 @@ export default async function PostPage({ params }: Props) {
             {viewerId === null ? (
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <p className="font-semibold text-black/70">Punya tanggapan? Masuk untuk ikut membalas.</p>
-                <Link href={loginHref} className="neo-button bg-neo-blue text-sm">
+                <Link href={loginHref} prefetch={false} className="neo-button bg-neo-blue text-sm">
                   Masuk
                 </Link>
               </div>

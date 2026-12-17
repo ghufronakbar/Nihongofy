@@ -620,7 +620,7 @@ export function FlashcardReviewer({
           className="rounded-lg border-[3px] border-neo-ink bg-neo-yellow px-4 py-3 text-sm font-extrabold text-black shadow-neo-sm"
         >
           Mode coba — progres tidak disimpan.{" "}
-          <Link href="/register" className="underline">
+          <Link href="/register" prefetch={false} className="underline">
             Daftar
           </Link>{" "}
           untuk menyimpan jadwal belajarmu.

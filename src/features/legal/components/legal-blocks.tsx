@@ -33,6 +33,7 @@ export function LegalLink({ href, children }: { href: string; children: React.Re
   return (
     <Link
       href={href}
+      prefetch={false}
       className="font-bold underline decoration-2 decoration-neo-blue underline-offset-4"
     >
       {children}

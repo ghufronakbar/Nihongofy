@@ -16,7 +16,7 @@ export function ComposerSection({ viewer, nextPath }: { viewer: CommunityViewer;
     return (
       <section className="neo-surface flex flex-wrap items-center justify-between gap-3 bg-neo-paper p-5">
         <p className="font-semibold">Masuk untuk membuat postingan, menyukai, dan berkomentar.</p>
-        <Link href={`/login?next=${encodeURIComponent(nextPath)}`} className="neo-button bg-neo-blue text-sm">
+        <Link href={`/login?next=${encodeURIComponent(nextPath)}`} prefetch={false} className="neo-button bg-neo-blue text-sm">
           Masuk
         </Link>
       </section>

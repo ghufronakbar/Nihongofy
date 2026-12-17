@@ -50,7 +50,7 @@ export default async function VerifyEmailPage({
           Permintaan di browser ini sudah berakhir. Login dengan password yang benar akan
           mengirimkan email verifikasi baru.
         </p>
-        <Link href="/login" className="mt-8 neo-button w-full bg-neo-blue">
+        <Link href="/login" prefetch={false} className="mt-8 neo-button w-full bg-neo-blue">
           Kembali ke login
         </Link>
       </section>
@@ -79,7 +79,7 @@ export default async function VerifyEmailPage({
               <MailCheck className="mb-3 size-7" aria-hidden="true" />
               Email sudah terverifikasi. Silakan masuk ke akun Anda.
             </div>
-            <Link href="/login" className="neo-button w-full bg-neo-blue">Masuk</Link>
+            <Link href="/login" prefetch={false} className="neo-button w-full bg-neo-blue">Masuk</Link>
           </div>
         ) : (
           <VerifyEmailPanel

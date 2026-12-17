@@ -49,6 +49,7 @@ export function VoteButton({
     return (
       <Link
         href="/login"
+        prefetch={false}
         title="Masuk untuk menandai membantu"
         className={cn(baseClass, "text-muted-foreground hover:underline")}
       >

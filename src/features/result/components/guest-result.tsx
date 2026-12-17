@@ -191,7 +191,7 @@ export function GuestResult({
               "Hasil ujian tanpa akun hanya tersimpan di tab browser yang dipakai mengerjakan, dan hilang begitu tab ditutup. Daftar akun supaya hasil dan riwayat ujianmu tersimpan permanen."}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <Link href="/register" className="neo-button bg-neo-blue text-white font-black text-sm">
+            <Link href="/register" prefetch={false} className="neo-button bg-neo-blue text-white font-black text-sm">
               <UserPlus className="size-4" />
               Daftar Gratis
             </Link>
