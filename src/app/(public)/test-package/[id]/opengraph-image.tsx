@@ -10,6 +10,14 @@ export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 export const alt = TEST_PACKAGE_OG_ALT;
 
+// Merender satu gambar memakan ±2 detik CPU. Dengan `generateStaticParams` (boleh
+// kosong) hasilnya di-cache saat pertama diminta (ISR) sampai paketnya diubah admin
+// (tag `testPackageDetail`) atau ada deploy baru; tanpa itu setiap permintaan
+// merender ulang.
+export function generateStaticParams() {
+  return [];
+}
+
 export default async function TestPackageOgImage({
   params,
 }: {
