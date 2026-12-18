@@ -1,0 +1,979 @@
+{
+ "number": 9,
+ "titleJa": "通行禁止場所",
+ "titleId": "Tempat dilarang dilalui",
+ "romaji": "Tsuukou Kinshi Basho",
+ "kotoba": [
+  {
+   "id": "1797519951070",
+   "word": "通行禁止場所",
+   "reading": "つうこうきんしばしょ",
+   "romaji": "tsuukou kinshi basho",
+   "meaning": "Tempat dilarang dilalui",
+   "kind": "kata-benda",
+   "note": "Bagi {原付|げんつき}: tempat yang dilarang rambu/marka, trotoar & {路側|ろそく}{帯|たい}, area rel trem, zona aman & area dilarang masuk.",
+   "source": "buku hlm. 67 · Bab 9 通行禁止場所",
+   "image": "gm_b09_places-ee26181c76.png"
+  },
+  {
+   "id": "1797519951072",
+   "word": "通行止め",
+   "reading": "つうこうどめ",
+   "romaji": "tsuukoudome",
+   "meaning": "Ditutup (semua dilarang lewat)",
+   "kind": "istilah-teknis",
+   "note": "Rambu silang + {通行止|つうこうどめ}.",
+   "source": "buku hlm. 67 · Bab 9 通行禁止場所",
+   "image": "gm_b09_tsuukoudome-b6a614d551.png"
+  },
+  {
+   "id": "1797519951074",
+   "word": "車両通行止め",
+   "reading": "しゃりょうつうこうどめ",
+   "romaji": "sharyou tsuukoudome",
+   "meaning": "Kendaraan dilarang lewat",
+   "kind": "istilah-teknis",
+   "note": "Mobil, {原付|げんつき}, kendaraan ringan dilarang.",
+   "source": "buku hlm. 67 · Bab 9 通行禁止場所",
+   "image": "gm_b09_sharyou_dome-c5de89c182.png"
+  },
+  {
+   "id": "1797519951076",
+   "word": "二輪の自動車・一般原動機付自転車通行止め",
+   "reading": "にりんのじどうしゃ・いっぱんげんどうきつきじてんしゃつうこうどめ",
+   "romaji": "nirin no jidousha / ippan gendouki-tsuki jitensha tsuukoudome",
+   "meaning": "Motor & 原付 dilarang lewat",
+   "kind": "istilah-teknis",
+   "note": "{原付|げんつき} juga dilarang.",
+   "source": "buku hlm. 67 · Bab 9 通行禁止場所",
+   "image": "gm_b09_nirin_gentsuki_dome-cde7cdae51.png"
+  },
+  {
+   "id": "1797519951078",
+   "word": "歩行者等専用",
+   "reading": "ほこうしゃとうせんよう",
+   "romaji": "hokousha tou senyou",
+   "meaning": "Khusus pejalan kaki dsb.",
+   "kind": "istilah-teknis",
+   "note": "{原付|げんつき} pada prinsipnya tidak boleh lewat. Pengecualian: kendaraan yang diizinkan khusus (mis. punya garasi di jalan itu) boleh lewat dengan {徐行|じょこう} dan memperhatikan pejalan kaki.",
+   "source": "buku hlm. 67 · Bab 9 通行禁止場所",
+   "image": "gm_b09_hokousha_senyou-46a1403b2c.png"
+  },
+  {
+   "id": "1797519951080",
+   "word": "普通自転車等及び歩行者等専用",
+   "reading": "ふつうじてんしゃとうおよびほこうしゃとうせんよう",
+   "romaji": "futsuu jitensha tou oyobi hokousha tou senyou",
+   "meaning": "Khusus sepeda biasa dsb. & pejalan kaki",
+   "kind": "istilah-teknis",
+   "note": "Sama: kendaraan yang diizinkan khusus boleh lewat dengan {徐行|じょこう}.",
+   "source": "buku hlm. 67 · Bab 9 通行禁止場所",
+   "image": "gm_b09_jitensha_hokousha_senyou-bcf4c0503d.png"
+  },
+  {
+   "id": "1797519951082",
+   "word": "特定小型原動機付自転車・自転車専用",
+   "reading": "とくていこがたげんどうきつきじてんしゃ・じてんしゃせんよう",
+   "romaji": "tokutei kogata gendouki-tsuki jitensha / jitensha senyou",
+   "meaning": "Khusus 原付 kecil khusus & sepeda",
+   "kind": "istilah-teknis",
+   "note": "{原付|げんつき} biasa tidak boleh lewat.",
+   "source": "buku hlm. 67 · Bab 9 通行禁止場所",
+   "image": "gm_b09_jitensha_senyou-5057fbfdba.png"
+  },
+  {
+   "id": "1797519951084",
+   "word": "自動車専用",
+   "reading": "じどうしゃせんよう",
+   "romaji": "jidousha senyou",
+   "meaning": "Khusus kendaraan bermotor (jalan tol)",
+   "kind": "istilah-teknis",
+   "note": "{原付|げんつき} tidak boleh lewat.",
+   "source": "buku hlm. 67 · Bab 9 通行禁止場所",
+   "image": "gm_b09_jidousha_senyou-f8db54fba8.png"
+  },
+  {
+   "id": "1797519951086",
+   "word": "立入り禁止部分",
+   "reading": "たちいりきんしぶぶん",
+   "romaji": "tachiiri kinshi bubun",
+   "meaning": "Area dilarang masuk",
+   "kind": "istilah-teknis",
+   "note": "Tidak boleh dimasuki.",
+   "source": "buku hlm. 67 · Bab 9 通行禁止場所",
+   "image": "gm_b09_tachiiri-4bb82c5851.png"
+  },
+  {
+   "id": "1797519951088",
+   "word": "安全地帯",
+   "reading": "あんぜんちたい",
+   "romaji": "anzen chitai",
+   "meaning": "Zona aman",
+   "kind": "istilah-teknis",
+   "note": "Tempat untuk menjamin keselamatan pejalan kaki; kendaraan tidak boleh masuk.",
+   "source": "buku hlm. 67 · Bab 9 通行禁止場所",
+   "image": "gm_b09_anzen_chitai-267bab5706.png"
+  },
+  {
+   "id": "1797519951090",
+   "word": "通行を認められた車",
+   "reading": "つうこうをみとめられたくるま",
+   "romaji": "tsuukou o mitomerareta kuruma",
+   "meaning": "Kendaraan yang diberi izin lewat",
+   "kind": "ungkapan-soal",
+   "note": "Mis. pemilik garasi di jalan khusus pejalan kaki: boleh lewat dengan {徐行|じょこう}.",
+   "source": "buku hlm. 67 · Bab 9 通行禁止場所",
+   "image": "gm_b09_hokousha_senyou-46a1403b2c.png"
+  },
+  {
+   "id": "1797519951092",
+   "word": "沿道",
+   "reading": "えんどう",
+   "romaji": "endou",
+   "meaning": "Sepanjang tepi jalan",
+   "kind": "kata-benda",
+   "note": "「{沿道|えんどう}に{車庫|しゃこ}がある{場合|ばあい}」.",
+   "source": "buku hlm. 67 · Bab 9 通行禁止場所"
+  },
+  {
+   "id": "1797519951094",
+   "word": "押して歩く",
+   "reading": "おしてあるく",
+   "romaji": "oshite aruku",
+   "meaning": "Menuntun (mendorong sambil berjalan)",
+   "kind": "ungkapan-soal",
+   "note": "Mematikan mesin motor dan menuntunnya → dianggap PEJALAN KAKI, sehingga boleh lewat tempat yang dilarang bagi roda dua (kecuali dengan sespan atau sambil menarik).",
+   "source": "buku hlm. 67 · Bab 9 通行禁止場所",
+   "image": "gm_b09_oshite-e788f72503.png"
+  },
+  {
+   "id": "1797519951096",
+   "word": "歩行者として扱われる",
+   "reading": "ほこうしゃとしてあつかわれる",
+   "romaji": "hokousha to shite atsukawareru",
+   "meaning": "Diperlakukan sebagai pejalan kaki",
+   "kind": "ungkapan-soal",
+   "note": "Berlaku bagi motor yang mesinnya mati dan dituntun.",
+   "source": "buku hlm. 67 · Bab 9 通行禁止場所",
+   "image": "gm_b09_oshite-e788f72503.png"
+  },
+  {
+   "id": "1797519951098",
+   "word": "側車付き",
+   "reading": "そくしゃつき",
+   "romaji": "sokusha tsuki",
+   "meaning": "Dengan sespan",
+   "kind": "kata-benda",
+   "note": "Motor bersespan yang dituntun TIDAK dianggap pejalan kaki.",
+   "source": "buku hlm. 67 · Bab 9 通行禁止場所",
+   "image": "gm_b09_oshite-e788f72503.png"
+  },
+  {
+   "id": "1797519951100",
+   "word": "歩道",
+   "reading": "ほどう",
+   "romaji": "hodou",
+   "meaning": "Trotoar",
+   "kind": "kata-benda",
+   "note": "{原付|げんつき} tidak boleh lewat, kecuali memotong untuk keluar-masuk tempat di tepi jalan.",
+   "source": "buku hlm. 68 · Bab 9 通行禁止場所",
+   "image": "gm_b09_hodou_yokogiri-37a3e75413.png"
+  },
+  {
+   "id": "1797519951102",
+   "word": "路側帯",
+   "reading": "ろそくたい",
+   "romaji": "rosokutai",
+   "meaning": "Bahu jalan (pejalan kaki)",
+   "kind": "kata-benda",
+   "note": "Sama seperti trotoar: {原付|げんつき} tidak boleh lewat, kecuali memotong.",
+   "source": "buku hlm. 68 · Bab 9 通行禁止場所",
+   "image": "gm_b09_hodou_yokogiri-37a3e75413.png"
+  },
+  {
+   "id": "1797519951104",
+   "word": "横切る",
+   "reading": "よこぎる",
+   "romaji": "yokogiru",
+   "meaning": "Memotong / melintas",
+   "kind": "kata-kerja",
+   "note": "Memotong trotoar/{路側|ろそく}{帯|たい} untuk keluar-masuk tempat di tepi jalan: wajib {一時|いちじ}{停止|ていし} tepat sebelumnya, ADA ATAU TIDAK ADA pejalan kaki.",
+   "source": "buku hlm. 68 · Bab 9 通行禁止場所",
+   "example": {
+    "ja": "{歩道|ほどう}を{横切|よこぎ}るときは、その{直前|ちょくぜん}で{一時|いちじ}{停止|ていし}する。",
+    "id": "Saat memotong trotoar, berhenti sejenak tepat sebelumnya."
+   },
+   "image": "gm_b09_hodou_yokogiri-37a3e75413.png"
+  },
+  {
+   "id": "1797519951106",
+   "word": "道路に面した場所",
+   "reading": "どうろにめんしたばしょ",
+   "romaji": "douro ni menshita basho",
+   "meaning": "Tempat di tepi jalan (toko, parkiran dll.)",
+   "kind": "ungkapan-soal",
+   "note": "Untuk keluar-masuk tempat seperti ini, boleh memotong trotoar/{路側|ろそく}{帯|たい}.",
+   "source": "buku hlm. 68 · Bab 9 通行禁止場所",
+   "image": "gm_b09_hodou_yokogiri-37a3e75413.png"
+  },
+  {
+   "id": "1797519951108",
+   "word": "歩行者の有無にかかわらず",
+   "reading": "ほこうしゃのうむにかかわらず",
+   "romaji": "hokousha no umu ni kakawarazu",
+   "meaning": "Ada atau tidak ada pejalan kaki",
+   "kind": "ungkapan-soal",
+   "note": "Kunci jebakan: berhenti sejenak sebelum trotoar SELALU wajib.",
+   "source": "buku hlm. 68 · Bab 9 通行禁止場所",
+   "image": "gm_b09_hodou_yokogiri-37a3e75413.png"
+  },
+  {
+   "id": "1797519951110",
+   "word": "軌道敷内",
+   "reading": "きどうしきない",
+   "romaji": "kidou shikinai",
+   "meaning": "Area rel trem",
+   "kind": "kata-benda",
+   "note": "Kendaraan pada prinsipnya tidak boleh lewat. Pengecualian: memotong untuk belok/menyeberang/putar balik; sisi kiri jalan tidak bisa dilalui (pekerjaan jalan dsb.); terpaksa untuk mencegah bahaya.",
+   "source": "buku hlm. 68 · Bab 9 通行禁止場所",
+   "image": "gm_b09_kidou_exc-d74d1108ec.png"
+  },
+  {
+   "id": "1797519951112",
+   "word": "軌道敷内通行可",
+   "reading": "きどうしきないつうこうか",
+   "romaji": "kidou shikinai tsuukouka",
+   "meaning": "Rambu boleh lewat area rel",
+   "kind": "istilah-teknis",
+   "note": "Hanya MOBIL. {原付|げんつき} dan kendaraan ringan tetap tidak boleh lewat area rel.",
+   "source": "buku hlm. 68 · Bab 9 通行禁止場所",
+   "image": "gm_b09_kidou_ka-9a36331af9.png"
+  },
+  {
+   "id": "1797519951114",
+   "word": "危険防止",
+   "reading": "きけんぼうし",
+   "romaji": "kiken boushi",
+   "meaning": "Mencegah bahaya",
+   "kind": "kata-benda",
+   "note": "「{危険|きけん}{防止|ぼうし}のため、やむを{得|え}ないとき」 = pengecualian.",
+   "source": "buku hlm. 68 · Bab 9 通行禁止場所",
+   "image": "gm_b09_kidou_exc-d74d1108ec.png"
+  },
+  {
+   "id": "1797519951116",
+   "word": "進入禁止",
+   "reading": "しんにゅうきんし",
+   "romaji": "shinnyuu kinshi",
+   "meaning": "Dilarang masuk (karena keadaan lalu lintas)",
+   "kind": "kata-benda",
+   "note": "Jika depan macet sehingga bisa berhenti di dalamnya dan mengganggu lalu lintas, jangan masuk ke: persimpangan, {停止|ていし}{禁止|きんし}{部分|ぶぶん}, perlintasan KA, zebra cross/penyeberangan sepeda.",
+   "source": "buku hlm. 69 · Bab 9 通行禁止場所",
+   "image": "gm_b09_shinnyuu-148414ef6d.png"
+  },
+  {
+   "id": "1797519951118",
+   "word": "混雑",
+   "reading": "こんざつ",
+   "romaji": "konzatsu",
+   "meaning": "Padat / macet",
+   "kind": "kata-benda",
+   "note": "「{前方|ぜんぽう}の{交通|こうつう}が{混雑|こんざつ}している」 → jangan masuk ke tempat yang bisa membuat Anda terjebak.",
+   "source": "buku hlm. 69 · Bab 9 通行禁止場所",
+   "image": "gm_b09_shinnyuu-148414ef6d.png"
+  },
+  {
+   "id": "1797519951120",
+   "word": "交通状況",
+   "reading": "こうつうじょうきょう",
+   "romaji": "koutsuu joukyou",
+   "meaning": "Keadaan lalu lintas",
+   "kind": "kata-benda",
+   "note": "「{交通|こうつう}{状況|じょうきょう}による{進入|しんにゅう}{禁止|きんし}」.",
+   "source": "buku hlm. 69 · Bab 9 通行禁止場所"
+  },
+  {
+   "id": "1797519951122",
+   "word": "停止禁止部分",
+   "reading": "ていしきんしぶぶん",
+   "romaji": "teishi kinshi bubun",
+   "meaning": "Area dilarang berhenti",
+   "kind": "istilah-teknis",
+   "note": "Jika bisa berhenti di dalamnya, jangan masuk.",
+   "source": "buku hlm. 69 · Bab 9 通行禁止場所",
+   "image": "gm_b09_teishi_kinshi-ec8458dd22.png"
+  },
+  {
+   "id": "1797519951124",
+   "word": "踏切内",
+   "reading": "ふみきりない",
+   "romaji": "fumikiri nai",
+   "meaning": "Di dalam perlintasan KA",
+   "kind": "kata-benda",
+   "note": "Berhenti di dalam perlintasan berbahaya; jangan masuk jika ada kemungkinan berhenti, walau sirene belum berbunyi.",
+   "source": "buku hlm. 69 · Bab 9 通行禁止場所",
+   "image": "gm_b09_shinnyuu-148414ef6d.png"
+  },
+  {
+   "id": "1797519951126",
+   "word": "警報機",
+   "reading": "けいほうき",
+   "romaji": "keihouki",
+   "meaning": "Alarm/sirene perlintasan",
+   "kind": "kata-benda",
+   "note": "Walau alarm perlintasan belum berbunyi, jangan masuk jika bisa berhenti di dalam.",
+   "source": "buku hlm. 70 · Bab 9 通行禁止場所"
+  },
+  {
+   "id": "1797519951128",
+   "word": "妨げ",
+   "reading": "さまたげ",
+   "romaji": "samatage",
+   "meaning": "Halangan / gangguan",
+   "kind": "kata-benda",
+   "note": "「{他|ほか}の{交通|こうつう}の{妨|さまた}げとなる」.",
+   "source": "buku hlm. 69 · Bab 9 通行禁止場所",
+   "image": "gm_b09_shinnyuu-148414ef6d.png"
+  }
+ ],
+ "soal": [
+  {
+   "id": "1797519951130",
+   "stars": 2,
+   "statement": "{図|ず}の{標識|ひょうしき}のある{場所|ばしょ}は、{自動|じどう}{車|しゃ}はもちろん、{一般原動機付自転車|いっぱんげんどうきつきじてんしゃ}や{軽|けい}{車両|しゃりょう}も{通行|つうこう}できない。",
+   "translation": "Di tempat dengan rambu pada gambar, bukan hanya mobil, 原付 dan kendaraan ringan pun tidak boleh lewat.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{車両通行止|しゃりょうつうこうど}め",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar. {車両通行止|しゃりょうつうこうど}め."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう} {第|だい}8{条|じょう} ({通行|つうこう}の{禁止|きんし}{等|とう}); {標識|ひょうしき}{令|れい}; Buku hlm. 67"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b09_sharyou_dome-c5de89c182.png",
+   "category": "interpretasi-rambu"
+  },
+  {
+   "id": "1797519951132",
+   "stars": 3,
+   "statement": "{図|ず}の{標識|ひょうしき}のあるところは、{二|に}{輪|りん}の{自動|じどう}{車|しゃ}は{通行|つうこう}できないが、{一般原動機付自転車|いっぱんげんどうきつきじてんしゃ}は{通行|つうこう}できる。",
+   "translation": "Di tempat dengan rambu pada gambar, motor tidak boleh lewat tetapi 原付 boleh.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{原付|げんつき}も{通行止|つうこうど}め",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH. 「{二輪|にりん}の{自動車|じどうしゃ}・{一般原動機付自転車通行止|いっぱんげんどうきつきじてんしゃつうこうど}め」: {原付|げんつき} juga dilarang."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう} {第|だい}8{条|じょう} ({通行|つうこう}の{禁止|きんし}{等|とう}); {標識|ひょうしき}{令|れい}; Buku hlm. 67"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b09_nirin_gentsuki_dome-cde7cdae51.png",
+   "category": "jebakan"
+  },
+  {
+   "id": "1797519951134",
+   "stars": 3,
+   "statement": "{図|ず}の{標識|ひょうしき}は{歩行|ほこう}{者|しゃ}の{通行|つうこう}が{多|おお}い{道路|どうろ}を{表|あらわ}すが、{一般原動機付自転車|いっぱんげんどうきつきじてんしゃ}は{徐行|じょこう}すれば{通行|つうこう}できる。",
+   "translation": "Rambu pada gambar menunjukkan jalan yang banyak pejalan kakinya, tetapi 原付 boleh lewat jika 徐行.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{歩行|ほこう}{者|しゃ}{等|とう}{専用|せんよう}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH. 「{歩行|ほこう}{者|しゃ}{等|とう}{専用|せんよう}」: {原付|げんつき} pada prinsipnya tidak boleh lewat."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう} {第|だい}8{条|じょう} ({通行|つうこう}の{禁止|きんし}{等|とう}); {標識|ひょうしき}{令|れい}; Buku hlm. 67"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b09_hokousha_senyou-46a1403b2c.png",
+   "category": "jebakan"
+  },
+  {
+   "id": "1797519951136",
+   "stars": 2,
+   "statement": "「{歩行|ほこう}{者|しゃ}{等|とう}{専用|せんよう}」の{標識|ひょうしき}がある{道路|どうろ}でも、{沿道|えんどう}に{車庫|しゃこ}があるなどで{通行|つうこう}を{認|みと}められた{車|くるま}は、{歩行|ほこう}{者|しゃ}に{注意|ちゅうい}して{徐行|じょこう}すれば{通行|つうこう}できる。",
+   "translation": "Di jalan dengan rambu 'khusus pejalan kaki' pun, kendaraan yang diizinkan (mis. punya garasi di tepinya) boleh lewat jika 徐行 dan memperhatikan pejalan kaki.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{通行|つうこう}を{認|みと}められた{車|くるま}・{徐行|じょこう}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar. Pengecualian."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b09_hokousha_senyou-46a1403b2c.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう} {第|だい}8{条|じょう} ({通行|つうこう}の{禁止|きんし}{等|とう}); {標識|ひょうしき}{令|れい}; Buku hlm. 67"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "pengecualian"
+  },
+  {
+   "id": "1797519951138",
+   "stars": 2,
+   "statement": "{一般原動機付自転車|いっぱんげんどうきつきじてんしゃ}は、{図|ず}の{標識|ひょうしき}のある{道路|どうろ}を{通行|つうこう}できない。",
+   "translation": "原付 tidak boleh lewat jalan dengan rambu pada gambar.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{自動|じどう}{車|しゃ}{専用|せんよう}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar. {自動|じどう}{車|しゃ}{専用|せんよう} (jalan tol dsb.)."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう} {第|だい}8{条|じょう} ({通行|つうこう}の{禁止|きんし}{等|とう}); {標識|ひょうしき}{令|れい}; Buku hlm. 67"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b09_jidousha_senyou-f8db54fba8.png",
+   "category": "interpretasi-rambu"
+  },
+  {
+   "id": "1797519951140",
+   "stars": 2,
+   "statement": "{図|ず}の{標識|ひょうしき}のある{道路|どうろ}は、{一般原動機付自転車|いっぱんげんどうきつきじてんしゃ}も{通行|つうこう}できる。",
+   "translation": "Jalan dengan rambu pada gambar boleh dilewati 原付.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{自転|じてん}{車|しゃ}{専用|せんよう}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH. Khusus {特定|とくてい}{小型|こがた}{原付|げんつき} dan sepeda."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう} {第|だい}8{条|じょう} ({通行|つうこう}の{禁止|きんし}{等|とう}); {標識|ひょうしき}{令|れい}; Buku hlm. 67"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b09_jitensha_senyou-5057fbfdba.png",
+   "category": "interpretasi-rambu"
+  },
+  {
+   "id": "1797519951142",
+   "stars": 3,
+   "statement": "{二|に}{輪|りん}{車|しゃ}の{通行|つうこう}が{禁止|きんし}されている{場所|ばしょ}であっても、エンジンを{止|と}めて{押|お}して{歩|ある}く{場合|ばあい}は{通行|つうこう}できる。",
+   "translation": "Di tempat yang dilarang bagi roda dua pun, jika mesin dimatikan dan motor dituntun, boleh lewat.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{押|お}して{歩|ある}く＝{歩行|ほこう}{者|しゃ}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar. Dianggap pejalan kaki (kecuali dengan sespan atau sambil menarik)."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう} {第|だい}2{条|じょう} {第|だい}3{項|こう} ({押|お}して{歩|ある}く{二|に}{輪|りん}{車|しゃ}は{歩行|ほこう}{者|しゃ}); Buku hlm. 67"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b09_oshite-e788f72503.png",
+   "category": "pengecualian"
+  },
+  {
+   "id": "1797519951144",
+   "stars": 2,
+   "statement": "{二|に}{輪|りん}{車|しゃ}をエンジンをかけたまま{押|お}して{歩|ある}く{場合|ばあい}も、{歩行|ほこう}{者|しゃ}として{扱|あつか}われる。",
+   "translation": "Menuntun motor dengan mesin menyala pun dianggap pejalan kaki.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "エンジンを{止|と}める",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH. Syaratnya mesin DIMATIKAN."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b09_oshite-e788f72503.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう} {第|だい}2{条|じょう} {第|だい}3{項|こう} ({押|お}して{歩|ある}く{二|に}{輪|りん}{車|しゃ}は{歩行|ほこう}{者|しゃ}); Buku hlm. 67"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "jebakan"
+  },
+  {
+   "id": "1797519951146",
+   "stars": 2,
+   "statement": "{安全|あんぜん}{地帯|ちたい}や{立入|たちい}り{禁止|きんし}{部分|ぶぶん}には、{車|くるま}は{入|はい}ってはならない。",
+   "translation": "Kendaraan tidak boleh masuk ke zona aman maupun area dilarang masuk.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{安全|あんぜん}{地帯|ちたい}・{立入|たちい}り{禁止|きんし}{部分|ぶぶん}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b09_places-ee26181c76.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう} {第|だい}8{条|じょう} ({通行|つうこう}の{禁止|きんし}{等|とう}); {標識|ひょうしき}{令|れい}; Buku hlm. 67"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "aturan"
+  },
+  {
+   "id": "1797519951148",
+   "stars": 3,
+   "statement": "{一般原動機付自転車|いっぱんげんどうきつきじてんしゃ}で{歩道|ほどう}を{横切|よこぎ}るときは、{歩行|ほこう}{者|しゃ}がいるときに{限|かぎ}り、その{直前|ちょくぜん}で{一時|いちじ}{停止|ていし}しなければならない。",
+   "translation": "Saat memotong trotoar dengan 原付, wajib berhenti sejenak tepat sebelumnya hanya jika ada pejalan kaki.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{歩行|ほこう}{者|しゃ}の{有無|うむ}にかかわらず{一時|いちじ}{停止|ていし}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH. Berhenti sejenak wajib, ADA ATAU TIDAK ADA pejalan kaki."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう} {第|だい}17{条|じょう} {第|だい}1{項|こう}・{第|だい}2{項|こう} ({歩道|ほどう}{等|とう}の{横断|おうだん}・{一時|いちじ}{停止|ていし}); Buku hlm. 68"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b09_hodou_yokogiri-37a3e75413.png",
+   "category": "jebakan"
+  },
+  {
+   "id": "1797519951150",
+   "stars": 2,
+   "statement": "{道路|どうろ}に{面|めん}した{場所|ばしょ}に{出入|でい}りするために{歩道|ほどう}や{路側|ろそく}{帯|たい}を{横切|よこぎ}ることはできる。",
+   "translation": "Boleh memotong trotoar atau 路側帯 untuk keluar-masuk tempat di tepi jalan.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{歩道|ほどう}を{横切|よこぎ}る{例外|れいがい}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar (dengan berhenti sejenak tepat sebelumnya)."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう} {第|だい}17{条|じょう} {第|だい}1{項|こう}・{第|だい}2{項|こう} ({歩道|ほどう}{等|とう}の{横断|おうだん}・{一時|いちじ}{停止|ていし}); Buku hlm. 68"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b09_hodou_yokogiri-37a3e75413.png",
+   "category": "pengecualian"
+  },
+  {
+   "id": "1797519951152",
+   "stars": 2,
+   "statement": "{一般原動機付自転車|いっぱんげんどうきつきじてんしゃ}は、{歩行|ほこう}{者|しゃ}がいなければ{路側|ろそく}{帯|たい}を{通行|つうこう}してもよい。",
+   "translation": "原付 boleh lewat 路側帯 jika tidak ada pejalan kaki.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{路側|ろそく}{帯|たい}は{通行|つうこう}できない",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH. {原付|げんつき} tidak boleh lewat trotoar maupun {路側|ろそく}{帯|たい} (kecuali memotong untuk keluar-masuk)."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b09_places-ee26181c76.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう} {第|だい}17{条|じょう} {第|だい}1{項|こう}・{第|だい}2{項|こう} ({歩道|ほどう}{等|とう}の{横断|おうだん}・{一時|いちじ}{停止|ていし}); Buku hlm. 68"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "jebakan"
+  },
+  {
+   "id": "1797519951154",
+   "stars": 2,
+   "statement": "{車|くるま}は{軌道|きどう}{敷|しき}{内|ない}を{原則|げんそく}として{通行|つうこう}できないが、{右折|うせつ}や{横断|おうだん}などのときは{横切|よこぎ}ってもよい。",
+   "translation": "Kendaraan pada prinsipnya tidak boleh lewat area rel, tetapi boleh memotongnya saat belok kanan atau menyeberang.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{軌道|きどう}{敷|しき}{内|ない}の{例外|れいがい}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b09_kidou_exc-d74d1108ec.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう} {第|だい}21{条|じょう} ({軌道|きどう}{敷|しき}{内|ない}の{通行|つうこう}); Buku hlm. 68"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "pengecualian"
+  },
+  {
+   "id": "1797519951156",
+   "stars": 3,
+   "statement": "{図|ず}の{標識|ひょうしき}があれば、{一般原動機付自転車|いっぱんげんどうきつきじてんしゃ}も{軌道|きどう}{敷|しき}{内|ない}を{通行|つうこう}できる。",
+   "translation": "Jika ada rambu pada gambar, 原付 juga boleh lewat area rel trem.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{軌道敷内通行可|きどうしきないつうこうか}・{原付|げんつき}{不可|ふか}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH. {軌道敷内通行可|きどうしきないつうこうか} hanya untuk MOBIL; {原付|げんつき} dan kendaraan ringan tidak."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう} {第|だい}21{条|じょう} ({軌道|きどう}{敷|しき}{内|ない}の{通行|つうこう}); Buku hlm. 68"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b09_kidou_ka-9a36331af9.png",
+   "category": "jebakan"
+  },
+  {
+   "id": "1797519951158",
+   "stars": 2,
+   "statement": "{道路|どうろ}{工事|こうじ}などで{道路|どうろ}の{左側|ひだりがわ}{部分|ぶぶん}だけでは{通行|つうこう}できないときは、{軌道|きどう}{敷|しき}{内|ない}を{通行|つうこう}することができる。",
+   "translation": "Jika karena pekerjaan jalan dsb. sisi kiri jalan saja tidak bisa dilalui, boleh lewat area rel.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{左側|ひだりがわ}{部分|ぶぶん}だけでは{通行|つうこう}できないとき",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar. Pengecualian."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b09_kidou_exc-d74d1108ec.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう} {第|だい}21{条|じょう} ({軌道|きどう}{敷|しき}{内|ない}の{通行|つうこう}); Buku hlm. 68"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "pengecualian"
+  },
+  {
+   "id": "1797519951160",
+   "stars": 1,
+   "statement": "{危険|きけん}{防止|ぼうし}のためやむを{得|え}ないときは、{軌道|きどう}{敷|しき}{内|ない}を{通行|つうこう}することができる。",
+   "translation": "Jika terpaksa untuk mencegah bahaya, boleh lewat area rel.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{危険|きけん}{防止|ぼうし}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b09_kidou_exc-d74d1108ec.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう} {第|だい}21{条|じょう} ({軌道|きどう}{敷|しき}{内|ない}の{通行|つうこう}); Buku hlm. 68"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "pengecualian"
+  },
+  {
+   "id": "1797519951162",
+   "stars": 3,
+   "statement": "{前方|ぜんぽう}の{信号|しんごう}{機|き}が{青|あお}{信号|しんごう}であっても、{交通|こうつう}が{混雑|こんざつ}していてそのまま{進行|しんこう}すると{交差|こうさ}{点|てん}{内|ない}で{止|と}まってしまい、{交差|こうさ}{道路|どうろ}の{交通|こうつう}を{妨害|ぼうがい}するおそれがあるときは、{交差|こうさ}{点|てん}に{進入|しんにゅう}してはならない。",
+   "translation": "Walau lampu hijau, jika lalu lintas padat sehingga akan berhenti di dalam persimpangan dan mengganggu jalan yang bersilangan, jangan masuk persimpangan.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{交差|こうさ}{点|てん}に{進入|しんにゅう}しない",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b09_shinnyuu-148414ef6d.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう} {第|だい}50{条|じょう} ({交差|こうさ}{点|てん}{等|とう}への{進入|しんにゅう}{禁止|きんし}); Buku hlm. 69"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "aturan"
+  },
+  {
+   "id": "1797519951164",
+   "stars": 3,
+   "statement": "{前方|ぜんぽう}が{混雑|こんざつ}しているため、{踏切|ふみきり}{内|ない}で{停止|ていし}するおそれがあったが、{警報|けいほう}{機|き}が{鳴|な}っていないのでそのまま{進入|しんにゅう}した。",
+   "translation": "Karena depan padat, ada kemungkinan berhenti di dalam perlintasan, tetapi alarm belum berbunyi jadi saya tetap masuk.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{踏切|ふみきり}に{進入|しんにゅう}しない",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH. Jika ada kemungkinan berhenti di dalam perlintasan, jangan masuk — ada atau tidak ada alarm."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b09_shinnyuu-148414ef6d.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう} {第|だい}50{条|じょう} ({交差|こうさ}{点|てん}{等|とう}への{進入|しんにゅう}{禁止|きんし}); Buku hlm. 69"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "situasi"
+  },
+  {
+   "id": "1797519951166",
+   "stars": 2,
+   "statement": "{前方|ぜんぽう}の{交通|こうつう}が{混雑|こんざつ}しているときは、{停止|ていし}{禁止|きんし}{部分|ぶぶん}の{標示|ひょうじ}{内|うち}で{停止|ていし}するおそれがあれば、その{中|なか}に{入|はい}ってはならない。",
+   "translation": "Jika depan padat dan bisa berhenti di dalam marka 'area dilarang berhenti', jangan masuk ke dalamnya.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{停止|ていし}{禁止|きんし}{部分|ぶぶん}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう} {第|だい}50{条|じょう} ({交差|こうさ}{点|てん}{等|とう}への{進入|しんにゅう}{禁止|きんし}); Buku hlm. 69"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b09_teishi_kinshi-ec8458dd22.png",
+   "category": "aturan"
+  },
+  {
+   "id": "1797519951168",
+   "stars": 2,
+   "statement": "{横断|おうだん}{歩道|ほどう}や{自転|じてん}{車|しゃ}{横断|おうだん}{帯|たい}の{先|さき}が{混雑|こんざつ}していて、その{上|うえ}で{止|と}まってしまうおそれがあるときは、{進入|しんにゅう}してはならない。",
+   "translation": "Jika di depan zebra cross/penyeberangan sepeda padat sehingga bisa berhenti di atasnya, jangan masuk.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{横断|おうだん}{歩道|ほどう}・{自転|じてん}{車|しゃ}{横断|おうだん}{帯|たい}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b09_shinnyuu-148414ef6d.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう} {第|だい}50{条|じょう} ({交差|こうさ}{点|てん}{等|とう}への{進入|しんにゅう}{禁止|きんし}); Buku hlm. 69"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "aturan"
+  },
+  {
+   "id": "1797519951170",
+   "stars": 2,
+   "statement": "{交差|こうさ}{点|てん}{内|ない}で{止|と}まってしまうおそれがあっても、{信号|しんごう}が{青|あお}であれば{進入|しんにゅう}してよい。",
+   "translation": "Walau bisa berhenti di dalam persimpangan, jika lampu hijau boleh masuk.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{青|あお}でも{進入|しんにゅう}しない",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH. Lampu hijau bukan perintah maju; jika bisa terjebak di dalam, jangan masuk."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b09_shinnyuu-148414ef6d.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう} {第|だい}50{条|じょう} ({交差|こうさ}{点|てん}{等|とう}への{進入|しんにゅう}{禁止|きんし}); Buku hlm. 69"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "jebakan"
+  },
+  {
+   "id": "1797519951172",
+   "stars": 1,
+   "statement": "{図|ず}の{標識|ひょうしき}のある{道路|どうろ}は、{歩行|ほこう}{者|しゃ}も{車|くるま}も{通行|つうこう}できない。",
+   "translation": "Jalan dengan rambu pada gambar tidak boleh dilewati pejalan kaki maupun kendaraan.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{通行止|つうこうど}め",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar. {通行止|つうこうど}め."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう} {第|だい}8{条|じょう} ({通行|つうこう}の{禁止|きんし}{等|とう}); {標識|ひょうしき}{令|れい}; Buku hlm. 67"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b09_tsuukoudome-b6a614d551.png",
+   "category": "interpretasi-rambu"
+  }
+ ]
+}

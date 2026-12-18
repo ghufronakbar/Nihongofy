@@ -1,0 +1,3310 @@
+{
+ "number": 1,
+ "titleJa": "信号",
+ "titleId": "Sinyal lalu lintas",
+ "romaji": "Shingou",
+ "kotoba": [
+  {
+   "id": "1797519947003",
+   "word": "信号",
+   "reading": "しんごう",
+   "romaji": "shingou",
+   "meaning": "Sinyal / isyarat lalu lintas",
+   "kind": "kata-benda",
+   "note": "Istilah umum untuk tanda dari lampu lalu lintas maupun dari petugas ({手|て}{信号|しんごう}・{灯火|とうか}{信号|しんごう}). Dalam soal, 「{信号|しんごう}に{従|したが}う」 = mematuhi sinyal.",
+   "source": "buku hlm. 10 · Bab 1 信号",
+   "example": {
+    "ja": "{前方|ぜんぽう}の{信号|しんごう}が{赤|あか}に{変|か}わったので、{停止|ていし}{位置|いち}で{止|と}まった。",
+    "id": "Sinyal di depan berubah merah, jadi saya berhenti di posisi berhenti."
+   },
+   "image": "gm_b01_sig_red-d40c88a664.png"
+  },
+  {
+   "id": "1797519947005",
+   "word": "信号機",
+   "reading": "しんごうき",
+   "romaji": "shingouki",
+   "meaning": "Lampu lalu lintas (perangkatnya)",
+   "kind": "kata-benda",
+   "note": "Bedakan: {信号|しんごう} = sinyal/artinya, {信号|しんごう}{機|き} = alatnya. Lampu Jepang biasanya mendatar, urutan dari kiri: hijau ({青|あお}) – kuning – merah.",
+   "source": "buku hlm. 10 · Bab 1 信号",
+   "example": {
+    "ja": "{信号|しんごう}{機|き}のない{交差|こうさ}{点|てん}では、とくに{左右|さゆう}の{安全|あんぜん}を{確|たし}かめる。",
+    "id": "Di persimpangan tanpa lampu lalu lintas, pastikan keamanan kiri-kanan dengan lebih teliti."
+   },
+   "image": "gm_b01_sig_green-0522878732.png"
+  },
+  {
+   "id": "1797519947007",
+   "word": "灯火",
+   "reading": "とうか",
+   "romaji": "touka",
+   "meaning": "Lampu yang menyala",
+   "kind": "istilah-teknis",
+   "note": "Di soal, 「〜{色|いろ}の{灯火|とうか}」 berarti lampu yang menyala tetap (tidak berkedip). Lawannya 「{灯火|とうか}の{点滅|てんめつ}」 (berkedip) yang artinya berbeda.",
+   "source": "buku hlm. 10 · Bab 1 信号",
+   "example": {
+    "ja": "{黄色|きいろ}の{灯火|とうか}と{黄色|きいろ}の{灯火|とうか}の{点滅|てんめつ}は、{意味|いみ}がちがう。",
+    "id": "Lampu kuning menyala dan lampu kuning berkedip artinya berbeda."
+   }
+  },
+  {
+   "id": "1797519947009",
+   "word": "青色の灯火",
+   "reading": "あおいろのとうか",
+   "romaji": "aoiro no touka",
+   "meaning": "Lampu hijau (harfiah: lampu biru)",
+   "kind": "istilah-teknis",
+   "note": "Orang Jepang menyebut lampu hijau 「{青|あお}」. Artinya kendaraan BOLEH lurus, belok kiri, belok kanan. Ini izin, bukan perintah wajib maju. Pengecualian: {原付|げんつき} di persimpangan wajib dua tahap tidak boleh langsung belok kanan.",
+   "source": "buku hlm. 10 · Bab 1 信号",
+   "example": {
+    "ja": "{青色|あおいろ}の{灯火|とうか}でも、{前方|ぜんぽう}が{渋滞|じゅうたい}しているときは{交差|こうさ}{点|てん}に{入|はい}らずに{待|ま}つ。",
+    "id": "Walau lampu hijau, jika depan macet, tunggu dan jangan masuk persimpangan."
+   },
+   "image": "gm_b01_sig_green-0522878732.png"
+  },
+  {
+   "id": "1797519947011",
+   "word": "黄色の灯火",
+   "reading": "きいろのとうか",
+   "romaji": "kiiro no touka",
+   "meaning": "Lampu kuning",
+   "kind": "istilah-teknis",
+   "note": "Pada prinsipnya kendaraan TIDAK boleh maju melewati posisi berhenti. Pengecualian: jika sudah terlalu dekat sehingga tidak bisa berhenti dengan aman, boleh terus.",
+   "source": "buku hlm. 11 · Bab 1 信号",
+   "example": {
+    "ja": "{黄色|きいろ}の{灯火|とうか}に{変|か}わったので、{停止|ていし}{線|せん}の{手前|てまえ}で{止|と}まった。",
+    "id": "Lampu berubah kuning, jadi saya berhenti sebelum garis stop."
+   },
+   "image": "gm_b01_sig_yellow-0696e24d85.png"
+  },
+  {
+   "id": "1797519947013",
+   "word": "赤色の灯火",
+   "reading": "あかいろのとうか",
+   "romaji": "akairo no touka",
+   "meaning": "Lampu merah",
+   "kind": "istilah-teknis",
+   "note": "Kendaraan tidak boleh melewati posisi berhenti. Kendaraan yang SUDAH sedang belok kiri/kanan saat lampu berubah merah boleh meneruskan.",
+   "source": "buku hlm. 11 · Bab 1 信号",
+   "example": {
+    "ja": "{赤色|あかいろ}の{灯火|とうか}のときは、{停止|ていし}{位置|いち}を{越|こ}えて{進|すす}んではならない。",
+    "id": "Saat lampu merah, dilarang maju melewati posisi berhenti."
+   },
+   "image": "gm_b01_sig_red-d40c88a664.png"
+  },
+  {
+   "id": "1797519947015",
+   "word": "矢印",
+   "reading": "やじるし",
+   "romaji": "yajirushi",
+   "meaning": "Tanda panah",
+   "kind": "kata-benda",
+   "note": "Pada lampu lalu lintas ada lampu panah tambahan. Arti panah hijau dan panah kuning sangat berbeda.",
+   "source": "buku hlm. 12 · Bab 1 信号",
+   "example": {
+    "ja": "{信号|しんごう}{機|き}の{下|した}に{右向|みぎむ}きの{矢印|やじるし}が{出|で}ている。",
+    "id": "Di bawah lampu lalu lintas muncul panah ke kanan."
+   },
+   "image": "gm_b01_sig_red_arrow_right-ac154acf39.png"
+  },
+  {
+   "id": "1797519947017",
+   "word": "青色の灯火の矢印",
+   "reading": "あおいろのとうかのやじるし",
+   "romaji": "aoiro no touka no yajirushi",
+   "meaning": "Lampu panah hijau",
+   "kind": "istilah-teknis",
+   "note": "Kendaraan boleh maju ke arah panah walaupun lampu utama merah/kuning. Panah ke kanan juga mengizinkan putar balik ({転回|てんかい}). TIDAK berlaku bagi {原付|げんつき} yang wajib {二|に}{段階|だんかい}{右折|うせつ} dan bagi {軽|けい}{車両|しゃりょう}.",
+   "source": "buku hlm. 12 · Bab 1 信号",
+   "example": {
+    "ja": "{右向|みぎむ}きの{矢印|やじるし}が{出|で}ているので、{自動|じどう}{車|しゃ}は{右折|うせつ}できる。",
+    "id": "Karena panah ke kanan menyala, mobil boleh belok kanan."
+   },
+   "image": "gm_b01_sig_red_arrow_right-ac154acf39.png"
+  },
+  {
+   "id": "1797519947019",
+   "word": "黄色の灯火の矢印",
+   "reading": "きいろのとうかのやじるし",
+   "romaji": "kiiro no touka no yajirushi",
+   "meaning": "Lampu panah kuning",
+   "kind": "istilah-teknis",
+   "note": "Khusus untuk {路面|ろめん}{電車|でんしゃ} (trem). Mobil dan {原付|げんつき} TIDAK boleh maju mengikuti panah kuning.",
+   "source": "buku hlm. 12 · Bab 1 信号",
+   "example": {
+    "ja": "{黄色|きいろ}の{矢印|やじるし}は{路面|ろめん}{電車|でんしゃ}のための{信号|しんごう}である。",
+    "id": "Panah kuning adalah sinyal untuk trem."
+   },
+   "image": "gm_b01_sig_red_arrow_yellow-5954fd776a.png"
+  },
+  {
+   "id": "1797519947021",
+   "word": "点滅",
+   "reading": "てんめつ",
+   "romaji": "tenmetsu",
+   "meaning": "Berkedip",
+   "kind": "kata-benda",
+   "note": "Lampu kuning berkedip = boleh maju dengan waspada. Lampu merah berkedip = wajib berhenti sejenak dulu. Jangan tertukar!",
+   "source": "buku hlm. 12 · Bab 1 信号",
+   "example": {
+    "ja": "{夜|よる}になると、この{交差|こうさ}{点|てん}の{信号|しんごう}は{点滅|てんめつ}に{変|か}わる。",
+    "id": "Pada malam hari, lampu di persimpangan ini berubah menjadi berkedip."
+   },
+   "image": "gm_b01_sig_yellow_flash-1c8f485371.png"
+  },
+  {
+   "id": "1797519947023",
+   "word": "黄色の灯火の点滅",
+   "reading": "きいろのとうかのてんめつ",
+   "romaji": "kiiro no touka no tenmetsu",
+   "meaning": "Lampu kuning berkedip",
+   "kind": "istilah-teknis",
+   "note": "Kendaraan boleh maju sambil memperhatikan lalu lintas lain ({他|ほか}の{交通|こうつう}に{注意|ちゅうい}して{進|すす}む). TIDAK wajib berhenti sejenak ({一時|いちじ}{停止|ていし}) maupun berjalan pelan ({徐行|じょこう}).",
+   "source": "buku hlm. 12 · Bab 1 信号",
+   "example": {
+    "ja": "{黄色|きいろ}の{点滅|てんめつ}{信号|しんごう}では、{他|ほか}の{交通|こうつう}に{注意|ちゅうい}して{進|すす}むことができる。",
+    "id": "Pada lampu kuning berkedip, boleh maju sambil memperhatikan lalu lintas lain."
+   },
+   "image": "gm_b01_sig_yellow_flash-1c8f485371.png"
+  },
+  {
+   "id": "1797519947025",
+   "word": "赤色の灯火の点滅",
+   "reading": "あかいろのとうかのてんめつ",
+   "romaji": "akairo no touka no tenmetsu",
+   "meaning": "Lampu merah berkedip",
+   "kind": "istilah-teknis",
+   "note": "WAJIB berhenti sejenak ({一時|いちじ}{停止|ていし}) di posisi berhenti, memastikan keadaan aman, baru boleh maju. Berjalan pelan tanpa berhenti = salah.",
+   "source": "buku hlm. 12 · Bab 1 信号",
+   "example": {
+    "ja": "{赤色|あかいろ}の{点滅|てんめつ}{信号|しんごう}では、{必|かなら}ず{一時|いちじ}{停止|ていし}してから{進|すす}む。",
+    "id": "Pada lampu merah berkedip, selalu berhenti sejenak dulu baru maju."
+   },
+   "image": "gm_b01_sig_red_flash-8644ee8bce.png"
+  },
+  {
+   "id": "1797519947027",
+   "word": "進んでもよい",
+   "reading": "すすんでもよい",
+   "romaji": "susunde mo yoi",
+   "meaning": "Boleh maju",
+   "kind": "ungkapan-soal",
+   "note": "Makna lampu hijau menurut buku: 「{進|すす}んでもよい」 (boleh maju), BUKAN 「{進|すす}め」 (perintah maju). Jadi jika keadaan tidak memungkinkan, jangan maju.",
+   "source": "buku hlm. 14 · Bab 1 信号",
+   "example": {
+    "ja": "{青|あお}{信号|しんごう}は「{進|すす}め」ではなく「{進|すす}んでもよい」という{意味|いみ}だ。",
+    "id": "Lampu hijau bukan berarti 'majulah', melainkan 'boleh maju'."
+   }
+  },
+  {
+   "id": "1797519947029",
+   "word": "命令",
+   "reading": "めいれい",
+   "romaji": "meirei",
+   "meaning": "Perintah",
+   "kind": "kata-benda",
+   "note": "Dipakai di buku untuk menegaskan bahwa lampu hijau bukan perintah wajib maju.",
+   "source": "buku hlm. 14 · Bab 1 信号",
+   "example": {
+    "ja": "{青色|あおいろ}の{灯火|とうか}は「{進|すす}め」という{命令|めいれい}ではない。",
+    "id": "Lampu hijau bukan perintah 'majulah'."
+   }
+  },
+  {
+   "id": "1797519947031",
+   "word": "直進",
+   "reading": "ちょくしん",
+   "romaji": "chokushin",
+   "meaning": "Jalan lurus",
+   "kind": "kata-benda",
+   "note": "Bergerak lurus melewati persimpangan. Pada {二|に}{段階|だんかい}{右折|うせつ}, langkah pertama {原付|げんつき} adalah {直進|ちょくしん}.",
+   "source": "buku hlm. 10 · Bab 1 信号",
+   "example": {
+    "ja": "{原付|げんつき}は{右折|うせつ}する{地点|ちてん}まで{直進|ちょくしん}する。",
+    "id": "原付 berjalan lurus sampai titik tempat ia akan belok kanan."
+   },
+   "image": "gm_b01_two_stage_sign-76b1c1eb4e.png"
+  },
+  {
+   "id": "1797519947033",
+   "word": "左折",
+   "reading": "させつ",
+   "romaji": "sasetsu",
+   "meaning": "Belok kiri",
+   "kind": "kata-benda",
+   "note": "Di Jepang lalu lintas lajur kiri; belok kiri relatif mudah, tetapi tetap waspada terhadap pejalan kaki dan sepeda.",
+   "source": "buku hlm. 10 · Bab 1 信号",
+   "example": {
+    "ja": "{交差|こうさ}{点|てん}を{左折|させつ}するときは、{歩行|ほこう}{者|しゃ}に{注意|ちゅうい}する。",
+    "id": "Saat belok kiri di persimpangan, perhatikan pejalan kaki."
+   }
+  },
+  {
+   "id": "1797519947035",
+   "word": "右折",
+   "reading": "うせつ",
+   "romaji": "usetsu",
+   "meaning": "Belok kanan",
+   "kind": "kata-benda",
+   "note": "Belok kanan memotong lajur berlawanan, sehingga paling sering menjadi topik soal (terutama cara belok kanan {原付|げんつき}).",
+   "source": "buku hlm. 10 · Bab 1 信号",
+   "example": {
+    "ja": "この{交差|こうさ}{点|てん}では、{原付|げんつき}は{二|に}{段階|だんかい}の{方法|ほうほう}で{右折|うせつ}する。",
+    "id": "Di persimpangan ini, 原付 belok kanan dengan cara dua tahap."
+   }
+  },
+  {
+   "id": "1797519947037",
+   "word": "転回",
+   "reading": "てんかい",
+   "romaji": "tenkai",
+   "meaning": "Putar balik (U-turn)",
+   "kind": "kata-benda",
+   "note": "Panah hijau ke kanan juga mengizinkan putar balik. Tempat yang dilarang {転回|てんかい} dibahas di bab lain.",
+   "source": "buku hlm. 12 · Bab 1 信号",
+   "example": {
+    "ja": "{右向|みぎむ}きの{矢印|やじるし}のときは、{転回|てんかい}することもできる。",
+    "id": "Saat panah ke kanan, putar balik juga diperbolehkan."
+   },
+   "image": "gm_b01_sig_red_arrow_right-ac154acf39.png"
+  },
+  {
+   "id": "1797519947039",
+   "word": "二段階右折",
+   "reading": "にだんかいうせつ",
+   "romaji": "nidankai usetsu",
+   "meaning": "Belok kanan dua tahap",
+   "kind": "istilah-teknis",
+   "note": "Cara belok kanan khusus {原付|げんつき} (dan kendaraan ringan): lurus di tepi kiri sampai seberang persimpangan, berhenti, ubah arah ke kanan, tunggu lampu arah itu hijau, lalu maju. Wajib di persimpangan yang diatur (lampu dsb.) dan (a) ada rambu {二|に}{段階|だんかい}, atau (b) memiliki 3 lajur atau lebih.",
+   "source": "buku hlm. 10 · Bab 1 信号",
+   "example": {
+    "ja": "{片側|かたがわ}3{車線|しゃせん}の{交差|こうさ}{点|てん}なので、{原付|げんつき}は{二|に}{段階|だんかい}{右折|うせつ}をした。",
+    "id": "Karena persimpangan itu 3 lajur per arah, 原付 melakukan belok kanan dua tahap."
+   },
+   "image": "gm_b01_two_stage_sign-76b1c1eb4e.png"
+  },
+  {
+   "id": "1797519947041",
+   "word": "向きを変える",
+   "reading": "むきをかえる",
+   "romaji": "muki o kaeru",
+   "meaning": "Mengubah arah hadap",
+   "kind": "kata-kerja",
+   "note": "Langkah kedua {二|に}{段階|だんかい}{右折|うせつ}: setelah lurus sampai seberang, {原付|げんつき} memutar arah menghadap jalan tujuan lalu menunggu.",
+   "source": "buku hlm. 10 · Bab 1 信号",
+   "example": {
+    "ja": "{交差|こうさ}{点|てん}の{向|む}こう{側|がわ}で{向|む}きを{変|か}えて、{信号|しんごう}が{青|あお}になるのを{待|ま}つ。",
+    "id": "Di sisi seberang persimpangan, ubah arah dan tunggu sampai lampu hijau."
+   },
+   "image": "gm_b01_two_stage_sign-76b1c1eb4e.png"
+  },
+  {
+   "id": "1797519947043",
+   "word": "地点",
+   "reading": "ちてん",
+   "romaji": "chiten",
+   "meaning": "Titik / lokasi",
+   "kind": "kata-benda",
+   "note": "「{右折|うせつ}する{地点|ちてん}」 = titik tempat belok kanan (sudut seberang persimpangan pada {二|に}{段階|だんかい}{右折|うせつ}).",
+   "source": "buku hlm. 10 · Bab 1 信号",
+   "example": {
+    "ja": "{右折|うせつ}する{地点|ちてん}まで{直進|ちょくしん}する。",
+    "id": "Jalan lurus sampai titik belok kanan."
+   }
+  },
+  {
+   "id": "1797519947045",
+   "word": "車",
+   "reading": "くるま",
+   "romaji": "kuruma",
+   "meaning": "Kendaraan (istilah dalam soal)",
+   "kind": "istilah-teknis",
+   "note": "Dalam buku & soal ujian, 「{車|くるま}」 mencakup {自動|じどう}{車|しゃ}, {一般原動機付自転車|いっぱんげんどうきつきじてんしゃ}, dan {軽|けい}{車両|しゃりょう} — bukan hanya mobil! Jadi aturan untuk 「{車|くるま}」 berlaku juga bagi {原付|げんつき}.",
+   "source": "buku hlm. 10 · Bab 1 信号",
+   "example": {
+    "ja": "{車|くるま}は、{停止|ていし}{位置|いち}を{越|こ}えて{進|すす}んではならない。",
+    "id": "Kendaraan dilarang maju melewati posisi berhenti."
+   }
+  },
+  {
+   "id": "1797519947047",
+   "word": "車両",
+   "reading": "しゃりょう",
+   "romaji": "sharyou",
+   "meaning": "Kendaraan (istilah hukum)",
+   "kind": "istilah-teknis",
+   "note": "Istilah hukum untuk kendaraan (mobil, {原付|げんつき}, kendaraan ringan, dll.). Muncul dalam kata gabungan seperti {車両|しゃりょう}{通行|つうこう}{帯|たい}.",
+   "source": "buku hlm. 10 · Bab 1 信号",
+   "example": {
+    "ja": "{車両|しゃりょう}は{信号|しんごう}に{従|したが}わなければならない。",
+    "id": "Kendaraan wajib mematuhi sinyal."
+   }
+  },
+  {
+   "id": "1797519947049",
+   "word": "自動車",
+   "reading": "じどうしゃ",
+   "romaji": "jidousha",
+   "meaning": "Mobil / kendaraan bermotor (selain 原付)",
+   "kind": "kata-benda",
+   "note": "Mencakup mobil biasa, truk, bus, dan sepeda motor besar. Berbeda dengan {原付|げんつき} dalam cara belok kanan.",
+   "source": "buku hlm. 10 · Bab 1 信号",
+   "example": {
+    "ja": "{自動|じどう}{車|しゃ}は{青色|あおいろ}の{灯火|とうか}で{右折|うせつ}することができる。",
+    "id": "Mobil boleh belok kanan saat lampu hijau."
+   }
+  },
+  {
+   "id": "1797519947051",
+   "word": "原動機付自転車",
+   "reading": "げんどうきつきじてんしゃ",
+   "romaji": "gendouki-tsuki jitensha",
+   "meaning": "Sepeda motor kecil (disingkat 原付)",
+   "kind": "istilah-teknis",
+   "note": "Kendaraan yang dibahas dalam ujian ini. Istilah hukum saat ini membaginya menjadi {一般原動機付自転車|いっぱんげんどうきつきじてんしゃ} dan {特定小型原動機付自転車|とくていこがたげんどうきつきじてんしゃ}.",
+   "source": "buku hlm. 10 · Bab 1 信号",
+   "example": {
+    "ja": "{原動機付自転車|げんどうきつきじてんしゃ}で{交差|こうさ}{点|てん}を{右折|うせつ}する。",
+    "id": "Belok kanan di persimpangan dengan 原付."
+   }
+  },
+  {
+   "id": "1797519947053",
+   "word": "一般原動機付自転車",
+   "reading": "いっぱんげんどうきつきじてんしゃ",
+   "romaji": "ippan gendouki-tsuki jitensha",
+   "meaning": "原付 biasa (kategori resmi saat ini)",
+   "kind": "istilah-teknis",
+   "note": "Nama resmi untuk {原付|げんつき} yang dikendarai dengan SIM {原付|げんつき}. Soal ujian dan buku sering memakai istilah ini, misalnya 「{二|に}{段階|だんかい}{右折|うせつ}する{一般原動機付自転車|いっぱんげんどうきつきじてんしゃ}」.",
+   "source": "buku hlm. 10 · Bab 1 信号",
+   "example": {
+    "ja": "{一般原動機付自転車|いっぱんげんどうきつきじてんしゃ}は{二|に}{段階|だんかい}{右折|うせつ}が{必要|ひつよう}な{場合|ばあい}がある。",
+    "id": "原付 biasa ada kalanya wajib belok kanan dua tahap."
+   }
+  },
+  {
+   "id": "1797519947055",
+   "word": "軽車両",
+   "reading": "けいしゃりょう",
+   "romaji": "keisharyou",
+   "meaning": "Kendaraan ringan",
+   "kind": "istilah-teknis",
+   "note": "Kendaraan tanpa mesin: {自転|じてん}{車|しゃ}, {荷車|にぐるま}, リヤカー, そり, {牛馬|ぎゅうば} dll. Saat belok kanan di persimpangan selalu dengan cara dua tahap, dan tidak boleh memakai panah hijau ke kanan.",
+   "source": "buku hlm. 10 · Bab 1 信号",
+   "example": {
+    "ja": "{自転|じてん}{車|しゃ}は{軽|けい}{車両|しゃりょう}に{含|ふく}まれる。",
+    "id": "Sepeda termasuk kendaraan ringan."
+   }
+  },
+  {
+   "id": "1797519947057",
+   "word": "自転車",
+   "reading": "じてんしゃ",
+   "romaji": "jitensha",
+   "meaning": "Sepeda",
+   "kind": "kata-benda",
+   "note": "Termasuk {軽|けい}{車両|しゃりょう} (kendaraan ringan).",
+   "source": "buku hlm. 10 · Bab 1 信号",
+   "example": {
+    "ja": "{自転|じてん}{車|しゃ}も{信号|しんごう}に{従|したが}わなければならない。",
+    "id": "Sepeda pun wajib mematuhi sinyal."
+   }
+  },
+  {
+   "id": "1797519947059",
+   "word": "荷車",
+   "reading": "にぐるま",
+   "romaji": "niguruma",
+   "meaning": "Gerobak barang",
+   "kind": "kata-benda",
+   "note": "Contoh {軽|けい}{車両|しゃりょう}.",
+   "source": "buku hlm. 10 · Bab 1 信号",
+   "example": {
+    "ja": "{荷車|にぐるま}も{軽|けい}{車両|しゃりょう}の{一|ひと}つだ。",
+    "id": "Gerobak barang juga salah satu kendaraan ringan."
+   }
+  },
+  {
+   "id": "1797519947061",
+   "word": "リヤカー",
+   "reading": "リヤカー",
+   "romaji": "riyakaa",
+   "meaning": "Gerobak tarik (rear car)",
+   "kind": "kata-benda",
+   "note": "Gerobak kecil beroda dua yang ditarik; termasuk {軽|けい}{車両|しゃりょう}.",
+   "source": "buku hlm. 10 · Bab 1 信号",
+   "example": {
+    "ja": "リヤカーは{軽|けい}{車両|しゃりょう}である。",
+    "id": "Rear car adalah kendaraan ringan."
+   }
+  },
+  {
+   "id": "1797519947063",
+   "word": "そり",
+   "reading": "そり",
+   "romaji": "sori",
+   "meaning": "Kereta luncur (salju)",
+   "kind": "kata-benda",
+   "note": "Termasuk {軽|けい}{車両|しゃりょう} menurut buku.",
+   "source": "buku hlm. 10 · Bab 1 信号",
+   "example": {
+    "ja": "{雪道|ゆきみち}でそりを{引|ひ}く。",
+    "id": "Menarik kereta luncur di jalan bersalju."
+   }
+  },
+  {
+   "id": "1797519947065",
+   "word": "牛馬",
+   "reading": "ぎゅうば",
+   "romaji": "gyuuba",
+   "meaning": "Sapi dan kuda",
+   "kind": "kata-benda",
+   "note": "Hewan tunggangan/penarik di jalan dianggap {軽|けい}{車両|しゃりょう}.",
+   "source": "buku hlm. 10 · Bab 1 信号",
+   "example": {
+    "ja": "{牛馬|ぎゅうば}も{軽|けい}{車両|しゃりょう}として{扱|あつか}われる。",
+    "id": "Sapi dan kuda juga diperlakukan sebagai kendaraan ringan."
+   }
+  },
+  {
+   "id": "1797519947067",
+   "word": "路面電車",
+   "reading": "ろめんでんしゃ",
+   "romaji": "romen densha",
+   "meaning": "Trem (kereta di jalan raya)",
+   "kind": "kata-benda",
+   "note": "Kereta yang berjalan di atas rel yang dipasang di jalan. Dalam klasifikasi buku termasuk 「{車|くるま}など」. Hanya trem yang boleh mengikuti panah kuning.",
+   "source": "buku hlm. 12 · Bab 1 信号",
+   "example": {
+    "ja": "{黄色|きいろ}の{矢印|やじるし}の{信号|しんごう}では、{路面|ろめん}{電車|でんしゃ}だけが{矢印|やじるし}の{方向|ほうこう}に{進|すす}める。",
+    "id": "Pada sinyal panah kuning, hanya trem yang boleh maju ke arah panah."
+   },
+   "image": "gm_b01_sig_red_arrow_yellow-5954fd776a.png"
+  },
+  {
+   "id": "1797519947069",
+   "word": "レール",
+   "reading": "レール",
+   "romaji": "reeru",
+   "meaning": "Rel",
+   "kind": "kata-benda",
+   "note": "「{道路|どうろ}{上|じょう}に{敷|し}かれたレール」 = rel yang dipasang di permukaan jalan (untuk trem).",
+   "source": "buku hlm. 12 · Bab 1 信号",
+   "example": {
+    "ja": "{道路|どうろ}にレールが{敷|し}かれている。",
+    "id": "Di jalan terpasang rel."
+   }
+  },
+  {
+   "id": "1797519947071",
+   "word": "区分",
+   "reading": "くぶん",
+   "romaji": "kubun",
+   "meaning": "Klasifikasi / pembagian",
+   "kind": "kata-benda",
+   "note": "「{区分|くぶん}では『{車|くるま}など』になる」 = menurut klasifikasinya termasuk 'kendaraan dsb.'. Juga dipakai: 「{線|せん}で{区分|くぶん}された{部分|ぶぶん}」.",
+   "source": "buku hlm. 12 · Bab 1 信号",
+   "example": {
+    "ja": "{路面|ろめん}{電車|でんしゃ}は{区分|くぶん}では「{車|くるま}など」になる。",
+    "id": "Trem dalam klasifikasi termasuk 'kendaraan dsb.'."
+   }
+  },
+  {
+   "id": "1797519947073",
+   "word": "交差点",
+   "reading": "こうさてん",
+   "romaji": "kousaten",
+   "meaning": "Persimpangan",
+   "kind": "kata-benda",
+   "note": "Tempat dua jalan atau lebih bersilangan. Bab 4 membahasnya lebih jauh.",
+   "source": "buku hlm. 10 · Bab 1 信号",
+   "example": {
+    "ja": "{交差|こうさ}{点|てん}の{手前|てまえ}で{速度|そくど}を{落|お}とす。",
+    "id": "Kurangi kecepatan sebelum persimpangan."
+   }
+  },
+  {
+   "id": "1797519947075",
+   "word": "交通整理",
+   "reading": "こうつうせいり",
+   "romaji": "koutsuu seiri",
+   "meaning": "Pengaturan lalu lintas",
+   "kind": "istilah-teknis",
+   "note": "Pengaturan arus dengan lampu lalu lintas atau oleh polisi. 「{交通|こうつう}{整理|せいり}が{行|おこな}われている{交差|こうさ}{点|てん}」 = persimpangan yang diatur lampu lalu lintas dsb. Syarat wajib {二|に}{段階|だんかい}{右折|うせつ}.",
+   "source": "buku hlm. 10 · Bab 1 信号",
+   "example": {
+    "ja": "{交通|こうつう}{整理|せいり}が{行|おこな}われている{交差|こうさ}{点|てん}では、{信号|しんごう}に{従|したが}って{通行|つうこう}する。",
+    "id": "Di persimpangan yang diatur, berjalanlah mengikuti sinyal."
+   }
+  },
+  {
+   "id": "1797519947077",
+   "word": "車両通行帯",
+   "reading": "しゃりょうつうこうたい",
+   "romaji": "sharyou tsuukoutai",
+   "meaning": "Lajur kendaraan (bermarka)",
+   "kind": "istilah-teknis",
+   "note": "Jalan yang dibagi menjadi beberapa lajur dengan garis. Persimpangan yang diatur dengan 3 lajur atau lebih (searah) → {原付|げんつき} wajib dua tahap (kecuali ada rambu {小回|こまわ}り).",
+   "source": "buku hlm. 10 · Bab 1 信号",
+   "example": {
+    "ja": "{車両|しゃりょう}{通行|つうこう}{帯|たい}が3つ{以上|いじょう}ある{交差|こうさ}{点|てん}では、{原付|げんつき}は{二|に}{段階|だんかい}{右折|うせつ}をする。",
+    "id": "Di persimpangan dengan 3 lajur atau lebih, 原付 belok kanan dua tahap."
+   },
+   "image": "gm_b01_two_stage_3lanes-db99eed082.png"
+  },
+  {
+   "id": "1797519947079",
+   "word": "車線",
+   "reading": "しゃせん",
+   "romaji": "shasen",
+   "meaning": "Lajur jalan",
+   "kind": "kata-benda",
+   "note": "Bagian jalan yang dibatasi garis untuk dilalui kendaraan. 「3{車線|しゃせん}」 = tiga lajur.",
+   "source": "buku hlm. 10 · Bab 1 信号",
+   "example": {
+    "ja": "この{道路|どうろ}は{片側|かたがわ}3{車線|しゃせん}だ。",
+    "id": "Jalan ini tiga lajur per arah."
+   },
+   "image": "gm_b01_two_stage_3lanes-db99eed082.png"
+  },
+  {
+   "id": "1797519947081",
+   "word": "停止位置",
+   "reading": "ていしいち",
+   "romaji": "teishi ichi",
+   "meaning": "Posisi berhenti",
+   "kind": "istilah-teknis",
+   "note": "Tempat kendaraan harus berhenti: (1) ada garis stop → tepat sebelum garis; (2) persimpangan tanpa garis → tepat sebelum persimpangan; (3) tanpa garis tapi ada zebra cross/penyeberangan sepeda → tepat sebelumnya; (4) di luar persimpangan, ada zebra cross/penyeberangan sepeda/perlintasan KA → tepat sebelumnya; (5) di luar persimpangan, hanya ada lampu → tepat sebelum lampu.",
+   "source": "buku hlm. 11 · Bab 1 信号",
+   "example": {
+    "ja": "{停止|ていし}{線|せん}がないので、{交差|こうさ}{点|てん}の{直前|ちょくぜん}で{止|と}まった。",
+    "id": "Karena tidak ada garis stop, saya berhenti tepat sebelum persimpangan."
+   },
+   "image": "gm_b01_stop_positions-fe762467e4.png"
+  },
+  {
+   "id": "1797519947083",
+   "word": "停止線",
+   "reading": "ていしせん",
+   "romaji": "teishisen",
+   "meaning": "Garis berhenti (stop line)",
+   "kind": "kata-benda",
+   "note": "Garis putih melintang di jalan. Jika ada, posisi berhenti adalah tepat sebelum garis ini.",
+   "source": "buku hlm. 11 · Bab 1 信号",
+   "example": {
+    "ja": "{停止|ていし}{線|せん}の{直前|ちょくぜん}で{止|と}まる。",
+    "id": "Berhenti tepat sebelum garis stop."
+   },
+   "image": "gm_b01_stop_positions-fe762467e4.png"
+  },
+  {
+   "id": "1797519947085",
+   "word": "直前",
+   "reading": "ちょくぜん",
+   "romaji": "chokuzen",
+   "meaning": "Tepat sebelum (tepat di depan)",
+   "kind": "kata-benda",
+   "note": "Dalam aturan posisi berhenti: 「〜の{直前|ちょくぜん}」 = tepat sebelum (dari arah kendaraan datang), jangan sampai melewatinya.",
+   "source": "buku hlm. 11 · Bab 1 信号",
+   "example": {
+    "ja": "{横断|おうだん}{歩道|ほどう}の{直前|ちょくぜん}で{一時|いちじ}{停止|ていし}する。",
+    "id": "Berhenti sejenak tepat sebelum zebra cross."
+   }
+  },
+  {
+   "id": "1797519947087",
+   "word": "横断歩道",
+   "reading": "おうだんほどう",
+   "romaji": "oudan hodou",
+   "meaning": "Zebra cross / penyeberangan pejalan kaki",
+   "kind": "kata-benda",
+   "note": "Jika tidak ada garis stop tetapi ada zebra cross, posisi berhenti = tepat sebelum zebra cross.",
+   "source": "buku hlm. 11 · Bab 1 信号",
+   "example": {
+    "ja": "{横断|おうだん}{歩道|ほどう}の{手前|てまえ}で{止|と}まる。",
+    "id": "Berhenti sebelum zebra cross."
+   },
+   "image": "gm_b01_remaining_pedestrian-3f6eed6fd3.png"
+  },
+  {
+   "id": "1797519947089",
+   "word": "自転車横断帯",
+   "reading": "じてんしゃおうだんたい",
+   "romaji": "jitensha oudantai",
+   "meaning": "Jalur penyeberangan sepeda",
+   "kind": "kata-benda",
+   "note": "Marka penyeberangan khusus sepeda; diperlakukan seperti zebra cross untuk posisi berhenti.",
+   "source": "buku hlm. 11 · Bab 1 信号",
+   "example": {
+    "ja": "{自転|じてん}{車|しゃ}{横断|おうだん}{帯|たい}の{直前|ちょくぜん}が{停止|ていし}{位置|いち}になる。",
+    "id": "Posisi berhenti menjadi tepat sebelum jalur penyeberangan sepeda."
+   }
+  },
+  {
+   "id": "1797519947091",
+   "word": "踏切",
+   "reading": "ふみきり",
+   "romaji": "fumikiri",
+   "meaning": "Perlintasan kereta api",
+   "kind": "kata-benda",
+   "note": "Di luar persimpangan, bila ada lampu dan perlintasan KA, posisi berhenti = tepat sebelum perlintasan. (Aturan melintasi perlintasan dibahas di Bab 22.)",
+   "source": "buku hlm. 11 · Bab 1 信号",
+   "example": {
+    "ja": "{踏切|ふみきり}の{直前|ちょくぜん}で{止|と}まる。",
+    "id": "Berhenti tepat sebelum perlintasan kereta."
+   }
+  },
+  {
+   "id": "1797519947093",
+   "word": "停止",
+   "reading": "ていし",
+   "romaji": "teishi",
+   "meaning": "Berhenti",
+   "kind": "kata-benda",
+   "note": "Kata umum untuk berhenti. Lihat juga {一時|いちじ}{停止|ていし} (berhenti sejenak).",
+   "source": "buku hlm. 11 · Bab 1 信号",
+   "example": {
+    "ja": "{黄色|きいろ}の{灯火|とうか}では、{停止|ていし}{位置|いち}で{停止|ていし}する。",
+    "id": "Saat lampu kuning, berhenti di posisi berhenti."
+   }
+  },
+  {
+   "id": "1797519947095",
+   "word": "一時停止",
+   "reading": "いちじていし",
+   "romaji": "ichiji teishi",
+   "meaning": "Berhenti sejenak (berhenti total)",
+   "kind": "istilah-teknis",
+   "note": "Roda harus benar-benar berhenti sesaat, lalu pastikan aman sebelum maju. Wajib pada lampu merah berkedip.",
+   "source": "buku hlm. 12 · Bab 1 信号",
+   "example": {
+    "ja": "{赤色|あかいろ}の{点滅|てんめつ}{信号|しんごう}では、{停止|ていし}{位置|いち}で{一時|いちじ}{停止|ていし}する。",
+    "id": "Pada lampu merah berkedip, berhenti sejenak di posisi berhenti."
+   },
+   "image": "gm_b01_sig_red_flash-8644ee8bce.png"
+  },
+  {
+   "id": "1797519947097",
+   "word": "徐行",
+   "reading": "じょこう",
+   "romaji": "jokou",
+   "meaning": "Berjalan pelan (bisa berhenti seketika)",
+   "kind": "istilah-teknis",
+   "note": "Definisi: kecepatan yang memungkinkan kendaraan segera berhenti. Bedakan dengan {一時|いちじ}{停止|ていし} (benar-benar berhenti). Lampu kuning berkedip tidak mewajibkan {徐行|じょこう}.",
+   "source": "buku hlm. 12 · Bab 1 信号",
+   "example": {
+    "ja": "{見通|みとお}しの{悪|わる}い{場所|ばしょ}では{徐行|じょこう}する。",
+    "id": "Di tempat dengan pandangan terhalang, berjalanlah pelan."
+   }
+  },
+  {
+   "id": "1797519947099",
+   "word": "急ブレーキ",
+   "reading": "きゅうブレーキ",
+   "romaji": "kyuu bureeki",
+   "meaning": "Rem mendadak",
+   "kind": "kata-benda",
+   "note": "「{安全|あんぜん}に{停止|ていし}できない」 menurut buku berarti hanya bisa berhenti jika menginjak rem mendadak.",
+   "source": "buku hlm. 11 · Bab 1 信号",
+   "example": {
+    "ja": "{急|きゅう}ブレーキをかけなければ{止|と}まれないときは、そのまま{進|すす}む。",
+    "id": "Jika hanya bisa berhenti dengan rem mendadak, teruskan saja."
+   }
+  },
+  {
+   "id": "1797519947101",
+   "word": "安全に停止できない",
+   "reading": "あんぜんにていしできない",
+   "romaji": "anzen ni teishi dekinai",
+   "meaning": "Tidak dapat berhenti dengan aman",
+   "kind": "ungkapan-soal",
+   "note": "Kunci pengecualian lampu kuning: kendaraan sudah dekat posisi berhenti dan hanya bisa berhenti dengan rem mendadak → boleh terus.",
+   "source": "buku hlm. 11 · Bab 1 信号",
+   "example": {
+    "ja": "{停止|ていし}{位置|いち}で{安全|あんぜん}に{停止|ていし}できない{場合|ばあい}は、そのまま{進|すす}める。",
+    "id": "Jika tidak bisa berhenti dengan aman di posisi berhenti, boleh terus."
+   },
+   "image": "gm_b01_sig_yellow-0696e24d85.png"
+  },
+  {
+   "id": "1797519947103",
+   "word": "安全を確認する",
+   "reading": "あんぜんをかくにんする",
+   "romaji": "anzen o kakunin suru",
+   "meaning": "Memastikan keadaan aman",
+   "kind": "kata-kerja",
+   "note": "Biasanya dipasangkan dengan {一時|いちじ}{停止|ていし}: berhenti → pastikan aman → baru maju.",
+   "source": "buku hlm. 12 · Bab 1 信号",
+   "example": {
+    "ja": "{一時|いちじ}{停止|ていし}して{安全|あんぜん}を{確認|かくにん}してから{進|すす}む。",
+    "id": "Berhenti sejenak, pastikan aman, lalu maju."
+   }
+  },
+  {
+   "id": "1797519947105",
+   "word": "確かめる",
+   "reading": "たしかめる",
+   "romaji": "tashikameru",
+   "meaning": "Memeriksa / memastikan",
+   "kind": "kata-kerja",
+   "note": "Sinonim lebih umum dari {確認|かくにん}する.",
+   "source": "buku hlm. 14 · Bab 1 信号",
+   "example": {
+    "ja": "{歩行|ほこう}{者|しゃ}がいないことを{確|たし}かめてから{発進|はっしん}する。",
+    "id": "Pastikan tidak ada pejalan kaki, lalu berangkat."
+   }
+  },
+  {
+   "id": "1797519947107",
+   "word": "他の交通に注意して進む",
+   "reading": "ほかのこうつうにちゅういしてすすむ",
+   "romaji": "hoka no koutsuu ni chuui shite susumu",
+   "meaning": "Maju sambil memperhatikan lalu lintas lain",
+   "kind": "ungkapan-soal",
+   "note": "Frasa kunci untuk lampu kuning BERKEDIP dan papan {左折|させつ}{可|か}. Hati-hati: untuk lampu kuning MENYALA frasa ini tidak berlaku.",
+   "source": "buku hlm. 12 · Bab 1 信号",
+   "example": {
+    "ja": "{黄色|きいろ}の{点滅|てんめつ}{信号|しんごう}では、{他|ほか}の{交通|こうつう}に{注意|ちゅうい}して{進|すす}むことができる。",
+    "id": "Pada lampu kuning berkedip, boleh maju sambil memperhatikan lalu lintas lain."
+   }
+  },
+  {
+   "id": "1797519947109",
+   "word": "警察官",
+   "reading": "けいさつかん",
+   "romaji": "keisatsukan",
+   "meaning": "Polisi",
+   "kind": "kata-benda",
+   "note": "Isyarat polisi (tangan/lampu) lebih diutamakan daripada lampu lalu lintas.",
+   "source": "buku hlm. 13 · Bab 1 信号",
+   "example": {
+    "ja": "{警察|けいさつ}{官|かん}の{手|て}{信号|しんごう}に{従|したが}う。",
+    "id": "Mematuhi isyarat tangan polisi."
+   },
+   "image": "gm_b01_police_arms_horizontal-81dd38f081.png"
+  },
+  {
+   "id": "1797519947111",
+   "word": "交通巡視員",
+   "reading": "こうつうじゅんしいん",
+   "romaji": "koutsuu junshiin",
+   "meaning": "Petugas patroli lalu lintas",
+   "kind": "kata-benda",
+   "note": "Pegawai kepolisian yang menertibkan dan mengatur lalu lintas. Isyaratnya wajib dipatuhi sama seperti isyarat polisi.",
+   "source": "buku hlm. 13 · Bab 1 信号",
+   "example": {
+    "ja": "{交通|こうつう}{巡視|じゅんし}{員|いん}が{交差|こうさ}{点|てん}で{交通|こうつう}{整理|せいり}をしている。",
+    "id": "Petugas patroli sedang mengatur lalu lintas di persimpangan."
+   }
+  },
+  {
+   "id": "1797519947113",
+   "word": "警察職員",
+   "reading": "けいさつしょくいん",
+   "romaji": "keisatsu shokuin",
+   "meaning": "Pegawai kepolisian",
+   "kind": "kata-benda",
+   "note": "Kategori yang mencakup {交通|こうつう}{巡視|じゅんし}{員|いん}.",
+   "source": "buku hlm. 13 · Bab 1 信号",
+   "example": {
+    "ja": "{交通|こうつう}{巡視|じゅんし}{員|いん}は{警察|けいさつ}{職員|しょくいん}である。",
+    "id": "Petugas patroli lalu lintas adalah pegawai kepolisian."
+   }
+  },
+  {
+   "id": "1797519947115",
+   "word": "取り締まり",
+   "reading": "とりしまり",
+   "romaji": "torishimari",
+   "meaning": "Penertiban / penindakan pelanggaran",
+   "kind": "kata-benda",
+   "note": "「{交通|こうつう}の{取|と}り{締|し}まり」 = penindakan pelanggaran lalu lintas.",
+   "source": "buku hlm. 13 · Bab 1 信号",
+   "example": {
+    "ja": "{交通|こうつう}の{取|と}り{締|し}まりが{行|おこな}われている。",
+    "id": "Sedang dilakukan penertiban lalu lintas."
+   }
+  },
+  {
+   "id": "1797519947117",
+   "word": "腕",
+   "reading": "うで",
+   "romaji": "ude",
+   "meaning": "Lengan",
+   "kind": "kata-benda",
+   "note": "Posisi lengan polisi menentukan arti isyarat tangan.",
+   "source": "buku hlm. 13 · Bab 1 信号",
+   "example": {
+    "ja": "{警察|けいさつ}{官|かん}が{腕|うで}を{水平|すいへい}に{上|あ}げている。",
+    "id": "Polisi merentangkan lengannya mendatar."
+   },
+   "image": "gm_b01_police_arms_horizontal-81dd38f081.png"
+  },
+  {
+   "id": "1797519947119",
+   "word": "水平",
+   "reading": "すいへい",
+   "romaji": "suihei",
+   "meaning": "Horizontal / mendatar",
+   "kind": "kata-benda",
+   "note": "「{腕|うで}を{水平|すいへい}に{上|あ}げる」: lalu lintas yang sejajar dengan bidang depan tubuh = hijau; yang berhadapan = merah.",
+   "source": "buku hlm. 13 · Bab 1 信号",
+   "example": {
+    "ja": "{腕|うで}を{水平|すいへい}に{上|あ}げているとき、{対面|たいめん}する{交通|こうつう}は{赤|あか}{信号|しんごう}と{同|おな}じだ。",
+    "id": "Saat lengan direntangkan mendatar, lalu lintas yang berhadapan sama dengan merah."
+   },
+   "image": "gm_b01_police_map_arms_horizontal-309cc32a01.png"
+  },
+  {
+   "id": "1797519947121",
+   "word": "垂直",
+   "reading": "すいちょく",
+   "romaji": "suichoku",
+   "meaning": "Vertikal / tegak lurus",
+   "kind": "kata-benda",
+   "note": "「{腕|うで}を{垂直|すいちょく}に{上|あ}げる」: lalu lintas sejajar = kuning; yang berhadapan = merah.",
+   "source": "buku hlm. 13 · Bab 1 信号",
+   "example": {
+    "ja": "{腕|うで}を{垂直|すいちょく}に{上|あ}げているとき、{平行|へいこう}する{交通|こうつう}は{黄|き}{信号|しんごう}と{同|おな}じだ。",
+    "id": "Saat lengan diangkat tegak, lalu lintas sejajar sama dengan kuning."
+   },
+   "image": "gm_b01_police_map_arms_vertical-cf18122ad2.png"
+  },
+  {
+   "id": "1797519947123",
+   "word": "頭上",
+   "reading": "ずじょう",
+   "romaji": "zujou",
+   "meaning": "Di atas kepala",
+   "kind": "kata-benda",
+   "note": "「{灯火|とうか}を{頭上|ずじょう}に{上|あ}げる」: lalu lintas yang tadinya diayunkan lampunya = kuning; yang berhadapan = merah.",
+   "source": "buku hlm. 13 · Bab 1 信号",
+   "example": {
+    "ja": "{警察|けいさつ}{官|かん}が{灯火|とうか}を{頭上|ずじょう}に{上|あ}げた。",
+    "id": "Polisi mengangkat lampunya ke atas kepala."
+   },
+   "image": "gm_b01_police_map_light_overhead-20927505ef.png"
+  },
+  {
+   "id": "1797519947125",
+   "word": "横に振る",
+   "reading": "よこにふる",
+   "romaji": "yoko ni furu",
+   "meaning": "Mengayunkan ke samping",
+   "kind": "kata-kerja",
+   "note": "「{灯火|とうか}を{横|よこ}に{振|ふ}る」: lalu lintas searah ayunan = hijau; yang berhadapan = merah.",
+   "source": "buku hlm. 13 · Bab 1 信号",
+   "example": {
+    "ja": "{灯火|とうか}を{横|よこ}に{振|ふ}っている{方向|ほうこう}の{交通|こうつう}は{進|すす}める。",
+    "id": "Lalu lintas ke arah lampu diayunkan boleh maju."
+   },
+   "image": "gm_b01_police_map_light_swing-959afb574e.png"
+  },
+  {
+   "id": "1797519947127",
+   "word": "身体の正面",
+   "reading": "しんたいのしょうめん",
+   "romaji": "shintai no shoumen",
+   "meaning": "Bagian depan tubuh",
+   "kind": "kata-benda",
+   "note": "Patokan membaca isyarat polisi. 「{正面|しょうめん}({背面|はいめん})に{対面|たいめん}する{交通|こうつう}」 = yang datang ke arah dada/punggung polisi → SELALU merah.",
+   "source": "buku hlm. 13 · Bab 1 信号",
+   "example": {
+    "ja": "{警察|けいさつ}{官|かん}の{身体|しんたい}の{正面|しょうめん}に{対面|たいめん}する{交通|こうつう}は{止|と}まる。",
+    "id": "Lalu lintas yang berhadapan dengan bagian depan tubuh polisi berhenti."
+   },
+   "image": "gm_b01_police_map_arms_horizontal-309cc32a01.png"
+  },
+  {
+   "id": "1797519947129",
+   "word": "背面",
+   "reading": "はいめん",
+   "romaji": "haimen",
+   "meaning": "Bagian belakang (punggung)",
+   "kind": "kata-benda",
+   "note": "Diperlakukan sama dengan {正面|しょうめん}: yang berhadapan dengan punggung polisi juga merah.",
+   "source": "buku hlm. 13 · Bab 1 信号",
+   "example": {
+    "ja": "{背面|はいめん}に{対面|たいめん}する{交通|こうつう}も{赤|あか}{信号|しんごう}と{同|おな}じだ。",
+    "id": "Lalu lintas yang berhadapan dengan punggung juga sama dengan merah."
+   }
+  },
+  {
+   "id": "1797519947131",
+   "word": "平行",
+   "reading": "へいこう",
+   "romaji": "heikou",
+   "meaning": "Sejajar",
+   "kind": "kata-benda",
+   "note": "「{身体|しんたい}の{正面|しょうめん}に{平行|へいこう}する{交通|こうつう}」 = bergerak sejajar dengan bidang dada polisi (searah rentangan lengan). Hijau (lengan mendatar) atau kuning (lengan tegak).",
+   "source": "buku hlm. 13 · Bab 1 信号",
+   "example": {
+    "ja": "{身体|しんたい}の{正面|しょうめん}に{平行|へいこう}する{交通|こうつう}は{青|あお}{信号|しんごう}と{同|おな}じ{意味|いみ}だ。",
+    "id": "Lalu lintas yang sejajar dengan bagian depan tubuh berarti sama dengan hijau."
+   },
+   "image": "gm_b01_police_map_arms_horizontal-309cc32a01.png"
+  },
+  {
+   "id": "1797519947133",
+   "word": "対面",
+   "reading": "たいめん",
+   "romaji": "taimen",
+   "meaning": "Berhadapan / menghadap",
+   "kind": "kata-benda",
+   "note": "Dua pemakaian penting: (1) 「{対面|たいめん}する{交通|こうつう}」 pada isyarat polisi = merah; (2) 「{対面|たいめん}の{信号|しんごう}」 = lampu yang menghadap kendaraan Anda, yaitu yang wajib diikuti.",
+   "source": "buku hlm. 14 · Bab 1 信号",
+   "example": {
+    "ja": "{車|くるま}は{対面|たいめん}の{信号|しんごう}に{従|したが}って{進|すす}む。",
+    "id": "Kendaraan maju mengikuti lampu yang menghadapnya."
+   }
+  },
+  {
+   "id": "1797519947135",
+   "word": "交互に繰り返す",
+   "reading": "こうごにくりかえす",
+   "romaji": "kougo ni kurikaesu",
+   "meaning": "Diulang bergantian",
+   "kind": "ungkapan-soal",
+   "note": "Petugas mengganti pose (misal mendatar ↔ tegak) secara bergantian untuk mengatur arus.",
+   "source": "buku hlm. 13 · Bab 1 信号",
+   "example": {
+    "ja": "{警察|けいさつ}{官|かん}は{二|ふた}つの{合図|あいず}を{交互|こうご}に{繰|く}り{返|かえ}す。",
+    "id": "Polisi mengulang dua isyarat secara bergantian."
+   }
+  },
+  {
+   "id": "1797519947137",
+   "word": "優先",
+   "reading": "ゆうせん",
+   "romaji": "yuusen",
+   "meaning": "Prioritas / didahulukan",
+   "kind": "kata-benda",
+   "note": "「{警察|けいさつ}{官|かん}などの{信号|しんごう}が{優先|ゆうせん}する」 = isyarat polisi/petugas didahulukan daripada lampu lalu lintas jika artinya berbeda.",
+   "source": "buku hlm. 14 · Bab 1 信号",
+   "example": {
+    "ja": "{信号|しんごう}{機|き}の{信号|しんごう}より{警察|けいさつ}{官|かん}の{手|て}{信号|しんごう}が{優先|ゆうせん}する。",
+    "id": "Isyarat tangan polisi lebih diutamakan daripada lampu lalu lintas."
+   }
+  },
+  {
+   "id": "1797519947139",
+   "word": "従う",
+   "reading": "したがう",
+   "romaji": "shitagau",
+   "meaning": "Mengikuti / mematuhi",
+   "kind": "kata-kerja",
+   "note": "「〜に{従|したが}う」 = mematuhi. Pola soal: 「〜に{従|したが}わなければならない」.",
+   "source": "buku hlm. 14 · Bab 1 信号",
+   "example": {
+    "ja": "{警察|けいさつ}{官|かん}の{手|て}{信号|しんごう}に{従|したが}わなければならない。",
+    "id": "Harus mematuhi isyarat tangan polisi."
+   }
+  },
+  {
+   "id": "1797519947141",
+   "word": "左折可",
+   "reading": "させつか",
+   "romaji": "sasetsu ka",
+   "meaning": "Boleh belok kiri",
+   "kind": "istilah-teknis",
+   "note": "Papan penanda putih dengan panah biru. Jika ada, kendaraan boleh belok kiri walaupun lampu depan merah/kuning, sambil memperhatikan pejalan kaki dan lalu lintas sekitar.",
+   "source": "buku hlm. 14 · Bab 1 信号",
+   "example": {
+    "ja": "「{左折|させつ}{可|か}」の{標示|ひょうじ}{板|ばん}があるので、{赤|あか}{信号|しんごう}でも{注意|ちゅうい}して{左折|させつ}した。",
+    "id": "Karena ada papan 'boleh belok kiri', saya belok kiri dengan hati-hati walau lampu merah."
+   },
+   "image": "gm_b01_sign_left_turn_ok-0aca3fe714.png"
+  },
+  {
+   "id": "1797519947143",
+   "word": "標示板",
+   "reading": "ひょうじばん",
+   "romaji": "hyoujiban",
+   "meaning": "Papan penanda (papan petunjuk)",
+   "kind": "kata-benda",
+   "note": "Papan tambahan seperti 「{左折|させつ}{可|か}」. Jangan tertukar dengan {標識|ひょうしき} (rambu).",
+   "source": "buku hlm. 14 · Bab 1 信号",
+   "example": {
+    "ja": "{左折|させつ}{可|か}の{標示|ひょうじ}{板|ばん}は{白地|しろじ}に{青|あお}の{矢印|やじるし}だ。",
+    "id": "Papan 'boleh belok kiri' berupa latar putih dengan panah biru."
+   },
+   "image": "gm_b01_sign_left_turn_ok-0aca3fe714.png"
+  },
+  {
+   "id": "1797519947145",
+   "word": "標識",
+   "reading": "ひょうしき",
+   "romaji": "hyoushiki",
+   "meaning": "Rambu lalu lintas",
+   "kind": "kata-benda",
+   "note": "Rambu resmi (dibahas lengkap di Bab 2). Di Bab 1 muncul rambu {一方|いっぽう}{通行|つうこう} dan rambu {二|に}{段階|だんかい}{右折|うせつ}.",
+   "source": "buku hlm. 14 · Bab 1 信号",
+   "example": {
+    "ja": "{一方|いっぽう}{通行|つうこう}の{標識|ひょうしき}がある。",
+    "id": "Ada rambu satu arah."
+   },
+   "image": "gm_b01_sign_one_way-4d54b81bd6.png"
+  },
+  {
+   "id": "1797519947147",
+   "word": "一方通行",
+   "reading": "いっぽうつうこう",
+   "romaji": "ippou tsuukou",
+   "meaning": "Jalan satu arah",
+   "kind": "istilah-teknis",
+   "note": "Rambu latar biru dengan panah putih. Desainnya mirip papan {左折|させつ}{可|か} (latar putih, panah biru) — sering jadi jebakan.",
+   "source": "buku hlm. 14 · Bab 1 信号",
+   "example": {
+    "ja": "この{道|みち}は{一方|いっぽう}{通行|つうこう}なので、{反対|はんたい}{方向|ほうこう}には{進|すす}めない。",
+    "id": "Jalan ini satu arah, jadi tidak bisa ke arah sebaliknya."
+   },
+   "image": "gm_b01_sign_one_way-4d54b81bd6.png"
+  },
+  {
+   "id": "1797519947149",
+   "word": "白地",
+   "reading": "しろじ",
+   "romaji": "shiroji",
+   "meaning": "Latar (dasar) putih",
+   "kind": "kata-benda",
+   "note": "{左折|させつ}{可|か} = {白地|しろじ}に{青|あお}の{矢印|やじるし}.",
+   "source": "buku hlm. 14 · Bab 1 信号",
+   "example": {
+    "ja": "{白地|しろじ}に{青|あお}の{矢印|やじるし}の{標示|ひょうじ}{板|ばん}。",
+    "id": "Papan berlatar putih dengan panah biru."
+   },
+   "image": "gm_b01_sign_left_turn_ok-0aca3fe714.png"
+  },
+  {
+   "id": "1797519947151",
+   "word": "青地",
+   "reading": "あおじ",
+   "romaji": "aoji",
+   "meaning": "Latar (dasar) biru",
+   "kind": "kata-benda",
+   "note": "{一方|いっぽう}{通行|つうこう} = {青地|あおじ}に{白|しろ}の{矢印|やじるし}.",
+   "source": "buku hlm. 14 · Bab 1 信号",
+   "example": {
+    "ja": "{青地|あおじ}に{白|しろ}の{矢印|やじるし}の{標識|ひょうしき}。",
+    "id": "Rambu berlatar biru dengan panah putih."
+   },
+   "image": "gm_b01_sign_one_way-4d54b81bd6.png"
+  },
+  {
+   "id": "1797519947153",
+   "word": "原動機付自転車の右折方法（二段階）",
+   "reading": "げんどうきつきじてんしゃのうせつほうほう（にだんかい）",
+   "romaji": "gendouki-tsuki jitensha no usetsu houhou (nidankai)",
+   "meaning": "Rambu: cara belok kanan 原付 (dua tahap)",
+   "kind": "istilah-teknis",
+   "note": "Rambu bulat biru bertuliskan {原付|げんつき}. Di persimpangan yang diatur dan ada rambu ini, {原付|げんつき} wajib belok kanan dua tahap walaupun lajurnya kurang dari 3.",
+   "source": "buku hlm. 10 · Bab 1 信号",
+   "example": {
+    "ja": "この{標識|ひょうしき}がある{交差|こうさ}{点|てん}では、{原付|げんつき}は{二|に}{段階|だんかい}{右折|うせつ}をする。",
+    "id": "Di persimpangan dengan rambu ini, 原付 belok kanan dua tahap."
+   },
+   "image": "gm_b01_sign_two_stage-903f3b220d.png"
+  },
+  {
+   "id": "1797519947155",
+   "word": "渋滞",
+   "reading": "じゅうたい",
+   "romaji": "juutai",
+   "meaning": "Macet",
+   "kind": "kata-benda",
+   "note": "Walau lampu hijau, jika di depan macet (bisa tertahan di tengah persimpangan), jangan maju — tunggu.",
+   "source": "buku hlm. 14 · Bab 1 信号",
+   "example": {
+    "ja": "{前方|ぜんぽう}が{渋滞|じゅうたい}しているので、{青|あお}{信号|しんごう}でも{進|すす}まずに{待|ま}つ。",
+    "id": "Karena depan macet, tunggu walau lampu hijau."
+   },
+   "image": "gm_b01_green_but_jam-8c9593d8b7.png"
+  },
+  {
+   "id": "1797519947157",
+   "word": "時差式信号",
+   "reading": "じさしきしんごう",
+   "romaji": "jisashiki shingou",
+   "meaning": "Lampu lalu lintas beda waktu",
+   "kind": "istilah-teknis",
+   "note": "Lampu arah berlawanan berubah pada waktu yang berbeda. Karena itu lampu jalan samping merah TIDAK menjamin lampu depan hijau.",
+   "source": "buku hlm. 14 · Bab 1 信号",
+   "example": {
+    "ja": "{時差|じさ}{式|しき}{信号|しんごう}では、{対向|たいこう}{車|しゃ}{線|せん}の{信号|しんごう}と{変|か}わるタイミングがちがう。",
+    "id": "Pada lampu beda waktu, saat berubahnya berbeda dengan lampu lajur berlawanan."
+   }
+  },
+  {
+   "id": "1797519947159",
+   "word": "前方",
+   "reading": "ぜんぽう",
+   "romaji": "zenpou",
+   "meaning": "Depan / arah depan",
+   "kind": "kata-benda",
+   "note": "「{前方|ぜんぽう}の{信号|しんごう}」 = lampu di depan Anda (yang menghadap Anda).",
+   "source": "buku hlm. 14 · Bab 1 信号",
+   "example": {
+    "ja": "{前方|ぜんぽう}の{信号|しんごう}が{青|あお}に{変|か}わった。",
+    "id": "Lampu di depan berubah hijau."
+   }
+  },
+  {
+   "id": "1797519947161",
+   "word": "歩行者",
+   "reading": "ほこうしゃ",
+   "romaji": "hokousha",
+   "meaning": "Pejalan kaki",
+   "kind": "kata-benda",
+   "note": "Selalu dilindungi; saat belok atau mulai jalan pada lampu hijau, perhatikan pejalan kaki.",
+   "source": "buku hlm. 14 · Bab 1 信号",
+   "example": {
+    "ja": "{歩行|ほこう}{者|しゃ}の{安全|あんぜん}を{確|たし}かめてから{左折|させつ}する。",
+    "id": "Belok kiri setelah memastikan pejalan kaki aman."
+   }
+  },
+  {
+   "id": "1797519947163",
+   "word": "残存歩行者",
+   "reading": "ざんぞんほこうしゃ",
+   "romaji": "zanzon hokousha",
+   "meaning": "Pejalan kaki yang masih tertinggal di penyeberangan",
+   "kind": "kata-benda",
+   "note": "Orang yang belum selesai menyeberang saat lampu kendaraan sudah berubah hijau. Pastikan tidak ada sebelum maju.",
+   "source": "buku hlm. 14 · Bab 1 信号",
+   "example": {
+    "ja": "{信号|しんごう}が{青|あお}に{変|か}わっても、{残存|ざんぞん}{歩行|ほこう}{者|しゃ}がいないか{確|たし}かめる。",
+    "id": "Walau lampu berubah hijau, periksa apakah masih ada pejalan kaki yang tertinggal."
+   },
+   "image": "gm_b01_remaining_pedestrian-3f6eed6fd3.png"
+  },
+  {
+   "id": "1797519947165",
+   "word": "渡りきる",
+   "reading": "わたりきる",
+   "romaji": "watarikiru",
+   "meaning": "Menyeberang sampai tuntas",
+   "kind": "kata-kerja",
+   "note": "「{渡|わた}りきれていない{歩行|ほこう}{者|しゃ}」 = pejalan kaki yang belum selesai menyeberang.",
+   "source": "buku hlm. 14 · Bab 1 信号",
+   "example": {
+    "ja": "{歩行|ほこう}{者|しゃ}が{渡|わた}りきるのを{待|ま}ってから{進|すす}む。",
+    "id": "Tunggu pejalan kaki selesai menyeberang, lalu maju."
+   },
+   "image": "gm_b01_remaining_pedestrian-3f6eed6fd3.png"
+  },
+  {
+   "id": "1797519947167",
+   "word": "横断する",
+   "reading": "おうだんする",
+   "romaji": "oudan suru",
+   "meaning": "Menyeberang (jalan)",
+   "kind": "kata-kerja",
+   "note": "Untuk pejalan kaki maupun kendaraan yang memotong jalan.",
+   "source": "buku hlm. 14 · Bab 1 信号",
+   "example": {
+    "ja": "{歩行|ほこう}{者|しゃ}が{道路|どうろ}を{横断|おうだん}している。",
+    "id": "Pejalan kaki sedang menyeberang jalan."
+   }
+  },
+  {
+   "id": "1797519947169",
+   "word": "進む",
+   "reading": "すすむ",
+   "romaji": "susumu",
+   "meaning": "Maju / melaju",
+   "kind": "kata-kerja",
+   "note": "Pola soal: {進|すす}むことができる (boleh maju), {進|すす}んではならない (dilarang maju), {進|すす}める (bisa maju).",
+   "source": "buku hlm. 10 · Bab 1 信号",
+   "example": {
+    "ja": "{青色|あおいろ}の{灯火|とうか}では、{車|くるま}は{進|すす}むことができる。",
+    "id": "Saat lampu hijau, kendaraan boleh maju."
+   }
+  },
+  {
+   "id": "1797519947171",
+   "word": "止まる",
+   "reading": "とまる",
+   "romaji": "tomaru",
+   "meaning": "Berhenti",
+   "kind": "kata-kerja",
+   "note": "「{止|と}まれない」 = tidak bisa berhenti.",
+   "source": "buku hlm. 11 · Bab 1 信号",
+   "example": {
+    "ja": "{急|きゅう}ブレーキをかけなければ{止|と}まれない。",
+    "id": "Tidak bisa berhenti kecuali dengan rem mendadak."
+   }
+  },
+  {
+   "id": "1797519947173",
+   "word": "越える",
+   "reading": "こえる",
+   "romaji": "koeru",
+   "meaning": "Melewati / melampaui (batas)",
+   "kind": "kata-kerja",
+   "note": "「{停止|ていし}{位置|いち}を{越|こ}えて{進|すす}んではならない」 = dilarang maju melewati posisi berhenti (lampu merah/kuning).",
+   "source": "buku hlm. 11 · Bab 1 信号",
+   "example": {
+    "ja": "{赤|あか}{信号|しんごう}で{停止|ていし}{線|せん}を{越|こ}えてはならない。",
+    "id": "Saat lampu merah, dilarang melewati garis stop."
+   }
+  },
+  {
+   "id": "1797519947175",
+   "word": "原則",
+   "reading": "げんそく",
+   "romaji": "gensoku",
+   "meaning": "Prinsip / pada dasarnya",
+   "kind": "ungkapan-soal",
+   "note": "「{原則|げんそく}として」 di soal menandakan ada pengecualian ({例外|れいがい}). Contoh: lampu kuning pada prinsipnya tidak boleh maju.",
+   "source": "buku hlm. 12 · Bab 1 信号",
+   "example": {
+    "ja": "{黄色|きいろ}の{灯火|とうか}では、{原則|げんそく}として{進|すす}めない。",
+    "id": "Pada lampu kuning, pada prinsipnya tidak boleh maju."
+   }
+  },
+  {
+   "id": "1797519947177",
+   "word": "例外",
+   "reading": "れいがい",
+   "romaji": "reigai",
+   "meaning": "Pengecualian",
+   "kind": "kata-benda",
+   "note": "Buku menandai setiap pengecualian aturan sinyal. Soal ujian sering menguji pengecualian ini.",
+   "source": "buku hlm. 10 · Bab 1 信号",
+   "example": {
+    "ja": "すでに{右左折|うさせつ}している{車|くるま}は{例外|れいがい}として{進|すす}める。",
+    "id": "Kendaraan yang sudah sedang belok boleh maju sebagai pengecualian."
+   }
+  },
+  {
+   "id": "1797519947179",
+   "word": "必ず",
+   "reading": "かならず",
+   "romaji": "kanarazu",
+   "meaning": "Pasti / selalu",
+   "kind": "ungkapan-soal",
+   "note": "KATA JEBAKAN. Jika aturan punya pengecualian, pernyataan dengan {必|かなら}ず biasanya SALAH (mis. 'jika lampu samping merah, lampu depan pasti hijau' → ×). Tapi ada juga yang benar (mis. lampu merah berkedip: wajib berhenti).",
+   "source": "buku hlm. 15 · Bab 1 信号",
+   "example": {
+    "ja": "{赤色|あかいろ}の{点滅|てんめつ}{信号|しんごう}では、{必|かなら}ず{一時|いちじ}{停止|ていし}しなければならない。",
+    "id": "Pada lampu merah berkedip, wajib selalu berhenti sejenak."
+   }
+  },
+  {
+   "id": "1797519947181",
+   "word": "〜とは限らない",
+   "reading": "〜とはかぎらない",
+   "romaji": "~ to wa kagiranai",
+   "meaning": "Belum tentu ~",
+   "kind": "ungkapan-soal",
+   "note": "Dipakai buku untuk membantah anggapan: 'lampu samping merah, belum tentu lampu depan hijau'.",
+   "source": "buku hlm. 14 · Bab 1 信号",
+   "example": {
+    "ja": "{横|よこ}の{信号|しんごう}が{赤|あか}でも、{前方|ぜんぽう}の{信号|しんごう}が{青|あお}とは{限|かぎ}らない。",
+    "id": "Walau lampu samping merah, belum tentu lampu depan hijau."
+   }
+  },
+  {
+   "id": "1797519947183",
+   "word": "〜してはならない",
+   "reading": "〜してはならない",
+   "romaji": "~ shite wa naranai",
+   "meaning": "Dilarang ~",
+   "kind": "ungkapan-soal",
+   "note": "Pola larangan dalam soal. Perhatikan apakah memang dilarang atau ada pengecualian.",
+   "source": "buku hlm. 15 · Bab 1 信号",
+   "example": {
+    "ja": "{停止|ていし}{位置|いち}を{越|こ}えて{進|すす}んではならない。",
+    "id": "Dilarang maju melewati posisi berhenti."
+   }
+  },
+  {
+   "id": "1797519947185",
+   "word": "〜することができる",
+   "reading": "〜することができる",
+   "romaji": "~ suru koto ga dekiru",
+   "meaning": "Boleh / dapat ~",
+   "kind": "ungkapan-soal",
+   "note": "Pola izin dalam soal. Lawannya: 〜しなければならない (wajib).",
+   "source": "buku hlm. 15 · Bab 1 信号",
+   "example": {
+    "ja": "{黄色|きいろ}の{点滅|てんめつ}{信号|しんごう}では、{注意|ちゅうい}して{進|すす}むことができる。",
+    "id": "Pada kuning berkedip, boleh maju dengan hati-hati."
+   }
+  },
+  {
+   "id": "1797519947187",
+   "word": "〜しなければならない",
+   "reading": "〜しなければならない",
+   "romaji": "~ shinakereba naranai",
+   "meaning": "Wajib / harus ~",
+   "kind": "ungkapan-soal",
+   "note": "Pola kewajiban. Jebakan umum: aturan yang sebenarnya hanya 'boleh' ditulis sebagai 'wajib', atau sebaliknya.",
+   "source": "buku hlm. 15 · Bab 1 信号",
+   "example": {
+    "ja": "{赤色|あかいろ}の{点滅|てんめつ}{信号|しんごう}では、{一時|いちじ}{停止|ていし}しなければならない。",
+    "id": "Pada merah berkedip, wajib berhenti sejenak."
+   }
+  }
+ ],
+ "soal": [
+  {
+   "id": "1797519947189",
+   "stars": 1,
+   "statement": "{前方|ぜんぽう}の{信号|しんごう}が{青色|あおいろ}の{灯火|とうか}のとき、{自動|じどう}{車|しゃ}は{直進|ちょくしん}、{左折|させつ}、{右折|うせつ}することができる。",
+   "translation": "Saat lampu di depan hijau, mobil boleh jalan lurus, belok kiri, dan belok kanan.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{青色|あおいろ}の{灯火|とうか}・{直進|ちょくしん}・{左折|させつ}・{右折|うせつ}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Lampu hijau berarti kendaraan boleh lurus, belok kiri, dan belok kanan. Untuk {自動|じどう}{車|しゃ} tidak ada pengecualian belok kanan dua tahap, jadi pernyataan ini benar."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} {第|だい}2{条|じょう} (arti sinyal lampu lalu lintas); {交通|こうつう}の{方法|ほうほう}に{関|かん}する{教則|きょうそく} {付表|ふひょう}1(1); Buku hlm. 10"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b01_sig_green-0522878732.png",
+   "category": "interpretasi-sinyal"
+  },
+  {
+   "id": "1797519947191",
+   "stars": 3,
+   "statement": "{前方|ぜんぽう}の{信号|しんごう}が{青色|あおいろ}の{灯火|とうか}であれば、{一般原動機付自転車|いっぱんげんどうきつきじてんしゃ}はどんな{交差|こうさ}{点|てん}でも、そのまま{右折|うせつ}することができる。",
+   "translation": "Jika lampu di depan hijau, 原付 boleh langsung belok kanan di persimpangan mana pun.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{二|に}{段階|だんかい}{右折|うせつ}・どんな{交差|こうさ}{点|てん}でも",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH karena 「どんな{交差|こうさ}{点|てん}でも」. Di persimpangan yang mewajibkan {二|に}{段階|だんかい}{右折|うせつ} (persimpangan yang diatur lampu dan ada rambu {二|に}{段階|だんかい}, atau punya 3 lajur atau lebih), {原付|げんつき} tidak boleh langsung belok kanan walau lampu hijau. Ia harus lurus dulu sampai titik belok, lalu mengubah arah."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b01_two_stage_sign-76b1c1eb4e.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう} {第|だい}34{条|じょう} {第|だい}5{項|こう} (cara belok kanan {一般|いっぱん}{原付|げんつき}); {教則|きょうそく} {第|だい}8{章|しょう} {第|だい}3{節|せつ} ({二|に}{段階|だんかい}{右折|うせつ}); Buku hlm. 10, 15"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b01_sig_green-0522878732.png",
+   "category": "jebakan"
+  },
+  {
+   "id": "1797519947193",
+   "stars": 2,
+   "statement": "{二|に}{段階|だんかい}{右折|うせつ}が{必要|ひつよう}な{交差|こうさ}{点|てん}で{前方|ぜんぽう}の{信号|しんごう}が{青色|あおいろ}の{灯火|とうか}のとき、{一般原動機付自転車|いっぱんげんどうきつきじてんしゃ}は{右折|うせつ}する{地点|ちてん}まで{直進|ちょくしん}し、そこで{向|む}きを{変|か}えることができる。",
+   "translation": "Di persimpangan yang mewajibkan belok kanan dua tahap, saat lampu hijau, 原付 boleh jalan lurus sampai titik belok kanan dan mengubah arah di sana.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{二|に}{段階|だんかい}{右折|うせつ}・{直進|ちょくしん}・{向|む}きを{変|か}える",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar. Inilah langkah pertama {二|に}{段階|だんかい}{右折|うせつ}: dengan lampu hijau, {原付|げんつき} berjalan lurus di tepi kiri sampai seberang persimpangan, lalu memutar arah menghadap jalan tujuan dan menunggu lampu arah itu hijau."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b01_two_stage_sign-76b1c1eb4e.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう} {第|だい}34{条|じょう} {第|だい}5{項|こう} (cara belok kanan {一般|いっぱん}{原付|げんつき}); {教則|きょうそく} {第|だい}8{章|しょう} {第|だい}3{節|せつ} ({二|に}{段階|だんかい}{右折|うせつ}); Buku hlm. 10"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "situasi"
+  },
+  {
+   "id": "1797519947195",
+   "stars": 2,
+   "statement": "{青色|あおいろ}の{灯火|とうか}は「{進|すす}め」という{命令|めいれい}なので、{前方|ぜんぽう}が{渋滞|じゅうたい}していても{交差|こうさ}{点|てん}に{進|すす}まなければならない。",
+   "translation": "Lampu hijau adalah perintah 'majulah', jadi walaupun depan macet, kendaraan wajib masuk ke persimpangan.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{進|すす}んでもよい・{命令|めいれい}ではない・{渋滞|じゅうたい}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH. Lampu hijau berarti 「{進|すす}んでもよい」 (boleh maju), bukan perintah wajib maju. Jika depan macet dan kendaraan bisa tertahan di dalam persimpangan, jangan maju — tunggu."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} {第|だい}2{条|じょう} (arti sinyal lampu lalu lintas); {交通|こうつう}の{方法|ほうほう}に{関|かん}する{教則|きょうそく} {付表|ふひょう}1(1); Buku hlm. 14"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b01_green_but_jam-8c9593d8b7.png",
+   "category": "jebakan"
+  },
+  {
+   "id": "1797519947197",
+   "stars": 1,
+   "statement": "{前方|ぜんぽう}の{信号|しんごう}が{青色|あおいろ}の{灯火|とうか}でも、{交差|こうさ}{点|てん}の{先|さき}が{混雑|こんざつ}していて{交差|こうさ}{点|てん}{内|ない}で{止|と}まってしまうおそれがあるときは、{進|すす}まずに{待|ま}つ。",
+   "translation": "Walau lampu di depan hijau, jika di seberang persimpangan padat sehingga dikhawatirkan berhenti di tengah persimpangan, jangan maju dan tunggu.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{渋滞|じゅうたい}・{進|すす}まずに{待|ま}つ",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar. Lampu hijau hanya izin maju; pengemudi tetap harus menilai keadaan. Berhenti di dalam persimpangan menghalangi lalu lintas lain."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} {第|だい}2{条|じょう} (arti sinyal lampu lalu lintas); {交通|こうつう}の{方法|ほうほう}に{関|かん}する{教則|きょうそく} {付表|ふひょう}1(1); Buku hlm. 14"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "situasi"
+  },
+  {
+   "id": "1797519947199",
+   "stars": 1,
+   "statement": "{前方|ぜんぽう}の{信号|しんごう}が{青色|あおいろ}の{灯火|とうか}に{変|か}わっても、まだ{横断|おうだん}{歩道|ほどう}を{渡|わた}りきれていない{歩行|ほこう}{者|しゃ}がいることがあるので、よく{確|たし}かめてから{進|すす}む。",
+   "translation": "Walau lampu di depan sudah berubah hijau, kadang masih ada pejalan kaki yang belum selesai menyeberang, jadi periksa dengan baik sebelum maju.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{残存|ざんぞん}{歩行|ほこう}{者|しゃ}・{渡|わた}りきる",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar. Pejalan kaki yang tertinggal ({残存|ざんぞん}{歩行|ほこう}{者|しゃ}) mungkin masih di zebra cross. Pastikan aman sebelum berangkat."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "Buku hlm. 14"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b01_remaining_pedestrian-3f6eed6fd3.png",
+   "category": "pejalan-kaki"
+  },
+  {
+   "id": "1797519947201",
+   "stars": 3,
+   "statement": "{前方|ぜんぽう}の{信号|しんごう}が{黄色|きいろ}の{灯火|とうか}のとき、{車|くるま}は{他|ほか}の{交通|こうつう}に{注意|ちゅうい}すれば、{停止|ていし}{位置|いち}を{越|こ}えて{進|すす}むことができる。",
+   "translation": "Saat lampu di depan kuning (menyala), kendaraan boleh maju melewati posisi berhenti asalkan memperhatikan lalu lintas lain.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{黄色|きいろ}の{灯火|とうか}・{黄色|きいろ}の{点滅|てんめつ}との{違|ちが}い",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH. Ini adalah arti lampu kuning BERKEDIP, bukan kuning menyala. Pada lampu kuning menyala, kendaraan pada prinsipnya tidak boleh maju melewati posisi berhenti; satu-satunya pengecualian adalah jika tidak dapat berhenti dengan aman."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} {第|だい}2{条|じょう} (arti sinyal lampu lalu lintas); {交通|こうつう}の{方法|ほうほう}に{関|かん}する{教則|きょうそく} {付表|ふひょう}1(1); Buku hlm. 11, 12"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b01_sig_yellow-0696e24d85.png",
+   "category": "perbedaan-aturan"
+  },
+  {
+   "id": "1797519947203",
+   "stars": 2,
+   "statement": "{黄色|きいろ}の{灯火|とうか}に{変|か}わったとき、{停止|ていし}{位置|いち}に{近|ちか}づいていて{安全|あんぜん}に{停止|ていし}できない{場合|ばあい}は、そのまま{進|すす}むことができる。",
+   "translation": "Saat lampu berubah kuning, jika kendaraan sudah dekat posisi berhenti dan tidak bisa berhenti dengan aman, boleh terus maju.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{黄色|きいろ}の{灯火|とうか}・{例外|れいがい}・{安全|あんぜん}に{停止|ていし}できない",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar. Ini pengecualian lampu kuning yang tertulis di buku. Memaksa berhenti dengan rem mendadak bisa menyebabkan tabrakan dari belakang atau tergelincir."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} {第|だい}2{条|じょう} (arti sinyal lampu lalu lintas); {交通|こうつう}の{方法|ほうほう}に{関|かん}する{教則|きょうそく} {付表|ふひょう}1(1); Buku hlm. 11"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b01_sig_yellow-0696e24d85.png",
+   "category": "pengecualian"
+  },
+  {
+   "id": "1797519947205",
+   "stars": 0,
+   "statement": "「{停止|ていし}{位置|いち}で{安全|あんぜん}に{停止|ていし}できない」とは、{急|きゅう}ブレーキをかけなければ{停止|ていし}{位置|いち}で{止|と}まれないような{場合|ばあい}のことである。",
+   "translation": "'Tidak bisa berhenti dengan aman di posisi berhenti' artinya keadaan di mana kendaraan hanya bisa berhenti di posisi berhenti dengan rem mendadak.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{急|きゅう}ブレーキ・{安全|あんぜん}に{停止|ていし}できない",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar. Buku menjelaskan 「{安全|あんぜん}に{停止|ていし}できない」 sebagai keadaan yang memerlukan rem mendadak untuk berhenti."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "Buku hlm. 11"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "definisi"
+  },
+  {
+   "id": "1797519947207",
+   "stars": 2,
+   "statement": "{黄色|きいろ}の{灯火|とうか}に{変|か}わったときは、{急|きゅう}ブレーキをかけてでも、{必|かなら}ず{停止|ていし}{位置|いち}で{止|と}まらなければならない。",
+   "translation": "Saat lampu berubah kuning, kendaraan wajib selalu berhenti di posisi berhenti walaupun harus rem mendadak.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{必|かなら}ず・{急|きゅう}ブレーキ・{例外|れいがい}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH karena 「{必|かなら}ず」 dan 「{急|きゅう}ブレーキをかけてでも」. Jika hanya bisa berhenti dengan rem mendadak (tidak aman), kendaraan boleh terus maju."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} {第|だい}2{条|じょう} (arti sinyal lampu lalu lintas); {交通|こうつう}の{方法|ほうほう}に{関|かん}する{教則|きょうそく} {付表|ふひょう}1(1); Buku hlm. 11"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "jebakan"
+  },
+  {
+   "id": "1797519947209",
+   "stars": 3,
+   "statement": "{図|ず}の{信号|しんごう}のとき、{車|くるま}は{停止|ていし}{位置|いち}を{越|こ}えて{進|すす}んではならない。",
+   "translation": "Saat sinyal seperti pada gambar, kendaraan dilarang maju melewati posisi berhenti.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{赤色|あかいろ}の{灯火|とうか}・{停止|ていし}{位置|いち}を{越|こ}えない",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar. Lampu merah: kendaraan tidak boleh melewati posisi berhenti."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} {第|だい}2{条|じょう} (arti sinyal lampu lalu lintas); {交通|こうつう}の{方法|ほうほう}に{関|かん}する{教則|きょうそく} {付表|ふひょう}1(1); Buku hlm. 11"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b01_sig_red-d40c88a664.png",
+   "category": "interpretasi-sinyal"
+  },
+  {
+   "id": "1797519947211",
+   "stars": 2,
+   "statement": "{赤色|あかいろ}の{灯火|とうか}に{変|か}わったとき、{交差|こうさ}{点|てん}ですでに{右折|うせつ}している{自動|じどう}{車|しゃ}は、そのまま{進|すす}むことができる。",
+   "translation": "Saat lampu berubah merah, mobil yang sudah sedang belok kanan di persimpangan boleh meneruskan.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{赤色|あかいろ}の{灯火|とうか}・{例外|れいがい}・すでに{右左折|うさせつ}している",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar. Kendaraan yang sudah sedang belok kiri/kanan saat lampu berubah merah boleh menyelesaikan beloknya. (Catatan {教則|きょうそく}: {原付|げんつき} yang sedang {二|に}{段階|だんかい}{右折|うせつ} dan {軽|けい}{車両|しゃりょう} tidak termasuk; mereka menunggu di titik belok.)"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} {第|だい}2{条|じょう} (arti sinyal lampu lalu lintas); {交通|こうつう}の{方法|ほうほう}に{関|かん}する{教則|きょうそく} {付表|ふひょう}1(1); Buku hlm. 11"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "pengecualian"
+  },
+  {
+   "id": "1797519947213",
+   "stars": 2,
+   "statement": "{赤色|あかいろ}の{灯火|とうか}のときでも、{交差|こうさ}{点|てん}の{手前|てまえ}で{他|ほか}の{交通|こうつう}がなければ、{停止|ていし}{位置|いち}を{越|こ}えて{右折|うせつ}してよい。",
+   "translation": "Walau lampu merah, jika tidak ada lalu lintas lain sebelum persimpangan, boleh belok kanan melewati posisi berhenti.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{赤色|あかいろ}の{灯火|とうか}・{停止|ていし}{位置|いち}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH. Pengecualian lampu merah hanya untuk kendaraan yang SUDAH sedang berbelok. Kendaraan yang masih sebelum posisi berhenti tidak boleh maju, ada atau tidak ada lalu lintas lain."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} {第|だい}2{条|じょう} (arti sinyal lampu lalu lintas); {交通|こうつう}の{方法|ほうほう}に{関|かん}する{教則|きょうそく} {付表|ふひょう}1(1); Buku hlm. 11"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b01_sig_red-d40c88a664.png",
+   "category": "jebakan"
+  },
+  {
+   "id": "1797519947215",
+   "stars": 2,
+   "statement": "{図|ず}の{信号|しんごう}のとき、{自動|じどう}{車|しゃ}は{右折|うせつ}することができ、{転回|てんかい}することもできる。",
+   "translation": "Saat sinyal seperti pada gambar, mobil boleh belok kanan dan juga boleh putar balik.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{青色|あおいろ}の{灯火|とうか}の{矢印|やじるし}・{右折|うせつ}・{転回|てんかい}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar. Lampu merah dengan panah hijau ke kanan: kendaraan boleh maju ke arah panah, dan panah ke kanan juga mengizinkan {転回|てんかい} (putar balik)."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} {第|だい}2{条|じょう} (sinyal panah); {教則|きょうそく} {付表|ふひょう}1(1); Buku hlm. 12"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b01_sig_red_arrow_right-ac154acf39.png",
+   "category": "interpretasi-sinyal"
+  },
+  {
+   "id": "1797519947217",
+   "stars": 3,
+   "statement": "{図|ず}の{信号|しんごう}のとき、{二|に}{段階|だんかい}{右折|うせつ}しなければならない{交差|こうさ}{点|てん}では、{一般原動機付自転車|いっぱんげんどうきつきじてんしゃ}も{矢印|やじるし}に{従|したが}って{右折|うせつ}することができる。",
+   "translation": "Saat sinyal seperti pada gambar, di persimpangan yang mewajibkan belok kanan dua tahap, 原付 juga boleh belok kanan mengikuti panah.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{右向|みぎむ}き{矢印|やじるし}・{二|に}{段階|だんかい}{右折|うせつ}の{原付|げんつき}は{進|すす}めない",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH. Panah hijau ke kanan tidak berlaku bagi {原付|げんつき} yang wajib {二|に}{段階|だんかい}{右折|うせつ} (juga bagi {軽|けい}{車両|しゃりょう}). {原付|げんつき} tersebut tidak boleh maju dengan panah kanan; ia mengikuti cara dua tahap."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} {第|だい}2{条|じょう} (sinyal panah); {教則|きょうそく} {付表|ふひょう}1(1); {道路|どうろ}{交通|こうつう}{法|ほう} {第|だい}34{条|じょう} {第|だい}5{項|こう} (cara belok kanan {一般|いっぱん}{原付|げんつき}); {教則|きょうそく} {第|だい}8{章|しょう} {第|だい}3{節|せつ} ({二|に}{段階|だんかい}{右折|うせつ}); Buku hlm. 12"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b01_sig_red_arrow_right-ac154acf39.png",
+   "category": "pengecualian"
+  },
+  {
+   "id": "1797519947219",
+   "stars": 2,
+   "statement": "{図|ず}の{信号|しんごう}のとき、{軽|けい}{車両|しゃりょう}は{矢印|やじるし}に{従|したが}って{右折|うせつ}することはできない。",
+   "translation": "Saat sinyal seperti pada gambar, kendaraan ringan tidak boleh belok kanan mengikuti panah.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{軽|けい}{車両|しゃりょう}・{右向|みぎむ}き{矢印|やじるし}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar. Kendaraan ringan (sepeda dll.) belok kanan dengan cara dua tahap, sehingga panah hijau ke kanan tidak berlaku baginya."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} {第|だい}2{条|じょう} (sinyal panah); {教則|きょうそく} {付表|ふひょう}1(1); Buku hlm. 12"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b01_sig_red_arrow_right-ac154acf39.png",
+   "category": "pengecualian"
+  },
+  {
+   "id": "1797519947221",
+   "stars": 2,
+   "statement": "{図|ず}の{信号|しんごう}のとき、{車|くるま}は{直進|ちょくしん}と{左折|させつ}はできるが、{右折|うせつ}はできない。",
+   "translation": "Saat sinyal seperti pada gambar, kendaraan boleh lurus dan belok kiri, tetapi tidak boleh belok kanan.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{青色|あおいろ}の{灯火|とうか}の{矢印|やじるし}・{矢印|やじるし}の{方向|ほうこう}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar. Lampu utama merah, tetapi panah hijau ke kiri dan ke atas (lurus) menyala. Kendaraan hanya boleh maju ke arah panah yang menyala; tidak ada panah kanan, jadi belok kanan tidak boleh."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} {第|だい}2{条|じょう} (sinyal panah); {教則|きょうそく} {付表|ふひょう}1(1); Buku hlm. 12"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b01_sig_red_arrow_left_up-4106d717b9.png",
+   "category": "interpretasi-sinyal"
+  },
+  {
+   "id": "1797519947223",
+   "stars": 2,
+   "statement": "{青色|あおいろ}の{灯火|とうか}の{矢印|やじるし}は、{赤色|あかいろ}の{灯火|とうか}と{同時|どうじ}に{表示|ひょうじ}されていても、{矢印|やじるし}の{方向|ほうこう}に{進|すす}むことができる。",
+   "translation": "Panah hijau, walaupun ditampilkan bersamaan dengan lampu merah, mengizinkan maju ke arah panah.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{矢印|やじるし}の{方向|ほうこう}に{進|すす}める",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar. Panah hijau tetap berlaku meski lampu utama merah atau kuning."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} {第|だい}2{条|じょう} (sinyal panah); {教則|きょうそく} {付表|ふひょう}1(1); Buku hlm. 12"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "aturan"
+  },
+  {
+   "id": "1797519947225",
+   "stars": 2,
+   "statement": "{図|ず}の{信号|しんごう}のとき、{路面|ろめん}{電車|でんしゃ}は{矢印|やじるし}の{方向|ほうこう}に{進|すす}めるが、{自動|じどう}{車|しゃ}や{一般原動機付自転車|いっぱんげんどうきつきじてんしゃ}は{進|すす}めない。",
+   "translation": "Saat sinyal seperti pada gambar, trem boleh maju ke arah panah, tetapi mobil dan 原付 tidak.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{黄色|きいろ}の{灯火|とうか}の{矢印|やじるし}・{路面|ろめん}{電車|でんしゃ}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar. Panah KUNING adalah sinyal khusus trem. Kendaraan lain tidak boleh maju mengikutinya."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} {第|だい}2{条|じょう} (sinyal panah); {教則|きょうそく} {付表|ふひょう}1(1); Buku hlm. 12"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b01_sig_red_arrow_yellow-5954fd776a.png",
+   "category": "interpretasi-sinyal"
+  },
+  {
+   "id": "1797519947227",
+   "stars": 2,
+   "statement": "{黄色|きいろ}の{灯火|とうか}の{矢印|やじるし}が{表示|ひょうじ}されているときは、{一般原動機付自転車|いっぱんげんどうきつきじてんしゃ}も{矢印|やじるし}の{方向|ほうこう}に{注意|ちゅうい}して{進|すす}むことができる。",
+   "translation": "Saat panah kuning menyala, 原付 juga boleh maju ke arah panah dengan hati-hati.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{黄色|きいろ}の{矢印|やじるし}は{路面|ろめん}{電車|でんしゃ}{用|よう}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH. Panah kuning hanya untuk {路面|ろめん}{電車|でんしゃ}. {原付|げんつき} dan mobil tidak boleh maju mengikuti panah kuning."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} {第|だい}2{条|じょう} (sinyal panah); {教則|きょうそく} {付表|ふひょう}1(1); Buku hlm. 12"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "perbedaan-aturan"
+  },
+  {
+   "id": "1797519947229",
+   "stars": 0,
+   "statement": "{路面|ろめん}{電車|でんしゃ}とは{道路|どうろ}{上|じょう}に{敷|し}かれたレールの{上|うえ}を{走|はし}る{電車|でんしゃ}のことで、{区分|くぶん}では「{車|くるま}など」になる。",
+   "translation": "Trem adalah kereta yang berjalan di atas rel yang dipasang di jalan, dan menurut klasifikasi termasuk 'kendaraan dsb.'.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{路面|ろめん}{電車|でんしゃ}・レール・{区分|くぶん}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar, sesuai penjelasan istilah di buku."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "Buku hlm. 12"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "definisi"
+  },
+  {
+   "id": "1797519947231",
+   "stars": 3,
+   "statement": "{図|ず}の{信号|しんごう}のとき、{車|くるま}は{必|かなら}ず{一時|いちじ}{停止|ていし}しなければならない。",
+   "translation": "Saat sinyal seperti pada gambar (lampu kuning berkedip), kendaraan wajib selalu berhenti sejenak.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{黄色|きいろ}の{点滅|てんめつ}・{一時|いちじ}{停止|ていし}{不要|ふよう}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH. Lampu kuning BERKEDIP: boleh maju sambil memperhatikan lalu lintas lain. Tidak ada kewajiban berhenti sejenak. Yang wajib berhenti sejenak adalah lampu MERAH berkedip."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} {第|だい}2{条|じょう} (arti sinyal lampu lalu lintas); {交通|こうつう}の{方法|ほうほう}に{関|かん}する{教則|きょうそく} {付表|ふひょう}1(1); Buku hlm. 12"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b01_sig_yellow_flash-1c8f485371.png",
+   "category": "perbedaan-aturan"
+  },
+  {
+   "id": "1797519947233",
+   "stars": 2,
+   "statement": "{黄色|きいろ}の{灯火|とうか}の{点滅|てんめつ}{信号|しんごう}では、{車|くるま}は{他|ほか}の{交通|こうつう}に{注意|ちゅうい}して{進|すす}むことができる。",
+   "translation": "Pada lampu kuning berkedip, kendaraan boleh maju sambil memperhatikan lalu lintas lain.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{黄色|きいろ}の{点滅|てんめつ}・{他|ほか}の{交通|こうつう}に{注意|ちゅうい}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar. Inilah arti lampu kuning berkedip."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} {第|だい}2{条|じょう} (arti sinyal lampu lalu lintas); {交通|こうつう}の{方法|ほうほう}に{関|かん}する{教則|きょうそく} {付表|ふひょう}1(1); Buku hlm. 12"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "aturan"
+  },
+  {
+   "id": "1797519947235",
+   "stars": 2,
+   "statement": "{黄色|きいろ}の{灯火|とうか}の{点滅|てんめつ}{信号|しんごう}の{交差|こうさ}{点|てん}では、{徐行|じょこう}しなければならない。",
+   "translation": "Di persimpangan dengan lampu kuning berkedip, kendaraan wajib berjalan pelan (徐行).",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{黄色|きいろ}の{点滅|てんめつ}・{徐行|じょこう}の{必要|ひつよう}はない",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH. Lampu kuning berkedip tidak mewajibkan {一時|いちじ}{停止|ていし} maupun {徐行|じょこう}. Cukup maju sambil memperhatikan lalu lintas lain (tentu tetap menyesuaikan dengan keadaan)."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} {第|だい}2{条|じょう} (arti sinyal lampu lalu lintas); {交通|こうつう}の{方法|ほうほう}に{関|かん}する{教則|きょうそく} {付表|ふひょう}1(1); Buku hlm. 12"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "jebakan"
+  },
+  {
+   "id": "1797519947237",
+   "stars": 3,
+   "statement": "{図|ず}の{信号|しんごう}のとき、{車|くるま}は{徐行|じょこう}して{安全|あんぜん}を{確|たし}かめれば、{停止|ていし}しないで{進|すす}むことができる。",
+   "translation": "Saat sinyal seperti pada gambar (lampu merah berkedip), kendaraan boleh maju tanpa berhenti asalkan berjalan pelan dan memastikan aman.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{赤色|あかいろ}の{点滅|てんめつ}・{一時|いちじ}{停止|ていし}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH. Lampu MERAH berkedip mewajibkan berhenti sejenak ({一時|いちじ}{停止|ていし}) di posisi berhenti. Berjalan pelan saja tidak cukup."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} {第|だい}2{条|じょう} (arti sinyal lampu lalu lintas); {交通|こうつう}の{方法|ほうほう}に{関|かん}する{教則|きょうそく} {付表|ふひょう}1(1); Buku hlm. 12"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b01_sig_red_flash-8644ee8bce.png",
+   "category": "jebakan"
+  },
+  {
+   "id": "1797519947239",
+   "stars": 3,
+   "statement": "{赤色|あかいろ}の{灯火|とうか}の{点滅|てんめつ}{信号|しんごう}では、{車|くるま}は{停止|ていし}{位置|いち}で{一時|いちじ}{停止|ていし}し、{安全|あんぜん}を{確認|かくにん}したあとに{進|すす}むことができる。",
+   "translation": "Pada lampu merah berkedip, kendaraan berhenti sejenak di posisi berhenti dan boleh maju setelah memastikan aman.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{赤色|あかいろ}の{点滅|てんめつ}・{一時|いちじ}{停止|ていし}・{安全|あんぜん}{確認|かくにん}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar. Ini arti resmi lampu merah berkedip."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} {第|だい}2{条|じょう} (arti sinyal lampu lalu lintas); {交通|こうつう}の{方法|ほうほう}に{関|かん}する{教則|きょうそく} {付表|ふひょう}1(1); Buku hlm. 12"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "aturan"
+  },
+  {
+   "id": "1797519947241",
+   "stars": 2,
+   "statement": "{黄色|きいろ}の{灯火|とうか}は{原則|げんそく}として{進|すす}めないが、{黄色|きいろ}の{灯火|とうか}の{点滅|てんめつ}は{他|ほか}の{交通|こうつう}に{注意|ちゅうい}して{進|すす}むことができる。",
+   "translation": "Lampu kuning (menyala) pada prinsipnya tidak boleh maju, sedangkan lampu kuning berkedip boleh maju sambil memperhatikan lalu lintas lain.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{灯火|とうか}と{点滅|てんめつ}の{違|ちが}い",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar. Buku menandai ini sebagai kesalahan yang paling sering terjadi: kuning menyala ≠ kuning berkedip."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} {第|だい}2{条|じょう} (arti sinyal lampu lalu lintas); {交通|こうつう}の{方法|ほうほう}に{関|かん}する{教則|きょうそく} {付表|ふひょう}1(1); Buku hlm. 12"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "perbedaan-aturan"
+  },
+  {
+   "id": "1797519947243",
+   "stars": 2,
+   "statement": "{停止|ていし}{線|せん}がある{場所|ばしょ}の{停止|ていし}{位置|いち}は、{停止|ていし}{線|せん}の{直前|ちょくぜん}である。",
+   "translation": "Di tempat yang ada garis stop, posisi berhenti adalah tepat sebelum garis stop.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{停止|ていし}{位置|いち}・{停止|ていし}{線|せん}の{直前|ちょくぜん}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar. Jika ada garis stop, posisi berhenti = tepat sebelum garis itu."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b01_stop_positions-fe762467e4.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} {第|だい}2{条|じょう} (definisi {停止|ていし}{位置|いち}); {教則|きょうそく} {付表|ふひょう}1; Buku hlm. 11"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "aturan"
+  },
+  {
+   "id": "1797519947245",
+   "stars": 2,
+   "statement": "{信号|しんごう}{機|き}のある{交差|こうさ}{点|てん}に{停止|ていし}{線|せん}がないときは、{信号|しんごう}{機|き}の{位置|いち}まで{進|すす}んで{止|と}まればよい。",
+   "translation": "Di persimpangan berlampu yang tidak ada garis stop, cukup maju sampai posisi lampu lalu lintas lalu berhenti.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{交差|こうさ}{点|てん}の{直前|ちょくぜん}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH. Di persimpangan tanpa garis stop, posisi berhenti adalah tepat sebelum PERSIMPANGAN (bukan sebelum lampu). Lampu biasanya berada di seberang persimpangan."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b01_stop_positions-fe762467e4.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} {第|だい}2{条|じょう} (definisi {停止|ていし}{位置|いち}); {教則|きょうそく} {付表|ふひょう}1; Buku hlm. 11, 15"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "jebakan"
+  },
+  {
+   "id": "1797519947247",
+   "stars": 2,
+   "statement": "{停止|ていし}{線|せん}がない{交差|こうさ}{点|てん}で、{手前|てまえ}に{横断|おうだん}{歩道|ほどう}がある{場合|ばあい}の{停止|ていし}{位置|いち}は、{横断|おうだん}{歩道|ほどう}の{直前|ちょくぜん}である。",
+   "translation": "Di persimpangan tanpa garis stop yang di depannya ada zebra cross, posisi berhenti adalah tepat sebelum zebra cross.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{横断|おうだん}{歩道|ほどう}の{直前|ちょくぜん}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar. Jika tidak ada garis stop tetapi ada zebra cross atau jalur penyeberangan sepeda, berhentilah tepat sebelum penyeberangan tersebut."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b01_stop_positions-fe762467e4.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} {第|だい}2{条|じょう} (definisi {停止|ていし}{位置|いち}); {教則|きょうそく} {付表|ふひょう}1; Buku hlm. 11"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "aturan"
+  },
+  {
+   "id": "1797519947249",
+   "stars": 1,
+   "statement": "{交差|こうさ}{点|てん}{以外|いがい}の{場所|ばしょ}で、{横断|おうだん}{歩道|ほどう}や{自転|じてん}{車|しゃ}{横断|おうだん}{帯|たい}、{踏切|ふみきり}がなく{信号|しんごう}{機|き}だけがある{場合|ばあい}、{停止|ていし}{位置|いち}は{信号|しんごう}{機|き}の{直前|ちょくぜん}である。",
+   "translation": "Di luar persimpangan, jika tidak ada zebra cross, jalur penyeberangan sepeda, atau perlintasan KA dan hanya ada lampu lalu lintas, posisi berhenti adalah tepat sebelum lampu.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{信号|しんごう}{機|き}の{直前|ちょくぜん}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar, sesuai tabel posisi berhenti di buku."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b01_stop_positions-fe762467e4.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} {第|だい}2{条|じょう} (definisi {停止|ていし}{位置|いち}); {教則|きょうそく} {付表|ふひょう}1; Buku hlm. 11"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "aturan"
+  },
+  {
+   "id": "1797519947251",
+   "stars": 1,
+   "statement": "{交差|こうさ}{点|てん}{以外|いがい}の{場所|ばしょ}で{信号|しんごう}{機|き}があり、その{手前|てまえ}に{踏切|ふみきり}がある{場合|ばあい}の{停止|ていし}{位置|いち}は、{踏切|ふみきり}の{直前|ちょくぜん}である。",
+   "translation": "Di luar persimpangan, jika ada lampu dan sebelumnya ada perlintasan KA, posisi berhenti adalah tepat sebelum perlintasan.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{踏切|ふみきり}の{直前|ちょくぜん}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar. Di luar persimpangan, jika ada zebra cross, jalur penyeberangan sepeda, atau perlintasan KA, posisi berhenti adalah tepat sebelum tempat tersebut."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} {第|だい}2{条|じょう} (definisi {停止|ていし}{位置|いち}); {教則|きょうそく} {付表|ふひょう}1; Buku hlm. 11"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "aturan"
+  },
+  {
+   "id": "1797519947253",
+   "stars": 2,
+   "statement": "{警察|けいさつ}{官|かん}が{図|ず}のように{腕|うで}を{水平|すいへい}に{上|あ}げているとき、{身体|しんたい}の{正面|しょうめん}に{平行|へいこう}する{方向|ほうこう}の{交通|こうつう}は、{青色|あおいろ}の{灯火|とうか}の{信号|しんごう}と{同|おな}じ{意味|いみ}である。",
+   "translation": "Saat polisi merentangkan lengan mendatar seperti pada gambar, lalu lintas yang sejajar dengan bagian depan tubuhnya sama artinya dengan lampu hijau.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{腕|うで}を{水平|すいへい}・{平行|へいこう}＝{青|あお}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar. Lengan mendatar: lalu lintas sejajar = hijau, lalu lintas yang berhadapan = merah."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b01_police_map_arms_horizontal-309cc32a01.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} (arti isyarat tangan/lampu petugas); {教則|きょうそく} {付表|ふひょう}1(3); Buku hlm. 13"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b01_police_arms_horizontal-81dd38f081.png",
+   "category": "isyarat-polisi"
+  },
+  {
+   "id": "1797519947255",
+   "stars": 3,
+   "statement": "{警察|けいさつ}{官|かん}が{腕|うで}を{水平|すいへい}に{上|あ}げているとき、{警察|けいさつ}{官|かん}の{身体|しんたい}の{正面|しょうめん}に{対面|たいめん}する{交通|こうつう}は、{赤色|あかいろ}の{灯火|とうか}の{信号|しんごう}と{同|おな}じ{意味|いみ}である。",
+   "translation": "Saat polisi merentangkan lengan mendatar, lalu lintas yang berhadapan dengan bagian depan tubuh polisi sama artinya dengan lampu merah.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{対面|たいめん}＝{赤|あか}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar. Lalu lintas yang berhadapan ({対面|たいめん}) dengan depan/punggung polisi selalu sama dengan merah."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b01_police_map_arms_horizontal-309cc32a01.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} (arti isyarat tangan/lampu petugas); {教則|きょうそく} {付表|ふひょう}1(3); Buku hlm. 13"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b01_police_arms_horizontal-81dd38f081.png",
+   "category": "isyarat-polisi"
+  },
+  {
+   "id": "1797519947257",
+   "stars": 2,
+   "statement": "{警察|けいさつ}{官|かん}が{図|ず}のように{腕|うで}を{垂直|すいちょく}に{上|あ}げているとき、{身体|しんたい}の{正面|しょうめん}に{平行|へいこう}する{交通|こうつう}は、{青色|あおいろ}の{灯火|とうか}の{信号|しんごう}と{同|おな}じである。",
+   "translation": "Saat polisi mengangkat lengan tegak seperti pada gambar, lalu lintas yang sejajar dengan bagian depan tubuhnya sama dengan lampu hijau.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{腕|うで}を{垂直|すいちょく}・{平行|へいこう}＝{黄|き}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH. Lengan diangkat TEGAK: lalu lintas sejajar = KUNING (bukan hijau); yang berhadapan = merah."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b01_police_map_arms_vertical-cf18122ad2.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} (arti isyarat tangan/lampu petugas); {教則|きょうそく} {付表|ふひょう}1(3); Buku hlm. 13"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b01_police_arms_vertical-4b0ae11216.png",
+   "category": "isyarat-polisi"
+  },
+  {
+   "id": "1797519947259",
+   "stars": 2,
+   "statement": "{警察|けいさつ}{官|かん}が{南|みなみ}を{向|む}いて{腕|うで}を{垂直|すいちょく}に{上|あ}げているとき、{南北|なんぼく}{方向|ほうこう}の{交通|こうつう}は{赤色|あかいろ}の{灯火|とうか}の{信号|しんごう}と{同|おな}じ{意味|いみ}である。",
+   "translation": "Saat polisi menghadap selatan dan mengangkat lengan tegak, lalu lintas arah utara–selatan sama artinya dengan lampu merah.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{向|む}き・{対面|たいめん}＝{赤|あか}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar. Polisi menghadap selatan berarti dada menghadap selatan dan punggung ke utara. Lalu lintas utara–selatan datang ke arah dada/punggungnya ({対面|たいめん}) → merah. Lalu lintas timur–barat sejajar → kuning (karena lengan tegak)."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b01_police_map_arms_vertical-cf18122ad2.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} (arti isyarat tangan/lampu petugas); {教則|きょうそく} {付表|ふひょう}1(3); Buku hlm. 13"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "situasi"
+  },
+  {
+   "id": "1797519947261",
+   "stars": 2,
+   "statement": "{警察|けいさつ}{官|かん}が{東|ひがし}を{向|む}いて{腕|うで}を{水平|すいへい}に{上|あ}げているとき、{南北|なんぼく}{方向|ほうこう}の{交通|こうつう}は{青色|あおいろ}の{灯火|とうか}の{信号|しんごう}と{同|おな}じ{意味|いみ}である。",
+   "translation": "Saat polisi menghadap timur dan merentangkan lengan mendatar, lalu lintas arah utara–selatan sama artinya dengan lampu hijau.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{向|む}き・{平行|へいこう}＝{青|あお}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar. Menghadap timur → dada ke timur, punggung ke barat, lengan terentang ke utara–selatan. Lalu lintas utara–selatan bergerak sejajar dengan bidang depan tubuh → hijau. Lalu lintas timur–barat berhadapan → merah. Tips: jangan melihat arah lengan saja; lihat arah dada/punggung."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b01_police_map_arms_horizontal-309cc32a01.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} (arti isyarat tangan/lampu petugas); {教則|きょうそく} {付表|ふひょう}1(3); Buku hlm. 13"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "situasi"
+  },
+  {
+   "id": "1797519947263",
+   "stars": 2,
+   "statement": "{交通|こうつう}{巡視|じゅんし}{員|いん}が{灯火|とうか}を{横|よこ}に{振|ふ}っているとき、{振|ふ}られている{方向|ほうこう}の{交通|こうつう}は、{青色|あおいろ}の{灯火|とうか}の{信号|しんごう}と{同|おな}じである。",
+   "translation": "Saat petugas patroli mengayunkan lampu ke samping, lalu lintas ke arah ayunan sama dengan lampu hijau.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{灯火|とうか}を{横|よこ}に{振|ふ}る・{青|あお}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar. Lampu diayunkan ke samping: lalu lintas searah ayunan = hijau; lalu lintas yang berhadapan dengan arah ayunan = merah."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b01_police_map_light_swing-959afb574e.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} (arti isyarat tangan/lampu petugas); {教則|きょうそく} {付表|ふひょう}1(3); Buku hlm. 13"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b01_police_light_swing-a872744c4b.png",
+   "category": "isyarat-polisi"
+  },
+  {
+   "id": "1797519947265",
+   "stars": 2,
+   "statement": "{警察|けいさつ}{官|かん}が{灯火|とうか}を{横|よこ}に{振|ふ}っているとき、{振|ふ}られている{方向|ほうこう}に{対面|たいめん}する{交通|こうつう}は、{黄色|きいろ}の{灯火|とうか}の{信号|しんごう}と{同|おな}じである。",
+   "translation": "Saat polisi mengayunkan lampu ke samping, lalu lintas yang berhadapan dengan arah ayunan sama dengan lampu kuning.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{対面|たいめん}＝{赤|あか}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH. Lalu lintas yang berhadapan dengan arah lampu diayunkan sama dengan MERAH, bukan kuning."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b01_police_map_light_swing-959afb574e.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} (arti isyarat tangan/lampu petugas); {教則|きょうそく} {付表|ふひょう}1(3); Buku hlm. 13"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "isyarat-polisi"
+  },
+  {
+   "id": "1797519947267",
+   "stars": 2,
+   "statement": "{警察|けいさつ}{官|かん}が{図|ず}のように{灯火|とうか}を{頭上|ずじょう}に{上|あ}げているとき、それまで{灯火|とうか}が{振|ふ}られていた{方向|ほうこう}の{交通|こうつう}は、{黄色|きいろ}の{灯火|とうか}の{信号|しんごう}と{同|おな}じである。",
+   "translation": "Saat polisi mengangkat lampu ke atas kepala seperti pada gambar, lalu lintas ke arah yang tadinya diayunkan lampunya sama dengan lampu kuning.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{灯火|とうか}を{頭上|ずじょう}・{黄|き}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar. Lampu diangkat ke atas kepala: arah yang tadinya diayunkan = kuning; arah yang berhadapan = merah."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b01_police_map_light_overhead-20927505ef.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} (arti isyarat tangan/lampu petugas); {教則|きょうそく} {付表|ふひょう}1(3); Buku hlm. 13"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b01_police_light_overhead-a0e5464a70.png",
+   "category": "isyarat-polisi"
+  },
+  {
+   "id": "1797519947269",
+   "stars": 3,
+   "statement": "{警察|けいさつ}{官|かん}などの{手|て}{信号|しんごう}や{灯火|とうか}{信号|しんごう}では、{腕|うで}や{灯火|とうか}の{位置|いち}にかかわらず、{身体|しんたい}の{正面|しょうめん}（{背面|はいめん}）に{対面|たいめん}する{交通|こうつう}は{赤色|あかいろ}の{灯火|とうか}の{信号|しんごう}と{同|おな}じである。",
+   "translation": "Pada isyarat tangan atau lampu dari polisi dsb., terlepas dari posisi lengan atau lampu, lalu lintas yang berhadapan dengan depan (punggung) tubuh sama dengan lampu merah.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{対面|たいめん}は{必|かなら}ず{赤|あか}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar. Ini kunci yang ditekankan buku: berhadapan dengan dada atau punggung petugas = selalu merah."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} (arti isyarat tangan/lampu petugas); {教則|きょうそく} {付表|ふひょう}1(3); Buku hlm. 13"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "aturan"
+  },
+  {
+   "id": "1797519947271",
+   "stars": 3,
+   "statement": "{信号|しんごう}{機|き}の{信号|しんごう}と{警察|けいさつ}{官|かん}の{手|て}{信号|しんごう}の{意味|いみ}が{異|こと}なるときは、{信号|しんごう}{機|き}の{信号|しんごう}に{従|したが}わなければならない。",
+   "translation": "Jika arti lampu lalu lintas dan isyarat tangan polisi berbeda, kendaraan wajib mengikuti lampu lalu lintas.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{警察|けいさつ}{官|かん}の{手|て}{信号|しんごう}が{優先|ゆうせん}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH. Jika artinya berbeda, ikuti isyarat POLISI/petugas. Isyarat petugas lebih diutamakan daripada lampu lalu lintas."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう} {第|だい}7{条|じょう} (wajib mematuhi sinyal, dan isyarat petugas bila ada); Buku hlm. 14"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "aturan"
+  },
+  {
+   "id": "1797519947273",
+   "stars": 2,
+   "statement": "{交通|こうつう}{巡視|じゅんし}{員|いん}の{手|て}{信号|しんごう}は{警察|けいさつ}{官|かん}の{手|て}{信号|しんごう}とちがい、{従|したが}う{必要|ひつよう}はない。",
+   "translation": "Isyarat tangan petugas patroli lalu lintas berbeda dengan isyarat polisi, jadi tidak perlu dipatuhi.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{交通|こうつう}{巡視|じゅんし}{員|いん}・{従|したが}う",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH. Isyarat {交通|こうつう}{巡視|じゅんし}{員|いん} juga wajib dipatuhi dan lebih diutamakan daripada lampu lalu lintas, sama seperti isyarat polisi."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう} {第|だい}7{条|じょう} (wajib mematuhi sinyal, dan isyarat petugas bila ada); Buku hlm. 13, 14"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "jebakan"
+  },
+  {
+   "id": "1797519947275",
+   "stars": 0,
+   "statement": "{交通|こうつう}{巡視|じゅんし}{員|いん}とは、{交通|こうつう}の{取|と}り{締|し}まりや{交通|こうつう}{整理|せいり}などを{行|おこな}う{警察|けいさつ}{職員|しょくいん}のことである。",
+   "translation": "Petugas patroli lalu lintas adalah pegawai kepolisian yang melakukan penertiban dan pengaturan lalu lintas.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{交通|こうつう}{巡視|じゅんし}{員|いん}・{警察|けいさつ}{職員|しょくいん}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar, sesuai penjelasan istilah di buku."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "Buku hlm. 13"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "definisi"
+  },
+  {
+   "id": "1797519947277",
+   "stars": 0,
+   "statement": "{交差|こうさ}{点|てん}{以外|いがい}で、{停止|ていし}{線|せん}も{横断|おうだん}{歩道|ほどう}も{自転|じてん}{車|しゃ}{横断|おうだん}{帯|たい}も{踏切|ふみきり}もない{場所|ばしょ}で{警察|けいさつ}{官|かん}が{手|て}{信号|しんごう}をしているときは、{警察|けいさつ}{官|かん}の1メートル{手前|てまえ}で{停止|ていし}する。",
+   "translation": "Di luar persimpangan, di tempat tanpa garis stop, zebra cross, jalur penyeberangan sepeda, maupun perlintasan KA, saat polisi memberi isyarat tangan, berhentilah 1 meter sebelum polisi.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{警察|けいさつ}{官|かん}の1メートル{手前|てまえ}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar. Ini tambahan dari {交通|こうつう}の{方法|ほうほう}に{関|かん}する{教則|きょうそく} (tidak tertulis di Bab 1 buku): di tempat seperti itu, posisi berhenti adalah 1 meter sebelum petugas."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} (arti isyarat tangan/lampu petugas); {教則|きょうそく} {付表|ふひょう}1(3) — [TAMBAHAN dari {教則|きょうそく}, bukan dari buku]"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "aturan"
+  },
+  {
+   "id": "1797519947279",
+   "stars": 2,
+   "statement": "{図|ず}の{標示|ひょうじ}{板|ばん}がある{交差|こうさ}{点|てん}では、{前方|ぜんぽう}の{信号|しんごう}が{赤|あか}や{黄色|きいろ}であっても、{車|くるま}は{歩行|ほこう}{者|しゃ}などまわりの{交通|こうつう}に{注意|ちゅうい}して{左折|させつ}することができる。",
+   "translation": "Di persimpangan yang ada papan seperti pada gambar, walau lampu di depan merah atau kuning, kendaraan boleh belok kiri dengan memperhatikan pejalan kaki dan lalu lintas sekitar.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{左折|させつ}{可|か}・{標示|ひょうじ}{板|ばん}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar. Papan 「{左折|させつ}{可|か}」 (latar putih, panah biru) mengizinkan belok kiri walau lampu merah/kuning, dengan memperhatikan lalu lintas sekitar."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "Buku hlm. 14"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b01_sign_left_turn_ok-0aca3fe714.png",
+   "category": "rambu"
+  },
+  {
+   "id": "1797519947281",
+   "stars": 2,
+   "statement": "{図|ず}の{標示|ひょうじ}{板|ばん}があれば{信号|しんごう}が{赤|あか}でも{左折|させつ}できるので、{横断|おうだん}{中|なか}の{歩行|ほこう}{者|しゃ}がいても{先|さき}に{左折|させつ}してよい。",
+   "translation": "Karena dengan papan seperti pada gambar kendaraan boleh belok kiri walau lampu merah, kendaraan boleh belok kiri lebih dulu walaupun ada pejalan kaki yang sedang menyeberang.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{左折|させつ}{可|か}・{歩行|ほこう}{者|しゃ}に{注意|ちゅうい}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH. 「{左折|させつ}{可|か}」 tetap mewajibkan memperhatikan pejalan kaki dan lalu lintas sekitar. Pejalan kaki yang sedang menyeberang harus didahulukan."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "Buku hlm. 14"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b01_sign_left_turn_ok-0aca3fe714.png",
+   "category": "jebakan"
+  },
+  {
+   "id": "1797519947283",
+   "stars": 2,
+   "statement": "「{左折|させつ}{可|か}」の{標示|ひょうじ}{板|ばん}は{青地|あおじ}に{白|しろ}の{矢印|やじるし}、「{一方|いっぽう}{通行|つうこう}」の{標識|ひょうしき}は{白地|しろじ}に{青|あお}の{矢印|やじるし}である。",
+   "translation": "Papan 'boleh belok kiri' berlatar biru dengan panah putih, sedangkan rambu 'satu arah' berlatar putih dengan panah biru.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{左折|させつ}{可|か}＝{白地|しろじ}に{青|あお}・{一方|いっぽう}{通行|つうこう}＝{青地|あおじ}に{白|しろ}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH (terbalik). 「{左折|させつ}{可|か}」 = latar PUTIH, panah BIRU. 「{一方|いっぽう}{通行|つうこう}」 = latar BIRU, panah PUTIH."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b01_sign_left_turn_ok-0aca3fe714.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "Buku hlm. 14"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "rambu"
+  },
+  {
+   "id": "1797519947285",
+   "stars": 2,
+   "statement": "{図|ず}の{標識|ひょうしき}は「{左折|させつ}{可|か}」の{標示|ひょうじ}{板|ばん}なので、{前方|ぜんぽう}の{信号|しんごう}が{赤|あか}でも{左折|させつ}できる。",
+   "translation": "Rambu pada gambar adalah papan 'boleh belok kiri', jadi boleh belok kiri walau lampu di depan merah.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{一方|いっぽう}{通行|つうこう}・{左折|させつ}{可|か}と{区別|くべつ}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH. Gambar itu adalah rambu 「{一方|いっぽう}{通行|つうこう}」 (latar biru, panah putih), bukan 「{左折|させつ}{可|か}」. Rambu satu arah tidak memberi izin belok kiri saat lampu merah."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b01_sign_left_turn_ok-0aca3fe714.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "Buku hlm. 14"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b01_sign_one_way-4d54b81bd6.png",
+   "category": "rambu"
+  },
+  {
+   "id": "1797519947287",
+   "stars": 2,
+   "statement": "{車|くるま}は、{対面|たいめん}する{前方|ぜんぽう}の{信号|しんごう}に{従|したが}って{通行|つうこう}しなければならない。",
+   "translation": "Kendaraan wajib berjalan mengikuti lampu di depan yang menghadapnya.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{対面|たいめん}の{信号|しんごう}に{従|したが}う",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar. Yang wajib diikuti adalah lampu yang menghadap kendaraan Anda ({対面|たいめん}の{信号|しんごう})."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう} {第|だい}7{条|じょう} (wajib mematuhi sinyal, dan isyarat petugas bila ada); Buku hlm. 14"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "aturan"
+  },
+  {
+   "id": "1797519947289",
+   "stars": 2,
+   "statement": "{交差|こうさ}{点|てん}で{横|よこ}の{道路|どうろ}の{信号|しんごう}が{赤色|あかいろ}であれば、{前方|ぜんぽう}の{信号|しんごう}は{必|かなら}ず{青色|あおいろ}である。",
+   "translation": "Di persimpangan, jika lampu jalan samping merah, lampu di depan pasti hijau.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{時差|じさ}{式|しき}{信号|しんごう}・{必|かなら}ずではない",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH karena 「{必|かなら}ず」. Pada {時差|じさ}{式|しき}{信号|しんごう} atau saat pergantian, lampu depan bisa saja kuning atau merah. Selalu lihat lampu yang menghadap Anda sendiri."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう} {第|だい}7{条|じょう} (wajib mematuhi sinyal, dan isyarat petugas bila ada); Buku hlm. 14"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "jebakan"
+  },
+  {
+   "id": "1797519947291",
+   "stars": 3,
+   "statement": "{交通|こうつう}{整理|せいり}が{行|おこな}われていて、{図|ず}の{標識|ひょうしき}がある{交差|こうさ}{点|てん}では、{一般原動機付自転車|いっぱんげんどうきつきじてんしゃ}は{二|に}{段階|だんかい}{右折|うせつ}をしなければならない。",
+   "translation": "Di persimpangan yang diatur lalu lintasnya dan ada rambu seperti pada gambar, 原付 wajib belok kanan dua tahap.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{二|に}{段階|だんかい}の{標識|ひょうしき}・{交通|こうつう}{整理|せいり}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar. Ini kasus pertama dari dua persimpangan wajib {二|に}{段階|だんかい}{右折|うせつ}: persimpangan diatur (lampu dsb.) + rambu 「{原動機付自転車|げんどうきつきじてんしゃ}の{右折|うせつ}{方法|ほうほう}（{二|に}{段階|だんかい}）」."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b01_two_stage_sign-76b1c1eb4e.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう} {第|だい}34{条|じょう} {第|だい}5{項|こう} (cara belok kanan {一般|いっぱん}{原付|げんつき}); {教則|きょうそく} {第|だい}8{章|しょう} {第|だい}3{節|せつ} ({二|に}{段階|だんかい}{右折|うせつ}); Buku hlm. 10"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b01_sign_two_stage-903f3b220d.png",
+   "category": "rambu"
+  },
+  {
+   "id": "1797519947293",
+   "stars": 3,
+   "statement": "{交通|こうつう}{整理|せいり}が{行|おこな}われていて、{車両|しゃりょう}{通行|つうこう}{帯|たい}が3つ{以上|いじょう}ある{交差|こうさ}{点|てん}では、{一般原動機付自転車|いっぱんげんどうきつきじてんしゃ}は{原則|げんそく}として{二|に}{段階|だんかい}{右折|うせつ}をする。",
+   "translation": "Di persimpangan yang diatur dan memiliki 3 lajur atau lebih, 原付 pada prinsipnya belok kanan dua tahap.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "3{車線|しゃせん}{以上|いじょう}・{二|に}{段階|だんかい}{右折|うせつ}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar. Kasus kedua: persimpangan diatur + 3 lajur atau lebih. ({原則|げんそく}として karena jika ada rambu 'belok kanan biasa' ({小回|こまわ}り), {原付|げんつき} belok kanan seperti kendaraan lain — dibahas di bab lain.)"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう} {第|だい}34{条|じょう} {第|だい}5{項|こう} (cara belok kanan {一般|いっぱん}{原付|げんつき}); {教則|きょうそく} {第|だい}8{章|しょう} {第|だい}3{節|せつ} ({二|に}{段階|だんかい}{右折|うせつ}); Buku hlm. 10"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b01_two_stage_3lanes-db99eed082.png",
+   "category": "aturan"
+  },
+  {
+   "id": "1797519947295",
+   "stars": 2,
+   "statement": "{車両|しゃりょう}{通行|つうこう}{帯|たい}が3つ{以上|いじょう}ある{交差|こうさ}{点|てん}でも、{信号|しんごう}{機|き}などがなく{交通|こうつう}{整理|せいり}が{行|おこな}われていなければ、{一般原動機付自転車|いっぱんげんどうきつきじてんしゃ}は{二|に}{段階|だんかい}{右折|うせつ}をしない。",
+   "translation": "Walau persimpangan punya 3 lajur atau lebih, jika tidak ada lampu dsb. sehingga tidak diatur, 原付 tidak belok kanan dua tahap.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{交通|こうつう}{整理|せいり}が{条件|じょうけん}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar. Kedua kasus wajib {二|に}{段階|だんかい}{右折|うせつ} mensyaratkan 「{交通|こうつう}{整理|せいり}が{行|おこな}われている」 (diatur lampu dsb.). Tanpa pengaturan, {原付|げんつき} belok kanan dengan cara biasa (mendekat ke tengah)."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう} {第|だい}34{条|じょう} {第|だい}5{項|こう} (cara belok kanan {一般|いっぱん}{原付|げんつき}); {教則|きょうそく} {第|だい}8{章|しょう} {第|だい}3{節|せつ} ({二|に}{段階|だんかい}{右折|うせつ}); Buku hlm. 10"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "perbedaan-aturan"
+  },
+  {
+   "id": "1797519947297",
+   "stars": 0,
+   "statement": "「{交通|こうつう}{整理|せいり}が{行|おこな}われている{交差|こうさ}{点|てん}」とは、{信号|しんごう}{機|き}などによって{交通|こうつう}{整理|せいり}が{行|おこな}われている{交差|こうさ}{点|てん}のことをいう。",
+   "translation": "'Persimpangan yang diatur lalu lintasnya' adalah persimpangan yang lalu lintasnya diatur oleh lampu lalu lintas dsb.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{交通|こうつう}{整理|せいり}・{信号|しんごう}{機|き}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar, sesuai penjelasan buku."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "Buku hlm. 10"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "definisi"
+  },
+  {
+   "id": "1797519947299",
+   "stars": 2,
+   "statement": "{車両|しゃりょう}{通行|つうこう}{帯|たい}が2つの{交差|こうさ}{点|てん}では、{標識|ひょうしき}がなくても{一般原動機付自転車|いっぱんげんどうきつきじてんしゃ}は{必|かなら}ず{二|に}{段階|だんかい}{右折|うせつ}しなければならない。",
+   "translation": "Di persimpangan dengan 2 lajur, walaupun tanpa rambu, 原付 wajib selalu belok kanan dua tahap.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "2{車線|しゃせん}・{標識|ひょうしき}なし",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH. Dengan 2 lajur atau kurang, {二|に}{段階|だんかい}{右折|うせつ} hanya wajib jika ada rambu 「{二|に}{段階|だんかい}」 (di persimpangan yang diatur). Tanpa rambu, {原付|げんつき} belok kanan dengan cara biasa."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう} {第|だい}34{条|じょう} {第|だい}5{項|こう} (cara belok kanan {一般|いっぱん}{原付|げんつき}); {教則|きょうそく} {第|だい}8{章|しょう} {第|だい}3{節|せつ} ({二|に}{段階|だんかい}{右折|うせつ}); Buku hlm. 10"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "jebakan"
+  },
+  {
+   "id": "1797519947301",
+   "stars": 0,
+   "statement": "{軽|けい}{車両|しゃりょう}とは、{自転|じてん}{車|しゃ}、{荷車|にぐるま}、リヤカー、そり、{牛馬|ぎゅうば}などのことをいう。",
+   "translation": "Kendaraan ringan adalah sepeda, gerobak barang, rear car, kereta luncur, sapi dan kuda, dsb.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{軽|けい}{車両|しゃりょう}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar, sesuai definisi di buku."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう} {第|だい}2{条|じょう} (definisi kendaraan); Buku hlm. 10"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "definisi"
+  },
+  {
+   "id": "1797519947303",
+   "stars": 1,
+   "statement": "この{本|ほん}の{問題|もんだい}でいう「{車|くるま}」には、{自動|じどう}{車|しゃ}、{一般原動機付自転車|いっぱんげんどうきつきじてんしゃ}、{軽|けい}{車両|しゃりょう}がふくまれる。",
+   "translation": "'Kendaraan (車)' dalam soal-soal buku ini mencakup mobil, 原付, dan kendaraan ringan.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{車|くるま}・{自動|じどう}{車|しゃ}・{原付|げんつき}・{軽|けい}{車両|しゃりょう}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar. Karena itu aturan yang ditulis untuk 「{車|くるま}」 juga berlaku bagi {原付|げんつき}."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう} {第|だい}2{条|じょう} (definisi kendaraan); Buku hlm. 10"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "definisi"
+  },
+  {
+   "id": "1797519947305",
+   "stars": 0,
+   "statement": "{車線|しゃせん}とは、{車|くるま}が{通行|つうこう}するように{線|せん}で{区分|くぶん}された{道路|どうろ}の{部分|ぶぶん}のことである。",
+   "translation": "Lajur adalah bagian jalan yang dibagi dengan garis untuk dilalui kendaraan.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{車線|しゃせん}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar, sesuai penjelasan istilah di buku."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "Buku hlm. 10"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "definisi"
+  },
+  {
+   "id": "1797519947307",
+   "stars": 2,
+   "statement": "{前方|ぜんぽう}の{信号|しんごう}が{青色|あおいろ}の{灯火|とうか}のとき、{軽|けい}{車両|しゃりょう}はどの{交差|こうさ}{点|てん}でもそのまま{右折|うせつ}することができる。",
+   "translation": "Saat lampu di depan hijau, kendaraan ringan boleh langsung belok kanan di persimpangan mana pun.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{軽|けい}{車両|しゃりょう}・{二|に}{段階|だんかい}{右折|うせつ}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH. Kendaraan ringan (sepeda dll.) belok kanan dengan cara dua tahap: lurus sampai titik belok kanan lalu mengubah arah."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} {第|だい}2{条|じょう} (arti sinyal lampu lalu lintas); {交通|こうつう}の{方法|ほうほう}に{関|かん}する{教則|きょうそく} {付表|ふひょう}1(1); Buku hlm. 10"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "jebakan"
+  },
+  {
+   "id": "1797519947309",
+   "stars": 2,
+   "statement": "{二|に}{段階|だんかい}{右折|うせつ}の{途中|とちゅう}で{右折|うせつ}する{地点|ちてん}に{着|つ}いたとき、{進|すす}む{方向|ほうこう}の{信号|しんごう}が{赤色|あかいろ}の{灯火|とうか}であっても、{一般原動機付自転車|いっぱんげんどうきつきじてんしゃ}はそのまま{進|すす}むことができる。",
+   "translation": "Saat sedang belok kanan dua tahap dan tiba di titik belok, 原付 boleh terus maju walaupun lampu arah tujuannya merah.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{二|に}{段階|だんかい}{右折|うせつ}・{向|む}きを{変|か}えて{待|ま}つ",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH. Setelah mengubah arah di titik belok, {原付|げんつき} harus menunggu sampai lampu arah tujuan menjadi hijau. Pengecualian 'yang sudah sedang berbelok boleh terus' tidak berlaku bagi {原付|げんつき} yang sedang {二|に}{段階|だんかい}{右折|うせつ} ({教則|きょうそく})."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b01_two_stage_sign-76b1c1eb4e.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} {第|だい}2{条|じょう} (arti sinyal lampu lalu lintas); {交通|こうつう}の{方法|ほうほう}に{関|かん}する{教則|きょうそく} {付表|ふひょう}1(1); {道路|どうろ}{交通|こうつう}{法|ほう} {第|だい}34{条|じょう} {第|だい}5{項|こう} (cara belok kanan {一般|いっぱん}{原付|げんつき}); {教則|きょうそく} {第|だい}8{章|しょう} {第|だい}3{節|せつ} ({二|に}{段階|だんかい}{右折|うせつ}); Buku hlm. 10"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "situasi"
+  },
+  {
+   "id": "1797519947311",
+   "stars": 3,
+   "statement": "{赤色|あかいろ}の{灯火|とうか}の{点滅|てんめつ}{信号|しんごう}では、{他|ほか}の{交通|こうつう}に{注意|ちゅうい}すれば{一時|いちじ}{停止|ていし}しないで{進|すす}むことができる。",
+   "translation": "Pada lampu merah berkedip, kendaraan boleh maju tanpa berhenti sejenak asalkan memperhatikan lalu lintas lain.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{赤色|あかいろ}の{点滅|てんめつ}・{一時|いちじ}{停止|ていし}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH. 'Maju sambil memperhatikan lalu lintas lain' adalah arti kuning berkedip. Merah berkedip WAJIB berhenti sejenak di posisi berhenti."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} {第|だい}2{条|じょう} (arti sinyal lampu lalu lintas); {交通|こうつう}の{方法|ほうほう}に{関|かん}する{教則|きょうそく} {付表|ふひょう}1(1); Buku hlm. 12"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "perbedaan-aturan"
+  },
+  {
+   "id": "1797519947313",
+   "stars": 2,
+   "statement": "{黄色|きいろ}の{灯火|とうか}の{点滅|てんめつ}{信号|しんごう}は、「{停止|ていし}{位置|いち}で{一時|いちじ}{停止|ていし}し、{安全|あんぜん}を{確認|かくにん}してから{進|すす}め」という{意味|いみ}である。",
+   "translation": "Lampu kuning berkedip berarti 'berhenti sejenak di posisi berhenti, pastikan aman, lalu maju'.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{黄色|きいろ}の{点滅|てんめつ}と{赤色|あかいろ}の{点滅|てんめつ}の{違|ちが}い",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH. Itu arti lampu MERAH berkedip. Kuning berkedip: maju sambil memperhatikan lalu lintas lain, tanpa kewajiban berhenti."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} {第|だい}2{条|じょう} (arti sinyal lampu lalu lintas); {交通|こうつう}の{方法|ほうほう}に{関|かん}する{教則|きょうそく} {付表|ふひょう}1(1); Buku hlm. 12"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b01_sig_yellow_flash-1c8f485371.png",
+   "category": "perbedaan-aturan"
+  },
+  {
+   "id": "1797519947315",
+   "stars": 2,
+   "statement": "{警察|けいさつ}{官|かん}が{腕|うで}を{水平|すいへい}に{上|あ}げているとき、{警察|けいさつ}{官|かん}に{対面|たいめん}する{交通|こうつう}は{黄色|きいろ}の{灯火|とうか}の{信号|しんごう}と{同|おな}じである。",
+   "translation": "Saat polisi merentangkan lengan mendatar, lalu lintas yang berhadapan dengan polisi sama dengan lampu kuning.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{対面|たいめん}＝{赤|あか}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH. Lalu lintas yang berhadapan dengan polisi selalu sama dengan MERAH, apa pun posisi lengannya."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b01_police_map_arms_horizontal-309cc32a01.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} (arti isyarat tangan/lampu petugas); {教則|きょうそく} {付表|ふひょう}1(3); Buku hlm. 13"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b01_police_arms_horizontal-81dd38f081.png",
+   "category": "isyarat-polisi"
+  },
+  {
+   "id": "1797519947317",
+   "stars": 2,
+   "statement": "{警察|けいさつ}{官|かん}の{手|て}{信号|しんごう}では、{身体|しんたい}の{正面|しょうめん}に{平行|へいこう}する{交通|こうつう}は、{腕|うで}の{位置|いち}に{関係|かんけい}なくつねに{青色|あおいろ}の{灯火|とうか}と{同|おな}じ{意味|いみ}である。",
+   "translation": "Pada isyarat tangan polisi, lalu lintas yang sejajar dengan depan tubuh selalu sama dengan lampu hijau, terlepas dari posisi lengan.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{平行|へいこう}＝{青|あお}または{黄|き}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH. Untuk lalu lintas sejajar, artinya tergantung posisi lengan: mendatar = hijau, tegak = kuning. Yang 'selalu sama' hanya lalu lintas berhadapan (= merah)."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} (arti isyarat tangan/lampu petugas); {教則|きょうそく} {付表|ふひょう}1(3); Buku hlm. 13"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "jebakan"
+  },
+  {
+   "id": "1797519947319",
+   "stars": 3,
+   "statement": "{信号|しんごう}{機|き}が{青色|あおいろ}の{灯火|とうか}を{表示|ひょうじ}していれば、{警察|けいさつ}{官|かん}が{腕|うで}を{水平|すいへい}に{上|あ}げて{自分|じぶん}の{方|ほう}に{身体|しんたい}の{正面|しょうめん}を{向|む}けていても、{進|すす}むことができる。",
+   "translation": "Jika lampu lalu lintas menampilkan hijau, kendaraan boleh maju walaupun polisi merentangkan lengan mendatar dengan bagian depan tubuh menghadap ke arah kendaraan itu.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{警察|けいさつ}{官|かん}の{手|て}{信号|しんごう}が{優先|ゆうせん}・{対面|たいめん}＝{赤|あか}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH. Isyarat polisi diutamakan. Lalu lintas yang berhadapan dengan bagian depan tubuh polisi = merah, jadi harus berhenti walau lampu hijau."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b01_police_map_arms_horizontal-309cc32a01.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう} {第|だい}7{条|じょう} (wajib mematuhi sinyal, dan isyarat petugas bila ada); {道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} (arti isyarat tangan/lampu petugas); {教則|きょうそく} {付表|ふひょう}1(3); Buku hlm. 13, 14"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "situasi"
+  },
+  {
+   "id": "1797519947321",
+   "stars": 2,
+   "statement": "{交通|こうつう}{整理|せいり}が{行|おこな}われていない{交差|こうさ}{点|てん}でも、{車両|しゃりょう}{通行|つうこう}{帯|たい}が3つ{以上|いじょう}あれば、{一般原動機付自転車|いっぱんげんどうきつきじてんしゃ}は{二|に}{段階|だんかい}{右折|うせつ}しなければならない。",
+   "translation": "Walau di persimpangan yang tidak diatur, jika ada 3 lajur atau lebih, 原付 wajib belok kanan dua tahap.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{交通|こうつう}{整理|せいり}が{条件|じょうけん}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH. Syarat {二|に}{段階|だんかい}{右折|うせつ} dengan 3 lajur atau lebih adalah persimpangan YANG DIATUR (ada lampu dsb.). Di persimpangan yang tidak diatur, {原付|げんつき} belok kanan dengan cara biasa."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう} {第|だい}34{条|じょう} {第|だい}5{項|こう} (cara belok kanan {一般|いっぱん}{原付|げんつき}); {教則|きょうそく} {第|だい}8{章|しょう} {第|だい}3{節|せつ} ({二|に}{段階|だんかい}{右折|うせつ}); Buku hlm. 10"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "jebakan"
+  },
+  {
+   "id": "1797519947323",
+   "stars": 2,
+   "statement": "{青色|あおいろ}の{灯火|とうか}の{矢印|やじるし}の{信号|しんごう}は、{路面|ろめん}{電車|でんしゃ}だけに{対|たい}するものである。",
+   "translation": "Sinyal panah hijau hanya ditujukan untuk trem.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{青|あお}い{矢印|やじるし}と{黄色|きいろ}の{矢印|やじるし}の{違|ちが}い",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH. Yang khusus trem adalah panah KUNING. Panah hijau berlaku bagi kendaraan umum (kecuali pengecualian panah kanan untuk {原付|げんつき} dua tahap dan kendaraan ringan)."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} {第|だい}2{条|じょう} (sinyal panah); {教則|きょうそく} {付表|ふひょう}1(1); Buku hlm. 12"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "perbedaan-aturan"
+  },
+  {
+   "id": "1797519947325",
+   "stars": 1,
+   "statement": "{停止|ていし}{線|せん}がない{交差|こうさ}{点|てん}では、{交差|こうさ}{点|てん}の{中|なか}に{少|すこ}し{入|はい}ったところで{停止|ていし}すればよい。",
+   "translation": "Di persimpangan tanpa garis stop, cukup berhenti setelah sedikit masuk ke dalam persimpangan.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{交差|こうさ}{点|てん}の{直前|ちょくぜん}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH. Tanpa garis stop, posisi berhenti adalah tepat SEBELUM persimpangan, bukan di dalamnya."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b01_stop_positions-fe762467e4.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう}{施行|しこう}{令|れい} {第|だい}2{条|じょう} (definisi {停止|ていし}{位置|いち}); {教則|きょうそく} {付表|ふひょう}1; Buku hlm. 11"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "jebakan"
+  },
+  {
+   "id": "1797519947327",
+   "stars": 2,
+   "statement": "「{左折|させつ}{可|か}」の{標示|ひょうじ}{板|ばん}があっても、{前方|ぜんぽう}の{信号|しんごう}が{赤色|あかいろ}の{灯火|とうか}のときは{左折|させつ}できない。",
+   "translation": "Walaupun ada papan 'boleh belok kiri', kendaraan tidak boleh belok kiri saat lampu di depan merah.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{左折|させつ}{可|か}・{赤|あか}でも{左折|させつ}できる",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH. Fungsi papan 「{左折|させつ}{可|か}」 justru mengizinkan belok kiri walaupun lampu depan merah atau kuning (dengan memperhatikan lalu lintas sekitar)."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b01_sign_left_turn_ok-0aca3fe714.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "Buku hlm. 14"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 22-11-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "rambu"
+  }
+ ]
+}

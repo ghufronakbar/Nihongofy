@@ -1,96 +1,75 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import {
-  Download,
-  FileArchive,
-  HardDriveDownload,
-  Info,
-  PackageOpen,
-  Repeat2,
-  ShieldCheck,
-} from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, BookOpenText, Clock, Info, ListChecks, Sparkles, Timer } from "lucide-react";
 import { GentsukiShareActions } from "@/components/marketing/gentsuki-share-actions";
 import { PageContainer } from "@/components/marketing/page-container";
 import { JsonLd } from "@/components/seo/json-ld";
-import { GENTSUKI_DECK_URL } from "@/constants";
+import { formatChapterNumber, gentsukiChapterPath } from "@/features/gentsuki/components/gentsuki-chapter-header";
+import { getGentsukiChapterSummaries, getGentsukiSimulationTests } from "@/features/gentsuki/content";
+import { GENTSUKI_OG_IMAGES, GENTSUKI_PATH } from "@/features/gentsuki/metadata";
+import {
+  MOCK_TEST_DURATION_SECONDS,
+  MOCK_TEST_PASS_SCORE,
+  groupMockQuestions,
+  scoreMockTest,
+} from "@/features/gentsuki/mock-test";
 import { breadcrumbJsonLd, learningResourceJsonLd } from "@/lib/json-ld";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
-const GENTSUKI_PATH = "/gentsuki";
-const DECK_FILENAME = "SIM_Gentsuki_Jepang_Lengkap_Vision.apkg";
 const PAGE_DESCRIPTION =
-  "Download deck Anki SIM gentsuki Jepang untuk mendampingi persiapan ujian teori. File .apkg sekitar 20 MB, bisa diunduh langsung tanpa login.";
+  "Belajar ujian SIM gentsuki Jepang langsung di web: 24 bab kotoba bergambar, latihan soal 〇× dengan pembahasan, dan 3 mock test 30 menit. Gratis, tanpa login.";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Download Deck Anki SIM Gentsuki Jepang",
+  title: "Belajar SIM Gentsuki Jepang: Kotoba, Soal 〇×, Mock Test",
   description: PAGE_DESCRIPTION,
   path: GENTSUKI_PATH,
-  ogTitle: "Deck Anki Gentsuki Jepang, Siap Diunduh",
-  ogDescription:
-    "Bawa materi persiapan SIM gentsuki ke sesi review Anki-mu. Satu file .apkg, langsung unduh tanpa login.",
-  ownSegmentImage: true,
+  ogTitle: "Belajar SIM Gentsuki Jepang, Langsung di Web",
+  ogDescription: "24 bab kotoba dan soal 〇× berpembahasan, plus 3 mock test 30 menit. Gratis, tanpa login.",
+  images: GENTSUKI_OG_IMAGES,
   keywords: [
-    "Anki gentsuki",
     "SIM gentsuki Jepang",
     "ujian gentsuki Jepang",
-    "deck Anki Jepang",
+    "soal gentsuki",
     "原付免許",
+    "原付 学科試験",
+    "kotoba gentsuki",
   ],
 });
 
-const DOWNLOAD_FACTS = [
-  {
-    icon: FileArchive,
-    label: "Format",
-    value: "File .apkg",
-  },
-  {
-    icon: HardDriveDownload,
-    label: "Ukuran",
-    value: "Sekitar 20 MB",
-  },
-  {
-    icon: ShieldCheck,
-    label: "Akses",
-    value: "Langsung, tanpa login",
-  },
-] as const;
+const formatter = new Intl.NumberFormat("id-ID");
 
-const IMPORT_FLOW = [
-  {
-    icon: Download,
-    title: "Unduh file deck",
-    description: "Tekan tombol unduh dan simpan file .apkg ke perangkatmu.",
-  },
-  {
-    icon: PackageOpen,
-    title: "Impor ke Anki",
-    description: "Buka file yang selesai diunduh melalui aplikasi Anki yang kamu gunakan.",
-  },
-  {
-    icon: Repeat2,
-    title: "Mulai sesi review",
-    description: "Ikuti antrean kartu dan ulangi secara rutin sesuai ritme belajarmu.",
-  },
-] as const;
+export default async function GentsukiPage() {
+  const [chapters, tests] = await Promise.all([getGentsukiChapterSummaries(), getGentsukiSimulationTests()]);
+  const kotobaTotal = chapters.reduce((total, chapter) => total + chapter.kotobaCount, 0);
+  const soalTotal = chapters.reduce((total, chapter) => total + chapter.soalCount, 0);
+  const mockQuestions = groupMockQuestions(tests[0].items);
+  const questionsPerTest = mockQuestions.length;
+  const mockMaxScore = scoreMockTest(mockQuestions, {}).maxScore;
 
-export default function GentsukiPage() {
+  const facts = [
+    { icon: BookOpenText, label: "Bab materi", value: formatter.format(chapters.length) },
+    { icon: Sparkles, label: "Kotoba", value: formatter.format(kotobaTotal) },
+    { icon: ListChecks, label: "Soal latihan 〇×", value: formatter.format(soalTotal) },
+    { icon: Timer, label: "Mock test", value: formatter.format(tests.length) },
+  ];
+
   return (
     <>
       <JsonLd
         data={[
           learningResourceJsonLd({
             path: GENTSUKI_PATH,
-            name: "Deck Anki SIM Gentsuki Jepang",
+            name: "Belajar SIM Gentsuki Jepang",
             description: PAGE_DESCRIPTION,
-            resourceType: "Flashcard deck",
+            resourceType: "Kosakata, latihan soal, dan simulasi ujian",
             educationalLevel: "Persiapan ujian SIM gentsuki Jepang",
           }),
           breadcrumbJsonLd([
             { name: "Beranda", path: "/" },
-            { name: "Deck Anki Gentsuki", path: GENTSUKI_PATH },
+            { name: "Gentsuki", path: GENTSUKI_PATH },
           ]),
         ]}
       />
@@ -100,34 +79,26 @@ export default function GentsukiPage() {
           className="absolute -top-12 right-[4%] hidden size-32 rotate-6 border-[3px] border-neo-ink bg-neo-yellow shadow-neo-lg lg:block"
           aria-hidden="true"
         />
-        <div
-          className="absolute bottom-14 left-[2%] hidden size-20 -rotate-12 border-[3px] border-neo-ink bg-neo-blue shadow-neo lg:block"
-          aria-hidden="true"
-        />
-
-        <PageContainer className="grid min-h-[calc(100dvh-76px)] items-center gap-12 py-12 md:py-16 lg:grid-cols-[1.02fr_0.98fr] lg:py-18">
+        <PageContainer className="grid items-center gap-12 py-12 md:py-16 lg:grid-cols-[1.02fr_0.98fr]">
           <div className="relative z-10 max-w-3xl">
-            <div className="neo-kicker page-reveal -rotate-1">Deck Anki Gentsuki</div>
-            <h1 className="page-reveal page-reveal-delay-1 mt-7 text-[clamp(3rem,6.3vw,6.2rem)] leading-[0.9] font-black tracking-[-0.07em] text-neo-ink">
+            <div className="neo-kicker page-reveal -rotate-1">SIM Gentsuki Jepang</div>
+            <h1 className="page-reveal page-reveal-delay-1 mt-7 text-[clamp(3rem,6.3vw,6.2rem)] leading-[0.9] font-black tracking-[-0.07em] text-neo-ink dark:text-foreground">
               SIAP UJIAN.
-              <span className="block text-neo-blue [text-shadow:3px_3px_0_#111]">
-                PAKAI ANKI.
-              </span>
+              <span className="block text-neo-blue [text-shadow:3px_3px_0_#111]">LANGSUNG DI WEB.</span>
             </h1>
             <p className="page-reveal page-reveal-delay-2 mt-7 max-w-[52ch] text-lg leading-8 font-semibold text-foreground/75 md:text-xl">
-              Unduh deck Anki untuk mendampingi persiapan ujian SIM gentsuki di Jepang, lalu belajar
-              kapan saja.
+              Pelajari kotoba tiap bab, latih soal 〇× dengan pembahasan, lalu uji dirimu dengan mock test 30
+              menit. Gratis dan tanpa login.
             </p>
-            <div className="page-reveal page-reveal-delay-2 mt-8">
-              <a
-                href={GENTSUKI_DECK_URL}
-                download={DECK_FILENAME}
-                className="neo-button bg-neo-blue px-7 py-3.5 text-base"
-                aria-describedby="deck-download-details"
-              >
-                <Download className="size-5" strokeWidth={2.5} aria-hidden="true" />
-                Unduh deck Anki
-              </a>
+            <div className="page-reveal page-reveal-delay-2 mt-8 flex flex-wrap gap-3">
+              <Link href={gentsukiChapterPath(1)} className="neo-button bg-neo-blue px-7 py-3.5 text-base text-black">
+                Mulai dari Bab 1
+                <ArrowRight className="size-5" strokeWidth={2.5} aria-hidden="true" />
+              </Link>
+              <Link href="#mock-test" className="neo-button bg-white px-7 py-3.5 text-base text-black">
+                <Timer className="size-5" strokeWidth={2.5} aria-hidden="true" />
+                Coba mock test
+              </Link>
             </div>
           </div>
 
@@ -147,87 +118,123 @@ export default function GentsukiPage() {
                   className="object-cover object-[58%_center]"
                 />
               </div>
-              <figcaption
-                id="deck-download-details"
-                className="grid gap-2 px-1 pt-4 font-mono text-xs font-bold text-neo-ink sm:grid-cols-[1fr_auto] sm:items-center"
-              >
-                <span className="break-all sm:break-normal">{DECK_FILENAME}</span>
-                <span>Sekitar 20 MB</span>
-              </figcaption>
             </div>
           </figure>
         </PageContainer>
       </section>
 
-      <section className="border-b-[3px] border-neo-ink bg-neo-yellow" aria-label="Rincian unduhan">
-        <PageContainer className="grid sm:grid-cols-3">
-          {DOWNLOAD_FACTS.map((fact, index) => (
+      <section className="border-b-[3px] border-neo-ink bg-neo-yellow text-neo-ink" aria-label="Isi materi">
+        <PageContainer className="grid grid-cols-2 lg:grid-cols-4">
+          {facts.map((fact, index) => (
             <div
               key={fact.label}
-              className={`flex items-center gap-4 py-6 sm:px-6 ${index < DOWNLOAD_FACTS.length - 1 ? "border-b-[3px] border-neo-ink sm:border-r-[3px] sm:border-b-0" : ""}`}
+              className={`flex items-center gap-4 py-6 sm:px-6 ${index % 2 === 0 ? "border-r-[3px] border-neo-ink" : ""} ${index < 2 ? "border-b-[3px] border-neo-ink lg:border-b-0" : ""} ${index === 1 ? "lg:border-r-[3px]" : ""}`}
             >
-              <span className="grid size-12 shrink-0 place-items-center border-[3px] border-neo-ink bg-white shadow-neo-sm">
+              <span className="hidden size-12 shrink-0 place-items-center border-[3px] border-neo-ink bg-white shadow-neo-sm sm:grid">
                 <fact.icon className="size-6" strokeWidth={2.5} aria-hidden="true" />
               </span>
-              <span>
-                <span className="block font-mono text-xs font-bold tracking-[0.1em] uppercase text-neo-ink/65">
+              <span className="pl-4 sm:pl-0">
+                <strong className="block text-3xl leading-none font-black">{fact.value}</strong>
+                <span className="mt-1 block font-mono text-xs font-bold tracking-[0.08em] uppercase text-neo-ink/70">
                   {fact.label}
                 </span>
-                <strong className="mt-1 block text-lg text-neo-ink">{fact.value}</strong>
               </span>
             </div>
           ))}
         </PageContainer>
       </section>
 
-      <section className="border-b-[3px] border-neo-ink bg-white py-18 dark:bg-card md:py-24">
-        <PageContainer className="grid items-start gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
-          <div className="neo-surface relative overflow-hidden bg-neo-blue p-8 text-neo-ink lg:sticky lg:top-28 lg:p-10">
-            <div className="absolute -right-8 -bottom-16 font-japanese text-[14rem] leading-none font-black text-white/20" aria-hidden="true">
-              付
-            </div>
-            <p lang="ja" className="font-japanese relative text-[clamp(5rem,12vw,9rem)] leading-none font-black">
-              原付
-            </p>
-            <p className="relative mt-8 max-w-[24ch] text-2xl leading-tight font-black">
-              Satu file untuk sesi belajar yang bisa kamu bawa ke mana saja.
+      <section id="bab" className="scroll-mt-24 border-b-[3px] border-neo-ink bg-white py-16 dark:bg-card md:py-24">
+        <PageContainer>
+          <div className="max-w-3xl">
+            <p className="neo-kicker">Materi per bab</p>
+            <h2 className="mt-5 text-4xl leading-[0.95] font-black md:text-6xl">24 BAB, DARI SINYAL SAMPAI CUACA BURUK.</h2>
+            <p className="mt-5 max-w-[60ch] text-lg leading-8 text-foreground/70">
+              Setiap bab berisi kotoba (istilah yang sering muncul di soal, lengkap dengan furigana, arti, dan gambar)
+              serta latihan soal 〇× yang langsung dibahas setelah kamu menjawab.
             </p>
           </div>
-
-          <div>
-            <h2 className="max-w-[12ch] text-4xl leading-[0.95] font-black text-foreground md:text-6xl">
-              DARI FILE KE SESI REVIEW.
-            </h2>
-            <p className="mt-6 max-w-[58ch] text-lg leading-8 text-foreground/70">
-              Tidak ada akun tambahan atau proses impor khusus. Gunakan alur Anki yang sudah kamu
-              kenal.
-            </p>
-
-            <div className="mt-10 grid gap-7">
-              {IMPORT_FLOW.map((item) => (
-                <div key={item.title} className="grid gap-5 border-t-[3px] border-neo-ink pt-7 sm:grid-cols-[auto_1fr]">
-                  <span className="grid size-14 place-items-center border-[3px] border-neo-ink bg-neo-yellow text-neo-ink shadow-neo-sm">
-                    <item.icon className="size-7" strokeWidth={2.5} aria-hidden="true" />
-                  </span>
-                  <div>
-                    <h3 className="text-2xl text-foreground">{item.title}</h3>
-                    <p className="mt-2 max-w-[52ch] leading-7 text-foreground/70">{item.description}</p>
+          <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {chapters.map((chapter) => (
+              <li key={chapter.number} className="neo-surface flex flex-col gap-4 p-5">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="font-mono text-xs font-bold tracking-[0.1em] text-foreground/55">
+                      BAB {formatChapterNumber(chapter.number)}
+                    </p>
+                    <h3 lang="ja" className="font-japanese mt-1 text-3xl leading-tight font-black">
+                      <Link href={gentsukiChapterPath(chapter.number)} className="underline-offset-4 hover:underline">
+                        {chapter.titleJa}
+                      </Link>
+                    </h3>
+                    <p className="mt-1 font-bold text-foreground/75">{chapter.titleId}</p>
+                    <p className="text-sm text-foreground/50">{chapter.romaji}</p>
                   </div>
                 </div>
-              ))}
-            </div>
+                <div className="mt-auto grid grid-cols-2 gap-2">
+                  <Link
+                    href={gentsukiChapterPath(chapter.number)}
+                    className="neo-button min-h-10 bg-white px-3 py-2 text-xs text-black"
+                    aria-label={`Kotoba Bab ${chapter.number}, ${chapter.kotobaCount} kata`}
+                  >
+                    <BookOpenText className="size-4" aria-hidden="true" />
+                    {chapter.kotobaCount} kotoba
+                  </Link>
+                  <Link
+                    href={gentsukiChapterPath(chapter.number, "soal")}
+                    className="neo-button min-h-10 bg-neo-yellow px-3 py-2 text-xs text-black"
+                    aria-label={`Latihan soal Bab ${chapter.number}, ${chapter.soalCount} soal`}
+                  >
+                    <ListChecks className="size-4" aria-hidden="true" />
+                    {chapter.soalCount} soal
+                  </Link>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </PageContainer>
+      </section>
 
-            <aside className="neo-surface mt-10 grid gap-4 bg-neo-yellow p-6 text-neo-ink sm:grid-cols-[auto_1fr]">
-              <Info className="size-7" strokeWidth={2.5} aria-hidden="true" />
-              <div>
-                <h3 className="text-xl">Materi belajar mandiri</h3>
-                <p className="mt-2 leading-7 text-neo-ink/75">
-                  Deck ini bukan materi resmi lembaga ujian Jepang. Selalu cocokkan informasi penting
-                  dengan sumber resmi terbaru.
-                </p>
-              </div>
-            </aside>
+      <section id="mock-test" className="scroll-mt-24 border-b-[3px] border-neo-ink bg-neo-paper py-16 md:py-24">
+        <PageContainer>
+          <div className="max-w-3xl">
+            <p className="neo-kicker">Mock test</p>
+            <h2 className="mt-5 text-4xl leading-[0.95] font-black md:text-6xl">UJI DIRI SEPERTI HARI UJIAN.</h2>
+            <p className="mt-5 max-w-[60ch] text-lg leading-8 text-foreground/70">
+              {questionsPerTest} soal dalam {MOCK_TEST_DURATION_SECONDS / 60} menit dengan batas lulus{" "}
+              {MOCK_TEST_PASS_SCORE} dari {mockMaxScore} poin. Urutan soal diacak setiap kali mulai, dan pembahasan lengkap
+              muncul setelah tes selesai.
+            </p>
           </div>
+          <ol className="mt-10 grid gap-5 md:grid-cols-3">
+            {tests.map((test) => (
+              <li key={test.number} className="neo-surface flex flex-col gap-4 p-6">
+                <p className="font-mono text-xs font-bold tracking-[0.1em] text-foreground/55">TES {test.number}</p>
+                <h3 lang="ja" className="font-japanese text-2xl font-black">
+                  {test.titleJa}
+                </h3>
+                <p className="flex items-center gap-2 text-sm font-bold text-foreground/70">
+                  <Clock className="size-4" aria-hidden="true" />
+                  {questionsPerTest} soal · {MOCK_TEST_DURATION_SECONDS / 60} menit · lulus {MOCK_TEST_PASS_SCORE}/{mockMaxScore}
+                </p>
+                <Link href={`/gentsuki/mock-test/${test.number}`} className="neo-button mt-auto bg-neo-blue text-black">
+                  Mulai Tes {test.number}
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ol>
+          <aside className="neo-surface mt-10 grid gap-4 bg-neo-yellow p-6 text-neo-ink sm:grid-cols-[auto_1fr]">
+            <Info className="size-7" strokeWidth={2.5} aria-hidden="true" />
+            <div>
+              <h3 className="text-xl font-black">Materi belajar mandiri</h3>
+              <p className="mt-2 leading-7 text-neo-ink/75">
+                Ini bukan materi atau soal resmi lembaga ujian Jepang, dan tidak ada jaminan soal yang sama keluar di
+                ujian. Soal yang terdampak perubahan aturan 2025–2026 (新基準原付, batas kecepatan, aturan sepeda) diberi
+                tanda <strong>Pembaruan 2025–2026</strong>. Selalu cocokkan informasi penting dengan sumber resmi terbaru.
+              </p>
+            </div>
+          </aside>
         </PageContainer>
       </section>
 
@@ -238,7 +245,7 @@ export default function GentsukiPage() {
               PUNYA TEMAN YANG JUGA MENGEJAR SIM DI JEPANG?
             </h2>
             <p className="mt-6 max-w-[54ch] text-lg leading-8 font-semibold text-neo-ink/70">
-              Bagikan halaman ini supaya deck-nya mudah ditemukan saat mereka siap mulai belajar.
+              Bagikan halaman ini supaya mereka bisa langsung belajar, tanpa unduhan dan tanpa akun.
             </p>
           </div>
           <GentsukiShareActions pageUrl={absoluteUrl(GENTSUKI_PATH)} />

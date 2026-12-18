@@ -11,6 +11,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "brand:assets": "node --import tsx scripts/generate-brand-assets.ts",
+    "gentsuki:import": "python3 -I scripts/gentsuki/import-apkg.py",
+    "gentsuki:upload-media": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/gentsuki/upload-media.mjs",
     "probe:kotoba-clash": "node --env-file-if-exists=.env.kotoba-probe.local scripts/kotoba-clash-probe.mjs",
     "probe:kotoba-clash:server": "node --conditions=react-server --env-file-if-exists=.env --env-file-if-exists=.env.local --env-file-if-exists=.env.kotoba-probe.local --import tsx scripts/kotoba-clash-probe-server.ts",
     "verify": "npm run lint && npm run typecheck && npm run test && npm run build",

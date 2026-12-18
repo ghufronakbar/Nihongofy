@@ -1714,6 +1714,25 @@ Tersisa:
   terbaca, laporan Pages dan Performance di Search Console.
 - [ ] `contact@lans.my.id` di `LEGAL_FACTS` tetap sampai mailbox `@nihongofy.id` (Email Routing) ada.
 
+## Fase 8.19 — Gentsuki: Belajar Langsung di Web (18 Desember 2026)
+
+`/gentsuki` tidak lagi menjadi halaman unduh deck Anki; materinya dipindah ke web. Detail di
+[module/gentsuki.md](module/gentsuki.md).
+
+- [x] Impor paket Anki `Gentsuki_Menkyo_Bab01-24_Lengkap.apkg` (versi 17-12-2026) ke JSON statis
+  (`scripts/gentsuki/import-apkg.py`): 24 bab, 1.209 kotoba, 825 soal, 156 butir simulasi.
+- [x] 418 gambar diunggah ke R2 `gentsuki/media/` dengan nama ber-hash isi (`npm run gentsuki:upload-media`).
+- [x] Hub `/gentsuki`, kotoba `/gentsuki/bab/[n]`, latihan soal `/gentsuki/bab/[n]/soal`, mock test
+  `/gentsuki/mock-test/[1-3]` (48 soal, 30 menit, lulus 45/50, soal teks diacak, ilustrasi di akhir).
+- [x] Menu "Gentsuki" di header, "SIM Gentsuki" di footer, sitemap, OG image, teks share; env
+  `NEXT_PUBLIC_GENTSUKI_DECK_URL` dan tombol unduh dihapus.
+- [x] Tes data/logika (`src/features/gentsuki/*.test.ts`), typecheck, lint, build; dicek di dev
+  (desktop dan 375 px).
+- [ ] Deploy lalu uji manual di production.
+- [ ] Ganti gambar yang masih potongan scan buku (pemilik), impor ulang, unggah, deploy.
+- [ ] Mock test acak dari soal orisinal per bab (rencana pemilik).
+- [ ] Opsional: hapus env `NEXT_PUBLIC_GENTSUKI_DECK_URL` di Vercel dan deck lama di R2.
+
 ## Fase 9 — Verifikasi & Polish
 
 - [ ] `npm run build` setelah tiap perubahan struktural/server action/caching

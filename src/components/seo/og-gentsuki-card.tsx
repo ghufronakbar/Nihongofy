@@ -6,9 +6,6 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { OG_SIZE } from "@/lib/seo";
 
-export const GENTSUKI_OG_ALT =
-  "Deck Anki SIM Gentsuki Jepang dengan gambar skuter di lintasan latihan";
-
 export async function renderGentsukiOgImage() {
   const [heroImage, notoSansJpBold] = await Promise.all([
     readFile(join(process.cwd(), "public/gentsuki/gentsuki-hero-og.jpg")),
@@ -67,7 +64,7 @@ export async function renderGentsukiOgImage() {
               textTransform: "uppercase",
             }}
           >
-            Deck Anki Gentsuki
+            Belajar SIM Gentsuki
           </div>
 
           <div style={{ display: "flex", flexDirection: "column" }}>
@@ -82,7 +79,7 @@ export async function renderGentsukiOgImage() {
                 textTransform: "uppercase",
               }}
             >
-              Siap ujian. Pakai Anki.
+              Siap ujian. Belajar di web.
             </div>
             <div
               style={{
@@ -94,16 +91,16 @@ export async function renderGentsukiOgImage() {
                 fontWeight: 700,
               }}
             >
-              Satu file .apkg untuk mendampingi persiapan SIM gentsuki di Jepang.
+              Kotoba, soal 〇×, dan mock test per bab untuk ujian SIM gentsuki di Jepang.
             </div>
             <div style={{ display: "flex", gap: 12, marginTop: 28 }}>
-              {["LANGSUNG UNDUH", "SEKITAR 20 MB"].map((label) => (
+              {["24 BAB", "3 MOCK TEST"].map((label, index) => (
                 <div
                   key={label}
                   style={{
                     display: "flex",
                     border: "4px solid #111111",
-                    backgroundColor: label === "LANGSUNG UNDUH" ? "#5294ff" : "#ffffff",
+                    backgroundColor: index === 0 ? "#5294ff" : "#ffffff",
                     padding: "10px 15px",
                     boxShadow: "5px 5px 0 #111111",
                     fontSize: 18,

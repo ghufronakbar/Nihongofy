@@ -14,7 +14,7 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
       userAgent: "*",
       allow: [
         "/",
-        // Landing unduhan mandiri, tidak terikat feature flag modul mana pun.
+        // Materi SIM gentsuki statis (bab, latihan soal, mock test), tanpa feature flag.
         "/gentsuki",
         // Dokumen hukum selalu terbuka, tanpa flag.
         PRIVACY_PATH,

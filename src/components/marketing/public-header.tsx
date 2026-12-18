@@ -26,6 +26,7 @@ const NAV_ITEMS: { label: string; href: string; feature?: FeatureName }[] = [
   { label: "Bunpou", href: "/bunpou", feature: "bunpou" },
   { label: "Latihan Cepat", href: "/exercises", feature: "practice" },
   { label: "Mock JLPT", href: "/test-package", feature: "testPackage" },
+  { label: "Gentsuki", href: "/gentsuki" },
   { label: "Mini Games", href: "/mini-games", feature: "miniGames" },
   { label: "Artikel", href: "/article", feature: "article" },
   { label: "Diskusi", href: "/discussion", feature: "questionDiscussion" },

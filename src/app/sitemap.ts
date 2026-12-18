@@ -7,6 +7,7 @@ import { getBunpouSitemapEntries } from "@/features/bunpou/queries";
 import { getDiscussionSitemapTargets } from "@/features/question-comment/queries";
 import { PRIVACY_PATH, TERMS_PATH } from "@/features/legal/constants";
 import { CACHE_KEYS } from "@/constants/cache-key";
+import { GENTSUKI_CHAPTER_COUNT, GENTSUKI_TEST_NUMBERS } from "@/features/gentsuki/schemas";
 import { getTestPackageSitemapEntries } from "@/features/test-package/queries";
 
 type StaticEntry = {
@@ -18,7 +19,18 @@ type StaticEntry = {
 
 const STATIC_ENTRIES: StaticEntry[] = [
   { path: "/", changeFrequency: "weekly", priority: 1 },
+  // Materi SIM gentsuki statis tanpa flag: hub, kotoba dan latihan soal per bab, mock test.
   { path: "/gentsuki", changeFrequency: "monthly", priority: 0.75 },
+  ...Array.from({ length: GENTSUKI_CHAPTER_COUNT }, (_, index): StaticEntry[] => [
+    { path: `/gentsuki/bab/${index + 1}`, changeFrequency: "monthly", priority: 0.6 },
+    { path: `/gentsuki/bab/${index + 1}/soal`, changeFrequency: "monthly", priority: 0.6 },
+  ]).flat(),
+  { path: "/gentsuki/mock-test", changeFrequency: "monthly", priority: 0.65 },
+  ...GENTSUKI_TEST_NUMBERS.map((number): StaticEntry => ({
+    path: `/gentsuki/mock-test/${number}`,
+    changeFrequency: "monthly",
+    priority: 0.55,
+  })),
   { path: "/test-package", changeFrequency: "weekly", priority: 0.9, feature: "testPackage" },
   { path: "/exercises", changeFrequency: "weekly", priority: 0.85, feature: "practice" },
   { path: "/mini-games", changeFrequency: "weekly", priority: 0.7, feature: "miniGames" },

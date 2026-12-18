@@ -1,0 +1,793 @@
+{
+ "number": 24,
+ "titleJa": "悪天候",
+ "titleId": "Cuaca buruk",
+ "romaji": "Akutenkou",
+ "kotoba": [
+  {
+   "id": "1797519956167",
+   "word": "悪天候",
+   "reading": "あくてんこう",
+   "romaji": "akutenkou",
+   "meaning": "Cuaca buruk",
+   "kind": "kata-benda",
+   "note": "Hujan, kabut, salju, angin kencang.",
+   "source": "buku hlm. 124 · Bab 24 悪天候",
+   "image": "gm_b24_ame-a736d6cb76.png"
+  },
+  {
+   "id": "1797519956169",
+   "word": "天候",
+   "reading": "てんこう",
+   "romaji": "tenkou",
+   "meaning": "Cuaca",
+   "kind": "kata-benda",
+   "note": "「{天候|てんこう}による{運転|うんてん}のコツ」.",
+   "source": "buku hlm. 124 · Bab 24 悪天候",
+   "image": "gm_b24_ame-a736d6cb76.png"
+  },
+  {
+   "id": "1797519956171",
+   "word": "雨の日",
+   "reading": "あめのひ",
+   "romaji": "ame no hi",
+   "meaning": "Hari hujan",
+   "kind": "ungkapan-soal",
+   "note": "Pelankan & jarak lebih jauh daripada hari cerah.",
+   "source": "buku hlm. 124 · Bab 24 悪天候",
+   "example": {
+    "ja": "{雨|あめ}の{日|ひ}は{晴|は}れの{日|ひ}よりも{速度|そくど}を{落|お}とす。",
+    "id": "Saat hujan, kecepatan diturunkan dibanding saat cerah."
+   },
+   "image": "gm_b24_ame-a736d6cb76.png"
+  },
+  {
+   "id": "1797519956173",
+   "word": "晴れの日",
+   "reading": "はれのひ",
+   "romaji": "hare no hi",
+   "meaning": "Hari cerah",
+   "kind": "ungkapan-soal",
+   "note": "Pembanding untuk hari hujan.",
+   "source": "buku hlm. 124 · Bab 24 悪天候",
+   "image": "gm_b24_ame-a736d6cb76.png"
+  },
+  {
+   "id": "1797519956175",
+   "word": "路面",
+   "reading": "ろめん",
+   "romaji": "romen",
+   "meaning": "Permukaan jalan",
+   "kind": "kata-benda",
+   "note": "Saat hujan licin.",
+   "source": "buku hlm. 124 · Bab 24 悪天候",
+   "image": "gm_b24_ame-a736d6cb76.png"
+  },
+  {
+   "id": "1797519956177",
+   "word": "すべりやすい",
+   "reading": "すべりやすい",
+   "romaji": "suberiyasui",
+   "meaning": "Mudah licin",
+   "kind": "ungkapan-soal",
+   "note": "「{路面|ろめん}がすべりやすい」.",
+   "source": "buku hlm. 124 · Bab 24 悪天候",
+   "image": "gm_b24_ame-a736d6cb76.png"
+  },
+  {
+   "id": "1797519956179",
+   "word": "スリップ",
+   "reading": "スリップ",
+   "romaji": "surippu",
+   "meaning": "Tergelincir",
+   "kind": "kata-benda",
+   "note": "Saat hujan mudah tergelincir.",
+   "source": "buku hlm. 124 · Bab 24 悪天候",
+   "image": "gm_b24_ame-a736d6cb76.png"
+  },
+  {
+   "id": "1797519956181",
+   "word": "車間距離を多めにとる",
+   "reading": "しゃかんきょりをおおめにとる",
+   "romaji": "shakan kyori wo oome ni toru",
+   "meaning": "Mengambil jarak lebih banyak",
+   "kind": "ungkapan-soal",
+   "note": "Saat hujan.",
+   "source": "buku hlm. 124 · Bab 24 悪天候",
+   "image": "gm_b24_ame-a736d6cb76.png"
+  },
+  {
+   "id": "1797519956183",
+   "word": "ぬかるみ",
+   "reading": "ぬかるみ",
+   "romaji": "nukarumi",
+   "meaning": "Jalan berlumpur",
+   "kind": "kata-benda",
+   "note": "Mudah hilang keseimbangan → gigi rendah, kecepatan tetap.",
+   "source": "buku hlm. 124 · Bab 24 悪天候",
+   "image": "gm_b24_ame-a736d6cb76.png"
+  },
+  {
+   "id": "1797519956185",
+   "word": "砂利道",
+   "reading": "じゃりみち",
+   "romaji": "jarimichi",
+   "meaning": "Jalan berkerikil",
+   "kind": "kata-benda",
+   "note": "Gigi RENDAH, kecepatan konstan (bukan gigi tinggi!).",
+   "source": "buku hlm. 124 · Bab 24 悪天候",
+   "image": "gm_b24_ame-a736d6cb76.png"
+  },
+  {
+   "id": "1797519956187",
+   "word": "バランスをくずす",
+   "reading": "バランスをくずす",
+   "romaji": "baransu wo kuzusu",
+   "meaning": "Hilang keseimbangan",
+   "kind": "ungkapan-soal",
+   "note": "Di jalan lumpur/kerikil.",
+   "source": "buku hlm. 124 · Bab 24 悪天候",
+   "image": "gm_b24_ame-a736d6cb76.png"
+  },
+  {
+   "id": "1797519956189",
+   "word": "速度を一定に保つ",
+   "reading": "そくどをいっていにたもつ",
+   "romaji": "sokudo wo ittei ni tamotsu",
+   "meaning": "Menjaga kecepatan tetap",
+   "kind": "ungkapan-soal",
+   "note": "「{低速|ていそく}ギアで{速度|そくど}を{一定|いってい}に{保|たも}つ」.",
+   "source": "buku hlm. 124 · Bab 24 悪天候",
+   "image": "gm_b24_ame-a736d6cb76.png"
+  },
+  {
+   "id": "1797519956191",
+   "word": "水たまり",
+   "reading": "みずたまり",
+   "romaji": "mizutamari",
+   "meaning": "Genangan air",
+   "kind": "kata-benda",
+   "note": "Dekat pejalan kaki → pelan agar tak memercik.",
+   "source": "buku hlm. 124 · Bab 24 悪天候",
+   "image": "gm_b24_ame-a736d6cb76.png"
+  },
+  {
+   "id": "1797519956193",
+   "word": "泥はね",
+   "reading": "どろはね",
+   "romaji": "dorohane",
+   "meaning": "Cipratan lumpur",
+   "kind": "kata-benda",
+   "note": "Dilarang ({道交|どうこう}{法|ほう} {第|だい}71{条|じょう}{第|だい}1{号|ごう}).",
+   "source": "buku hlm. 124 · Bab 24 悪天候",
+   "image": "gm_b24_ame-a736d6cb76.png"
+  },
+  {
+   "id": "1797519956195",
+   "word": "霧",
+   "reading": "きり",
+   "romaji": "kiri",
+   "meaning": "Kabut",
+   "kind": "kata-benda",
+   "note": "Lampu ke BAWAH, pelan, klakson bila perlu.",
+   "source": "buku hlm. 125 · Bab 24 悪天候",
+   "image": "gm_b24_kiri-cbf4b8b2b3.png"
+  },
+  {
+   "id": "1797519956197",
+   "word": "視界",
+   "reading": "しかい",
+   "romaji": "shikai",
+   "meaning": "Jarak pandang",
+   "kind": "kata-benda",
+   "note": "Saat kabut sangat buruk ({極端|きょくたん}に{悪|わる}い).",
+   "source": "buku hlm. 125 · Bab 24 悪天候",
+   "image": "gm_b24_kiri-cbf4b8b2b3.png"
+  },
+  {
+   "id": "1797519956199",
+   "word": "極端に",
+   "reading": "きょくたんに",
+   "romaji": "kyokutan ni",
+   "meaning": "Sangat / ekstrem",
+   "kind": "ungkapan-soal",
+   "note": "「{視界|しかい}が{極端|きょくたん}に{悪|わる}い」.",
+   "source": "buku hlm. 125 · Bab 24 悪天候",
+   "image": "gm_b24_kiri-cbf4b8b2b3.png"
+  },
+  {
+   "id": "1797519956201",
+   "word": "乱反射",
+   "reading": "らんはんしゃ",
+   "romaji": "ranhansha",
+   "meaning": "Pantulan acak",
+   "kind": "kata-benda",
+   "note": "Lampu jauh di kabut → cahaya memantul → makin tak terlihat.",
+   "source": "buku hlm. 126 · Bab 24 悪天候",
+   "image": "gm_b24_kiri-cbf4b8b2b3.png"
+  },
+  {
+   "id": "1797519956203",
+   "word": "目安",
+   "reading": "めやす",
+   "romaji": "meyasu",
+   "meaning": "Patokan",
+   "kind": "kata-benda",
+   "note": "Lampu rem kendaraan depan, pagar pengaman, garis tengah.",
+   "source": "buku hlm. 125 · Bab 24 悪天候",
+   "image": "gm_b24_kiri-cbf4b8b2b3.png"
+  },
+  {
+   "id": "1797519956205",
+   "word": "ガードレール",
+   "reading": "ガードレール",
+   "romaji": "gaadoreeru",
+   "meaning": "Pagar pengaman jalan",
+   "kind": "kata-benda",
+   "note": "Dijadikan patokan saat kabut.",
+   "source": "buku hlm. 125 · Bab 24 悪天候",
+   "image": "gm_b24_kiri-cbf4b8b2b3.png"
+  },
+  {
+   "id": "1797519956207",
+   "word": "制動灯",
+   "reading": "せいどうとう",
+   "romaji": "seidoutou",
+   "meaning": "Lampu rem",
+   "kind": "kata-benda",
+   "note": "Lampu rem kendaraan depan = patokan saat kabut.",
+   "source": "buku hlm. 125 · Bab 24 悪天候",
+   "image": "gm_b24_kiri-cbf4b8b2b3.png"
+  },
+  {
+   "id": "1797519956209",
+   "word": "必要に応じて",
+   "reading": "ひつようにおうじて",
+   "romaji": "hitsuyou ni oujite",
+   "meaning": "Sesuai kebutuhan",
+   "kind": "ungkapan-soal",
+   "note": "「{必要|ひつよう}に{応|おう}じて{警音|けいおん}{器|き}を{使用|しよう}する」.",
+   "source": "buku hlm. 125 · Bab 24 悪天候",
+   "image": "gm_b24_kiri-cbf4b8b2b3.png"
+  },
+  {
+   "id": "1797519956211",
+   "word": "雪道",
+   "reading": "ゆきみち",
+   "romaji": "yukimichi",
+   "meaning": "Jalan bersalju",
+   "kind": "kata-benda",
+   "note": "Sangat licin; sepeda motor sebaiknya tidak dikendarai.",
+   "source": "buku hlm. 125 · Bab 24 悪天候",
+   "image": "gm_b24_yuki-9271e75f63.png"
+  },
+  {
+   "id": "1797519956213",
+   "word": "わだち",
+   "reading": "わだち",
+   "romaji": "wadachi",
+   "meaning": "Bekas roda (jejak ban)",
+   "kind": "kata-benda",
+   "note": "Jika terpaksa di salju, lewati jejak ban kendaraan lain.",
+   "source": "buku hlm. 125 · Bab 24 悪天候",
+   "example": {
+    "ja": "やむを{得|え}ず{運転|うんてん}するときは、わだちを{通行|つうこう}する。",
+    "id": "Jika terpaksa berkendara, lewati bekas roda."
+   },
+   "image": "gm_b24_yuki-9271e75f63.png"
+  },
+  {
+   "id": "1797519956215",
+   "word": "安定性",
+   "reading": "あんていせい",
+   "romaji": "anteisei",
+   "meaning": "Kestabilan",
+   "kind": "kata-benda",
+   "note": "Sepeda motor makin tidak stabil saat makin pelan.",
+   "source": "buku hlm. 126 · Bab 24 悪天候",
+   "image": "gm_b24_yuki-9271e75f63.png"
+  },
+  {
+   "id": "1797519956217",
+   "word": "強風",
+   "reading": "きょうふう",
+   "romaji": "kyoufuu",
+   "meaning": "Angin kencang",
+   "kind": "kata-benda",
+   "note": "Setang mudah tertarik → knee grip, pelan.",
+   "source": "buku hlm. 126 · Bab 24 悪天候",
+   "image": "gm_b24_kyoufuu-d06f9f68bd.png"
+  },
+  {
+   "id": "1797519956219",
+   "word": "ハンドルをとられる",
+   "reading": "ハンドルをとられる",
+   "romaji": "handoru wo torareru",
+   "meaning": "Setang tertarik/tak terkendali",
+   "kind": "ungkapan-soal",
+   "note": "Saat angin kencang.",
+   "source": "buku hlm. 126 · Bab 24 悪天候",
+   "image": "gm_b24_kyoufuu-d06f9f68bd.png"
+  },
+  {
+   "id": "1797519956221",
+   "word": "ふらつく",
+   "reading": "ふらつく",
+   "romaji": "furatsuku",
+   "meaning": "Oleng",
+   "kind": "kata-kerja",
+   "note": "「{車体|しゃたい}がふらつく」.",
+   "source": "buku hlm. 126 · Bab 24 悪天候",
+   "image": "gm_b24_kyoufuu-d06f9f68bd.png"
+  },
+  {
+   "id": "1797519956223",
+   "word": "ニーグリップ",
+   "reading": "ニーグリップ",
+   "romaji": "nii gurippu",
+   "meaning": "Menjepit dengan lutut",
+   "kind": "kata-benda",
+   "note": "Menjepit tangki/ujung jok dengan kedua lutut secara ringan.",
+   "source": "buku hlm. 126 · Bab 24 悪天候",
+   "image": "gm_b24_kyoufuu-d06f9f68bd.png"
+  },
+  {
+   "id": "1797519956225",
+   "word": "挟む",
+   "reading": "はさむ",
+   "romaji": "hasamu",
+   "meaning": "Menjepit",
+   "kind": "kata-kerja",
+   "note": "「{両|りょう}ひざで{軽|かる}く{挟|はさ}む」.",
+   "source": "buku hlm. 126 · Bab 24 悪天候",
+   "image": "gm_b24_kyoufuu-d06f9f68bd.png"
+  }
+ ],
+ "soal": [
+  {
+   "id": "1797519956227",
+   "stars": 3,
+   "statement": "{雨|あめ}の{日|ひ}は、{視界|しかい}が{悪|わる}く{路面|ろめん}がすべりやすいので、{晴|は}れの{日|ひ}よりも{速度|そくど}を{落|お}とし、{車間|しゃかん}{距離|きょり}を{多|おお}めにとって{運転|うんてん}する。",
+   "translation": "Saat hujan, pandangan buruk dan jalan licin, jadi berkendaralah lebih pelan daripada saat cerah dan ambil jarak antar kendaraan lebih banyak.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{雨|あめ}の{日|ひ}は{減速|げんそく}・{車間|しゃかん}{多|おお}め",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{交通|こうつう}の{方法|ほうほう}に{関|かん}する{教則|きょうそく} {第|だい}6{章|しょう}{第|だい}4{節|せつ}1 ({雨|あめ}の{日|ひ}); Buku hlm. 124"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 14-12-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b24_ame-a736d6cb76.png",
+   "category": "aturan"
+  },
+  {
+   "id": "1797519956229",
+   "stars": 2,
+   "statement": "{雨|あめ}の{日|ひ}でも、{車間|しゃかん}{距離|きょり}は{晴|は}れの{日|ひ}と{同|おな}じでよい。",
+   "translation": "Walaupun hujan, jarak antar kendaraan cukup sama seperti saat cerah.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{車間|しゃかん}{距離|きょり}を{多|おお}めに",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH. Saat hujan ambil jarak LEBIH banyak ({多|おお}め)."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b24_ame-a736d6cb76.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{交通|こうつう}の{方法|ほうほう}に{関|かん}する{教則|きょうそく} {第|だい}6{章|しょう}{第|だい}4{節|せつ}1 ({雨|あめ}の{日|ひ}); Buku hlm. 124"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 14-12-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "jebakan"
+  },
+  {
+   "id": "1797519956231",
+   "stars": 3,
+   "statement": "{砂利道|じゃりみち}では、{高速|こうそく}ギアで{一気|いっき}に{通行|つうこう}するのがよい。",
+   "translation": "Di jalan berkerikil, sebaiknya melintas sekaligus dengan gigi tinggi.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{低速|ていそく}ギアで{速度|そくど}{一定|いってい}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH. Pakai gigi RENDAH dan jaga kecepatan tetap."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{交通|こうつう}の{方法|ほうほう}に{関|かん}する{教則|きょうそく} {第|だい}8{章|しょう}{第|だい}3{節|せつ}2 (ぬかるみ・{砂利道|じゃりみち}); Buku hlm. 124"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 14-12-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b24_ame-a736d6cb76.png",
+   "category": "jebakan"
+  },
+  {
+   "id": "1797519956233",
+   "stars": 2,
+   "statement": "ぬかるみや{砂利道|じゃりみち}では、{急|きゅう}ブレーキや{急|きゅう}ハンドルを{避|さ}け、{低速|ていそく}ギアで{速度|そくど}を{一定|いってい}に{保|たも}ちながら{通行|つうこう}する。",
+   "translation": "Di jalan berlumpur atau berkerikil, hindari rem dan setir mendadak, lalu melintas dengan gigi rendah sambil menjaga kecepatan tetap.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "ぬかるみ・{砂利道|じゃりみち}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar. Jalan seperti ini membuat mudah hilang keseimbangan."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b24_ame-a736d6cb76.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{交通|こうつう}の{方法|ほうほう}に{関|かん}する{教則|きょうそく} {第|だい}8{章|しょう}{第|だい}3{節|せつ}2 (ぬかるみ・{砂利道|じゃりみち}); Buku hlm. 124"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 14-12-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "aturan"
+  },
+  {
+   "id": "1797519956235",
+   "stars": 2,
+   "statement": "{雨|あめ}の{日|ひ}に{歩行|ほこう}{者|しゃ}のそばの{水|みず}たまりを{通|とお}るときは、{速度|そくど}を{落|お}として、{泥|どろ}や{水|みず}をはねないようにする。",
+   "translation": "Saat hujan dan melewati genangan air di dekat pejalan kaki, turunkan kecepatan agar lumpur atau air tidak memercik.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{泥|どろ}はね{運転|うんてん}の{禁止|きんし}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar. {道交|どうこう}{法|ほう} {第|だい}71{条|じょう}{第|だい}1{号|ごう} melarang membuat lumpur/air kotor memercik dan merepotkan orang lain."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b24_ame-a736d6cb76.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{道路|どうろ}{交通|こうつう}{法|ほう} {第|だい}71{条|じょう}{第|だい}1{号|ごう}; {教則|きょうそく} {第|だい}6{章|しょう}{第|だい}4{節|せつ}1 — [TAMBAHAN: tidak dibahas di buku]; Buku hlm. 124"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 14-12-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "situasi"
+  },
+  {
+   "id": "1797519956237",
+   "stars": 3,
+   "statement": "{霧|きり}の{中|なか}を{走行|そうこう}するときは、{見通|みとお}しをよくするため、{前|ぜん}{照灯|しょうとう}を{上向|うわむ}きにしたほうがよい。",
+   "translation": "Saat berkendara di tengah kabut, sebaiknya lampu depan diarahkan ke atas agar pandangan lebih jelas.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{霧|きり}は{下向|したむ}き",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH. Lampu jauh membuat cahaya memantul acak ({乱|らん}{反射|はんしゃ}) sehingga malah makin tak terlihat. Gunakan lampu ke bawah."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{交通|こうつう}の{方法|ほうほう}に{関|かん}する{教則|きょうそく} {第|だい}6{章|しょう}{第|だい}4{節|せつ}3 ({霧|きり}); 'lampu dekat' dari buku ({教則|きょうそく} tidak menyebut arah lampu; sejalan dengan uji JAF); Buku hlm. 126"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 14-12-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b24_kiri-cbf4b8b2b3.png",
+   "category": "jebakan"
+  },
+  {
+   "id": "1797519956239",
+   "stars": 2,
+   "statement": "{霧|きり}のときは、ライトを{下向|したむ}きにして{速度|そくど}を{落|お}として{走行|そうこう}し、{必要|ひつよう}に{応|おう}じて{警音|けいおん}{器|き}を{使用|しよう}する。",
+   "translation": "Saat berkabut, berkendaralah pelan dengan lampu diarahkan ke bawah, dan bunyikan klakson bila perlu.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{霧|きり}のときの{運転|うんてん}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b24_kiri-cbf4b8b2b3.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{交通|こうつう}の{方法|ほうほう}に{関|かん}する{教則|きょうそく} {第|だい}6{章|しょう}{第|だい}4{節|せつ}3 ({霧|きり}); 'lampu dekat' dari buku ({教則|きょうそく} tidak menyebut arah lampu; sejalan dengan uji JAF); Buku hlm. 125"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 14-12-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "aturan"
+  },
+  {
+   "id": "1797519956241",
+   "stars": 2,
+   "statement": "{霧|きり}のときは、{前|まえ}の{車|くるま}の{制動|せいどう}{灯|とう}（ブレーキランプ）やガードレールなどを{目安|めやす}にして{走行|そうこう}する。",
+   "translation": "Saat berkabut, berkendaralah dengan patokan lampu rem kendaraan di depan, pagar pengaman, dan sebagainya.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{目安|めやす}にするもの",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar. {教則|きょうそく} juga menyebut garis tengah dan lampu belakang kendaraan depan."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b24_kiri-cbf4b8b2b3.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{交通|こうつう}の{方法|ほうほう}に{関|かん}する{教則|きょうそく} {第|だい}6{章|しょう}{第|だい}4{節|せつ}3 ({霧|きり}); Buku hlm. 125"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 14-12-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "aturan"
+  },
+  {
+   "id": "1797519956243",
+   "stars": 2,
+   "statement": "{霧|きり}の{中|なか}では、{警音|けいおん}{器|き}を{使用|しよう}してはならない。",
+   "translation": "Di tengah kabut, klakson tidak boleh dibunyikan.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{必要|ひつよう}に{応|おう}じて{警音|けいおん}{器|き}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH. Bunyikan klakson bila perlu ({必要|ひつよう}に{応|おう}じて) untuk mencegah bahaya."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b24_kiri-cbf4b8b2b3.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{交通|こうつう}の{方法|ほうほう}に{関|かん}する{教則|きょうそく} {第|だい}6{章|しょう}{第|だい}4{節|せつ}3 ({霧|きり}); Buku hlm. 125"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 14-12-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "jebakan"
+  },
+  {
+   "id": "1797519956245",
+   "stars": 3,
+   "statement": "{二|に}{輪|りん}{車|しゃ}はその{特性|とくせい}{上|じょう}、{速度|そくど}が{下|さ}がるほど{安定|あんてい}{性|せい}が{悪|わる}くなるので、{雪道|ゆきみち}などでの{運転|うんてん}はなるべく{避|さ}けたほうがよい。",
+   "translation": "Karena karakteristiknya, sepeda motor makin tidak stabil saat makin pelan, jadi sebisa mungkin hindari berkendara di jalan bersalju.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{雪道|ゆきみち}は{避|さ}ける",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{交通|こうつう}の{方法|ほうほう}に{関|かん}する{教則|きょうそく} {第|だい}6{章|しょう}{第|だい}4{節|せつ}2 ({雪道|ゆきみち}); 'sebaiknya tidak dikendarai' = anjuran buku; Buku hlm. 126"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 14-12-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b24_yuki-9271e75f63.png",
+   "category": "aturan"
+  },
+  {
+   "id": "1797519956247",
+   "stars": 2,
+   "statement": "やむを{得|え}ず{雪道|ゆきみち}を{運転|うんてん}するときは、{他|ほか}の{車|くるま}のタイヤの{通|とお}った{跡|あと}（わだち）を{通行|つうこう}する。",
+   "translation": "Jika terpaksa berkendara di jalan bersalju, lewati bekas roda kendaraan lain.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "わだちを{通|とお}る",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b24_yuki-9271e75f63.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{交通|こうつう}の{方法|ほうほう}に{関|かん}する{教則|きょうそく} {第|だい}6{章|しょう}{第|だい}4{節|せつ}2 ({雪道|ゆきみち}); 'sebaiknya tidak dikendarai' = anjuran buku; Buku hlm. 125"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 14-12-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "aturan"
+  },
+  {
+   "id": "1797519956249",
+   "stars": 2,
+   "statement": "{雪道|ゆきみち}を{運転|うんてん}するときは、わだちを{避|さ}けて、まだ{車|くるま}が{通|とお}っていない{雪|ゆき}の{上|うえ}を{選|えら}んで{走|はし}る。",
+   "translation": "Saat berkendara di jalan bersalju, hindari bekas roda dan pilih jalan di atas salju yang belum dilalui kendaraan.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "わだちを{通|とお}る",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH. Justru lewati bekas roda (わだち)."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b24_yuki-9271e75f63.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{交通|こうつう}の{方法|ほうほう}に{関|かん}する{教則|きょうそく} {第|だい}6{章|しょう}{第|だい}4{節|せつ}2 ({雪道|ゆきみち}); 'sebaiknya tidak dikendarai' = anjuran buku; Buku hlm. 125"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 14-12-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "jebakan"
+  },
+  {
+   "id": "1797519956251",
+   "stars": 2,
+   "statement": "{強風|きょうふう}のときは、{二|に}{輪|りん}{車|しゃ}はハンドルをとられやすいので、ニーグリップを{確実|かくじつ}に{行|おこな}い、{速度|そくど}を{落|お}として{運転|うんてん}する。",
+   "translation": "Saat angin kencang, setang sepeda motor mudah tertarik, jadi lakukan knee grip dengan mantap dan kurangi kecepatan.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "{強風|きょうふう}→ニーグリップ・{減速|げんそく}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar."
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{交通|こうつう}の{方法|ほうほう}に{関|かん}する{教則|きょうそく} {第|だい}7{章|しょう}{第|だい}2{節|せつ}3 ({強風|きょうふう}) & {第|だい}8{章|しょう}; ニーグリップ dari buku; Buku hlm. 126"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 14-12-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "image": "gm_b24_kyoufuu-d06f9f68bd.png",
+   "category": "aturan"
+  },
+  {
+   "id": "1797519956253",
+   "stars": 1,
+   "statement": "{強風|きょうふう}のときは、{車体|しゃたい}がふらつかないように、{速度|そくど}を{上|あ}げて{一気|いっき}に{通過|つうか}する。",
+   "translation": "Saat angin kencang, agar badan motor tidak oleng, naikkan kecepatan dan lewati sekaligus.",
+   "answer": "X",
+   "keyLabel": "Kata kunci",
+   "keyText": "{強風|きょうふう}は{減速|げんそく}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "SALAH. Kurangi kecepatan."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b24_kyoufuu-d06f9f68bd.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{交通|こうつう}の{方法|ほうほう}に{関|かん}する{教則|きょうそく} {第|だい}7{章|しょう}{第|だい}2{節|せつ}3 ({強風|きょうふう}) & {第|だい}8{章|しょう}; ニーグリップ dari buku; Buku hlm. 126"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 14-12-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "jebakan"
+  },
+  {
+   "id": "1797519956255",
+   "stars": 1,
+   "statement": "ニーグリップとは、{両|りょう}ひざでタンクやシートの{先端|せんたん}を{軽|かる}く{挟|はさ}むことをいう。",
+   "translation": "Knee grip adalah menjepit tangki atau ujung jok dengan kedua lutut secara ringan.",
+   "answer": "O",
+   "keyLabel": "Kata kunci",
+   "keyText": "ニーグリップの{意味|いみ}",
+   "explanation": [
+    {
+     "type": "text",
+     "text": "Benar."
+    },
+    {
+     "type": "image",
+     "caption": "Gambar pembanding / ilustrasi",
+     "image": "gm_b24_kyoufuu-d06f9f68bd.png"
+    }
+   ],
+   "reference": [
+    {
+     "type": "text",
+     "text": "{交通|こうつう}の{方法|ほうほう}に{関|かん}する{教則|きょうそく} {第|だい}7{章|しょう}{第|だい}2{節|せつ}3 ({強風|きょうふう}) & {第|だい}8{章|しょう}; ニーグリップ dari buku; Buku hlm. 126"
+    },
+    {
+     "type": "meta",
+     "text": "Diverifikasi 14-12-2026 dengan 交通の方法に関する教則 (NPA, revisi terakhir 17-07-2026). Soal latihan orisinal, bukan soal resmi."
+    }
+   ],
+   "category": "definisi"
+  }
+ ]
+}

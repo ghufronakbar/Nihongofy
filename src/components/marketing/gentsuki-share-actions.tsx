@@ -5,9 +5,9 @@ import { useEffect, useRef, useState } from "react";
 
 type ShareStatus = "idle" | "sharing" | "shared" | "copied" | "error";
 
-const SHARE_TITLE = "Deck Anki SIM Gentsuki Jepang";
+const SHARE_TITLE = "Belajar SIM Gentsuki Jepang";
 const SHARE_TEXT =
-  "Deck Anki untuk mendampingi persiapan ujian SIM gentsuki Jepang.";
+  "Kotoba, soal 〇×, dan mock test per bab untuk persiapan ujian SIM gentsuki Jepang.";
 
 export function GentsukiShareActions({ pageUrl }: { pageUrl: string }) {
   const [status, setStatus] = useState<ShareStatus>("idle");
