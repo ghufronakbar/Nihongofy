@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { SITE_URL } from "@/constants";
 import { getFeatures } from "@/lib/app-config";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -114,6 +115,9 @@ export default async function RootLayout({
       <body className="flex min-h-full flex-col">
         <JsonLd data={[organizationJsonLd(), websiteJsonLd(features.article)]} />
         {children}
+        {/* Mengirim Core Web Vitals ke Vercel Speed Insights (hanya aktif di
+            deployment Vercel; di `next dev` hanya mode debug di console). */}
+        <SpeedInsights />
       </body>
     </html>
   );
