@@ -197,6 +197,19 @@ KanaProgress (aktivitas kana per user + stable fixture key)
 
 - `KanaProgress` tidak menyimpan duplikat content kana; `kanaKey` harus cocok dengan fixture yang dikenal aplikasi.
 
+### Gentsuki
+
+```text
+GentsukiSoalProgress (jawaban terakhir + counter per soal latihan bab, PK userId + soalId)
+GentsukiMockAttempt (satu baris per mock test selesai; skor dihitung ulang di server)
+```
+
+- Materi gentsuki statis di `src/features/gentsuki/data`; `soalId` adalah id note Anki yang divalidasi
+  terhadap data itu saat jawaban direkam. Baris untuk soal yang sudah hilang dari data diabaikan saat
+  ringkasan per bab dihitung di browser (angka dari database dibatasi ke jumlah soal bab).
+- `GentsukiMockAttempt.clientKey` (UUID dari browser) unik per user, jadi kiriman ulang hasil yang sama
+  diabaikan (`createMany` + `skipDuplicates`).
+
 ### Flashcard
 
 ```text

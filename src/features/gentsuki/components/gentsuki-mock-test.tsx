@@ -2,11 +2,15 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Clock, Flag, ListChecks, RotateCcw } from "lucide-react";
+import { ArrowLeft, ArrowRight, Clock, CloudCheck, Flag, History, ListChecks, LogIn, RotateCcw } from "lucide-react";
 import { z } from "zod";
 import { FuriganaScope } from "@/components/furigana-scope";
 import { JapaneseText } from "@/components/japanese-text";
+import { useSignedInHint } from "@/hooks/use-signed-in-hint";
+import { syncSessionHint } from "@/lib/session-hint";
+import { formatInTimeZone } from "@/lib/time-zone";
 import { cn } from "@/lib/utils";
+import { getGentsukiMockHistoryAction, saveGentsukiMockAttemptAction } from "../actions";
 import {
   MOCK_TEST_DURATION_SECONDS,
   MOCK_TEST_PASS_SCORE,
@@ -21,6 +25,7 @@ import {
   type GentsukiAnswer,
   type MockQuestion,
 } from "../mock-test";
+import { clampMockDuration, type GentsukiMockHistory } from "../progress";
 import type { GentsukiSimulationTest } from "../schemas";
 import {
   GentsukiAnswerButtons,
@@ -29,17 +34,22 @@ import {
   GentsukiSoalBadges,
   GentsukiStatement,
 } from "./gentsuki-content";
+import { loginHref, useSignedInData, type SignedInData } from "./use-signed-in-data";
 
-// Progres disimpan per tab browser (sessionStorage) supaya refresh tidak
-// mengulang tes; tidak ada yang dikirim ke server.
+// Tes yang sedang berjalan disimpan per tab browser (sessionStorage) supaya
+// refresh tidak mengulang tes. Hasil akhir dikirim ke server hanya untuk user
+// yang login (`GentsukiMockAttempt`); `clientKey` membuat kiriman ulang tidak
+// tercatat dua kali, `saved` mencegah kiriman ulang setelah berhasil.
 const STORAGE_PREFIX = "nihongofy:gentsuki-mock:";
 
 const StoredSessionSchema = z.object({
-  v: z.literal(1),
+  v: z.literal(2),
+  clientKey: z.uuid(),
   order: z.array(z.string()).min(1),
   answers: z.record(z.string(), z.enum(["O", "X"])),
   startedAt: z.number().int().positive(),
   finishedAt: z.number().int().positive().nullable(),
+  saved: z.boolean(),
 });
 
 type StoredSession = z.infer<typeof StoredSessionSchema>;
@@ -47,6 +57,8 @@ type StoredSession = z.infer<typeof StoredSessionSchema>;
 function deadline(session: StoredSession): number {
   return session.startedAt + MOCK_TEST_DURATION_SECONDS * 1000;
 }
+
+type SaveStatus = { clientKey: string } & ({ status: "error"; message: string } | { status: "guest" });
 
 export function GentsukiMockTest({ test, mediaBaseUrl }: { test: GentsukiSimulationTest; mediaBaseUrl: string }) {
   const questions = useMemo(() => groupMockQuestions(test.items), [test.items]);
@@ -60,6 +72,12 @@ export function GentsukiMockTest({ test, mediaBaseUrl }: { test: GentsukiSimulat
   const [onlyWrong, setOnlyWrong] = useState(false);
   const latest = useRef<StoredSession | null>(null);
   const topRef = useRef<HTMLDivElement>(null);
+  const signedIn = useSignedInHint();
+  const submitted = useRef(new Set<string>());
+  const [saveStatus, setSaveStatus] = useState<SaveStatus | null>(null);
+  const [historyVersion, setHistoryVersion] = useState(0);
+  const loadHistory = useCallback(() => getGentsukiMockHistoryAction(test.number), [test.number]);
+  const [history] = useSignedInData(`mock-${test.number}-${historyVersion}`, loadHistory);
 
   const ordered = useMemo(() => (session ? orderMockQuestions(questions, session.order) : null), [questions, session]);
 
@@ -129,9 +147,64 @@ export function GentsukiMockTest({ test, mediaBaseUrl }: { test: GentsukiSimulat
     return () => window.clearInterval(timer);
   }, [session, commit]);
 
+  const submitResult = useCallback(
+    (current: StoredSession) => {
+      if (current.finishedAt === null) return;
+      submitted.current.add(current.clientKey);
+      const { clientKey } = current;
+      saveGentsukiMockAttemptAction({
+        test: test.number,
+        clientKey,
+        answers: current.answers,
+        durationSeconds: clampMockDuration((current.finishedAt - current.startedAt) / 1000),
+      }).then(
+        (result) => {
+          if (!result.ok) {
+            setSaveStatus({ clientKey, status: "error", message: result.message });
+            return;
+          }
+          if (!result.saved) {
+            // Penanda login basi: action sudah menghapus cookie-nya.
+            syncSessionHint();
+            setSaveStatus({ clientKey, status: "guest" });
+            return;
+          }
+          const stored = latest.current;
+          if (stored?.clientKey === clientKey) commit({ ...stored, saved: true });
+          setHistoryVersion((value) => value + 1);
+        },
+        () => setSaveStatus({ clientKey, status: "error", message: "Koneksi gagal." }),
+      );
+    },
+    [commit, test.number],
+  );
+
+  // Hasil yang selesai tetapi belum tersimpan dikirim sekali per tes; termasuk
+  // setelah tamu login lalu kembali ke tab yang sama.
+  useEffect(() => {
+    if (!signedIn || !session || session.finishedAt === null || session.saved) return;
+    if (submitted.current.has(session.clientKey)) return;
+    submitResult(session);
+  }, [signedIn, session, submitResult]);
+
+  function retrySave() {
+    const current = latest.current;
+    if (!current) return;
+    setSaveStatus(null);
+    submitResult(current);
+  }
+
   function start() {
     const order = shuffleMockQuestions(questions).map((question) => question.key);
-    commit({ v: 1, order, answers: {}, startedAt: Date.now(), finishedAt: null });
+    commit({
+      v: 2,
+      clientKey: crypto.randomUUID(),
+      order,
+      answers: {},
+      startedAt: Date.now(),
+      finishedAt: null,
+      saved: false,
+    });
     setIndex(0);
     setNow(Date.now());
     setConfirmingFinish(false);
@@ -161,8 +234,9 @@ export function GentsukiMockTest({ test, mediaBaseUrl }: { test: GentsukiSimulat
 
   if (!session || !ordered) {
     return (
-      <div ref={topRef} className="scroll-mt-24">
+      <div ref={topRef} className="grid scroll-mt-24 gap-8">
         <MockTestIntro test={test} questions={questions} ready={ready} onStart={start} />
+        <MockHistoryPanel history={history} loginPath={`/gentsuki/mock-test/${test.number}`} />
       </div>
     );
   }
@@ -217,7 +291,16 @@ export function GentsukiMockTest({ test, mediaBaseUrl }: { test: GentsukiSimulat
               Pilih tes lain
             </Link>
           </div>
+          <SaveStatusLine
+            signedIn={signedIn}
+            saved={session.saved}
+            status={saveStatus?.clientKey === session.clientKey ? saveStatus : null}
+            loginPath={`/gentsuki/mock-test/${test.number}`}
+            onRetry={retrySave}
+          />
         </section>
+
+        <MockHistoryPanel history={history} loginPath={`/gentsuki/mock-test/${test.number}`} hideGuest />
 
         <section className="grid gap-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -441,7 +524,7 @@ function MockTestIntro({
           Mulai Tes {test.number}
           <ArrowRight className="size-5" aria-hidden="true" />
         </button>
-        <p className="text-sm text-foreground/65">Progres tersimpan di tab ini, jadi aman bila halaman dimuat ulang.</p>
+        <p className="text-sm text-foreground/65">Tes yang sedang berjalan aman bila halaman dimuat ulang.</p>
       </div>
     </section>
   );
@@ -537,5 +620,158 @@ function MockReviewItem({
         />
       )}
     </li>
+  );
+}
+
+function SaveStatusLine({
+  signedIn,
+  saved,
+  status,
+  loginPath,
+  onRetry,
+}: {
+  signedIn: boolean | null;
+  saved: boolean;
+  status: SaveStatus | null;
+  loginPath: string;
+  onRetry: () => void;
+}) {
+  if (saved) {
+    return (
+      <p className="flex items-center gap-2 text-sm font-bold text-foreground/70" role="status">
+        <CloudCheck className="size-4" aria-hidden="true" />
+        Hasil tersimpan di riwayat tes akunmu.
+      </p>
+    );
+  }
+  if (status?.status === "error") {
+    return (
+      <div className="flex flex-wrap items-center gap-3 text-sm font-bold" role="status">
+        <span className="text-neo-coral">Hasil gagal disimpan. {status.message}</span>
+        <button type="button" className="neo-button min-h-9 bg-white px-3 py-1.5 text-xs text-black" onClick={onRetry}>
+          Coba lagi
+        </button>
+      </div>
+    );
+  }
+  if (signedIn === false || status?.status === "guest") {
+    return (
+      <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-bold text-foreground/70">
+        <LogIn className="size-4" aria-hidden="true" />
+        <Link href={loginHref(loginPath)} prefetch={false} className="underline underline-offset-4">
+          Masuk
+        </Link>
+        untuk menyimpan hasil ini ke riwayat tesmu (tetap di tab ini).
+      </p>
+    );
+  }
+  if (signedIn) {
+    return (
+      <p className="text-sm font-bold text-foreground/60" role="status" aria-busy="true">
+        Menyimpan hasil…
+      </p>
+    );
+  }
+  return null;
+}
+
+function formatDuration(seconds: number): string {
+  const minutes = Math.floor(seconds / 60);
+  return `${minutes}:${String(seconds % 60).padStart(2, "0")}`;
+}
+
+function MockHistoryPanel({
+  history,
+  loginPath,
+  hideGuest = false,
+}: {
+  history: SignedInData<GentsukiMockHistory>;
+  loginPath: string;
+  hideGuest?: boolean;
+}) {
+  if (history.status === "guest") {
+    if (hideGuest) return null;
+    return (
+      <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-bold text-foreground/70">
+        <LogIn className="size-4" aria-hidden="true" />
+        <Link href={loginHref(loginPath)} prefetch={false} className="underline underline-offset-4">
+          Masuk
+        </Link>
+        supaya hasil tes tersimpan dan riwayat skormu terlihat di sini.
+      </p>
+    );
+  }
+  if (history.status === "error") {
+    return <p className="text-sm font-bold text-foreground/70">Riwayat tes gagal dimuat.</p>;
+  }
+  if (history.status !== "ready") return null;
+
+  const { attempts, total, bestScore, timeZone } = history.data;
+  return (
+    <section className="neo-surface grid gap-4 p-6" aria-label="Riwayat tes">
+      <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <h2 className="flex items-center gap-2 text-2xl font-black">
+          <History className="size-6" aria-hidden="true" />
+          Riwayat tes ini
+        </h2>
+        {total > 0 && bestScore !== null ? (
+          <p className="text-sm font-bold text-foreground/70">
+            Terbaik {bestScore}/{attempts[0]?.maxScore ?? ""} · {total}× dicoba
+          </p>
+        ) : null}
+      </div>
+      {attempts.length === 0 ? (
+        <p className="text-sm font-bold text-foreground/65">Belum ada hasil tersimpan. Selesaikan tes untuk mencatatnya.</p>
+      ) : (
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[28rem] text-left text-sm">
+            <thead>
+              <tr className="border-b-2 border-neo-ink font-mono text-xs tracking-[0.06em] text-foreground/60 uppercase">
+                <th scope="col" className="py-2 pr-3">Tanggal</th>
+                <th scope="col" className="py-2 pr-3">Skor</th>
+                <th scope="col" className="py-2 pr-3">Hasil</th>
+                <th scope="col" className="py-2 pr-3">Soal benar</th>
+                <th scope="col" className="py-2">Waktu</th>
+              </tr>
+            </thead>
+            <tbody>
+              {attempts.map((attempt) => (
+                <tr key={attempt.id} className="border-b border-neo-ink/20 last:border-b-0">
+                  <td className="py-2 pr-3 font-bold">
+                    {formatInTimeZone(attempt.finishedAt, timeZone, {
+                      day: "numeric",
+                      month: "short",
+                      year: "numeric",
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    })}
+                  </td>
+                  <td className="py-2 pr-3 font-black tabular-nums">
+                    {attempt.score}/{attempt.maxScore}
+                  </td>
+                  <td className="py-2 pr-3">
+                    <span
+                      className={cn(
+                        "rounded border-2 border-neo-ink px-1.5 py-0.5 text-xs font-black text-black",
+                        attempt.passed ? "bg-neo-green" : "bg-neo-coral",
+                      )}
+                    >
+                      {attempt.passed ? "LULUS" : "BELUM"}
+                    </span>
+                  </td>
+                  <td className="py-2 pr-3 tabular-nums">
+                    {attempt.correctQuestions}/{attempt.totalQuestions}
+                  </td>
+                  <td className="py-2 tabular-nums">{formatDuration(attempt.durationSeconds)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {total > attempts.length ? (
+            <p className="mt-3 text-xs font-bold text-foreground/55">Menampilkan {attempts.length} hasil terbaru.</p>
+          ) : null}
+        </div>
+      )}
+    </section>
   );
 }

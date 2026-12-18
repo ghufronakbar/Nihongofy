@@ -14,6 +14,8 @@ import {
 import { type FeatureName } from "@/constants";
 import { getFeatures } from "@/lib/app-config";
 import { getDashboardSummary } from "@/features/dashboard/actions";
+import { GentsukiProgressPanel } from "@/features/gentsuki/components/gentsuki-progress-panel";
+import { getViewerGentsukiSummary } from "@/features/gentsuki/server/summary";
 import { formatInTimeZone } from "@/lib/time-zone";
 import { getCurrentUserTimeZone } from "@/lib/user-time-zone";
 import { JLPT_SECTION_LABELS } from "@/constants/jlpt";
@@ -27,9 +29,10 @@ export const metadata: Metadata = privateMetadata(
 
 export default async function DashboardPage() {
   const features = await getFeatures();
-  const [{ lastAttempt, completedCount }, timeZone] = await Promise.all([
+  const [{ lastAttempt, completedCount }, timeZone, gentsuki] = await Promise.all([
     getDashboardSummary(),
     getCurrentUserTimeZone(),
+    getViewerGentsukiSummary(),
   ]);
 
   const QUICK_MODES: {
@@ -224,6 +227,9 @@ export default async function DashboardPage() {
           </div>
         </section>
       )}
+
+      {/* SIM Gentsuki: tanpa feature flag, selalu tampil */}
+      {gentsuki && <GentsukiProgressPanel summary={gentsuki} headingId="gentsuki-progress-heading" />}
 
       {/* Learning Hub Bento Grid */}
       {quickModes.length > 0 && (

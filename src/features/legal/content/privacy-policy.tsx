@@ -15,8 +15,8 @@ import type { LegalDocument } from "../types";
 // Setiap klaim di dokumen ini harus dapat ditunjuk dasar kodenya. Saat alur data
 // berubah (cookie baru, pemroses baru, retensi baru), perbarui bagian yang
 // relevan, naikkan VERSION, dan ganti LAST_UPDATED. Riwayatnya cukup lewat git.
-export const VERSION = "1.8";
-export const LAST_UPDATED = "2026-12-14";
+export const VERSION = "1.9";
+export const LAST_UPDATED = "2026-12-18";
 export const EFFECTIVE_DATE = "2026-10-10";
 
 const operator = <LegalValue value={LEGAL_FACTS.operatorName} />;
@@ -162,6 +162,11 @@ export const PRIVACY_POLICY: LegalDocument = {
               </>,
               <>
                 <strong>Kana:</strong> berapa kali tiap huruf dilihat, dijawab benar, atau diulang.
+              </>,
+              <>
+                <strong>SIM Gentsuki:</strong> untuk tiap soal latihan bab, apakah jawaban terakhir
+                benar, berapa kali dijawab benar atau salah, dan kapan; untuk mock test, jawaban, skor,
+                hasil lulus, dan lama pengerjaan.
               </>,
               <>
                 <strong>Flashcard:</strong> deck yang Anda ikuti beserta pengaturannya, jadwal tiap
@@ -617,9 +622,9 @@ export const PRIVACY_POLICY: LegalDocument = {
             sambil mempertahankan angka hasil bersama selama retensi tersebut.
           </LegalP>
           <LegalP>
-            Selain cookie, lembar jawaban ujian yang sedang dikerjakan disimpan di{" "}
-            <Code>sessionStorage</Code> tab browser supaya tidak hilang saat halaman dimuat ulang.
-            Isinya hilang saat tab ditutup.
+            Selain cookie, lembar jawaban ujian dan mock test SIM Gentsuki yang sedang dikerjakan
+            disimpan di <Code>sessionStorage</Code> tab browser supaya tidak hilang saat halaman
+            dimuat ulang. Isinya hilang saat tab ditutup.
           </LegalP>
           <LegalP>
             Pilihan bahasa bacaan artikel, tampilan furigana, ukuran teks, latar bacaan, dan

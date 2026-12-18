@@ -62,6 +62,34 @@ export async function GET() {
           updatedAt: true,
         },
       },
+      gentsukiSoalProgresses: {
+        orderBy: [{ chapter: "asc" }, { soalId: "asc" }],
+        select: {
+          soalId: true,
+          chapter: true,
+          correctCount: true,
+          wrongCount: true,
+          lastCorrect: true,
+          lastAnsweredAt: true,
+          createdAt: true,
+          updatedAt: true,
+        },
+      },
+      gentsukiMockAttempts: {
+        orderBy: { finishedAt: "asc" },
+        select: {
+          testNumber: true,
+          score: true,
+          maxScore: true,
+          passed: true,
+          correctQuestions: true,
+          answeredQuestions: true,
+          totalQuestions: true,
+          durationSeconds: true,
+          answers: true,
+          finishedAt: true,
+        },
+      },
       flashcardCollection: {
         select: {
           rolloverHour: true,

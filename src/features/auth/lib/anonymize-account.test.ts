@@ -42,6 +42,8 @@ const HANDLED_USER_RELATIONS: Record<string, Handling> = {
   adminAuditLogs: { kind: "dianonimkan", apa: "snapshot actorName diganti; baris log dipertahankan" },
   attempts: { kind: "dihapus" },
   kanaProgresses: { kind: "dihapus" },
+  gentsukiSoalProgresses: { kind: "dihapus" },
+  gentsukiMockAttempts: { kind: "dihapus" },
   flashcardCollection: { kind: "dihapus" },
   flashcardSubscriptions: { kind: "dihapus" },
   flashcardCards: { kind: "dihapus" },

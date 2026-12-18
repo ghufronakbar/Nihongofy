@@ -6,6 +6,12 @@ import { GentsukiShareActions } from "@/components/marketing/gentsuki-share-acti
 import { PageContainer } from "@/components/marketing/page-container";
 import { JsonLd } from "@/components/seo/json-ld";
 import { formatChapterNumber, gentsukiChapterPath } from "@/features/gentsuki/components/gentsuki-chapter-header";
+import {
+  GentsukiChapterProgress,
+  GentsukiMockSummaryLine,
+  GentsukiOverviewProvider,
+  GentsukiProgressNotice,
+} from "@/features/gentsuki/components/gentsuki-progress-overview";
 import { getGentsukiChapterSummaries, getGentsukiSimulationTests } from "@/features/gentsuki/content";
 import { GENTSUKI_OG_IMAGES, GENTSUKI_PATH } from "@/features/gentsuki/metadata";
 import {
@@ -57,7 +63,7 @@ export default async function GentsukiPage() {
   ];
 
   return (
-    <>
+    <GentsukiOverviewProvider>
       <JsonLd
         data={[
           learningResourceJsonLd({
@@ -88,7 +94,7 @@ export default async function GentsukiPage() {
             </h1>
             <p className="page-reveal page-reveal-delay-2 mt-7 max-w-[52ch] text-lg leading-8 font-semibold text-foreground/75 md:text-xl">
               Pelajari kotoba tiap bab, latih soal 〇× dengan pembahasan, lalu uji dirimu dengan mock test 30
-              menit. Gratis dan tanpa login.
+              menit. Gratis tanpa login; masuk bila ingin progresmu tersimpan.
             </p>
             <div className="page-reveal page-reveal-delay-2 mt-8 flex flex-wrap gap-3">
               <Link href={gentsukiChapterPath(1)} className="neo-button bg-neo-blue px-7 py-3.5 text-base text-black">
@@ -153,6 +159,9 @@ export default async function GentsukiPage() {
               Setiap bab berisi kotoba (istilah yang sering muncul di soal, lengkap dengan furigana, arti, dan gambar)
               serta latihan soal 〇× yang langsung dibahas setelah kamu menjawab.
             </p>
+            <div className="mt-5">
+              <GentsukiProgressNotice path={GENTSUKI_PATH} />
+            </div>
           </div>
           <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {chapters.map((chapter) => (
@@ -171,23 +180,26 @@ export default async function GentsukiPage() {
                     <p className="text-sm text-foreground/50">{chapter.romaji}</p>
                   </div>
                 </div>
-                <div className="mt-auto grid grid-cols-2 gap-2">
-                  <Link
-                    href={gentsukiChapterPath(chapter.number)}
-                    className="neo-button min-h-10 bg-white px-3 py-2 text-xs text-black"
-                    aria-label={`Kotoba Bab ${chapter.number}, ${chapter.kotobaCount} kata`}
-                  >
-                    <BookOpenText className="size-4" aria-hidden="true" />
-                    {chapter.kotobaCount} kotoba
-                  </Link>
-                  <Link
-                    href={gentsukiChapterPath(chapter.number, "soal")}
-                    className="neo-button min-h-10 bg-neo-yellow px-3 py-2 text-xs text-black"
-                    aria-label={`Latihan soal Bab ${chapter.number}, ${chapter.soalCount} soal`}
-                  >
-                    <ListChecks className="size-4" aria-hidden="true" />
-                    {chapter.soalCount} soal
-                  </Link>
+                <div className="mt-auto grid gap-3">
+                  <GentsukiChapterProgress chapter={chapter.number} soalCount={chapter.soalCount} />
+                  <div className="grid grid-cols-2 gap-2">
+                    <Link
+                      href={gentsukiChapterPath(chapter.number)}
+                      className="neo-button min-h-10 bg-white px-3 py-2 text-xs text-black"
+                      aria-label={`Kotoba Bab ${chapter.number}, ${chapter.kotobaCount} kata`}
+                    >
+                      <BookOpenText className="size-4" aria-hidden="true" />
+                      {chapter.kotobaCount} kotoba
+                    </Link>
+                    <Link
+                      href={gentsukiChapterPath(chapter.number, "soal")}
+                      className="neo-button min-h-10 bg-neo-yellow px-3 py-2 text-xs text-black"
+                      aria-label={`Latihan soal Bab ${chapter.number}, ${chapter.soalCount} soal`}
+                    >
+                      <ListChecks className="size-4" aria-hidden="true" />
+                      {chapter.soalCount} soal
+                    </Link>
+                  </div>
                 </div>
               </li>
             ))}
@@ -217,6 +229,7 @@ export default async function GentsukiPage() {
                   <Clock className="size-4" aria-hidden="true" />
                   {questionsPerTest} soal · {MOCK_TEST_DURATION_SECONDS / 60} menit · lulus {MOCK_TEST_PASS_SCORE}/{mockMaxScore}
                 </p>
+                <GentsukiMockSummaryLine test={test.number} />
                 <Link href={`/gentsuki/mock-test/${test.number}`} className="neo-button mt-auto bg-neo-blue text-black">
                   Mulai Tes {test.number}
                   <ArrowRight className="size-4" aria-hidden="true" />
@@ -251,6 +264,6 @@ export default async function GentsukiPage() {
           <GentsukiShareActions pageUrl={absoluteUrl(GENTSUKI_PATH)} />
         </PageContainer>
       </section>
-    </>
+    </GentsukiOverviewProvider>
   );
 }

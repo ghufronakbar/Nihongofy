@@ -3,6 +3,11 @@ import Link from "next/link";
 import { ArrowRight, Clock } from "lucide-react";
 import { PageContainer } from "@/components/marketing/page-container";
 import { JsonLd } from "@/components/seo/json-ld";
+import {
+  GentsukiMockSummaryLine,
+  GentsukiOverviewProvider,
+  GentsukiProgressNotice,
+} from "@/features/gentsuki/components/gentsuki-progress-overview";
 import { getGentsukiSimulationTests } from "@/features/gentsuki/content";
 import { GENTSUKI_OG_IMAGES, GENTSUKI_PATH } from "@/features/gentsuki/metadata";
 import {
@@ -33,7 +38,7 @@ export default async function GentsukiMockTestListPage() {
   const maxScore = scoreMockTest(questions, {}).maxScore;
 
   return (
-    <>
+    <GentsukiOverviewProvider>
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Beranda", path: "/" },
@@ -60,6 +65,9 @@ export default async function GentsukiMockTestListPage() {
             {questions.length} soal 〇× dalam {MOCK_TEST_DURATION_SECONDS / 60} menit. Lulus dengan{" "}
             {MOCK_TEST_PASS_SCORE} dari {maxScore} poin. Urutan soal diacak setiap kali kamu mulai.
           </p>
+          <div className="mt-5">
+            <GentsukiProgressNotice path={PATH} />
+          </div>
         </PageContainer>
       </section>
       <PageContainer className="py-10 md:py-14">
@@ -74,6 +82,7 @@ export default async function GentsukiMockTestListPage() {
                 <Clock className="size-4" aria-hidden="true" />
                 {questions.length} soal · {MOCK_TEST_DURATION_SECONDS / 60} menit
               </p>
+              <GentsukiMockSummaryLine test={test.number} />
               <Link href={`${PATH}/${test.number}`} className="neo-button mt-auto bg-neo-blue text-black">
                 Mulai Tes {test.number}
                 <ArrowRight className="size-4" aria-hidden="true" />
@@ -82,6 +91,6 @@ export default async function GentsukiMockTestListPage() {
           ))}
         </ol>
       </PageContainer>
-    </>
+    </GentsukiOverviewProvider>
   );
 }

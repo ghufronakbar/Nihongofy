@@ -451,6 +451,8 @@ model User {
   adminAuditLogs           AdminAuditLog[]             @relation("AdminAuditActor")
   attempts                 Attempt[]
   kanaProgresses           KanaProgress[]
+  gentsukiSoalProgresses   GentsukiSoalProgress[]
+  gentsukiMockAttempts     GentsukiMockAttempt[]
   flashcardCollection      FlashcardCollection?
   flashcardSubscriptions   FlashcardDeckSubscription[]
   flashcardCards           FlashcardCard[]
@@ -669,6 +671,57 @@ model KanaProgress {
 
   @@unique([userId, kanaKey])
   @@index([userId, updatedAt])
+}
+
+// ============================================================
+// GENTSUKI (SIM 原付)
+// ============================================================
+
+// Materi gentsuki statis di repo (src/features/gentsuki/data); tabel ini hanya
+// menyimpan aktivitas user. `soalId` adalah id note Anki dari paket sumber, yang
+// tetap sama selama soalnya disunting di Anki (bukan dibuat ulang). Baris untuk
+// soal yang sudah hilang dari data diabaikan saat dibaca.
+model GentsukiSoalProgress {
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId Int
+
+  soalId         String   @db.VarChar(32)
+  chapter        Int      @db.SmallInt
+  correctCount   Int      @default(0)
+  wrongCount     Int      @default(0)
+  lastCorrect    Boolean
+  lastAnsweredAt DateTime
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([userId, soalId])
+  @@index([userId, chapter])
+}
+
+// Satu baris per mock test yang diselesaikan. Skor dihitung ulang di server dari
+// `answers` (kunci soal → "O"/"X"); `clientKey` dibuat browser saat tes dimulai
+// supaya pengiriman ulang hasil yang sama tidak menjadi baris kedua.
+model GentsukiMockAttempt {
+  id Int @id @default(autoincrement())
+
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId Int
+
+  clientKey         String   @db.Uuid
+  testNumber        Int      @db.SmallInt
+  score             Int      @db.SmallInt
+  maxScore          Int      @db.SmallInt
+  passed            Boolean
+  correctQuestions  Int      @db.SmallInt
+  answeredQuestions Int      @db.SmallInt
+  totalQuestions    Int      @db.SmallInt
+  durationSeconds   Int
+  answers           Json     @db.JsonB
+  finishedAt        DateTime @default(now())
+
+  @@unique([userId, clientKey])
+  @@index([userId, testNumber, finishedAt])
 }
 
 // Pengaturan flashcard per user yang berlaku untuk semua deck, dibuat malas saat

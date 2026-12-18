@@ -19,6 +19,8 @@ import {
   getProfileAccountAction,
   getProfileOverviewAction,
 } from "@/features/profile/actions";
+import { GentsukiProgressPanel } from "@/features/gentsuki/components/gentsuki-progress-panel";
+import { getViewerGentsukiSummary } from "@/features/gentsuki/server/summary";
 import { formatInTimeZone } from "@/lib/time-zone";
 
 export const metadata: Metadata = {
@@ -52,9 +54,10 @@ function statSpan(fullLayoutSpan: string, visibleCount: number) {
 
 export default async function ProfilePage() {
   const features = await getFeatures();
-  const [account, overview] = await Promise.all([
+  const [account, overview, gentsuki] = await Promise.all([
     getProfileAccountAction(),
     getProfileOverviewAction(),
+    getViewerGentsukiSummary(),
   ]);
   const quickActions = QUICK_ACTIONS.filter((item) => features[item.feature]);
   // Test package menyumbang dua kartu: latihan seksi dan mock JLPT.
@@ -156,6 +159,9 @@ export default async function ProfilePage() {
           </div>
         </section>
       )}
+
+      {/* Hanya di profil milik sendiri; profil publik /u/[username] tidak memuat data Gentsuki. */}
+      {gentsuki && <GentsukiProgressPanel summary={gentsuki} headingId="gentsuki-progress-heading" />}
 
       {quickActions.length > 0 && (
         <section aria-labelledby="quick-heading">

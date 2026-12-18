@@ -1728,7 +1728,17 @@ Tersisa:
   `NEXT_PUBLIC_GENTSUKI_DECK_URL` dan tombol unduh dihapus.
 - [x] Tes data/logika (`src/features/gentsuki/*.test.ts`), typecheck, lint, build; dicek di dev
   (desktop dan 375 px).
-- [ ] Deploy lalu uji manual di production.
+- [x] Progres user login (18 Desember 2026): `GentsukiSoalProgress` (jawaban terakhir per soal, dinilai
+  server) dan `GentsukiMockAttempt` (riwayat mock test, skor dihitung ulang server, dedupe `clientKey`,
+  rate limit). Bar "Dikuasai" per bab dan skor terbaik di hub, "Latih yang belum dikuasai", riwayat 10
+  tes terakhir. Ikut ekspor akun, dihapus saat hapus akun, kebijakan privasi v1.9. Halaman tetap statis;
+  tamu tidak memanggil server. Migration `20261218090000_gentsuki_progress` ditulis tangan.
+- [x] `npx prisma migrate deploy` ke production (18 Desember 2026); tabel kosong, RLS aktif.
+- [x] Panel "Progres ujian SIM" di `/dashboard` dan `/profile` (bukan profil publik).
+- [ ] Deploy.
+- [ ] Uji manual di production: tamu (ajakan Masuk), login (jawab soal → bar di hub naik, latih yang
+  belum dikuasai, selesai mock test → riwayat), panel di dashboard dan /profile ikut berubah, ekspor
+  akun memuat data gentsuki.
 - [ ] Ganti gambar yang masih potongan scan buku (pemilik), impor ulang, unggah, deploy.
 - [ ] Mock test acak dari soal orisinal per bab (rencana pemilik).
 - [ ] Opsional: hapus env `NEXT_PUBLIC_GENTSUKI_DECK_URL` di Vercel dan deck lama di R2.

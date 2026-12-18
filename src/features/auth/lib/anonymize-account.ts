@@ -132,6 +132,8 @@ export async function anonymizeAccount(userId: number, database: PrismaClient = 
     await tx.practiceSession.deleteMany({ where: { userId } });
     await tx.attempt.deleteMany({ where: { userId } });
     await tx.kanaProgress.deleteMany({ where: { userId } });
+    await tx.gentsukiSoalProgress.deleteMany({ where: { userId } });
+    await tx.gentsukiMockAttempt.deleteMany({ where: { userId } });
     const articleLikes = await tx.articleInteraction.findMany({
       where: { userId, favorited: true },
       orderBy: { articleId: "asc" },

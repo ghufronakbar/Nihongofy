@@ -2,7 +2,7 @@
 
 ## Status Aktual
 
-**Selesai di kode, 18 Desember 2026; menunggu deploy dan uji manual.** `/gentsuki` berubah dari
+**Selesai di kode, 18 Desember 2026; migration sudah di production, menunggu deploy dan uji manual.** `/gentsuki` berubah dari
 halaman unduh deck Anki menjadi tempat belajar langsung di web: kotoba dan latihan soal 〇× per bab,
 plus 3 mock test. Tidak ada lagi unduhan deck. Menu "Gentsuki" ada di header (setelah Mock JLPT) dan
 "SIM Gentsuki" di footer.
@@ -17,8 +17,40 @@ plus 3 mock test. Tidak ada lagi unduhan deck. Menu "Gentsuki" ada di header (se
 | `/gentsuki/mock-test` | Daftar 3 tes | Statis |
 | `/gentsuki/mock-test/[1-3]` | Simulasi ujian | Halaman statis, interaksi di browser |
 
-Tanpa feature flag, tanpa login, tanpa query database, dan tanpa Server Action. Semua route masuk
-sitemap; `robots.ts` mengizinkan prefix `/gentsuki`.
+Tanpa feature flag dan tanpa login. Halaman tetap statis untuk semua pengunjung; progres user dimuat
+dari browser (lihat [Progres User](#progres-user)). Semua route masuk sitemap; `robots.ts` mengizinkan
+prefix `/gentsuki`.
+
+## Progres User
+
+Ditambahkan 18 Desember 2026 (migration `20261218090000_gentsuki_progress`, sudah diterapkan ke
+production 18 Desember 2026).
+
+- **Tamu** tetap bisa belajar penuh; tidak ada request ke server. Halaman menampilkan ajakan "Masuk"
+  dengan `?next=` kembali ke halaman itu.
+- **User login** (penanda `signed_in`, `useSignedInHint`) memuat progres lewat Server Action di
+  `src/features/gentsuki/actions.ts`; otorisasi tetap memakai sesi asli. Penanda basi dihapus dan
+  halaman kembali ke mode tamu. Pola ini sama dengan riwayat attempt di `/test-package/[id]`.
+- **Latihan bab** (`GentsukiSoalProgress`, satu baris per user dan soal): setiap jawaban direkam;
+  benar/salah ditentukan dari kunci di server (`server/answer-keys.ts`, hasil parse di-memo per instance),
+  bukan dari klien. Halaman soal menampilkan "Dikuasai X/N" (jawaban terakhir benar) dan tombol
+  **Latih yang belum dikuasai** (belum dijawab atau terakhir salah, urut buku).
+- **Mock test** (`GentsukiMockAttempt`, satu baris per tes selesai): saat selesai (manual atau waktu
+  habis) browser mengirim jawaban, `clientKey` (UUID saat mulai), dan lama pengerjaan. Server menilai
+  ulang dengan `scoreMockTest`, menolak kunci soal di luar tes, membatasi 30/jam dan 120/hari per user
+  (`GENTSUKI_MOCK_SAVE_RATE_LIMITS`), lalu `createMany` + `skipDuplicates` sehingga kiriman ulang tidak
+  dobel. Tamu yang login setelah selesai tes lalu kembali ke tab yang sama ikut tersimpan. Halaman tes
+  menampilkan 10 hasil terakhir, skor terbaik, dan jumlah percobaan.
+- **Hub dan daftar mock test** memuat satu ringkasan (`getGentsukiOverviewAction`): bar "Dikuasai" per bab
+  dan skor terbaik/terakhir per tes. Angka per bab dari database dibatasi ke jumlah soal bab saat ini.
+- **Dashboard dan `/profile`** menampilkan panel "Progres ujian SIM" (`GentsukiProgressPanel`, data dari
+  `server/summary.ts`): soal dikuasai dari total, bab dikuasai penuh dan sudah dilatih, mock test lulus dari
+  total percobaan, skor terbaik, dan tombol ke bab pertama yang belum dikuasai. Panel selalu tampil
+  untuk user login (tanpa flag). Profil publik `/u/[username]` tidak memuat data Gentsuki.
+- Data ikut ekspor akun (`/api/account/export`) dan dihapus saat akun dihapus (`anonymizeAccount`);
+  kebijakan privasi v1.9 menyebutkannya.
+- `soalId` adalah id note Anki. Menyunting soal di Anki mempertahankan id sehingga progres tetap; deck
+  yang dibuat ulang dari nol menghasilkan id baru dan progres lama tidak lagi terhitung.
 
 ## Mock Test
 
@@ -27,12 +59,12 @@ sitemap; `robots.ts` mengizinkan prefix `/gentsuki`.
   waktu 30 menit. Logika di `src/features/gentsuki/mock-test.ts`, diuji `mock-test.test.ts`.
 - **Diacak setiap mulai**: urutan 46 soal teks diacak; dua soal ilustrasi tetap di akhir seperti ujian
   aslinya (urutan keduanya ikut diacak), pernyataan (1)–(3) tetap urut.
-- Timer dihitung dari `startedAt`, otomatis selesai saat habis. Progres (urutan, jawaban, waktu mulai)
-  disimpan di `sessionStorage` per tes (`nihongofy:gentsuki-mock:<n>`) supaya aman saat refresh;
-  tidak ada yang dikirim ke server.
+- Timer dihitung dari `startedAt`, otomatis selesai saat habis. Tes yang berjalan (urutan, jawaban, waktu
+  mulai, `clientKey`, status tersimpan) ada di `sessionStorage` per tes (`nihongofy:gentsuki-mock:<n>`)
+  supaya aman saat refresh. Hanya hasil akhir user login yang dikirim ke server.
 - Kunci dan pembahasan baru ditampilkan setelah selesai, tetapi **ikut terkirim ke browser** di props
-  halaman. Ini disengaja: latihan mandiri tanpa penilaian server, bukan mode ujian bank soal JLPT yang
-  dijaga aturan data-leak (`docs/project-rules.md` §6).
+  halaman. Ini disengaja: latihan mandiri di halaman statis, bukan mode ujian bank soal JLPT yang
+  dijaga aturan data-leak (`docs/project-rules.md` §6). Skor yang disimpan tetap dihitung server.
 - Rencana lanjutan dari pemilik: mock test acak dari 825 soal orisinal per bab.
 
 ## Data
@@ -67,7 +99,8 @@ sudah ada dan tidak menghapus apa pun. Commit JSON hasil impor, lalu deploy.
 
 - `src/app/(public)/gentsuki/**`
 - `src/features/gentsuki/` — `schemas.ts`, `content.ts` (loader server-only), `mock-test.ts`,
-  `metadata.ts`, `components/`, `data/`
+  `metadata.ts`, `progress.ts` (skema input dan perhitungan progres), `actions.ts`,
+  `server/answer-keys.ts`, `components/`, `data/`
 - `scripts/gentsuki/import-apkg.py`, `scripts/gentsuki/upload-media.mjs`
 - `src/components/seo/og-gentsuki-card.tsx` dilayani `src/app/(public)/gentsuki/share-image/route.tsx`
   (URL tetap `/gentsuki/share-image` untuk semua halaman; file `opengraph-image.tsx` di route group
@@ -75,6 +108,7 @@ sudah ada dan tidak menghapus apa pun. Commit JSON hasil impor, lalu deploy.
 
 ## Keterbatasan
 
-- Progres latihan per bab tidak disimpan (hilang saat pindah halaman); mock test hanya per tab.
+- Progres tamu tidak digabung ke akun saat login (kecuali hasil mock test yang selesai di tab yang sama).
+- Progres kotoba (kata yang sudah dihafal) belum dicatat; yang tersimpan hanya latihan soal dan mock test.
 - Belum ada pencarian/filter kotoba dan filter soal per bintang/kategori.
 - Deck lama `gentsuki/SIM_Gentsuki_Jepang_Lengkap_Vision.apkg` masih ada di R2 tetapi tidak lagi ditautkan.
