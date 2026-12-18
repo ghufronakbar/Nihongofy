@@ -81,8 +81,8 @@ export const metadata: Metadata = {
   icons: {
     // `favicon.ico` (16–64 px) ditambahkan otomatis oleh file convention.
     // PNG 192 px (kelipatan 48 px, sesuai panduan favicon Google Search) dipasang
-    // sebelum SVG: huruf 語 di SVG bergantung pada font sistem yang belum tentu
-    // ada di mesin Google, sedangkan PNG dari `/app-icon` sudah dirender jadi.
+    // sebelum SVG supaya Google mengambil raster yang sudah jadi. Semua ikon
+    // berasal dari `src/lib/brand-logo.ts`.
     icon: [
       { url: "/app-icon/192", sizes: "192x192", type: "image/png" },
       { url: "/icon.svg", type: "image/svg+xml" },

@@ -1703,6 +1703,13 @@ Tersisa:
     Belajar Bahasa Jepang".
 - [x] Setelah deploy: Search Console → URL Inspection `https://nihongofy.id/` → Request Indexing supaya
   favicon dan nama situs diambil ulang (dilakukan pemilik project, 16 Desember 2026).
+- [x] Logo baru (18 Desember 2026): bunga hanamaru (花丸) berisi に menggantikan kotak 語, sama dengan foto
+  profil media sosial. Satu sumber bentuk di `src/lib/brand-logo.ts` (hanya path, tanpa font) untuk
+  `icon`, `apple-icon`, `/app-icon/*` (logo JSON-LD ikut berganti), `LogoMark` di header publik dan
+  sidebar dashboard. `npm run brand:assets` menulis ulang `public/icon.svg`, `favicon.ico` (16/32/48,
+  garis tebal), dan file brand di `assets/brand/logo/`; tes memastikan `icon.svg` tidak tertinggal.
+  Kartu OG (`og-brand-card.tsx`) dan rapor PDF masih memakai 語.
+- [ ] Setelah deploy logo baru: Request Indexing `https://nihongofy.id/` lagi supaya favicon baru diambil.
 - [ ] Pantau hasil Google: favicon dan nama situs "Nihongofy" tampil, judul paket soal/bunpou baru
   terbaca, laporan Pages dan Performance di Search Console.
 - [ ] `contact@lans.my.id` di `LEGAL_FACTS` tetap sampai mailbox `@nihongofy.id` (Email Routing) ada.

@@ -12,8 +12,8 @@ export function organizationJsonLd(): JsonLdObject {
     "@id": ORGANIZATION_ID,
     name: SITE_NAME,
     url: absoluteUrl("/"),
-    // PNG raster, bukan `/icon.svg`: huruf 語 di SVG digambar dari font sistem
-    // yang belum tentu ada di renderer Google, sedangkan PNG ini sudah jadi.
+    // PNG raster, bukan `/icon.svg`: format logo yang paling aman untuk
+    // structured data Google.
     logo: absoluteUrl("/app-icon/512"),
     sameAs: SOCIAL_PROFILES.map((profile) => profile.url),
     description: "Platform belajar bahasa Jepang dan simulasi JLPT (N5 - N1) berbahasa Indonesia.",

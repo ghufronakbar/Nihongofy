@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LogoMark } from "@/components/logo-mark";
 import { cn } from "@/lib/utils";
 
 export function BrandMark({ className }: { className?: string }) {
@@ -11,13 +12,7 @@ export function BrandMark({ className }: { className?: string }) {
       )}
       aria-label="Nihongofy, kembali ke beranda"
     >
-      <span
-        lang="ja"
-        className="font-japanese grid size-10 place-items-center border-[3px] border-neo-ink bg-neo-yellow text-xl leading-none shadow-neo-sm transition-transform group-hover:-rotate-3"
-        aria-hidden="true"
-      >
-        語
-      </span>
+      <LogoMark className="size-11 shrink-0 drop-shadow-[2px_2px_0_var(--neo-ink)] transition-transform group-hover:-rotate-6" />
       <span className="leading-none">
         <span className="block text-xl font-black">Nihongofy</span>
         <span className="mt-1 block font-mono text-[0.58rem] font-bold tracking-[0.15em] uppercase text-foreground/75">
