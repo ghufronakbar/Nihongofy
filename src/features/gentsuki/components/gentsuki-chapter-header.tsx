@@ -1,11 +1,13 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, BookOpenText, ListChecks } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpenText, Layers, ListChecks } from "lucide-react";
 import { PageContainer } from "@/components/marketing/page-container";
 import { cn } from "@/lib/utils";
 import { GENTSUKI_CHAPTER_COUNT, type GentsukiChapterSummary } from "../schemas";
 
-export function gentsukiChapterPath(number: number, tab: "kotoba" | "soal" = "kotoba"): string {
-  return tab === "kotoba" ? `/gentsuki/bab/${number}` : `/gentsuki/bab/${number}/soal`;
+export type GentsukiChapterTab = "kotoba" | "flashcard" | "soal";
+
+export function gentsukiChapterPath(number: number, tab: GentsukiChapterTab = "kotoba"): string {
+  return tab === "kotoba" ? `/gentsuki/bab/${number}` : `/gentsuki/bab/${number}/${tab}`;
 }
 
 export function formatChapterNumber(number: number): string {
@@ -17,11 +19,13 @@ export function GentsukiChapterHeader({
   active,
 }: {
   chapter: GentsukiChapterSummary;
-  active: "kotoba" | "soal";
+  active: GentsukiChapterTab;
 }) {
-  const tabs = [
-    { key: "kotoba" as const, label: `Kotoba (${chapter.kotobaCount})`, icon: BookOpenText },
-    { key: "soal" as const, label: `Latihan soal (${chapter.soalCount})`, icon: ListChecks },
+  // Label pendek di layar sempit supaya ketiga tab muat tanpa digeser.
+  const tabs: { key: GentsukiChapterTab; short: string; long: string; icon: typeof BookOpenText }[] = [
+    { key: "kotoba", short: "Kotoba", long: `Kotoba (${chapter.kotobaCount})`, icon: BookOpenText },
+    { key: "flashcard", short: "Flashcard", long: "Flashcard", icon: Layers },
+    { key: "soal", short: "Soal", long: `Latihan soal (${chapter.soalCount})`, icon: ListChecks },
   ];
   return (
     <section className="neo-grid-paper border-b-[3px] border-neo-ink">
@@ -57,12 +61,13 @@ export function GentsukiChapterHeader({
                 href={gentsukiChapterPath(chapter.number, tab.key)}
                 aria-current={selected ? "page" : undefined}
                 className={cn(
-                  "inline-flex shrink-0 items-center gap-2 rounded-t-lg border-[3px] border-b-0 border-neo-ink px-4 py-2.5 text-sm font-extrabold text-black",
+                  "inline-flex shrink-0 items-center gap-2 rounded-t-lg border-[3px] border-b-0 border-neo-ink px-3 py-2.5 text-sm font-extrabold text-black sm:px-4",
                   selected ? "bg-neo-yellow" : "bg-white hover:bg-neo-paper",
                 )}
               >
                 <tab.icon className="size-4" strokeWidth={2.5} aria-hidden="true" />
-                {tab.label}
+                <span className="sm:hidden">{tab.short}</span>
+                <span className="hidden sm:inline">{tab.long}</span>
               </Link>
             );
           })}
@@ -77,7 +82,7 @@ export function GentsukiChapterPager({
   tab,
 }: {
   chapter: Pick<GentsukiChapterSummary, "number">;
-  tab: "kotoba" | "soal";
+  tab: GentsukiChapterTab;
 }) {
   const previous = chapter.number > 1 ? chapter.number - 1 : null;
   const next = chapter.number < GENTSUKI_CHAPTER_COUNT ? chapter.number + 1 : null;

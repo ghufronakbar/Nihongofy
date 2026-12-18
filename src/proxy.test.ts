@@ -29,6 +29,7 @@ const PUBLIC_PATHS = [
   "/gentsuki",
   "/gentsuki/bab/1",
   "/gentsuki/bab/24/soal",
+  "/gentsuki/bab/3/flashcard",
   "/gentsuki/mock-test/1",
   "/privacy",
   "/bunpou",

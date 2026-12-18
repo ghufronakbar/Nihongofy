@@ -123,6 +123,28 @@ export function scoreMockTest(questions: MockQuestion[], answers: GentsukiAnswer
   };
 }
 
+export type IllustrationStep = { kind: "focus"; part: number } | { kind: "next" };
+
+/**
+ * Langkah setelah satu pernyataan soal ilustrasi dijawab (indeks `part`):
+ * fokus V/X pindah ke pernyataan pertama yang belum dijawab; bila semua sudah
+ * terjawab, soal dianggap lengkap dan boleh pindah otomatis. Saat mengubah
+ * jawaban soal yang sudah lengkap, fokus berjalan per pernyataan dan baru
+ * pindah soal setelah pernyataan terakhir.
+ */
+export function illustrationStep(
+  itemIds: readonly string[],
+  before: GentsukiAnswers,
+  after: GentsukiAnswers,
+  part: number,
+): IllustrationStep {
+  const firstOpen = itemIds.findIndex((id) => after[id] === undefined);
+  if (firstOpen !== -1) return { kind: "focus", part: firstOpen };
+  const wasComplete = itemIds.every((id) => before[id] !== undefined);
+  if (wasComplete && part < itemIds.length - 1) return { kind: "focus", part: part + 1 };
+  return { kind: "next" };
+}
+
 export function formatCountdown(totalSeconds: number): string {
   const clamped = Math.max(0, Math.floor(totalSeconds));
   const minutes = Math.floor(clamped / 60);

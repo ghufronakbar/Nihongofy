@@ -1735,6 +1735,10 @@ Tersisa:
   tamu tidak memanggil server. Migration `20261218090000_gentsuki_progress` ditulis tangan.
 - [x] `npx prisma migrate deploy` ke production (18 Desember 2026); tabel kosong, RLS aktif.
 - [x] Panel "Progres ujian SIM" di `/dashboard` dan `/profile` (bukan profil publik).
+- [x] Flashcard kotoba per bab `/gentsuki/bab/[n]/flashcard` dan shortcut keyboard (18 Desember 2026):
+  mock test V/X + lanjut otomatis (bisa dimatikan) + ←/→, latihan per bab V/X tanpa lanjut otomatis,
+  flashcard Spasi/V/X/←/→. "Lihat terjemahan" kini tertutup lagi saat pindah soal. Dicek di dev
+  (desktop dan 375 px); tes `illustrationStep` dan `shortcutKeyOf`.
 - [ ] Deploy.
 - [ ] Uji manual di production: tamu (ajakan Masuk), login (jawab soal → bar di hub naik, latih yang
   belum dikuasai, selesai mock test → riwayat), panel di dashboard dan /profile ikut berubah, ekspor

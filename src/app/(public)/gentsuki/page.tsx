@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BookOpenText, Clock, Info, ListChecks, Sparkles, Timer } from "lucide-react";
+import { ArrowRight, BookOpenText, Clock, Info, Layers, ListChecks, Sparkles, Timer } from "lucide-react";
 import { GentsukiShareActions } from "@/components/marketing/gentsuki-share-actions";
 import { PageContainer } from "@/components/marketing/page-container";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -157,7 +157,7 @@ export default async function GentsukiPage() {
             <h2 className="mt-5 text-4xl leading-[0.95] font-black md:text-6xl">24 BAB, DARI SINYAL SAMPAI CUACA BURUK.</h2>
             <p className="mt-5 max-w-[60ch] text-lg leading-8 text-foreground/70">
               Setiap bab berisi kotoba (istilah yang sering muncul di soal, lengkap dengan furigana, arti, dan gambar)
-              serta latihan soal 〇× yang langsung dibahas setelah kamu menjawab.
+              yang bisa dihafalkan lewat flashcard, serta latihan soal 〇× yang langsung dibahas setelah kamu menjawab.
             </p>
             <div className="mt-5">
               <GentsukiProgressNotice path={GENTSUKI_PATH} />
@@ -182,18 +182,26 @@ export default async function GentsukiPage() {
                 </div>
                 <div className="mt-auto grid gap-3">
                   <GentsukiChapterProgress chapter={chapter.number} soalCount={chapter.soalCount} />
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-3 gap-2">
                     <Link
                       href={gentsukiChapterPath(chapter.number)}
-                      className="neo-button min-h-10 bg-white px-3 py-2 text-xs text-black"
+                      className="neo-button min-h-10 gap-1.5 bg-white px-2 py-2 text-xs text-black"
                       aria-label={`Kotoba Bab ${chapter.number}, ${chapter.kotobaCount} kata`}
                     >
                       <BookOpenText className="size-4" aria-hidden="true" />
-                      {chapter.kotobaCount} kotoba
+                      {chapter.kotobaCount} kata
+                    </Link>
+                    <Link
+                      href={gentsukiChapterPath(chapter.number, "flashcard")}
+                      className="neo-button min-h-10 gap-1.5 bg-neo-paper px-2 py-2 text-xs text-black"
+                      aria-label={`Flashcard kotoba Bab ${chapter.number}`}
+                    >
+                      <Layers className="size-4" aria-hidden="true" />
+                      Flashcard
                     </Link>
                     <Link
                       href={gentsukiChapterPath(chapter.number, "soal")}
-                      className="neo-button min-h-10 bg-neo-yellow px-3 py-2 text-xs text-black"
+                      className="neo-button min-h-10 gap-1.5 bg-neo-yellow px-2 py-2 text-xs text-black"
                       aria-label={`Latihan soal Bab ${chapter.number}, ${chapter.soalCount} soal`}
                     >
                       <ListChecks className="size-4" aria-hidden="true" />

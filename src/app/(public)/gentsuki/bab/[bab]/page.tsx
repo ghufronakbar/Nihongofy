@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Layers } from "lucide-react";
 import { PageContainer } from "@/components/marketing/page-container";
 import { JsonLd } from "@/components/seo/json-ld";
 import {
@@ -68,6 +70,15 @@ export default async function GentsukiChapterKotobaPage({ params }: Props) {
         active="kotoba"
       />
       <PageContainer className="py-10 md:py-14">
+        <div className="neo-surface mb-8 flex flex-wrap items-center justify-between gap-4 bg-neo-paper p-4">
+          <p className="font-bold">
+            Sudah membaca {chapter.kotoba.length} kata di bab ini? Uji hafalanmu dengan flashcard.
+          </p>
+          <Link href={gentsukiChapterPath(chapter.number, "flashcard")} className="neo-button bg-neo-yellow text-sm text-black">
+            <Layers className="size-4" aria-hidden="true" />
+            Buka flashcard
+          </Link>
+        </div>
         <GentsukiKotobaList kotoba={chapter.kotoba} mediaBaseUrl={GENTSUKI_MEDIA_BASE_URL} />
         <GentsukiChapterPager chapter={chapter} tab="kotoba" />
       </PageContainer>

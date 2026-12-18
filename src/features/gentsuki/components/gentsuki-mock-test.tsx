@@ -16,6 +16,7 @@ import {
   MOCK_TEST_PASS_SCORE,
   formatCountdown,
   groupMockQuestions,
+  illustrationStep,
   isMockQuestionAnswered,
   isMockQuestionCorrect,
   mockQuestionPoints,
@@ -34,6 +35,7 @@ import {
   GentsukiSoalBadges,
   GentsukiStatement,
 } from "./gentsuki-content";
+import { ShortcutHint, useKeyboardShortcuts } from "./use-keyboard-shortcuts";
 import { loginHref, useSignedInData, type SignedInData } from "./use-signed-in-data";
 
 // Tes yang sedang berjalan disimpan per tab browser (sessionStorage) supaya
@@ -60,6 +62,23 @@ function deadline(session: StoredSession): number {
 
 type SaveStatus = { clientKey: string } & ({ status: "error"; message: string } | { status: "guest" });
 
+// Jeda sebelum pindah otomatis, supaya pilihan yang baru ditekan sempat terlihat.
+const AUTO_NEXT_DELAY_MS = 300;
+
+/**
+ * Pernyataan soal ilustrasi yang menerima V/X: pernyataan yang dipilih terakhir,
+ * atau yang pertama belum dijawab, atau (1) bila semua sudah dijawab.
+ */
+function activePartIndex(
+  question: Extract<MockQuestion, { kind: "illustration" }>,
+  answers: Record<string, GentsukiAnswer>,
+  focus: { key: string; part: number } | null,
+): number {
+  if (focus?.key === question.key) return focus.part;
+  const firstOpen = question.items.findIndex((item) => answers[item.id] === undefined);
+  return firstOpen === -1 ? 0 : firstOpen;
+}
+
 export function GentsukiMockTest({ test, mediaBaseUrl }: { test: GentsukiSimulationTest; mediaBaseUrl: string }) {
   const questions = useMemo(() => groupMockQuestions(test.items), [test.items]);
   const storageKey = `${STORAGE_PREFIX}${test.number}`;
@@ -70,6 +89,9 @@ export function GentsukiMockTest({ test, mediaBaseUrl }: { test: GentsukiSimulat
   const [now, setNow] = useState(0);
   const [confirmingFinish, setConfirmingFinish] = useState(false);
   const [onlyWrong, setOnlyWrong] = useState(false);
+  const [autoNext, setAutoNext] = useState(true);
+  const [partFocus, setPartFocus] = useState<{ key: string; part: number } | null>(null);
+  const autoNextTimer = useRef<number | null>(null);
   const latest = useRef<StoredSession | null>(null);
   const topRef = useRef<HTMLDivElement>(null);
   const signedIn = useSignedInHint();
@@ -212,10 +234,46 @@ export function GentsukiMockTest({ test, mediaBaseUrl }: { test: GentsukiSimulat
     scrollToTop();
   }
 
-  function answer(itemId: string, value: GentsukiAnswer) {
+  const clearAutoNext = useCallback(() => {
+    if (autoNextTimer.current !== null) window.clearTimeout(autoNextTimer.current);
+    autoNextTimer.current = null;
+  }, []);
+
+  useEffect(() => clearAutoNext, [clearAutoNext]);
+
+  function scheduleNext(position: number) {
+    if (!autoNext || !ordered || position + 1 >= ordered.length) return;
+    clearAutoNext();
+    autoNextTimer.current = window.setTimeout(() => {
+      autoNextTimer.current = null;
+      goTo(position + 1);
+    }, AUTO_NEXT_DELAY_MS);
+  }
+
+  /**
+   * Simpan jawaban lalu pindah otomatis bila soalnya sudah lengkap. Soal
+   * ilustrasi baru lengkap setelah ketiga pernyataannya dijawab; sebelum itu
+   * fokus V/X bergeser ke pernyataan berikutnya.
+   */
+  function answer(question: MockQuestion, position: number, itemId: string, value: GentsukiAnswer) {
     const current = latest.current;
     if (!current || current.finishedAt !== null) return;
-    commit({ ...current, answers: { ...current.answers, [itemId]: value } });
+    const before = current.answers;
+    const after = { ...before, [itemId]: value };
+    commit({ ...current, answers: after });
+
+    if (question.kind === "text") {
+      scheduleNext(position);
+      return;
+    }
+    const itemIds = question.items.map((item) => item.id);
+    const step = illustrationStep(itemIds, before, after, itemIds.indexOf(itemId));
+    if (step.kind === "focus") {
+      setPartFocus({ key: question.key, part: step.part });
+      return;
+    }
+    setPartFocus(null);
+    scheduleNext(position);
   }
 
   function finish() {
@@ -227,10 +285,40 @@ export function GentsukiMockTest({ test, mediaBaseUrl }: { test: GentsukiSimulat
   }
 
   function goTo(nextIndex: number) {
+    clearAutoNext();
     setIndex(nextIndex);
+    setPartFocus(null);
     setConfirmingFinish(false);
     scrollToTop();
   }
+
+  // Shortcut hanya aktif selama tes berjalan; hook dipanggil sebelum return awal.
+  const running = session !== null && ordered !== null && session.finishedAt === null;
+  const currentIndex = ordered ? Math.min(index, ordered.length - 1) : 0;
+  const currentQuestion = running && ordered ? ordered[currentIndex] : undefined;
+
+  function answerByKey(value: GentsukiAnswer) {
+    if (!currentQuestion || !session) return;
+    const itemId =
+      currentQuestion.kind === "text"
+        ? currentQuestion.item.id
+        : currentQuestion.items[activePartIndex(currentQuestion, session.answers, partFocus)].id;
+    answer(currentQuestion, currentIndex, itemId, value);
+  }
+
+  useKeyboardShortcuts(
+    {
+      v: () => answerByKey("O"),
+      x: () => answerByKey("X"),
+      ArrowLeft: () => {
+        if (currentIndex > 0) goTo(currentIndex - 1);
+      },
+      ArrowRight: () => {
+        if (ordered && currentIndex + 1 < ordered.length) goTo(currentIndex + 1);
+      },
+    },
+    running,
+  );
 
   if (!session || !ordered) {
     return (
@@ -337,8 +425,10 @@ export function GentsukiMockTest({ test, mediaBaseUrl }: { test: GentsukiSimulat
     );
   }
 
-  const safeIndex = Math.min(index, ordered.length - 1);
+  const safeIndex = currentIndex;
   const question = ordered[safeIndex];
+  const activeItemId =
+    question.kind === "illustration" ? question.items[activePartIndex(question, session.answers, partFocus)].id : null;
   const remaining = (deadline(session) - (now || session.startedAt)) / 1000;
   const unanswered = ordered.length - score.answeredQuestions;
 
@@ -393,7 +483,8 @@ export function GentsukiMockTest({ test, mediaBaseUrl }: { test: GentsukiSimulat
       ) : null}
 
       <FuriganaScope>
-        <article className="neo-surface grid gap-6 p-5 md:p-8" aria-label={`Soal ${safeIndex + 1}`}>
+        {/* key per soal: isi soal dipasang ulang saat pindah, jadi "Lihat terjemahan" selalu tertutup lagi. */}
+        <article key={question.key} className="neo-surface grid gap-6 p-5 md:p-8" aria-label={`Soal ${safeIndex + 1}`}>
           <div className="flex flex-wrap items-center gap-2 text-sm font-bold">
             <span className="rounded-md border-2 border-neo-ink bg-neo-blue px-2 py-0.5 text-black">
               Soal {safeIndex + 1} / {ordered.length}
@@ -414,7 +505,8 @@ export function GentsukiMockTest({ test, mediaBaseUrl }: { test: GentsukiSimulat
               />
               <GentsukiAnswerButtons
                 value={session.answers[question.item.id]}
-                onAnswer={(value) => answer(question.item.id, value)}
+                onAnswer={(value) => answer(question, safeIndex, question.item.id, value)}
+                showShortcuts
               />
             </>
           ) : (
@@ -425,7 +517,9 @@ export function GentsukiMockTest({ test, mediaBaseUrl }: { test: GentsukiSimulat
                 <GentsukiAnswerButtons
                   size="md"
                   value={session.answers[itemId]}
-                  onAnswer={(value) => answer(itemId, value)}
+                  onAnswer={(value) => answer(question, safeIndex, itemId, value)}
+                  active={itemId === activeItemId}
+                  showShortcuts={itemId === activeItemId}
                 />
               )}
             />
@@ -455,6 +549,27 @@ export function GentsukiMockTest({ test, mediaBaseUrl }: { test: GentsukiSimulat
                 Selesai & lihat skor
               </button>
             )}
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-dashed border-neo-ink/30 pt-4">
+            <label className="inline-flex cursor-pointer items-center gap-2 text-sm font-bold">
+              <input
+                type="checkbox"
+                className="size-4 accent-neo-ink"
+                checked={autoNext}
+                onChange={(event) => {
+                  setAutoNext(event.target.checked);
+                  if (!event.target.checked) clearAutoNext();
+                }}
+              />
+              Lanjut otomatis setelah menjawab
+            </label>
+            <ShortcutHint
+              items={[
+                { keys: ["V"], label: "benar" },
+                { keys: ["X"], label: "salah" },
+                { keys: ["←", "→"], label: "pindah soal" },
+              ]}
+            />
           </div>
         </article>
       </FuriganaScope>

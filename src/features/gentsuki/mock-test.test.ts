@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   formatCountdown,
   groupMockQuestions,
+  illustrationStep,
   orderMockQuestions,
   scoreMockTest,
   shuffleMockQuestions,
@@ -108,5 +109,27 @@ describe("formatCountdown", () => {
     expect(formatCountdown(1800)).toBe("30:00");
     expect(formatCountdown(65.9)).toBe("01:05");
     expect(formatCountdown(-3)).toBe("00:00");
+  });
+});
+
+describe("illustrationStep", () => {
+  const ids = ["a", "b", "c"];
+
+  it("memindahkan fokus ke pernyataan pertama yang belum dijawab", () => {
+    expect(illustrationStep(ids, {}, { a: "O" }, 0)).toEqual({ kind: "focus", part: 1 });
+    expect(illustrationStep(ids, { c: "X" }, { c: "X", a: "O" }, 0)).toEqual({ kind: "focus", part: 1 });
+  });
+
+  it("pindah soal begitu ketiga pernyataan terjawab", () => {
+    expect(illustrationStep(ids, { a: "O", b: "X" }, { a: "O", b: "X", c: "O" }, 2)).toEqual({ kind: "next" });
+    // Urutan klik bebas: pernyataan terakhir yang melengkapi tidak harus (3).
+    expect(illustrationStep(ids, { b: "X", c: "O" }, { a: "O", b: "X", c: "O" }, 0)).toEqual({ kind: "next" });
+  });
+
+  it("berjalan per pernyataan saat mengubah jawaban soal yang sudah lengkap", () => {
+    const full = { a: "O", b: "X", c: "O" } as const;
+    expect(illustrationStep(ids, full, { ...full, a: "X" }, 0)).toEqual({ kind: "focus", part: 1 });
+    expect(illustrationStep(ids, full, { ...full, b: "O" }, 1)).toEqual({ kind: "focus", part: 2 });
+    expect(illustrationStep(ids, full, { ...full, c: "X" }, 2)).toEqual({ kind: "next" });
   });
 });

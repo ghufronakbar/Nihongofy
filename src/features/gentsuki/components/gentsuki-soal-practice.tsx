@@ -2,7 +2,7 @@
 
 import { useCallback, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CloudCheck, LogIn, RotateCcw, Shuffle, Target, Trophy } from "lucide-react";
+import { ArrowLeft, ArrowRight, CloudCheck, LogIn, RotateCcw, Shuffle, Target, Trophy } from "lucide-react";
 import { FuriganaScope } from "@/components/furigana-scope";
 import { syncSessionHint } from "@/lib/session-hint";
 import { cn } from "@/lib/utils";
@@ -12,6 +12,7 @@ import { chapterMastery, type ChapterMastery, type GentsukiSoalProgressEntry } f
 import { GENTSUKI_CHAPTER_COUNT, type GentsukiSoal } from "../schemas";
 import { gentsukiChapterPath } from "./gentsuki-chapter-header";
 import { GentsukiAnswerButtons, GentsukiFeedback, GentsukiSoalBadges, GentsukiStatement } from "./gentsuki-content";
+import { ShortcutHint, useKeyboardShortcuts } from "./use-keyboard-shortcuts";
 import { loginHref, useSignedInData, type SignedInData } from "./use-signed-in-data";
 
 type RoundKind = "urut" | "acak" | "ulang" | "perlu";
@@ -119,6 +120,26 @@ export function GentsukiSoalPractice({
     scrollToTop();
   }
 
+  function previous() {
+    setPosition((value) => Math.max(0, value - 1));
+    scrollToTop();
+  }
+
+  // Tanpa pindah otomatis: penjelasan perlu dibaca dulu, lalu → atau Enter.
+  useKeyboardShortcuts({
+    v: () => answer("O"),
+    x: () => answer("X"),
+    ArrowRight: () => {
+      if (currentAnswer) next();
+    },
+    Enter: () => {
+      if (currentAnswer) next();
+    },
+    ArrowLeft: () => {
+      if (position > 0) previous();
+    },
+  });
+
   return (
     <div ref={topRef} className="scroll-mt-24">
       <SavedProgressPanel
@@ -178,7 +199,8 @@ export function GentsukiSoalPractice({
 
       {current ? (
         <FuriganaScope>
-          <article className="neo-surface grid gap-6 p-5 md:p-8" aria-label={`Soal ${position + 1}`}>
+          {/* key per soal: isi soal dipasang ulang saat pindah, jadi "Lihat terjemahan" selalu tertutup lagi. */}
+          <article key={current.id} className="neo-surface grid gap-6 p-5 md:p-8" aria-label={`Soal ${position + 1}`}>
             <GentsukiSoalBadges soal={current} />
             <GentsukiStatement
               statement={current.statement}
@@ -191,16 +213,35 @@ export function GentsukiSoalPractice({
               onAnswer={answer}
               disabled={currentAnswer !== undefined}
               correctAnswer={currentAnswer ? current.answer : undefined}
+              showShortcuts={!currentAnswer}
             />
             {currentAnswer ? (
-              <>
-                <GentsukiFeedback soal={current} userAnswer={currentAnswer} mediaBaseUrl={mediaBaseUrl} />
-                <button type="button" className="neo-button justify-self-end bg-neo-blue text-black" onClick={next}>
+              <GentsukiFeedback soal={current} userAnswer={currentAnswer} mediaBaseUrl={mediaBaseUrl} />
+            ) : null}
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              {position > 0 ? (
+                <button type="button" className="neo-button bg-white text-black" onClick={previous}>
+                  <ArrowLeft className="size-4" aria-hidden="true" />
+                  Sebelumnya
+                </button>
+              ) : (
+                <span />
+              )}
+              {currentAnswer ? (
+                <button type="button" className="neo-button bg-neo-blue text-black" onClick={next}>
                   {position + 1 < queue.length ? "Soal berikutnya" : "Lihat hasil"}
                   <ArrowRight className="size-4" aria-hidden="true" />
                 </button>
-              </>
-            ) : null}
+              ) : null}
+            </div>
+            <ShortcutHint
+              items={[
+                { keys: ["V"], label: "benar" },
+                { keys: ["X"], label: "salah" },
+                { keys: ["→", "Enter"], label: "soal berikutnya" },
+                { keys: ["←"], label: "sebelumnya" },
+              ]}
+            />
           </article>
         </FuriganaScope>
       ) : (

@@ -13,13 +13,31 @@ plus 3 mock test. Tidak ada lagi unduhan deck. Menu "Gentsuki" ada di header (se
 |---|---|---|
 | `/gentsuki` | Hub: 24 kartu bab, 3 kartu mock test, catatan materi mandiri, tombol bagikan | Statis |
 | `/gentsuki/bab/[1-24]` | Kotoba bab: kata, cara baca, romaji, arti, jenis, gambar, penjelasan, contoh, sumber halaman buku | Statis (`generateStaticParams`, `dynamicParams = false`) |
+| `/gentsuki/bab/[1-24]/flashcard` | Flashcard kotoba bab: depan kata Jepang atau arti, belakang cara baca, arti, gambar, penjelasan, contoh; tandai hafal/belum, acak, ulangi yang belum hafal. Tidak disimpan ke server | Statis, `noindex, follow`, tidak masuk sitemap (isinya sama dengan halaman kotoba) |
 | `/gentsuki/bab/[1-24]/soal` | Latihan 〇×: satu soal per layar, kunci + kata kunci + penjelasan + dasar peraturan langsung dibuka; acak, mulai ulang, ulangi yang salah | Halaman statis, interaksi di browser |
 | `/gentsuki/mock-test` | Daftar 3 tes | Statis |
 | `/gentsuki/mock-test/[1-3]` | Simulasi ujian | Halaman statis, interaksi di browser |
 
 Tanpa feature flag dan tanpa login. Halaman tetap statis untuk semua pengunjung; progres user dimuat
-dari browser (lihat [Progres User](#progres-user)). Semua route masuk sitemap; `robots.ts` mengizinkan
-prefix `/gentsuki`.
+dari browser (lihat [Progres User](#progres-user)). Semua route kecuali flashcard masuk sitemap;
+`robots.ts` mengizinkan prefix `/gentsuki`. Header bab punya tiga tab: Kotoba, Flashcard, Latihan soal
+(di layar < `sm` labelnya dipendekkan supaya muat).
+
+## Shortcut Keyboard
+
+Hook bersama `components/use-keyboard-shortcuts.tsx` (listener `keydown` di `window`). Shortcut diabaikan
+saat mengetik di input teks/textarea/select/contentEditable, di dalam dialog (termasuk lightbox gambar),
+saat tombol diulang (ditahan), dan bila Ctrl/Alt/Cmd ditekan. Spasi/Enter dibiarkan bila fokus ada di
+tombol atau tautan supaya tidak klik dua kali. Petunjuk `<kbd>` hanya tampil dari `md` ke atas.
+
+| Halaman | V | X | ← / → | Lainnya |
+|---|---|---|---|---|
+| Mock test | Benar | Salah | Soal sebelumnya / berikutnya | Lanjut otomatis ±0,3 detik setelah menjawab (bisa dimatikan lewat checkbox "Lanjut otomatis setelah menjawab"). Soal ilustrasi: V/X mengisi pernyataan yang disorot kuning, fokus pindah ke pernyataan berikutnya, dan baru pindah soal setelah ketiganya terjawab (`illustrationStep` di `mock-test.ts`) |
+| Latihan soal per bab | Benar | Salah | Sebelumnya / berikutnya | **Tanpa** lanjut otomatis supaya pembahasan sempat dibaca. V/X hanya berlaku bila soal belum dijawab; → dan Enter baru pindah setelah soal dijawab |
+| Flashcard | Hafal (lalu kartu berikutnya) | Belum hafal (lalu kartu berikutnya) | Kartu sebelumnya / berikutnya | Spasi atau Enter membalik kartu |
+
+Saat pindah soal, isi soal dipasang ulang (`key` per soal) sehingga "Lihat terjemahan" selalu tertutup
+lagi.
 
 ## Progres User
 
@@ -109,6 +127,7 @@ sudah ada dan tidak menghapus apa pun. Commit JSON hasil impor, lalu deploy.
 ## Keterbatasan
 
 - Progres tamu tidak digabung ke akun saat login (kecuali hasil mock test yang selesai di tab yang sama).
-- Progres kotoba (kata yang sudah dihafal) belum dicatat; yang tersimpan hanya latihan soal dan mock test.
+- Progres kotoba (kata yang sudah dihafal di flashcard) belum dicatat; tanda hafal/belum hanya ada di
+  browser selama halaman terbuka. Yang tersimpan hanya latihan soal dan mock test.
 - Belum ada pencarian/filter kotoba dan filter soal per bintang/kategori.
 - Deck lama `gentsuki/SIM_Gentsuki_Jepang_Lengkap_Vision.apkg` masih ada di R2 tetapi tidak lagi ditautkan.

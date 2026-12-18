@@ -190,6 +190,8 @@ export function GentsukiAnswerButtons({
   disabled,
   correctAnswer,
   size = "lg",
+  showShortcuts = false,
+  active = false,
 }: {
   value?: GentsukiAnswer;
   onAnswer: (answer: GentsukiAnswer) => void;
@@ -197,9 +199,17 @@ export function GentsukiAnswerButtons({
   /** Diisi setelah jawaban dibuka: tombol kunci ditandai hijau. */
   correctAnswer?: GentsukiAnswer;
   size?: "lg" | "md";
+  /** Tampilkan tombol keyboard V/X di dalam tombol (layar lebar saja). */
+  showShortcuts?: boolean;
+  /** Grup yang sedang menerima shortcut V/X (soal ilustrasi dengan beberapa pernyataan). */
+  active?: boolean;
 }) {
   return (
-    <div className="grid grid-cols-2 gap-3" role="group" aria-label="Pilih jawaban">
+    <div
+      className={cn("grid grid-cols-2 gap-3 rounded-lg", active && "ring-[3px] ring-neo-yellow ring-offset-4 ring-offset-card")}
+      role="group"
+      aria-label="Pilih jawaban"
+    >
       {(["O", "X"] as const).map((option) => {
         const selected = value === option;
         const isKey = correctAnswer === option;
@@ -223,6 +233,11 @@ export function GentsukiAnswerButtons({
               {option === "O" ? "〇" : "×"}
             </span>
             {option === "O" ? "Benar" : "Salah"}
+            {showShortcuts ? (
+              <kbd className="ml-1 hidden rounded border-2 border-neo-ink bg-white px-1.5 py-0.5 font-mono text-xs leading-none text-black md:inline-block">
+                {option === "O" ? "V" : "X"}
+              </kbd>
+            ) : null}
           </button>
         );
       })}
