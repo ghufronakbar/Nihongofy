@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { Analytics } from '@vercel/analytics/next';
 import { SITE_URL } from "@/constants";
 import { getFeatures } from "@/lib/app-config";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -118,6 +119,7 @@ export default async function RootLayout({
         {/* Mengirim Core Web Vitals ke Vercel Speed Insights (hanya aktif di
             deployment Vercel; di `next dev` hanya mode debug di console). */}
         <SpeedInsights />
+        <Analytics />
       </body>
     </html>
   );
