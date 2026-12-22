@@ -1747,6 +1747,26 @@ Tersisa:
 - [ ] Mock test acak dari soal orisinal per bab (rencana pemilik).
 - [ ] Opsional: hapus env `NEXT_PUBLIC_GENTSUKI_DECK_URL` di Vercel dan deck lama di R2.
 
+## Fase 8.20 — JLPT Meter: Tes Perkiraan Level (22 Desember 2026)
+
+Tes singkat "kamu level JLPT berapa?" di `/jlpt-meter`, dengan sertifikat dan gambar Story yang bisa
+dibagikan. Detail di [module/jlpt-meter.md](module/jlpt-meter.md).
+
+- [x] 165 soal orisinal (33 per level), bukan dari bank soal; dicek otomatis terhadap bank soal dan
+  dikerjakan penguji AI tanpa kunci (165/165 cocok, soal yang ditandai sudah diganti dan diuji ulang).
+- [x] 30 soal acak tanpa menyebut level (6 per level), progres "4/30"; lulus 4 dari 6 per level,
+  hasil dihitung berurutan dari N5.
+- [x] Sertifikat 1600×1131 dan Story 1080×1920 dibuat di browser; tombol Bagikan dan Unduh.
+- [x] Riwayat untuk user login (`JlptMeterAttempt`, dinilai ulang server), panel di dashboard, ekspor
+  akun, hapus akun, kebijakan privasi v1.10.
+- [x] Menu header sebelum Mock JLPT, footer, strip di home, sitemap, robots, gambar preview link.
+- [x] `npx prisma migrate deploy` ke production (`20261222090000_jlpt_meter`, 22 Desember 2026); tabel
+  kosong, RLS aktif.
+- [ ] Deploy.
+- [ ] Uji manual: share ke Instagram Story dari HP (iPhone dan Android), login lalu hasil tersimpan,
+  panel dashboard, ekspor akun.
+- [ ] Opsional: soal ditinjau penutur asli.
+
 ## Fase 9 — Verifikasi & Polish
 
 - [ ] `npm run build` setelah tiap perubahan struktural/server action/caching

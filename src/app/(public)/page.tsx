@@ -222,6 +222,16 @@ export default async function HomePage() {
         </PageContainer>
       </section>
 
+      <section className="border-b-[3px] border-neo-ink bg-neo-green py-8 text-neo-ink">
+        <PageContainer className="flex flex-wrap items-center justify-between gap-5">
+          <div>
+            <h2 className="text-2xl font-black">KAMU LEVEL JLPT BERAPA?</h2>
+            <p className="mt-2">Cek perkiraan levelmu lewat 30 soal acak, lalu bagikan sertifikatnya.</p>
+          </div>
+          <Link href="/jlpt-meter" className="neo-button bg-white">Coba JLPT Meter<ArrowRight aria-hidden="true" /></Link>
+        </PageContainer>
+      </section>
+
       {features.miniGames && (
         <section className="border-b-[3px] border-neo-ink bg-neo-yellow py-8">
           <PageContainer className="flex flex-wrap items-center justify-between gap-5">

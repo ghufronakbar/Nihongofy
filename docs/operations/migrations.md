@@ -33,6 +33,20 @@ contract wajib memiliki migration dan catatan ringkas di dokumen/PR perubahan. J
 
 ## Ledger
 
+### 22 Desember 2026 - JLPT Meter (JlptMeterAttempt)
+
+- Status: required; diterapkan ke database production 22 Desember 2026 (`migrate deploy`,
+  52 → 53 migration). Dibaca balik: tabel kosong, RLS aktif, tanpa grant untuk role Data API.
+- Migration: `prisma/migrations/20261222090000_jlpt_meter/migration.sql`.
+- Alasan: riwayat hasil JLPT Meter untuk user login.
+- Object: tabel baru `JlptMeterAttempt` dengan FK ke `User` (cascade), unique (`userId`, `clientKey`),
+  index (`userId`, `finishedAt`), tiga CHECK, REVOKE dan RLS pada tabel serta sequence.
+- Data: tidak ada.
+- Risiko operasi: aditif; kode lama tidak membacanya. Terapkan sebelum deploy, karena dashboard dan
+  ekspor akun yang baru membaca tabel ini.
+- Validasi: prisma validate; SQL dijalankan di Postgres lokal sekali pakai.
+- Refresh: tidak ada.
+
 ### 13 Desember 2026 - Flag sendiri untuk Tebak Kotoba (AppConfig.kotoba)
 
 - Status: required; diterapkan ke database production 13 Desember 2026 (`migrate deploy`,

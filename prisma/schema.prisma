@@ -453,6 +453,7 @@ model User {
   kanaProgresses           KanaProgress[]
   gentsukiSoalProgresses   GentsukiSoalProgress[]
   gentsukiMockAttempts     GentsukiMockAttempt[]
+  jlptMeterAttempts        JlptMeterAttempt[]
   flashcardCollection      FlashcardCollection?
   flashcardSubscriptions   FlashcardDeckSubscription[]
   flashcardCards           FlashcardCard[]
@@ -722,6 +723,33 @@ model GentsukiMockAttempt {
 
   @@unique([userId, clientKey])
   @@index([userId, testNumber, finishedAt])
+}
+
+// ============================================================
+// JLPT METER
+// ============================================================
+
+// Satu baris per tes JLPT Meter yang selesai. Soalnya statis di repo
+// (src/features/jlpt-meter/data); skor dihitung ulang di server dari `answers`
+// ([{ questionId, choice }], choice 0 = benar, 1-3 = pengecoh). `level`
+// adalah level tertinggi yang lulus berurutan dari N5, null bila belum lulus N5. `clientKey`
+// dibuat browser saat tes dimulai supaya pengiriman ulang tidak menjadi baris baru.
+model JlptMeterAttempt {
+  id Int @id @default(autoincrement())
+
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId Int
+
+  clientKey       String     @db.Uuid
+  level           JlptLevel?
+  correctCount    Int        @db.SmallInt
+  questionCount   Int        @db.SmallInt
+  durationSeconds Int
+  answers         Json       @db.JsonB
+  finishedAt      DateTime   @default(now())
+
+  @@unique([userId, clientKey])
+  @@index([userId, finishedAt])
 }
 
 // Pengaturan flashcard per user yang berlaku untuk semua deck, dibuat malas saat

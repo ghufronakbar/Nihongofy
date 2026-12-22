@@ -210,6 +210,16 @@ GentsukiMockAttempt (satu baris per mock test selesai; skor dihitung ulang di se
 - `GentsukiMockAttempt.clientKey` (UUID dari browser) unik per user, jadi kiriman ulang hasil yang sama
   diabaikan (`createMany` + `skipDuplicates`).
 
+### JLPT Meter
+
+```text
+JlptMeterAttempt (satu baris per tes perkiraan level yang selesai; level dan skor dihitung ulang di server)
+```
+
+- Soalnya statis di `src/features/jlpt-meter/data`; `answers` menyimpan `[{ questionId, choice }]` dengan
+  `choice` 0 = benar, 1-3 = pengecoh. Id soal tidak boleh dipakai ulang.
+- `level` null berarti belum lulus N5 ("Menuju N5"). `clientKey` unik per user, jadi kiriman ulang diabaikan.
+
 ### Flashcard
 
 ```text

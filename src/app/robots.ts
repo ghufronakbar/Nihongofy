@@ -16,6 +16,8 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
         "/",
         // Materi SIM gentsuki statis (bab, latihan soal, mock test), tanpa feature flag.
         "/gentsuki",
+        // Tes perkiraan level, statis tanpa feature flag.
+        "/jlpt-meter",
         // Dokumen hukum selalu terbuka, tanpa flag.
         PRIVACY_PATH,
         TERMS_PATH,

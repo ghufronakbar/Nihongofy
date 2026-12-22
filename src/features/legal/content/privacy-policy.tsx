@@ -15,8 +15,8 @@ import type { LegalDocument } from "../types";
 // Setiap klaim di dokumen ini harus dapat ditunjuk dasar kodenya. Saat alur data
 // berubah (cookie baru, pemroses baru, retensi baru), perbarui bagian yang
 // relevan, naikkan VERSION, dan ganti LAST_UPDATED. Riwayatnya cukup lewat git.
-export const VERSION = "1.9";
-export const LAST_UPDATED = "2026-12-18";
+export const VERSION = "1.10";
+export const LAST_UPDATED = "2026-12-22";
 export const EFFECTIVE_DATE = "2026-10-10";
 
 const operator = <LegalValue value={LEGAL_FACTS.operatorName} />;
@@ -169,6 +169,11 @@ export const PRIVACY_POLICY: LegalDocument = {
                 hasil lulus, dan lama pengerjaan.
               </>,
               <>
+                <strong>JLPT Meter:</strong> untuk tiap tes yang selesai, jawaban, jumlah benar,
+                perkiraan level, lama pengerjaan, dan kapan. Sertifikat dan gambar Story dibuat di
+                browser Anda; nama yang Anda ketik di sana tidak dikirim ke server kami.
+              </>,
+              <>
                 <strong>Flashcard:</strong> deck yang Anda ikuti beserta pengaturannya, jadwal tiap
                 kartu, dan riwayat review (waktu, penilaian, dan lama menjawab), serta pengaturan
                 tampilan.
@@ -190,6 +195,10 @@ export const PRIVACY_POLICY: LegalDocument = {
             disimpan di database kami: lembar jawaban hanya ada di <Code>sessionStorage</Code> tab
             browser Anda dan hilang saat tab ditutup, sedangkan paket dan daftar soal yang sedang
             dikerjakan disimpan di cookie sesi browser (lihat bagian Cookie).
+          </LegalP>
+          <LegalP>
+            Tes JLPT Meter tamu berjalan sepenuhnya di browser. Bila Anda masuk di tab yang sama lalu
+            membuka hasilnya lagi, hasil terakhir itu disimpan ke akun Anda.
           </LegalP>
           <LegalP>
             Bila Anda menekan tombol untuk menyimpan hasil ujian tamu ke akun, lembar jawaban
@@ -622,9 +631,11 @@ export const PRIVACY_POLICY: LegalDocument = {
             sambil mempertahankan angka hasil bersama selama retensi tersebut.
           </LegalP>
           <LegalP>
-            Selain cookie, lembar jawaban ujian dan mock test SIM Gentsuki yang sedang dikerjakan
-            disimpan di <Code>sessionStorage</Code> tab browser supaya tidak hilang saat halaman
-            dimuat ulang. Isinya hilang saat tab ditutup.
+            Selain cookie, lembar jawaban ujian, mock test SIM Gentsuki, dan JLPT Meter yang sedang
+            dikerjakan disimpan di <Code>sessionStorage</Code> tab browser supaya tidak hilang saat
+            halaman dimuat ulang, begitu juga nama untuk sertifikat JLPT Meter. Isinya hilang saat tab
+            ditutup. Daftar soal JLPT Meter yang pernah muncul disimpan di <Code>localStorage</Code>{" "}
+            perangkat Anda supaya tes berikutnya memakai soal lain.
           </LegalP>
           <LegalP>
             Pilihan bahasa bacaan artikel, tampilan furigana, ukuran teks, latar bacaan, dan

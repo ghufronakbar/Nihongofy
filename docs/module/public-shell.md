@@ -8,6 +8,7 @@
 
 - `/`
 - `/gentsuki` dan turunannya (materi SIM gentsuki Jepang: kotoba dan soal per bab, mock test), lihat [Gentsuki](gentsuki.md)
+- `/jlpt-meter` (tes perkiraan level JLPT), lihat [JLPT Meter](jlpt-meter.md)
 - `/privacy` (Kebijakan Privasi) dan `/terms` (Syarat & Ketentuan) — lihat [Dokumen Hukum](#dokumen-hukum).
 - Layout bersama untuk route group `(public)`, termasuk home, article, kana, flashcard, exercises, test-package, exam, result, conversation, dan speaking.
 
@@ -19,6 +20,7 @@
 - Featured article berasal dari query artikel published, dengan empty state jika database kosong.
 - Metadata Open Graph dasar tersedia.
 - Footer menautkan Kebijakan Privasi dan Syarat & Ketentuan tanpa syarat flag.
+- "JLPT Meter" di header (sebelum Mock JLPT), footer, dan strip ajakan di home selalu tampil tanpa flag.
 - `/gentsuki` berdiri sendiri tanpa feature flag, query database, atau ketergantungan modul; menu
   "Gentsuki" di header dan "SIM Gentsuki" di footer selalu tampil. Sejak 18 Desember 2026 tidak ada lagi
   unduhan deck Anki (env `NEXT_PUBLIC_GENTSUKI_DECK_URL` dihapus); detail di [Gentsuki](gentsuki.md).

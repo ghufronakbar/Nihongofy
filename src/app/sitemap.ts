@@ -31,6 +31,8 @@ const STATIC_ENTRIES: StaticEntry[] = [
     changeFrequency: "monthly",
     priority: 0.55,
   })),
+  // Tes perkiraan level, statis tanpa flag.
+  { path: "/jlpt-meter", changeFrequency: "monthly", priority: 0.85 },
   { path: "/test-package", changeFrequency: "weekly", priority: 0.9, feature: "testPackage" },
   { path: "/exercises", changeFrequency: "weekly", priority: 0.85, feature: "practice" },
   { path: "/mini-games", changeFrequency: "weekly", priority: 0.7, feature: "miniGames" },

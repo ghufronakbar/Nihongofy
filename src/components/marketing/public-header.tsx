@@ -25,6 +25,7 @@ const NAV_ITEMS: { label: string; href: string; feature?: FeatureName }[] = [
   { label: "Flashcard", href: "/flashcard", feature: "flashcard" },
   { label: "Bunpou", href: "/bunpou", feature: "bunpou" },
   { label: "Latihan Cepat", href: "/exercises", feature: "practice" },
+  { label: "JLPT Meter", href: "/jlpt-meter" },
   { label: "Mock JLPT", href: "/test-package", feature: "testPackage" },
   { label: "Gentsuki", href: "/gentsuki" },
   { label: "Mini Games", href: "/mini-games", feature: "miniGames" },
@@ -176,7 +177,7 @@ export function PublicHeader({ features }: { features: FeatureFlags }) {
       <PageContainer className="flex h-[76px] items-center justify-between gap-6">
         <BrandMark />
 
-        <nav className="hidden min-w-0 flex-1 items-center gap-5 overflow-x-auto whitespace-nowrap lg:flex" aria-label="Navigasi utama">
+        <nav className="hidden min-w-0 flex-1 items-center gap-4 overflow-x-auto whitespace-nowrap lg:flex" aria-label="Navigasi utama">
           {navItems.map((item) => (
             <Link
               key={item.label}

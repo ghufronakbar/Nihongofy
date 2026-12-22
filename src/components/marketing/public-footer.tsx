@@ -18,6 +18,7 @@ const FOOTER_LINKS: {
 }[] = [
   { label: "Beranda", href: "/" },
   { label: "Artikel", href: "/article", feature: "article" },
+  { label: "JLPT Meter", href: "/jlpt-meter" },
   { label: "Mock JLPT", href: "/test-package", feature: "testPackage" },
   { label: "SIM Gentsuki", href: "/gentsuki" },
   { label: "Masuk", href: "/login", prefetch: false },

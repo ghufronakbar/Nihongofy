@@ -161,6 +161,12 @@ export const GENTSUKI_MOCK_SAVE_RATE_LIMITS = [
   { seconds: 24 * 60 * 60, max: 120 },
 ] as const;
 
+// Menyimpan hasil JLPT Meter, per user.
+export const JLPT_METER_SAVE_RATE_LIMITS = [
+  { seconds: 60 * 60, max: 30 },
+  { seconds: 24 * 60 * 60, max: 100 },
+] as const;
+
 export const SITE_URL = new URL(env.APP_URL);
 export const GOOGLE_OAUTH_ENABLED = Boolean(
   env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET,

@@ -90,6 +90,17 @@ export async function GET() {
           finishedAt: true,
         },
       },
+      jlptMeterAttempts: {
+        orderBy: { finishedAt: "asc" },
+        select: {
+          level: true,
+          correctCount: true,
+          questionCount: true,
+          durationSeconds: true,
+          answers: true,
+          finishedAt: true,
+        },
+      },
       flashcardCollection: {
         select: {
           rolloverHour: true,

@@ -44,6 +44,7 @@ const HANDLED_USER_RELATIONS: Record<string, Handling> = {
   kanaProgresses: { kind: "dihapus" },
   gentsukiSoalProgresses: { kind: "dihapus" },
   gentsukiMockAttempts: { kind: "dihapus" },
+  jlptMeterAttempts: { kind: "dihapus" },
   flashcardCollection: { kind: "dihapus" },
   flashcardSubscriptions: { kind: "dihapus" },
   flashcardCards: { kind: "dihapus" },
