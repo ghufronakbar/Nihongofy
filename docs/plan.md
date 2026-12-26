@@ -551,6 +551,12 @@ Batch permintaan user lanjutan dari Fase 8.5.
   「設備もサービスも最高」 tidak nyambung. Kunci lainnya cocok dengan tabel resmi. Pembahasan 問題8 no. 48-49 ditulis
   ulang karena urutan katanya salah. Audio per soal, transkrip, dan pembahasan (subagent Opus, diaudit) sudah
   di-seed (2026-12-26)
+- [x] N2 2018-12 (30 soal CHOUKAI, 即時応答 11 soal): 問題8 no. 43 disamakan dengan booklet (★ kotak ke-4, kunci 3→2,
+  pembahasan ditulis ulang). Pilihan 課題理解 1番 kini hanya gambar karena teks tambahannya tidak cocok dengan
+  gambar, dan pilihan 統合理解 3番 hanya nama seperti lembar soal. 12 salah tulis lain dibetulkan (勤めて, 講演,
+  売り場面積, 見物客に開放, 小田さん, そう呼ばれて no. 46, 同士 no. 70, dll.), semua atas persetujuan user. 課題理解 2番
+  tidak punya `questionContextRef`, sehingga tampil tanpa audio; sudah disambungkan. Audio per soal, transkrip
+  (booklet + naskah kedua, dicek silang audio), dan pembahasan sudah di-seed (2026-12-26)
 - [x] Schema `QuestionAudioTranscript`, kontrak fixture reviewed, dan importer idempotent
   `seed:question-transcript` yang tidak mengubah ID/data pengerjaan soal
 - [x] Script OCR PDF/PNG → staging ignored dan script apply reviewed → fixture; default
