@@ -46,6 +46,10 @@ sebelum dipakai massal.
   kunci. Posisi ★ 並べ替え di fixture juga perlu dibandingkan dengan booklet. PDF transkrip punya lapisan teks
   (bisa `pdftotext`), dan booklet memuat 听力原文 kedua untuk cek silang. File 問題3 dibuka ekor instruksi
   dan 問題4 dibuka 「では始めます」 (bukan chime), sehingga klip 1 mulai di hening sebelum chime.
+- N2 2017-12: bandingkan juga 問題8 dan 問題14 dengan booklet; posisi ★/kotak kosong, tabel jadwal, dan pilihan bisa
+  berbeda dari cetakan walaupun fixture konsisten dengan dirinya sendiri. PDF transkrip hanya hasil scan, jadi
+  dibaca dari gambar dan `sourcePages` diisi manual. File 問題3 dibuka ekor 「始めます」 dan 問題4 dibuka
+  「では始めます」, sehingga klip 1 mulai di hening sebelum chime; 統合理解 3番 memuat instruksinya.
 - N2 2023-12 (format baru, 30 soal): tiap file audio dibuka 「問題N」, instruksi, dan contoh (例), lalu
   「では、始めます」 langsung disusul 「1番」 tanpa chime, jadi klip 1 dimulai di hening sesudah 「始めます」.
   Skrip PDF berasal dari grup belajar (banyak typo dan atribusi pembicara yang digabung), sehingga

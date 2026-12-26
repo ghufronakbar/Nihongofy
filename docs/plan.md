@@ -538,6 +538,13 @@ Batch permintaan user lanjutan dari Fase 8.5.
   Kunci lainnya cocok dengan tabel resmi. Audio per soal, transkrip dari PDF (lapisan teks 解析) yang dicek
   silang booklet dan audio, dan pembahasan (ditulis offline oleh subagent Haiku karena generator gateway
   tidak merespons, lalu diaudit manual) sudah di-seed (2026-12-10)
+- [x] N2 2017-12 (32 soal CHOUKAI): kunci 問題2 1番 salah (3→2, topi dikirim lewat pos ke sekolah). 問題8 並べ替え
+  disamakan dengan booklet: 45 ★ kotak ke-1 dan 「思いついた方法」 (kunci 2→1), 46 ★ kotak ke-2, 48 pilihan
+  「ではないのに」, 49 kotak kosong di awal kalimat. 問題14 no. 74 (tabel jadwal kursus C/D/E, pilihan 2, kunci 2→4)
+  berbeda dari booklet dan diganti sekaligus dengan pembahasannya. Plus teks choukai yang salah ketik atau
+  hilang (単所→短所, 処理上→処理場, 歯者→歯医者, 倒産/コネ, シルバー会員, pilihan 問題1 1番 yang tersalin, dll.),
+  semua atas persetujuan user dan di-sync lewat `seed:question-content`. Audio per soal, transkrip (PDF hasil
+  scan, dibaca dari gambar, dicek silang audio), dan pembahasan (subagent Opus, diaudit) sudah di-seed (2026-12-26)
 - [x] Schema `QuestionAudioTranscript`, kontrak fixture reviewed, dan importer idempotent
   `seed:question-transcript` yang tidak mengubah ID/data pengerjaan soal
 - [x] Script OCR PDF/PNG → staging ignored dan script apply reviewed → fixture; default
