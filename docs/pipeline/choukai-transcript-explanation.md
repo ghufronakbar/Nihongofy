@@ -61,6 +61,10 @@ sebelum dipakai massal.
   「これで聴解試験を終わります」, sehingga klip terakhir dipotong sebelum kalimat itu. Kunci non-choukai yang cocok
   semua tidak menjamin teksnya benar: bandingkan juga 問題1-13 dengan booklet, lalu sesuaikan pembahasan yang
   mengutip teks lama.
+- N2 2019-07: tidak ada transcript.pdf; sumbernya `booklet.pdf` (metadata `sourcePages` per soal, halaman tercetak
+  bolak-balik: 6, 5, 4, 3, 2, 30). Naskah booklet punya salah tulis sendiri (スピート, わはしは, 自習 untuk 実習), jadi
+  yang diikuti adalah audio. Tiap file audio langsung dibuka chime dan 「1番」 tanpa ekor instruksi, dan tidak ada
+  kalimat penutup. Label 女1/女2 di 統合理解 2番 dibetulkan dari alur dialog karena naskah memberi label sama dua kali.
 - N2 2023-12 (format baru, 30 soal): tiap file audio dibuka 「問題N」, instruksi, dan contoh (例), lalu
   「では、始めます」 langsung disusul 「1番」 tanpa chime, jadi klip 1 dimulai di hening sesudah 「始めます」.
   Skrip PDF berasal dari grup belajar (banyak typo dan atribusi pembicara yang digabung), sehingga

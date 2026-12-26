@@ -560,6 +560,12 @@ Batch permintaan user lanjutan dari Fase 8.5.
   non-choukai (問題1-14) juga sudah dibandingkan dengan booklet: pilihan no. 51 kehilangan 「広げられる」, no. 65
   開き直す→聞き直す, no. 70 生きていた点, bacaan 問題11 (2) こうした社会→こうしたもの, 問題9 kehilangan titik dan
   kalimat pengantar, plus koma, paragraf, dan garis bawah 驚いた/そのほとんど; tidak ada kunci yang berubah
+- [x] N2 2019-07 (30 soal CHOUKAI, 即時応答 11 soal): naskah choukai tidak ada PDF-nya sendiri, jadi transkrip disusun dari
+  听力原文 di booklet (scan) lalu dicek silang dengan audio. Kunci 問題8 no. 47 diubah 3→1 karena ★ di cetakan ada di
+  kotak ke-1; kunci lain cocok dengan dua tabel resmi. 14 teks choukai (原稿, 留学生, 勧めて, 甲斐, 5番教室, リズム運動,
+  dll.) dan 71 titik di 問題6-14 (実験結果, 割引価格, 8QPS1, 彼らが, garis bawah, nomor soal 72/73, baris kontak 問題14)
+  disamakan dengan booklet, semua atas persetujuan user. Audio per soal, transkrip, dan pembahasan (ditulis offline
+  dan diaudit) sudah di-seed (2026-12-27)
 - [x] Schema `QuestionAudioTranscript`, kontrak fixture reviewed, dan importer idempotent
   `seed:question-transcript` yang tidak mengubah ID/data pengerjaan soal
 - [x] Script OCR PDF/PNG → staging ignored dan script apply reviewed → fixture; default
