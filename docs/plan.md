@@ -548,12 +548,19 @@ Batch permintaan user lanjutan dari Fase 8.5.
   Susulan 2026-12-27: bacaan 問題9 (no. 50-54) ternyata milik 2018-07 (道のひみつ). Diganti dengan bacaan aslinya di
   booklet (鳥はなぜ飛べるのですか), pilihan no. 51-4 dan keempat pilihan no. 52 dibetulkan, dan 5 pembahasannya ditulis
   ulang; kunci tetap 2, 4, 2, 3, 1
+  Seluruh 問題1-14 sudah dibandingkan dengan booklet (2026-12-27), 14 titik dibetulkan: garis bawah no. 22, 23, 56, 61,
+  66, でしょう di no. 51, kalimat pembuka 10-1, urutan kepala surat 10-3, dan cara baca dalam kurung. Kunci no. 1-75
+  cocok semua dengan tabel booklet
 - [x] N2 2018-07 (30 soal CHOUKAI, 即時応答 11 soal): 17 teks yang salah ketik atau terpotong disamakan dengan
   booklet dan audio (虫の飼い方, 空家, 甲斐, 新製品, 天気雨, 映画賞, 朝日旅館, koma 問題8 no. 48, dll.). Kunci 即時応答
   10番 diubah 1→2 atas keputusan user walaupun kunci cetak 1: 「設備はともかく」 menyisihkan fasilitas, sehingga
   「設備もサービスも最高」 tidak nyambung. Kunci lainnya cocok dengan tabel resmi. Pembahasan 問題8 no. 48-49 ditulis
   ulang karena urutan katanya salah. Audio per soal, transkrip, dan pembahasan (subagent Opus, diaudit) sudah
   di-seed (2026-12-26)
+  Seluruh 問題1-14 sudah dibandingkan dengan booklet (2026-12-27), 25 titik dibetulkan: judul 問題9 道路のひみつ, garis
+  bawah no. 6, 25, 61, 64, 71, 72 dan 問題14, paragraf 10-3, urutan kepala surat 10-4, dan cara baca dalam kurung.
+  Kunci no. 1-75 cocok semua. Sekalian: instruksi 問題12 yang terulang di awal bacaan dihapus di 8 paket N2
+  (2014-12 s/d 2018-07)
 - [x] N2 2018-12 (30 soal CHOUKAI, 即時応答 11 soal): 問題8 no. 43 disamakan dengan booklet (★ kotak ke-4, kunci 3→2,
   pembahasan ditulis ulang). Pilihan 課題理解 1番 kini hanya gambar karena teks tambahannya tidak cocok dengan
   gambar, dan pilihan 統合理解 3番 hanya nama seperti lembar soal. 12 salah tulis lain dibetulkan (勤めて, 講演,
