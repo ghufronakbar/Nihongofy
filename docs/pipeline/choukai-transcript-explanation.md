@@ -50,6 +50,10 @@ sebelum dipakai massal.
   berbeda dari cetakan walaupun fixture konsisten dengan dirinya sendiri. PDF transkrip hanya hasil scan, jadi
   dibaca dari gambar dan `sourcePages` diisi manual. File 問題3 dibuka ekor 「始めます」 dan 問題4 dibuka
   「では始めます」, sehingga klip 1 mulai di hening sebelum chime; 統合理解 3番 memuat instruksinya.
+- N2 2018-07: kunci cetak pun bisa salah (即時応答 10番 はともかく); bila isi audio bertentangan dengan kunci, cek
+  urutan pilihan di audio lalu minta keputusan user, jangan diubah sendiri. PDF transkrip tidak memuat teks
+  Jepang 問題4 (hanya terjemahan), jadi teksnya dari 听力原文 booklet + audio. Monolog tanpa label pembicara diberi
+  label 男/女 dari tinggi nada suara. Pembahasan 並べ替え lama perlu dicek: urutannya bisa tidak cocok dengan ★.
 - N2 2023-12 (format baru, 30 soal): tiap file audio dibuka 「問題N」, instruksi, dan contoh (例), lalu
   「では、始めます」 langsung disusul 「1番」 tanpa chime, jadi klip 1 dimulai di hening sesudah 「始めます」.
   Skrip PDF berasal dari grup belajar (banyak typo dan atribusi pembicara yang digabung), sehingga

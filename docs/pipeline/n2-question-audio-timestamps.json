@@ -15,7 +15,8 @@
     "n2-2023-12 (format baru: 即時応答 11 soal, 統合理解 1番 + 2番 質問1/2): tiap file dibuka 「問題N」, instruksi, dan contoh (例), lalu 「では、始めます」 yang langsung disusul 「1番」 tanpa chime; klip 1 dimulai di hening sesudah 「始めます」 (02:00, 02:24, 02:24, 01:25; 問題5 00:24 sesudah intro). Chime soal 1,89 s dengan jeda jawab 9 s (問題1/2) atau 5 s (問題3/4). 問題1 5番 berakhir 09:37 sebelum bunyi penutup, 問題2 6番 berakhir 13:51 sebelum 「ここでちょっと休みましょう」, dan 統合理解 2番 dimulai dari chime 2,5 s (03:11) serta berakhir 06:12 sebelum chime + 「これで聴解試験を終わります」; 質問1/2 memakai klip 2番 utuh. Diverifikasi whisper per klip.",
     "n2-2016-12: kelima file dibuka chime + 「1番」 (didahului hening 0-4 s), jadi klip pertama tiap mondai mulai 00:00. Chime soal 1,87 s dengan jeda jawab 12 s (問題1/2) atau 8 s (問題3/4/5); batas = 1 detik sebelum chime. 問題2 kembali memuat bunyi 2,5 s setelah jeda baca 20 s (penanda awal percakapan), bukan batas soal. Ekor tiap file hanya pertanyaan/pilihan terakhir lalu hening singkat, jadi soal terakhir memakai SOURCE_END; 統合理解 3番 dimulai di 04:46 dan 質問1 (klip 3番 utuh) berakhir 07:19, 質問2 SOURCE_END. Diverifikasi whisper per klip: tiap klip dibuka 「N番」 sendiri dan ditutup pertanyaan/pilihan nomor yang sama.",
     "n2-2017-07: 問題1/2/5 dibuka chime + 「1番」, jadi klip pertama mulai 00:00. 問題3 dibuka ekor instruksi 「…ます」, sehingga klip 1 mulai 00:02 di hening sebelum chime; 問題4 dibuka hening 10,9 s lalu 「では始めます」, sehingga klip 1 mulai 00:14 di hening sebelum chime. Chime soal 1,89 s dengan jeda jawab 12 s (問題1/2) atau 8 s (問題3/4/5); batas = 1 detik sebelum chime. 問題2 kembali memuat bunyi 2,5 s setelah jeda baca 20 s (penanda awal percakapan), bukan batas soal. Soal terakhir tiap file memakai SOURCE_END; 統合理解 3番 dimulai 04:43 (sebelum chime yang mengawali instruksi 3番), 質問1 (klip 3番 utuh) berakhir 07:29 sebelum 「質問2」, 質問2 SOURCE_END. Diverifikasi whisper per klip: tiap klip dibuka 「N番」 sendiri dan ditutup pertanyaan/pilihan nomor yang sama.",
-    "n2-2017-12: 問題1/2/5 dibuka chime + 「1番」 (didahului hening 0-3 s), jadi klip pertama mulai 00:00. 問題3 dibuka ekor instruksi 「始めます」 (0-1,2 s), sehingga klip 1 mulai 00:03 di hening sebelum chime; 問題4 dibuka hening 9,4 s lalu 「では始めます」, sehingga klip 1 mulai 00:13 di hening sebelum chime. Chime soal 1,89 s dengan jeda jawab 12 s (問題1/2 dan 問題5 1番) atau 8 s (問題3/4); batas = 1 detik sebelum chime. 問題2 memuat bunyi 2,5 s setelah jeda baca 20 s (penanda awal percakapan), bukan batas soal. Soal terakhir tiap file memakai SOURCE_END karena tidak ada pengumuman penutup. 統合理解 3番 dimulai 05:23, sebelum bunyi 2,5 s yang mengawali instruksi 3番 (chime 「3番」 sendiri baru di 05:54); 質問1 (klip 3番 utuh) berakhir 08:15, sebelum chime 1,98 s yang mendahului 「質問2」; 質問2 SOURCE_END. Diverifikasi whisper per klip: tiap klip dibuka 「N番」 sendiri dan ditutup pertanyaan/pilihan nomor yang sama."
+    "n2-2017-12: 問題1/2/5 dibuka chime + 「1番」 (didahului hening 0-3 s), jadi klip pertama mulai 00:00. 問題3 dibuka ekor instruksi 「始めます」 (0-1,2 s), sehingga klip 1 mulai 00:03 di hening sebelum chime; 問題4 dibuka hening 9,4 s lalu 「では始めます」, sehingga klip 1 mulai 00:13 di hening sebelum chime. Chime soal 1,89 s dengan jeda jawab 12 s (問題1/2 dan 問題5 1番) atau 8 s (問題3/4); batas = 1 detik sebelum chime. 問題2 memuat bunyi 2,5 s setelah jeda baca 20 s (penanda awal percakapan), bukan batas soal. Soal terakhir tiap file memakai SOURCE_END karena tidak ada pengumuman penutup. 統合理解 3番 dimulai 05:23, sebelum bunyi 2,5 s yang mengawali instruksi 3番 (chime 「3番」 sendiri baru di 05:54); 質問1 (klip 3番 utuh) berakhir 08:15, sebelum chime 1,98 s yang mendahului 「質問2」; 質問2 SOURCE_END. Diverifikasi whisper per klip: tiap klip dibuka 「N番」 sendiri dan ditutup pertanyaan/pilihan nomor yang sama.",
+    "n2-2018-07: kelima file dibuka hening 1,3-2,5 s, chime, lalu 「1番」 (tanpa ekor instruksi atau 「では始めます」 di 問題3/4), jadi semua klip pertama mulai 00:00. Chime soal 1,9 s dengan jeda jawab 12 s (問題1/2) atau 8 s (問題3/4/5); batas = floor(detik chime) - 1. 問題2 memuat bunyi 2,5 s setelah jeda baca 20 s (00:40, 02:30, 04:31, 06:05, 08:10; penanda awal percakapan), bukan batas soal. 統合理解 3番 dimulai 04:56, sebelum chime 2,5 s di 04:57 yang mengawali instruksi 3番 (「では始めます」 + chime soal 05:27 ada di dalam klip); 質問1 (klip 3番 utuh) berakhir 07:45, sebelum bunyi penanda 2,0 s di 07:46 yang mendahului suara 「質問2」 (07:50); 質問2 SOURCE_END. Ekor kelima file hanya pertanyaan/pilihan terakhir lalu hening, tanpa 「これで聴解試験を終わります」, sehingga soal terakhir memakai SOURCE_END. Diverifikasi whisper per klip: tiap klip dibuka 「N番」 sendiri dan ditutup pertanyaan/pilihan nomor yang sama; kalimat tambahan di ekor beberapa hasil whisper (「ご視聴ありがとうございました」 dan pengulangan) adalah halusinasi di hening."
   ],
   "packages": [
     {
@@ -1479,6 +1480,161 @@
             ],
             [
               "05:23",
+              "SOURCE_END"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "fixture": "n2-2018-07.json",
+      "mondai": [
+        {
+          "mondaiType": "CHOUKAI_TASK_BASED",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n2-2018-07/audio/501085ff5503-n2-2018-07-01_tgyymh.mp3",
+          "clips": [
+            [
+              "00:00",
+              "01:23"
+            ],
+            [
+              "01:23",
+              "02:44"
+            ],
+            [
+              "02:44",
+              "04:41"
+            ],
+            [
+              "04:41",
+              "06:05"
+            ],
+            [
+              "06:05",
+              "SOURCE_END"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_MAIN_POINT",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n2-2018-07/audio/fa967baa8a55-n2-2018-07-02_uctfuo.mp3",
+          "clips": [
+            [
+              "00:00",
+              "01:53"
+            ],
+            [
+              "01:53",
+              "03:55"
+            ],
+            [
+              "03:55",
+              "05:27"
+            ],
+            [
+              "05:27",
+              "07:33"
+            ],
+            [
+              "07:33",
+              "SOURCE_END"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_OUTLINE",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n2-2018-07/audio/58b23807ae96-n2-2018-07-03_sj8m9x.mp3",
+          "clips": [
+            [
+              "00:00",
+              "01:28"
+            ],
+            [
+              "01:28",
+              "03:30"
+            ],
+            [
+              "03:30",
+              "05:04"
+            ],
+            [
+              "05:04",
+              "06:44"
+            ],
+            [
+              "06:44",
+              "SOURCE_END"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_QUICK_RESPONSE",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n2-2018-07/audio/51215f2ae787-n2-2018-07-04_a1jje4.mp3",
+          "clips": [
+            [
+              "00:00",
+              "00:33"
+            ],
+            [
+              "00:33",
+              "01:06"
+            ],
+            [
+              "01:06",
+              "01:38"
+            ],
+            [
+              "01:38",
+              "02:09"
+            ],
+            [
+              "02:09",
+              "02:41"
+            ],
+            [
+              "02:41",
+              "03:14"
+            ],
+            [
+              "03:14",
+              "03:51"
+            ],
+            [
+              "03:51",
+              "04:25"
+            ],
+            [
+              "04:25",
+              "04:58"
+            ],
+            [
+              "04:58",
+              "05:33"
+            ],
+            [
+              "05:33",
+              "SOURCE_END"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_INTEGRATED",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n2-2018-07/audio/16f46848cbc4-n2-2018-07-05_ydt5re.mp3",
+          "clips": [
+            [
+              "00:00",
+              "02:23"
+            ],
+            [
+              "02:23",
+              "04:56"
+            ],
+            [
+              "04:56",
+              "07:45"
+            ],
+            [
+              "04:56",
               "SOURCE_END"
             ]
           ]

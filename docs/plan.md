@@ -545,6 +545,12 @@ Batch permintaan user lanjutan dari Fase 8.5.
   hilang (単所→短所, 処理上→処理場, 歯者→歯医者, 倒産/コネ, シルバー会員, pilihan 問題1 1番 yang tersalin, dll.),
   semua atas persetujuan user dan di-sync lewat `seed:question-content`. Audio per soal, transkrip (PDF hasil
   scan, dibaca dari gambar, dicek silang audio), dan pembahasan (subagent Opus, diaudit) sudah di-seed (2026-12-26)
+- [x] N2 2018-07 (30 soal CHOUKAI, 即時応答 11 soal): 17 teks yang salah ketik atau terpotong disamakan dengan
+  booklet dan audio (虫の飼い方, 空家, 甲斐, 新製品, 天気雨, 映画賞, 朝日旅館, koma 問題8 no. 48, dll.). Kunci 即時応答
+  10番 diubah 1→2 atas keputusan user walaupun kunci cetak 1: 「設備はともかく」 menyisihkan fasilitas, sehingga
+  「設備もサービスも最高」 tidak nyambung. Kunci lainnya cocok dengan tabel resmi. Pembahasan 問題8 no. 48-49 ditulis
+  ulang karena urutan katanya salah. Audio per soal, transkrip, dan pembahasan (subagent Opus, diaudit) sudah
+  di-seed (2026-12-26)
 - [x] Schema `QuestionAudioTranscript`, kontrak fixture reviewed, dan importer idempotent
   `seed:question-transcript` yang tidak mengubah ID/data pengerjaan soal
 - [x] Script OCR PDF/PNG → staging ignored dan script apply reviewed → fixture; default
