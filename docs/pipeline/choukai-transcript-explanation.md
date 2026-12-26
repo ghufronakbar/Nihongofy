@@ -58,7 +58,9 @@ sebelum dipakai massal.
   kunci keliru (即時応答 4番), jadi 听力原文 booklet dipakai sebagai dasar. Cek `questionContextRef` semua soal: yang
   kosong membuat soal tampil tanpa audio dan menghentikan `segment:question-audio`. Pilihan bergambar tidak
   perlu `answerText`; teks tambahan mudah salah dan membocorkan jawaban. File 問題5 ditutup
-  「これで聴解試験を終わります」, sehingga klip terakhir dipotong sebelum kalimat itu.
+  「これで聴解試験を終わります」, sehingga klip terakhir dipotong sebelum kalimat itu. Kunci non-choukai yang cocok
+  semua tidak menjamin teksnya benar: bandingkan juga 問題1-13 dengan booklet, lalu sesuaikan pembahasan yang
+  mengutip teks lama.
 - N2 2023-12 (format baru, 30 soal): tiap file audio dibuka 「問題N」, instruksi, dan contoh (例), lalu
   「では、始めます」 langsung disusul 「1番」 tanpa chime, jadi klip 1 dimulai di hening sesudah 「始めます」.
   Skrip PDF berasal dari grup belajar (banyak typo dan atribusi pembicara yang digabung), sehingga

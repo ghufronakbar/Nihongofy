@@ -556,7 +556,10 @@ Batch permintaan user lanjutan dari Fase 8.5.
   gambar, dan pilihan 統合理解 3番 hanya nama seperti lembar soal. 12 salah tulis lain dibetulkan (勤めて, 講演,
   売り場面積, 見物客に開放, 小田さん, そう呼ばれて no. 46, 同士 no. 70, dll.), semua atas persetujuan user. 課題理解 2番
   tidak punya `questionContextRef`, sehingga tampil tanpa audio; sudah disambungkan. Audio per soal, transkrip
-  (booklet + naskah kedua, dicek silang audio), dan pembahasan sudah di-seed (2026-12-26)
+  (booklet + naskah kedua, dicek silang audio), dan pembahasan sudah di-seed (2026-12-26). Seluruh soal
+  non-choukai (問題1-14) juga sudah dibandingkan dengan booklet: pilihan no. 51 kehilangan 「広げられる」, no. 65
+  開き直す→聞き直す, no. 70 生きていた点, bacaan 問題11 (2) こうした社会→こうしたもの, 問題9 kehilangan titik dan
+  kalimat pengantar, plus koma, paragraf, dan garis bawah 驚いた/そのほとんど; tidak ada kunci yang berubah
 - [x] Schema `QuestionAudioTranscript`, kontrak fixture reviewed, dan importer idempotent
   `seed:question-transcript` yang tidak mengubah ID/data pengerjaan soal
 - [x] Script OCR PDF/PNG → staging ignored dan script apply reviewed → fixture; default
