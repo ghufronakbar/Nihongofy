@@ -518,17 +518,26 @@ Batch permintaan user lanjutan dari Fase 8.5.
   (`seed:question-content`, 0 kunci berubah). Audio per soal (file dibuka instruksi + 例, klip 1 mulai
   sesudah 「では、始めます」), transkrip dari skrip PDF yang dicek silang audio, dan pembahasan sudah
   di-seed (2026-12-09)
+  Seluruh 問題1-14 sudah dibandingkan dengan buku soal asli (2026-12-27), 81 titik dibetulkan: ★ no. 43 ke kotak ke-2
+  (kunci 4→1, 3 jawaban lama dinilai ulang), pilihan 4 no. 29, no. 27/28/42, 当然のこと, garis bawah no. 56/67/68,
+  31 penanda (注) di bacaan, format 問題7/9. Tabel kunci di buku menulis no. 66 = 2, tetapi tabel kedua dan isi
+  bacaan mendukung 4, jadi kunci situs dibiarkan
 - [x] N2 2016-07 (32 soal CHOUKAI): kunci cocok 100% dengan tabel kunci resmi, termasuk 問題5 yang dulu
   tidak tercetak (`needs_review` di `docs/pipeline/n2-2016-07/manifests/review-queue.md`, kini terkonfirmasi
   3/3/3/4 dari tabel kunci PDF kedua); teks soal/pilihan 問題1/2 cocok dengan lembar soal, jadi fixture
   tidak diubah. Audio per soal (file 問題2/4 dibuka ekor 「では始めます」), transkrip dari PDF 听力原文
   yang dicek silang audio, dan pembahasan sudah di-seed (2026-12-09)
+  Seluruh 問題1-14 sudah dibandingkan dengan booklet (2026-12-27), 9 titik dibetulkan: 橋山大学, これでもいい, garis
+  bawah no. 66, 0時ではなく24時, penulis 高田神助, 建築中のため (salah cetak booklet), petunjuk 問題6; kunci cocok semua
 - [x] N2 2016-12 (32 soal CHOUKAI): 3 kunci fixture salah dan diperbaiki ke tabel kunci resmi
   (問題1 1番 3→1, 問題1 4番 1→4, 問題2 1番 2→3; isi transkrip dan audio mendukung kunci resmi), plus 10 teks
   soal/pilihan yang salah ketik atau terpotong (カフェの回転→開店, 車内案→社内アンケート, 署長→所長, pilihan
   概要理解 yang terpotong, 「デパ」→デパート, dll.), semua atas persetujuan user dan di-sync lewat
   `seed:question-content`. Kunci non-choukai cocok 100%. Audio per soal, transkrip dari PDF 听力原文 yang dicek
   silang audio, dan pembahasan sudah di-seed (2026-12-09)
+  Seluruh 問題1-14 sudah dibandingkan dengan booklet (2026-12-27), 21 titik dibetulkan: ★ no. 49 kembali ke kotak
+  ke-4 (kunci tetap 3), 増 di no. 10, garis bawah no. 62/64/71, kalimat pengantar 問題9, ミハマホテル, catatan
+  もとに戻せず大変な (salah cetak booklet), dll.; kunci cocok semua
 - [x] N2 2017-07 (32 soal CHOUKAI): 問題3 概要理解 1-3 di fixture ternyata salinan soal N2 2017-12 dan
   4-5 bergeser satu nomor; kelima soal diganti isi resmi (会議室, pidato teman, 図書館, 町長, 景気) yang cocok
   dengan audio dan booklet, urutan kunci 4-4-3-2-1 tetap. 問題8 並べ替え 45-47 memakai posisi ★ kotak ke-3,
@@ -538,6 +547,8 @@ Batch permintaan user lanjutan dari Fase 8.5.
   Kunci lainnya cocok dengan tabel resmi. Audio per soal, transkrip dari PDF (lapisan teks 解析) yang dicek
   silang booklet dan audio, dan pembahasan (ditulis offline oleh subagent Haiku karena generator gateway
   tidak merespons, lalu diaudit manual) sudah di-seed (2026-12-10)
+  Seluruh 問題1-14 sudah dibandingkan dengan booklet (2026-12-27), 17 titik dibetulkan: pilihan 1 no. 74 (①③④⑥) dan
+  kampus kursus ⑤/⑥, garis bawah no. 23/25/60/64/72, kalimat pengantar 問題11 (1)(2), dll.; kunci cocok semua
 - [x] N2 2017-12 (32 soal CHOUKAI): kunci 問題2 1番 salah (3→2, topi dikirim lewat pos ke sekolah). 問題8 並べ替え
   disamakan dengan booklet: 45 ★ kotak ke-1 dan 「思いついた方法」 (kunci 2→1), 46 ★ kotak ke-2, 48 pilihan
   「ではないのに」, 49 kotak kosong di awal kalimat. 問題14 no. 74 (tabel jadwal kursus C/D/E, pilihan 2, kunci 2→4)
