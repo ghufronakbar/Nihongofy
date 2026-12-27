@@ -576,6 +576,14 @@ Batch permintaan user lanjutan dari Fase 8.5.
   dll.) dan 71 titik di 問題6-14 (実験結果, 割引価格, 8QPS1, 彼らが, garis bawah, nomor soal 72/73, baris kontak 問題14)
   disamakan dengan booklet, semua atas persetujuan user. Audio per soal, transkrip, dan pembahasan (ditulis offline
   dan diaudit) sudah di-seed (2026-12-27)
+- [x] N2 2019-12 (30 soal CHOUKAI, 即時応答 11 soal): booklet lengkap diterima, semua kunci (no. 1-72 dan choukai) cocok
+  dengan dua tabel cetak. Naskah audio 統合理解 3番 yang tampil sebagai bacaan saat ujian dihapus. Choukai: 勧めましたか,
+  行き方, 女の学生は, ejaan pilihan 問題1-2 seperti lembar soal, dan kalimat 質問1/2. 問題1-14: no. 3 dan 4 serta pilihan 1/2
+  no. 17 ditukar kembali, 建てられたものだ, 正確に理解, 看病で疲れて (salah cetak di booklet pun dibetulkan), keterangan
+  tempat no. 35/36/41, garis bawah no. 57/58/62/64/69, paragraf 問題9/10/11, urutan dan alamat web 問題14; semua atas
+  persetujuan user, tidak ada kunci yang berubah. Teks 概要理解/即時応答/統合理解 1-2番 sengaja kosong seperti lembar soal.
+  Audio per soal, transkrip, dan pembahasan (ditulis offline dan diaudit) sudah di-seed (2026-12-27). Petunjuk 問題12 di
+  2018-12, 2019-07, dan 2019-12 ikut dibetulkan (後の問い)
 - [x] Schema `QuestionAudioTranscript`, kontrak fixture reviewed, dan importer idempotent
   `seed:question-transcript` yang tidak mengubah ID/data pengerjaan soal
 - [x] Script OCR PDF/PNG → staging ignored dan script apply reviewed → fixture; default

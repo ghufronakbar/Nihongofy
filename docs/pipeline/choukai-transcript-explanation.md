@@ -65,6 +65,11 @@ sebelum dipakai massal.
   bolak-balik: 6, 5, 4, 3, 2, 30). Naskah booklet punya salah tulis sendiri (スピート, わはしは, 自習 untuk 実習), jadi
   yang diikuti adalah audio. Tiap file audio langsung dibuka chime dan 「1番」 tanpa ekor instruksi, dan tidak ada
   kalimat penutup. Label 女1/女2 di 統合理解 2番 dibetulkan dari alur dialog karena naskah memberi label sama dua kali.
+- N2 2019-12: id konteks di fixture `ctx-choukai-task-based/main-point/outline/quick-response/integrated`, bukan
+  `ctx-choukai-1..5`. File 問題3 dibuka salinan 問題2 1番 (00:00-02:01), jadi klip 概要理解 1番 mulai 02:00. Konteks
+  統合理解 sempat berisi naskah audio di `storyText`, yang tampil sebagai bacaan saat ujian; konteks choukai tidak boleh
+  punya `storyText`. Pembahasan lama 20 soal ternyata teks satu baris hasil impor (pertanyaan + pilihan), diganti
+  dengan `--overwrite` setelah isinya dipastikan sudah ada di transkrip.
 - N2 2023-12 (format baru, 30 soal): tiap file audio dibuka 「問題N」, instruksi, dan contoh (例), lalu
   「では、始めます」 langsung disusul 「1番」 tanpa chime, jadi klip 1 dimulai di hening sesudah 「始めます」.
   Skrip PDF berasal dari grup belajar (banyak typo dan atribusi pembicara yang digabung), sehingga
