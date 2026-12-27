@@ -233,20 +233,22 @@ async function syncPackage({ pkg, mediaOnly = false }) {
               );
 
               // Penilaian tersimpan ikut dihitung ulang terhadap kunci baru.
+              // Soal yang dilewati (selectedAnswer null) tetap salah: tanpa COALESCE
+              // hasil perbandingannya null dan melanggar NOT NULL di AttemptAnswer.
               const rescored = await transaction.$executeRaw`
                 UPDATE "AttemptAnswer"
-                SET "isCorrect" = ("selectedAnswer" = ${changes.questionAnswer}),
+                SET "isCorrect" = COALESCE("selectedAnswer" = ${changes.questionAnswer}, FALSE),
                     "updatedAt" = NOW()
                 WHERE "questionId" = ${stored.id}
-                  AND "isCorrect" IS DISTINCT FROM ("selectedAnswer" = ${changes.questionAnswer})
+                  AND "isCorrect" IS DISTINCT FROM COALESCE("selectedAnswer" = ${changes.questionAnswer}, FALSE)
               `;
               const rescoredPractice = await transaction.$executeRaw`
                 UPDATE "PracticeAnswer"
-                SET "isCorrect" = ("selectedAnswer" = ${changes.questionAnswer}),
+                SET "isCorrect" = COALESCE("selectedAnswer" = ${changes.questionAnswer}, FALSE),
                     "updatedAt" = NOW()
                 WHERE "questionId" = ${stored.id}
                   AND "answeredAt" IS NOT NULL
-                  AND "isCorrect" IS DISTINCT FROM ("selectedAnswer" = ${changes.questionAnswer})
+                  AND "isCorrect" IS DISTINCT FROM COALESCE("selectedAnswer" = ${changes.questionAnswer}, FALSE)
               `;
               result.rescored += rescored + rescoredPractice;
             }
