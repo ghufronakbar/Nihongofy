@@ -493,26 +493,39 @@ Batch permintaan user lanjutan dari Fase 8.5.
 - [x] Pembahasan N2 2013-12 (32 soal CHOUKAI): generate `ag/gemini-3.8-flash`, diaudit dan
   dikoreksi manual (32/32 kunci terkonfirmasi), di-apply ke fixture lokal;
   `seed:question-explanation` sudah dijalankan (2026-11-22)
+  Seluruh 問題1-14 dan pilihan 聴解 sudah dibandingkan dengan booklet (2026-12-28), 15 titik dibetulkan: pilihan no. 7
+  dan 44, 派手かな, 編者, petunjuk 問題13, judul 問題14 (tabel pelamar pindah ke soal no. 74); kunci cocok semua
 - [x] N2 2014-07 (32 soal CHOUKAI): kunci 即時応答 11/12 dikoreksi ke kunci resmi PDF dan urutan
   pilihan 3/4 概要理解 2番 diperbaiki (`seed:question-content`, 0 jawaban dinilai ulang); audio per soal
   (manifest `docs/pipeline/n2-question-audio-timestamps.json`), transkrip PDF dicek silang audio, dan
   pembahasan diaudit manual; media, transkrip, dan pembahasan sudah di-seed (2026-11-22)
-- [ ] N2 2014-07 課題理解 4番: pilihan berupa gambar tata letak ruangan tetapi fixture tidak punya gambar
-  (teks pilihan hanya 1-4); teks pilihan 2 問題2 3番 typo 「持ち運びしやすパソコン」
+- [x] N2 2014-07 課題理解 4番: empat gambar pilihan diambil dari booklet dan diunggah ke R2 (2026-12-28). Seluruh
+  問題1-14 dan pilihan 聴解 dibandingkan dengan booklet, 34 titik dibetulkan: ★ no. 45 ke kotak ke-2 (kunci 4→1),
+  no. 47 tidak lagi dobel, garis bawah 問題11/13, bagian 【ご注文】 dan tabel ongkir 問題14, serta salah cetak
+  (他の人の思いを, ランチタイム, 持ち運びしやすい, dll.); pembahasan no. 45, 47, dan 課題理解 4番 disesuaikan
 - [x] N2 2014-12 (32 soal CHOUKAI): kunci resmi PDF cocok 100%; teks soal+pilihan 問題2 1番 (sebelumnya
   tersalin dari 統合理解 2番) diganti dengan lembar soal asli, pertanyaan 問題1 5番 dan 問題2 3/5/6番
   disamakan dengan audio, serta pertanyaan dan pilihan 統合理解 3番 質問1/2 diisi dari lembar soal
   (`seed:question-content`); audio per soal, transkrip, dan pembahasan sudah di-seed (2026-11-22)
+  Seluruh 問題1-14 dan pilihan 聴解 sudah dibandingkan dengan booklet (2026-12-28), 46 titik dibetulkan: keempat
+  pilihan 課題理解 1番, ejaan kana pilihan 聴解 問題1/2, pengantar 問題9, garis bawah 11(2); kunci cocok semua
 - [x] N2 2015-07 (32 soal CHOUKAI): kunci resmi PDF cocok 100%, tetapi 13 soal isinya salah dan
   dikoreksi dari audio (`seed:question-content`, 0 kunci berubah): 即時応答 1/2番 berisi soal 11/12番,
   11番 tersalin dari 3番, 12番 dari paket lain; 統合理解 1/2番 tersalin dari soal lain (pilihan diisi
   dari audio); 概要理解 4/5番 tertukar; subjek pertanyaan 問題1 3番 dan 問題3 2番; 「教師の要請」→「養成」;
   teks 質問1/2. Audio per soal, transkrip, dan pembahasan sudah di-seed (2026-11-22)
+  Dibandingkan dengan booklet (2026-12-28): 問題7 (no. 33-44, dulu salinan 2017-07) dan 問題9 (no. 50-54 + bacaan,
+  dulu salinan 2016-07) diganti dengan soal asli beserta 17 pembahasan baru, ★ no. 45 ke kotak ke-2 (kunci 4→1),
+  keempat pilihan 課題理解 1番, dan 46 titik teks lain. Belum ada jawaban user di paket ini
 - [x] N2 2015-12 (32 soal CHOUKAI): kunci resmi PDF cocok 100%; teks 21 soal yang rusak seperti hasil OCR
   (subjek 「女のは」, pilihan terpotong 「概」「期待される」「収穫の仕」「赤い公」, typo んりゴ/手ぶころ/練習上/抗義/
   経事務/この回, tanda baca 即時応答) disamakan dengan audio, dan pilihan 統合理解 3番 「こうざ1-4」 diganti
   「1番-4番」 sesuai lembar soal dari user (`seed:question-content`, 0 kunci berubah). Audio per soal,
   transkrip, dan pembahasan sudah di-seed (2026-11-22)
+  Seluruh 問題1-14 dan pilihan 聴解 sudah dibandingkan dengan booklet (2026-12-28), 26 titik dibetulkan: garis bawah
+  問題10(3)/11/13, pengantar 問題9, 料理はおいしくない, salah cetak 撮られて/最も良い; kunci cocok semua
+- [x] N2 petunjuk antarpaket (2026-12-28): 聴解 問題5 di 11 paket dilengkapi bagian 3番 sesuai booklet (2013-12 dan
+  2016-07 sudah lengkap; 2023-12 tidak punya 3番, jadi dibiarkan), dan 「1.2.3.4」 → 「1・2・3・4」 di 23 petunjuk
 - [x] N2 2023-12 (30 soal CHOUKAI, format baru: 即時応答 11 soal, 統合理解 1番 + 2番 質問1/2): kunci cocok
   100% dengan dua tabel kunci (Vietnam + Tiongkok); 9 teks soal kecil disamakan dengan audio
   (`seed:question-content`, 0 kunci berubah). Audio per soal (file dibuka instruksi + 例, klip 1 mulai
