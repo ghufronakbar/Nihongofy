@@ -78,6 +78,9 @@ sebelum dipakai massal.
   file audio dibuka 「問題N」, instruksi, dan 「では始めます」, jadi klip pertama tidak mulai 00:00. Whisper bisa merapikan
   bentuk lisan (送っといて ditulis 送っておいて), jadi sebelum mengubah naskah cetak karena audio, dengar ulang dengan
   prompt yang meminta keluaran hiragana. ぐ sengau (嗅ぐ) terdengar sebagai む, bukan alasan mengganti kata.
+- N1 2023-12 (format baru, 30 soal, 統合理解 1番 + 2番 dengan dua pertanyaan): 「では始めます」 disusul chime lalu 「1番」, jadi
+  klip pertama dimulai di hening sesudah chime itu. Naskah PDF-nya berbeda dari audio di 10 soal (mis. 消費期限 di naskah,
+  賞味期限 di audio; 支えた di naskah, 支える di audio); transkrip mengikuti audio. PDF 聴解 di booklet milik N2, bukan N1.
 - Selama transisi, `questionAudio` adalah sumber utama; `storyAudio` hanya fallback bila soal
   belum memiliki klip individual.
 - Audio context lama tidak dihapus sampai seluruh soal dalam paket lolos pemeriksaan durasi,

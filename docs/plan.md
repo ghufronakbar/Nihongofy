@@ -621,7 +621,11 @@ Batch permintaan user lanjutan dari Fase 8.5.
   soal 統合理解 (「問題1」/「問題3質問1」 → tanpa label / 「質問1: 」) atas persetujuan user. Timestamp di
   `docs/pipeline/n1-question-audio-timestamps.json`. Transkrip dari 听力原文 dicek silang dengan audio, pembahasan ditulis
   offline dan diaudit; semuanya sudah di-seed (2026-12-28). 質問1 dan 質問2 memakai klip 3番 utuh yang sama
-- [ ] Audio per soal, transkrip, dan pembahasan choukai untuk 12 paket N1 lainnya
+- [x] N1 2023-12 (30 soal CHOUKAI: 5/6/5/11/3): semua kunci choukai cocok dengan dua tabel kunci di PDF; audio per soal,
+  transkrip, dan pembahasan sudah di-seed (2026-12-28). Pilihan 課題理解 dan ポイント理解 (11 soal) adalah rekonstruksi dari
+  naskah, karena lembar soal choukai N1 yang asli tidak ada di ketiga PDF. Kunci no. 35, 59, 60, 63 berbeda antartabel PDF;
+  kunci di fixture didukung isi bacaannya, jadi tidak diubah
+- [ ] Audio per soal, transkrip, dan pembahasan choukai untuk 11 paket N1 lainnya
 - [x] Schema `QuestionAudioTranscript`, kontrak fixture reviewed, dan importer idempotent
   `seed:question-transcript` yang tidak mengubah ID/data pengerjaan soal
 - [x] Script OCR PDF/PNG → staging ignored dan script apply reviewed → fixture; default

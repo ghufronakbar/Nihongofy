@@ -4,7 +4,8 @@
   "notes": [
     "Timestamp relatif terhadap audio per-mondai di sourceUrl (storyAudio fixture).",
     "Batas soal diletakkan di jeda hening ±1 detik sebelum chime yang mendahului 「N番」; chime ikut klip soal berikutnya.",
-    "n1-2016-12: tiap file dibuka 「問題N」, instruksi, dan 「では始めます」, jadi klip pertama tidak mulai 00:00 (問題1 00:33, 問題2 00:36, 問題3 00:57, 問題4 00:46, 問題5 00:43). Chime soal 1,98 s; batas ditaruh di jeda hening sebelum chime. 問題2 memuat bunyi 2,58 s setelah jeda baca 20 s (penanda awal percakapan), bukan batas soal. Klip terakhir 問題1 berakhir 11:19 dan 問題4 08:44 karena ekornya memuat chime mondai berikutnya; 問題2 berakhir 15:19, sebelum 「ここでちょっと休みましょう」; 問題3 6番 SOURCE_END. 統合理解 3番 (06:06-09:31) memuat instruksi lisannya sendiri; 質問1 dan 質問2 memakai klip utuh yang sama. Diverifikasi whisper per klip: tiap klip dibuka 「N番」 sendiri dan ditutup pertanyaan/pilihan nomor yang sama; hening di awal klip minimal 1,0 s dan di akhir minimal 2,9 s. Kalimat tambahan di ekor beberapa hasil whisper (「ご視聴ありがとうございました」 dan pengulangan) adalah halusinasi di hening."
+    "n1-2016-12: tiap file dibuka 「問題N」, instruksi, dan 「では始めます」, jadi klip pertama tidak mulai 00:00 (問題1 00:33, 問題2 00:36, 問題3 00:57, 問題4 00:46, 問題5 00:43). Chime soal 1,98 s; batas ditaruh di jeda hening sebelum chime. 問題2 memuat bunyi 2,58 s setelah jeda baca 20 s (penanda awal percakapan), bukan batas soal. Klip terakhir 問題1 berakhir 11:19 dan 問題4 08:44 karena ekornya memuat chime mondai berikutnya; 問題2 berakhir 15:19, sebelum 「ここでちょっと休みましょう」; 問題3 6番 SOURCE_END. 統合理解 3番 (06:06-09:31) memuat instruksi lisannya sendiri; 質問1 dan 質問2 memakai klip utuh yang sama. Diverifikasi whisper per klip: tiap klip dibuka 「N番」 sendiri dan ditutup pertanyaan/pilihan nomor yang sama; hening di awal klip minimal 1,0 s dan di akhir minimal 2,9 s. Kalimat tambahan di ekor beberapa hasil whisper (「ご視聴ありがとうございました」 dan pengulangan) adalah halusinasi di hening.",
+    "n1-2023-12: tiap file dibuka 「問題N」, instruksi, contoh, dan 「では始めます」, jadi klip pertama tidak mulai 00:00 (問題1 03:02, 問題2 02:33, 問題3 02:16, 問題4 01:23, 問題5 00:17). Klip pertama 問題1-4 dimulai di hening sesudah chime yang menyusul 「では始めます」; klip soal lain diawali chime-nya. 問題5 1番 dan 2番 memuat instruksi lisannya sendiri. 質問1 dan 質問2 memakai klip 2番 utuh yang sama (03:07-06:12). Klip terakhir berakhir sebelum chime mondai berikutnya, 「ここでちょっと休みましょう」 (問題2), atau 「これで聴解試験を終わります」 (問題5). Diverifikasi whisper per klip: tiap klip dibuka 「N番」 sendiri dan ditutup pertanyaan/pilihan nomor yang sama; hening minimal 0,95 s di awal dan 3,1 s di akhir. Kalimat tambahan di ekor beberapa hasil whisper (「ご視聴ありがとうございました」) adalah halusinasi di hening."
   ],
   "packages": [
     {
@@ -185,6 +186,161 @@
             [
               "06:06",
               "09:31"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "fixture": "n1-2023-12.json",
+      "mondai": [
+        {
+          "mondaiType": "CHOUKAI_TASK_BASED",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2023-12/audio/9880674e56ba-n1-2023-12-01.mp3",
+          "clips": [
+            [
+              "03:02",
+              "04:22"
+            ],
+            [
+              "04:22",
+              "06:01"
+            ],
+            [
+              "06:01",
+              "07:37"
+            ],
+            [
+              "07:37",
+              "08:59"
+            ],
+            [
+              "08:59",
+              "10:42"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_MAIN_POINT",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2023-12/audio/6ad0cb78fefb-n1-2023-12-02.mp3",
+          "clips": [
+            [
+              "02:33",
+              "04:31"
+            ],
+            [
+              "04:31",
+              "06:25"
+            ],
+            [
+              "06:25",
+              "08:44"
+            ],
+            [
+              "08:44",
+              "11:03"
+            ],
+            [
+              "11:03",
+              "13:06"
+            ],
+            [
+              "13:06",
+              "15:00"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_OUTLINE",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2023-12/audio/0640df16cb71-n1-2023-12-03.mp3",
+          "clips": [
+            [
+              "02:16",
+              "03:50"
+            ],
+            [
+              "03:50",
+              "05:51"
+            ],
+            [
+              "05:51",
+              "07:30"
+            ],
+            [
+              "07:30",
+              "09:03"
+            ],
+            [
+              "09:03",
+              "10:50"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_QUICK_RESPONSE",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2023-12/audio/3275e0251717-n1-2023-12-04.mp3",
+          "clips": [
+            [
+              "01:23",
+              "01:50"
+            ],
+            [
+              "01:50",
+              "02:24"
+            ],
+            [
+              "02:24",
+              "02:56"
+            ],
+            [
+              "02:56",
+              "03:28"
+            ],
+            [
+              "03:28",
+              "03:58"
+            ],
+            [
+              "03:58",
+              "04:32"
+            ],
+            [
+              "04:32",
+              "05:04"
+            ],
+            [
+              "05:04",
+              "05:36"
+            ],
+            [
+              "05:36",
+              "06:08"
+            ],
+            [
+              "06:08",
+              "06:43"
+            ],
+            [
+              "06:43",
+              "07:17"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_INTEGRATED",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2023-12/audio/34ad532e3053-n1-2023-12-05.mp3",
+          "clips": [
+            [
+              "00:17",
+              "03:07"
+            ],
+            [
+              "03:07",
+              "06:12"
+            ],
+            [
+              "03:07",
+              "06:12"
             ]
           ]
         }
