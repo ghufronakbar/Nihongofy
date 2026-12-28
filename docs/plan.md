@@ -624,7 +624,8 @@ Batch permintaan user lanjutan dari Fase 8.5.
 - [x] N1 2023-12 (30 soal CHOUKAI: 5/6/5/11/3): semua kunci choukai cocok dengan dua tabel kunci di PDF; audio per soal,
   transkrip, dan pembahasan sudah di-seed (2026-12-28). Pilihan 課題理解 dan ポイント理解 (11 soal) adalah rekonstruksi dari
   naskah, karena lembar soal choukai N1 yang asli tidak ada di ketiga PDF. Kunci no. 35, 59, 60, 63 berbeda antartabel PDF;
-  kunci di fixture didukung isi bacaannya, jadi tidak diubah
+  kunci di fixture didukung isi bacaannya, jadi tidak diubah. Atas persetujuan user, 8 tempat disamakan dengan audio (tanpa
+  mengubah kunci): petunjuk 問題3 dan 問題5, 課題理解 5番 pilihan 1 (賞味期限), 即時応答 4番, 7番 (soal dan pilihan 3), 10番, 11番
 - [ ] Audio per soal, transkrip, dan pembahasan choukai untuk 11 paket N1 lainnya
 - [x] Schema `QuestionAudioTranscript`, kontrak fixture reviewed, dan importer idempotent
   `seed:question-transcript` yang tidak mengubah ID/data pengerjaan soal
