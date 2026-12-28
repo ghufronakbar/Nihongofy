@@ -499,9 +499,11 @@ Batch permintaan user lanjutan dari Fase 8.5.
   pilihan 3/4 概要理解 2番 diperbaiki (`seed:question-content`, 0 jawaban dinilai ulang); audio per soal
   (manifest `docs/pipeline/n2-question-audio-timestamps.json`), transkrip PDF dicek silang audio, dan
   pembahasan diaudit manual; media, transkrip, dan pembahasan sudah di-seed (2026-11-22)
-- [ ] Gambar soal yang masih hitam putih, diganti ke gaya neo-brutalism (17 soal, 20 gambar; didata 2026-12-28):
-  N1 2017-12 課題理解 2番; N2 2017-12 課題理解 1番, 2018-12 課題理解 1番 (4 gambar per pilihan), 2019-12 課題理解 5番,
-  2023-12 課題理解 2番; N5 2024-07 課題理解 1/5/7番, ポイント理解 1/2/3/5番, 発話表現 1-5番
+- [ ] Gambar soal hitam putih diganti ke gaya neo-brutalism: 14 dari 17 soal terpasang (2026-12-28; gambar buatan
+  user, isinya dicocokkan dengan gambar asli dan audio). Sisa 3:
+  N2 2017-12 課題理解 1番 (tombol harus 0 dan 開く, bukan ＊ dan 0 ENTER) dan N5 2024-07 ポイント理解 1番 (tanpa
+  tulisan nama olahraga): versi yang sudah dibetulkan menunggu persetujuan user; N5 2024-07 ポイント理解 2番 harus
+  digambar ulang (lukisan 2-4 berisi sungai, nomor 3 jembatan, bukan jalan raya dan kereta)
 - [x] N2 2014-07 課題理解 4番: empat gambar pilihan jadi satu gambar soal bergaya neo-brutalism buatan user,
   pilihan jawabannya cukup 1-4 (2026-12-28). Seluruh
   問題1-14 dan pilihan 聴解 dibandingkan dengan booklet, 34 titik dibetulkan: ★ no. 45 ke kotak ke-2 (kunci 4→1),
