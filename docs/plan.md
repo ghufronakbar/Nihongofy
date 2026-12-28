@@ -616,6 +616,12 @@ Batch permintaan user lanjutan dari Fase 8.5.
 - [x] Tanda garis bawah rusak (`_x_`, `___x___`, `_x__`, bersarang) di pembahasan 83 soal N1-N4 dirapikan menjadi `__x__`,
   juga `__★__` di petunjuk 問題8 lima paket N2; sudah di-seed (2026-12-28). Sesudah `seed:question-*`, hapus cache
   `test-package-question-bank` di `/admin/ops`, karena mode baca tidak membaca database langsung
+- [x] N1 2016-12 (37 soal CHOUKAI, 即時応答 14 soal), paket N1 pertama dengan audio per soal: semua kunci (no. 1-70 dan
+  choukai) cocok dengan tabel cetak dan pilihan 問題1/2/統合理解 3番 sama dengan lembar soal, jadi yang dikoreksi hanya label
+  soal 統合理解 (「問題1」/「問題3質問1」 → tanpa label / 「質問1: 」) atas persetujuan user. Timestamp di
+  `docs/pipeline/n1-question-audio-timestamps.json`. Transkrip dari 听力原文 dicek silang dengan audio, pembahasan ditulis
+  offline dan diaudit; semuanya sudah di-seed (2026-12-28). 質問1 dan 質問2 memakai klip 3番 utuh yang sama
+- [ ] Audio per soal, transkrip, dan pembahasan choukai untuk 12 paket N1 lainnya
 - [x] Schema `QuestionAudioTranscript`, kontrak fixture reviewed, dan importer idempotent
   `seed:question-transcript` yang tidak mengubah ID/data pengerjaan soal
 - [x] Script OCR PDF/PNG → staging ignored dan script apply reviewed → fixture; default

@@ -74,6 +74,10 @@ sebelum dipakai massal.
   「では、始めます」 langsung disusul 「1番」 tanpa chime, jadi klip 1 dimulai di hening sesudah 「始めます」.
   Skrip PDF berasal dari grup belajar (banyak typo dan atribusi pembicara yang digabung), sehingga
   setiap baris dicocokkan dengan audio; atribusi pembicara yang meragukan dicek dengan nada suara.
+- N1 2016-12 (paket N1 pertama, 37 soal, 即時応答 14 soal; manifest `docs/pipeline/n1-question-audio-timestamps.json`):
+  file audio dibuka 「問題N」, instruksi, dan 「では始めます」, jadi klip pertama tidak mulai 00:00. Whisper bisa merapikan
+  bentuk lisan (送っといて ditulis 送っておいて), jadi sebelum mengubah naskah cetak karena audio, dengar ulang dengan
+  prompt yang meminta keluaran hiragana. ぐ sengau (嗅ぐ) terdengar sebagai む, bukan alasan mengganti kata.
 - Selama transisi, `questionAudio` adalah sumber utama; `storyAudio` hanya fallback bila soal
   belum memiliki klip individual.
 - Audio context lama tidak dihapus sampai seluruh soal dalam paket lolos pemeriksaan durasi,

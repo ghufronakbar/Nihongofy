@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "status": "asr_silence_verified",
+  "notes": [
+    "Timestamp relatif terhadap audio per-mondai di sourceUrl (storyAudio fixture).",
+    "Batas soal diletakkan di jeda hening ±1 detik sebelum chime yang mendahului 「N番」; chime ikut klip soal berikutnya.",
+    "n1-2016-12: tiap file dibuka 「問題N」, instruksi, dan 「では始めます」, jadi klip pertama tidak mulai 00:00 (問題1 00:33, 問題2 00:36, 問題3 00:57, 問題4 00:46, 問題5 00:43). Chime soal 1,98 s; batas ditaruh di jeda hening sebelum chime. 問題2 memuat bunyi 2,58 s setelah jeda baca 20 s (penanda awal percakapan), bukan batas soal. Klip terakhir 問題1 berakhir 11:19 dan 問題4 08:44 karena ekornya memuat chime mondai berikutnya; 問題2 berakhir 15:19, sebelum 「ここでちょっと休みましょう」; 問題3 6番 SOURCE_END. 統合理解 3番 (06:06-09:31) memuat instruksi lisannya sendiri; 質問1 dan 質問2 memakai klip utuh yang sama. Diverifikasi whisper per klip: tiap klip dibuka 「N番」 sendiri dan ditutup pertanyaan/pilihan nomor yang sama; hening di awal klip minimal 1,0 s dan di akhir minimal 2,9 s. Kalimat tambahan di ekor beberapa hasil whisper (「ご視聴ありがとうございました」 dan pengulangan) adalah halusinasi di hening."
+  ],
+  "packages": [
+    {
+      "fixture": "n1-2016-12.json",
+      "mondai": [
+        {
+          "mondaiType": "CHOUKAI_TASK_BASED",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2016-12/audio/ab4eb151f374-n1-2016-12-01.mp3",
+          "clips": [
+            [
+              "00:33",
+              "02:00"
+            ],
+            [
+              "02:00",
+              "03:43"
+            ],
+            [
+              "03:43",
+              "05:25"
+            ],
+            [
+              "05:25",
+              "07:08"
+            ],
+            [
+              "07:08",
+              "09:18"
+            ],
+            [
+              "09:18",
+              "11:19"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_MAIN_POINT",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2016-12/audio/4f3b6244db42-n1-2016-12-02.mp3",
+          "clips": [
+            [
+              "00:36",
+              "02:47"
+            ],
+            [
+              "02:47",
+              "04:56"
+            ],
+            [
+              "04:56",
+              "07:15"
+            ],
+            [
+              "07:15",
+              "09:05"
+            ],
+            [
+              "09:05",
+              "10:58"
+            ],
+            [
+              "10:58",
+              "13:19"
+            ],
+            [
+              "13:19",
+              "15:19"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_OUTLINE",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2016-12/audio/693f64f1bb45-n1-2016-12-03.mp3",
+          "clips": [
+            [
+              "00:57",
+              "02:37"
+            ],
+            [
+              "02:37",
+              "04:15"
+            ],
+            [
+              "04:15",
+              "05:51"
+            ],
+            [
+              "05:51",
+              "07:26"
+            ],
+            [
+              "07:26",
+              "09:00"
+            ],
+            [
+              "09:00",
+              "SOURCE_END"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_QUICK_RESPONSE",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2016-12/audio/dd6e9614038c-n1-2016-12-04.mp3",
+          "clips": [
+            [
+              "00:46",
+              "01:23"
+            ],
+            [
+              "01:23",
+              "01:57"
+            ],
+            [
+              "01:57",
+              "02:32"
+            ],
+            [
+              "02:32",
+              "03:04"
+            ],
+            [
+              "03:04",
+              "03:34"
+            ],
+            [
+              "03:34",
+              "04:08"
+            ],
+            [
+              "04:08",
+              "04:42"
+            ],
+            [
+              "04:42",
+              "05:14"
+            ],
+            [
+              "05:14",
+              "05:47"
+            ],
+            [
+              "05:47",
+              "06:21"
+            ],
+            [
+              "06:21",
+              "06:54"
+            ],
+            [
+              "06:54",
+              "07:29"
+            ],
+            [
+              "07:29",
+              "08:03"
+            ],
+            [
+              "08:03",
+              "08:44"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_INTEGRATED",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2016-12/audio/3ffcdff28553-n1-2016-12-05.mp3",
+          "clips": [
+            [
+              "00:43",
+              "03:30"
+            ],
+            [
+              "03:30",
+              "06:06"
+            ],
+            [
+              "06:06",
+              "09:31"
+            ],
+            [
+              "06:06",
+              "09:31"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
