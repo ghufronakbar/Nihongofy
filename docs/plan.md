@@ -595,6 +595,9 @@ Batch permintaan user lanjutan dari Fase 8.5.
   persetujuan user, tidak ada kunci yang berubah. Teks 概要理解/即時応答/統合理解 1-2番 sengaja kosong seperti lembar soal.
   Audio per soal, transkrip, dan pembahasan (ditulis offline dan diaudit) sudah di-seed (2026-12-27). Petunjuk 問題12 di
   2018-12, 2019-07, dan 2019-12 ikut dibetulkan (後の問い)
+- [x] Tanda garis bawah rusak (`_x_`, `___x___`, `_x__`, bersarang) di pembahasan 83 soal N1-N4 dirapikan menjadi `__x__`,
+  juga `__★__` di petunjuk 問題8 lima paket N2; sudah di-seed (2026-12-28). Sesudah `seed:question-*`, hapus cache
+  `test-package-question-bank` di `/admin/ops`, karena mode baca tidak membaca database langsung
 - [x] Schema `QuestionAudioTranscript`, kontrak fixture reviewed, dan importer idempotent
   `seed:question-transcript` yang tidak mengubah ID/data pengerjaan soal
 - [x] Script OCR PDF/PNG → staging ignored dan script apply reviewed → fixture; default
