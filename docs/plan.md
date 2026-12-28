@@ -499,7 +499,8 @@ Batch permintaan user lanjutan dari Fase 8.5.
   pilihan 3/4 概要理解 2番 diperbaiki (`seed:question-content`, 0 jawaban dinilai ulang); audio per soal
   (manifest `docs/pipeline/n2-question-audio-timestamps.json`), transkrip PDF dicek silang audio, dan
   pembahasan diaudit manual; media, transkrip, dan pembahasan sudah di-seed (2026-11-22)
-- [x] N2 2014-07 課題理解 4番: empat gambar pilihan diambil dari booklet dan diunggah ke R2 (2026-12-28). Seluruh
+- [x] N2 2014-07 課題理解 4番: empat gambar pilihan dari booklet dipasang sebagai satu kolase di gambar soal,
+  pilihan jawabannya cukup 1-4 (2026-12-28). Seluruh
   問題1-14 dan pilihan 聴解 dibandingkan dengan booklet, 34 titik dibetulkan: ★ no. 45 ke kotak ke-2 (kunci 4→1),
   no. 47 tidak lagi dobel, garis bawah 問題11/13, bagian 【ご注文】 dan tabel ongkir 問題14, serta salah cetak
   (他の人の思いを, ランチタイム, 持ち運びしやすい, dll.); pembahasan no. 45, 47, dan 課題理解 4番 disesuaikan
