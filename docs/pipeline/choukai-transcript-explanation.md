@@ -6,11 +6,8 @@ sebelum dipakai massal.
 
 ## Status audio
 
-- Seluruh paket N5 dan N4 yang sudah diproses memiliki `Question.questionAudio` per soal.
-- N3, N2, dan N1 masih dimigrasikan bertahap dan dapat memakai
-  `QuestionContext.storyAudio` per mondai. Paket N3 2021-07 dan N3 2022-07 sudah
-  memiliki `Question.questionAudio` per soal, tetapi transkrip dan pembahasannya
-  sengaja belum dijalankan.
+- Seluruh paket N5-N1 memiliki `Question.questionAudio` per soal (selesai 2026-12-29).
+- Transkrip dan pembahasan juga lengkap di semua paket, kecuali N5 2024-07 (belum ada naskah choukai).
 - N2 2013-12 sudah memiliki `Question.questionAudio` per soal (manifest
   `docs/pipeline/n2-question-audio-timestamps.json`). Pada 統合理解 3番, 質問1 dan 質問2 sama-sama
   memakai klip 3番 utuh (cerita + kedua 質問) karena keduanya berbagi satu cerita.
@@ -91,6 +88,8 @@ sebelum dipakai massal.
   - 2024-12 teredam dan berderau: `silencedetect` -35 dB tidak menemukan hening. Whisper baru mengenalinya sesudah tepi
     hening dipotong di salinan kerja, dan batas klip dibuktikan dari jarak ke ucapan terdekat.
   - 2019-07 punya dua tabel kunci cetak yang berbeda (即時応答 3番); cocokkan dengan isi audio lalu minta keputusan user.
+- N1 2022-07: lapisan teks PDF naskah rusak (encoding font), jadi naskah dibaca dari gambar. Musik penutup mulai 0,8 detik
+  sesudah 質問2, sehingga klip 統合理解 2番 berakhir tepat sesudah kata terakhir (alat potong hanya menerima detik bulat).
 - Selama transisi, `questionAudio` adalah sumber utama; `storyAudio` hanya fallback bila soal
   belum memiliki klip individual.
 - Audio context lama tidak dihapus sampai seluruh soal dalam paket lolos pemeriksaan durasi,

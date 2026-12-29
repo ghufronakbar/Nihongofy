@@ -15,7 +15,8 @@
     "n1-2022-12: tiap file dibuka 「問題N」, instruksi, contoh, dan 「では始めます」, jadi klip pertama tidak mulai 00:00 (問題1 03:07, 問題2 02:51, 問題3 02:21, 問題4 01:36, 問題5 00:17). Klip pertama 問題1-4 dimulai di hening antara 「では始めます」 dan chime; semua klip 問題1-4 diawali chime-nya sendiri (1,92-1,95 s). 問題2 memuat bunyi ±2,55 s setelah jeda baca 20 s (penanda awal percakapan), bukan batas soal. Awal m2 dan m4 memuat ekor kalimat dari file sebelumnya, tetapi soal terakhir 問題1 dan 問題3 tetap utuh di file asalnya, jadi berakhir di SOURCE_END. 問題2 6番 berakhir 15:02, sebelum 「ここでちょっと休みましょう」; 問題4 11番 berakhir 07:51, sebelum chime 問題5. 問題5 1番 (00:17-03:12) dan 2番 (03:12-06:37) memuat instruksi lisannya sendiri; 2番 berakhir sebelum 「これで聴解試験を終わります」, dan 質問1 serta 質問2 memakai klip 2番 utuh yang sama. Diverifikasi whisper per klip: tiap klip dibuka 「N番」 sendiri dan ditutup pertanyaan/pilihan nomor yang sama; hening minimal 1,05 s di awal dan 3,03 s di akhir. Kalimat tambahan di ekor beberapa hasil whisper (「ご視聴ありがとうございました」, pengulangan pertanyaan di 問題1 2番 dan 問題2 1番, 「3 音楽が邪魔だったね」 di 問題4 3番) adalah halusinasi di hening.",
     "n1-2023-07: file per-mondai paket ini tidak memuat 「問題N」, instruksi, contoh, maupun 「では始めます」; tiap file langsung mulai dari soal pertama. 問題1 mulai 00:00 (hening 0,28 s, lalu chime utuh). 問題5 mulai 00:00 tepat di tengah chime karena sumbernya terpotong ±0,24 s di awal chime; ucapan pertama baru di 3,3 s, jadi tidak ada kata yang hilang. 問題2-4 dibuka ±3 s ekor soal terakhir mondai sebelumnya, jadi klip pertamanya mulai di hening sesudah ekor itu (00:07, 00:06, 00:05). 問題4 berakhir 05:50 karena ekornya memuat chime dan awal cerita 問題5. Kandidat otomatis hanya menemukan 3 dari 5 chime 問題3 karena jeda jawab sebelum 2番 (1,3 s) dan 5番 (2,8 s) di bawah ambang 3,5 s; chime keduanya ada di 01:48,3 dan 06:33,8 dan spektrumnya sama dengan chime lain. Karena jedanya pendek, batas 問題3 2番 (01:48) dan 問題5 2番 (02:18) ditaruh tepat sebelum chime (hening 0,28 s dan 0,70 s), bukan satu detik sebelumnya. 問題2 memuat bunyi 2,56 s setelah jeda baca 20 s (penanda awal percakapan), bukan batas soal; bunyi ±2,0 s di 問題5 04:29 dan 04:49 adalah pembuka 質問1 dan 質問2. Sumber 問題5 memang tidak mengucapkan 「1番」/「2番」: sesudah chime langsung kalimat situasi. 質問1 dan 質問2 memakai klip 2番 utuh yang sama (02:18-05:06). Diverifikasi whisper per klip: klip 問題1-4 dibuka 「N番」 sendiri dan semua klip ditutup pertanyaan/pilihan nomor yang sama; hening di akhir minimal 1,0 s. 「ご視聴ありがとうございました」 di ekor beberapa hasil whisper adalah halusinasi di hening.",
     "n1-2024-07: file 問題1-4 dibuka 「問題N」, instruksi, contoh, dan 「では始めます」, jadi klip pertama tidak mulai 00:00 (問題1 02:58, 問題2 02:43, 問題3 02:13, 問題4 01:15). m1 bahkan didahului tes suara dan pembukaan ujian. Klip pertama 問題1-4 dimulai di hening sesudah chime yang menyusul 「では始めます」; klip soal lain diawali chime-nya. 問題5 1番 (00:17) dan 2番 (03:23) memuat instruksi lisannya sendiri. 質問1 dan 質問2 memakai klip 2番 utuh yang sama (03:23-06:33). Klip terakhir berakhir sebelum chime mondai berikutnya (問題3, 問題4), 「ここでちょっと休みましょう」 (問題2), atau 「これで聴解試験を終わります」 (問題5); 問題1 5番 sampai akhir file. Bunyi ±2,56 s setelah jeda baca 20 s di 問題2 dan chime ±2,03 s sebelum pertanyaan ulang bukan batas soal. Klip 問題4 1番 dibuka 0,75 s hening saja karena 「1番」 menyusul 1,65 s sesudah chime; mulai 01:14 akan memuat ekor chime 「では始めます」. Diverifikasi whisper per klip: tiap klip dibuka 「N番」 sendiri dan ditutup pertanyaan/pilihan nomor yang sama; hening minimal 0,75 s di awal (tanpa klip itu 1,0 s) dan 3,1 s di akhir. 「ご視聴ありがとうございました」 di ekor beberapa hasil whisper dan pilihan 4 yang tertulis dua kali di 問題3 3番 adalah halusinasi di hening.",
-    "n1-2024-12: rekaman teredam dan berderau (derau dasar sekitar -40 dB) tanpa chime standar, jadi silencedetect -35 dB tidak menemukan hening tepi. Penanda antarsoal hanya ping lembut sesudah jeda jawab (sekitar 12 dtk di 問題1/2, 8 dtk di 問題3/4), dan 「N番」 menyusul 3-4 dtk kemudian. Batas klip diletakkan sekitar 1 dtk sebelum ping itu, ditentukan dari energi per 0,1 dtk dan dicocokkan dengan timestamp whisper. 問題2, 3, dan 4 dibuka instruksi, contoh, dan 「では始めます」, 問題5 dibuka instruksi 1番 dan 「では始めます」, jadi klip pertamanya tidak mulai 00:00 (問題2 02:51, 問題3 02:16, 問題4 01:25, 問題5 00:43); klip 問題1 1番 mulai 00:00 karena filenya langsung masuk 1番. 問題5 2番 memuat instruksi lisannya sendiri, dan 質問1 serta 質問2 memakai klip 2番 utuh yang sama (03:10-06:26). Klip terakhir berakhir sebelum 「ここでちょっと休みましょう」 (問題2), 「問題5」 (問題4), atau 「これで聴解試験を終わります」 (問題5). Jarak batas ke ucapan terdekat di luar klip minimal 1,2 dtk (awal 問題5 1番) dan 2,1 dtk di akhir (問題2 6番); di dalam klip, 「N番」 baru mulai 4,2 dtk atau lebih dari awal, dan kata terakhir selesai 3,3 dtk atau lebih sebelum akhir. Kalimat pembuka dan kalimat penutup tiap nomor terdengar di klipnya; 「N番」 sendiri tidak selalu dikenali whisper (lihat RAGU.md paket)."
+    "n1-2024-12: rekaman teredam dan berderau (derau dasar sekitar -40 dB) tanpa chime standar, jadi silencedetect -35 dB tidak menemukan hening tepi. Penanda antarsoal hanya ping lembut sesudah jeda jawab (sekitar 12 dtk di 問題1/2, 8 dtk di 問題3/4), dan 「N番」 menyusul 3-4 dtk kemudian. Batas klip diletakkan sekitar 1 dtk sebelum ping itu, ditentukan dari energi per 0,1 dtk dan dicocokkan dengan timestamp whisper. 問題2, 3, dan 4 dibuka instruksi, contoh, dan 「では始めます」, 問題5 dibuka instruksi 1番 dan 「では始めます」, jadi klip pertamanya tidak mulai 00:00 (問題2 02:51, 問題3 02:16, 問題4 01:25, 問題5 00:43); klip 問題1 1番 mulai 00:00 karena filenya langsung masuk 1番. 問題5 2番 memuat instruksi lisannya sendiri, dan 質問1 serta 質問2 memakai klip 2番 utuh yang sama (03:10-06:26). Klip terakhir berakhir sebelum 「ここでちょっと休みましょう」 (問題2), 「問題5」 (問題4), atau 「これで聴解試験を終わります」 (問題5). Jarak batas ke ucapan terdekat di luar klip minimal 1,2 dtk (awal 問題5 1番) dan 2,1 dtk di akhir (問題2 6番); di dalam klip, 「N番」 baru mulai 4,2 dtk atau lebih dari awal, dan kata terakhir selesai 3,3 dtk atau lebih sebelum akhir. Kalimat pembuka dan kalimat penutup tiap nomor terdengar di klipnya; 「N番」 sendiri tidak selalu dikenali whisper (lihat RAGU.md paket).",
+    "n1-2022-07: tiap file dibuka 「問題N」 dan instruksi yang ditutup 「では始めます」 (tanpa contoh; m1 didahului pengumuman singkat), jadi klip pertama tidak mulai 00:00 (問題1 00:34, 問題2 00:39, 問題3 00:38, 問題4 00:36, 問題5 00:12). Tiap klip 問題1-4 mulai di hening ±1 s sebelum chime (±1,9 s) yang disusul 「N番」. Bunyi ±2,5 s sesudah jeda baca 20 s di 問題2 menandai mulai cerita, bukan batas soal. Di 問題5, 「1番」 dan 「2番」 diucapkan sebelum instruksi lisannya, dan chime soalnya baru berbunyi sesudah 「では始めます」; klip 1番 mulai 00:12 dan klip 2番 mulai 02:56 supaya nomor dan instruksinya ikut. 質問1 dan 質問2 memakai klip 2番 utuh yang sama (02:56-06:11). Akhir klip terakhir: 問題1 09:47 dan 問題4 08:11 karena ekornya memuat chime mondai berikutnya; 問題2 15:52, sebelum 「ここでちょっと休みましょう」; 問題3 SOURCE_END; 問題5 06:11, tepat sesudah kalimat 質問2 selesai (06:10,97) karena musik penutup sudah mulai di 06:11,8. Diverifikasi whisper per klip: semua klip dibuka 「N番」 sendiri dan ditutup pertanyaan/pilihan nomor yang sama; hening minimal 1,03 s di awal, dan 6,2 s di akhir kecuali 問題5 2番 (±0,03 s). Kalimat terakhir yang berulang dan 「ご視聴ありがとうございました」 di ekor beberapa hasil whisper adalah halusinasi di hening."
   ],
   "packages": [
     {
@@ -1246,6 +1247,181 @@
             [
               "03:38",
               "06:48"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "fixture": "n1-2022-07.json",
+      "mondai": [
+        {
+          "mondaiType": "CHOUKAI_TASK_BASED",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-07/audio/7a11aa40a17a-n1-2022-07-01.mp3",
+          "clips": [
+            [
+              "00:34",
+              "02:00"
+            ],
+            [
+              "02:00",
+              "03:27"
+            ],
+            [
+              "03:27",
+              "05:07"
+            ],
+            [
+              "05:07",
+              "06:44"
+            ],
+            [
+              "06:44",
+              "08:07"
+            ],
+            [
+              "08:07",
+              "09:47"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_MAIN_POINT",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-07/audio/4bb209978eed-n1-2022-07-02.mp3",
+          "clips": [
+            [
+              "00:39",
+              "02:54"
+            ],
+            [
+              "02:54",
+              "04:42"
+            ],
+            [
+              "04:42",
+              "07:01"
+            ],
+            [
+              "07:01",
+              "09:33"
+            ],
+            [
+              "09:33",
+              "11:41"
+            ],
+            [
+              "11:41",
+              "14:12"
+            ],
+            [
+              "14:12",
+              "15:52"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_OUTLINE",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-07/audio/1894741a75b3-n1-2022-07-03.mp3",
+          "clips": [
+            [
+              "00:38",
+              "02:22"
+            ],
+            [
+              "02:22",
+              "04:06"
+            ],
+            [
+              "04:06",
+              "06:21"
+            ],
+            [
+              "06:21",
+              "07:56"
+            ],
+            [
+              "07:56",
+              "09:39"
+            ],
+            [
+              "09:39",
+              "SOURCE_END"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_QUICK_RESPONSE",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-07/audio/99a51f7ba615-n1-2022-07-04.mp3",
+          "clips": [
+            [
+              "00:36",
+              "01:13"
+            ],
+            [
+              "01:13",
+              "01:44"
+            ],
+            [
+              "01:44",
+              "02:23"
+            ],
+            [
+              "02:23",
+              "02:59"
+            ],
+            [
+              "02:59",
+              "03:33"
+            ],
+            [
+              "03:33",
+              "04:06"
+            ],
+            [
+              "04:06",
+              "04:38"
+            ],
+            [
+              "04:38",
+              "05:15"
+            ],
+            [
+              "05:15",
+              "05:45"
+            ],
+            [
+              "05:45",
+              "06:22"
+            ],
+            [
+              "06:22",
+              "06:57"
+            ],
+            [
+              "06:57",
+              "07:34"
+            ],
+            [
+              "07:34",
+              "08:11"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_INTEGRATED",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-07/audio/e3893462294c-n1-2022-07-05.mp3",
+          "clips": [
+            [
+              "00:12",
+              "02:56"
+            ],
+            [
+              "02:56",
+              "06:11"
+            ],
+            [
+              "02:56",
+              "06:11"
             ]
           ]
         }

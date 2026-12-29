@@ -4223,7 +4223,58 @@
               "codeAnswer": 4,
               "answerText": "今後の研究の展望"
             }
-          ]
+          ],
+          "questionAudio": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-07/audio/a8d399c72705-n1-2022-07-choukai-task-based-q01.mp3",
+          "audioTranscript": {
+            "text": "大学で女の先生と男の学生が話しています。男の学生はこの後、先生に何を送らなければなりませんか。\n\n女：佐藤さん、先週頼まれた大学院の受験のための推薦状、来週の金曜日までに渡せば間に合いますか。\n男：あ、はい、よろしくお願いします。\n女：学部での研究内容と進学するにあたっての志望動機を送ってくれたけど、推薦状の提出先の詳細も送ってくれませんか。\n男：詳細ですか。\n女：佐藤さんが研究したい研究のテーマが進学先の大学院で研究できるかどうか確認したいから。志望動機とも関連するし、そういった情報です。\n男：わかりました。\n女：佐藤さんの今後の研究の展望も、これまでの研究内容と合致していて説得力がありましたね。\n男：そうでしょうか。お忙しいところ申し訳ありませんが、よろしくお願いします。\n\n男の学生はこの後、先生に何を送らなければなりませんか。",
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-transcript-pdf-audio-crosscheck-v1",
+              "generatedAt": "2026-12-29T04:40:49.507Z",
+              "reviewedAt": "2026-12-29T04:40:49.507Z"
+            }
+          },
+          "explanation": {
+            "summary": "Dosen sudah menerima isi penelitian dan alasan melanjutkan studi, dan yang masih ia minta adalah rincian pascasarjana tujuan surat rekomendasinya (pilihan 3).",
+            "detail": "Soal ini menanyakan apa yang masih harus dikirim Sato kepada dosennya. Dosen itu akan menulis {推薦状|すいせんじょう} (surat rekomendasi) untuk ujian masuk pascasarjana, jadi perlu dibedakan bahan yang sudah diterima dari yang belum.\nYang sudah ada disebut dengan 「{送|おく}ってくれたけど」 (sudah kamu kirimkan, tetapi). Permintaan barunya menyusul: 「{推薦状|すいせんじょう}の{提出先|ていしゅつさき}の{詳細|しょうさい}も{送|おく}ってくれませんか」 (bisakah kamu kirimkan juga rincian tempat surat rekomendasi itu akan diserahkan?).\nIa menjelaskan alasannya, yaitu ingin memastikan apakah tema Sato bisa diteliti di 「{進学先|しんがくさき}の{大学院|だいがくいん}」 (pascasarjana yang dituju). Jadi rincian yang dimaksud adalah informasi tentang pascasarjana itu.",
+            "translation": "Isi penelitianmu di program sarjana dan alasanmu melanjutkan studi memang sudah kamu kirimkan, tetapi tolong kirimkan juga rincian tempat surat rekomendasi itu akan diserahkan.",
+            "keyPoints": [
+              "{推薦状|すいせんじょう}",
+              "～にあたって",
+              "{志望|しぼう}{動機|どうき}",
+              "{提出先|ていしゅつさき}",
+              "{展望|てんぼう}",
+              "{合致|がっち}"
+            ],
+            "choices": [
+              {
+                "codeAnswer": 1,
+                "reason": "「{学部|がくぶ}での{研究|けんきゅう}{内容|ないよう}」 (isi penelitian di program sarjana). Bahan ini termasuk yang sudah dikirim Sato."
+              },
+              {
+                "codeAnswer": 2,
+                "reason": "「{進学|しんがく}の{志望|しぼう}{動機|どうき}」 (alasan melanjutkan studi). Ini pun sudah diterima. Dosen menyebutnya lagi hanya karena berkaitan dengan informasi yang ia minta."
+              },
+              {
+                "codeAnswer": 3,
+                "reason": "「{進学|しんがく}{希望|きぼう}の{大学院|だいがくいん}の{情報|じょうほう}」 (informasi pascasarjana yang ingin dimasuki). Inilah arti {提出先|ていしゅつさき}の{詳細|しょうさい} dalam percakapan."
+              },
+              {
+                "codeAnswer": 4,
+                "reason": "「{今後|こんご}の{研究|けんきゅう}の{展望|てんぼう}」 (rencana penelitian ke depan). Dosen sudah membacanya dan bahkan memujinya meyakinkan."
+              }
+            ],
+            "answerKeyDoubt": false,
+            "answerKeyDoubtNote": null,
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-explanation-v1",
+              "generatedAt": "2026-12-29T04:42:38.118Z",
+              "reviewedAt": "2026-12-29T04:43:07.000Z"
+            }
+          }
         },
         {
           "order": 2,
@@ -4247,7 +4298,58 @@
               "codeAnswer": 4,
               "answerText": "申し込みの確認をする"
             }
-          ]
+          ],
+          "questionAudio": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-07/audio/d3c38d888779-n1-2022-07-choukai-task-based-q02.mp3",
+          "audioTranscript": {
+            "text": "市役所で職員がボランティアの参加者に話しています。参加者はこの後、まず何をしますか。\n\n男：おはようございます。お集まりいただきありがとうございます。生活に困っている方への食料支援として、前回を上回る数の食品の寄付が集まりました。本日は皆さんにこれらを袋に詰めていただきます。当初の計画では、机に食品を並べて、そこから自由に持って帰っていただくことになっていましたが、何種類かの食品を一つにまとめてお渡しすることにしました。あらかじめ食品を缶詰、ご飯など種類ごとに分けて段ボール箱に入れてありますので、作業をお願いします。また、準備が整いましたら配布を開始しますが、数に限りがありますので、事前に食料支援に申し込んだ方にだけ配布します。入り口での申し込みの確認もお願いします。\n\n参加者はこの後、まず何をしますか。",
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-transcript-pdf-audio-crosscheck-v1",
+              "generatedAt": "2026-12-29T04:40:49.507Z",
+              "reviewedAt": "2026-12-29T04:40:49.507Z"
+            }
+          },
+          "explanation": {
+            "summary": "Makanan sudah dipilah dalam kardus, sehingga tugas pertama para relawan adalah mengemasnya ke dalam kantong sebelum pembagian dimulai (pilihan 2).",
+            "detail": "Soal ini menanyakan pekerjaan pertama para relawan di balai kota. Petugas langsung menyebutkannya di awal: 「{本日|ほんじつ}は{皆|みな}さんにこれらを{袋|ふくろ}に{詰|つ}めていただきます」 (hari ini Anda sekalian akan mengemas semua ini ke dalam kantong).\nSetelah itu ia menerangkan perubahan rencana. Semula orang bebas mengambil makanan dari meja, tetapi sekarang beberapa jenis makanan dijadikan satu paket. Karena itulah perlu dikemas.\nPekerjaan lain datang belakangan, sebab pembagian baru dibuka 「{準備|じゅんび}が{整|ととの}いましたら」 (setelah persiapannya selesai).",
+            "translation": "Hari ini Anda sekalian akan mengemas semua makanan ini ke dalam kantong.",
+            "keyPoints": [
+              "{上回|うわまわ}る",
+              "{寄付|きふ}",
+              "{当初|とうしょ}",
+              "あらかじめ",
+              "～てあります",
+              "{数|かず}に{限|かぎ}りがある"
+            ],
+            "choices": [
+              {
+                "codeAnswer": 1,
+                "reason": "「{集|あつ}まった{食品|しょくひん}の{数|かず}を{数|かぞ}える」 (menghitung jumlah makanan yang terkumpul). Kata {数|かず} memang terdengar, tetapi hanya untuk menyatakan sumbangannya lebih banyak daripada sebelumnya dan persediaannya terbatas."
+              },
+              {
+                "codeAnswer": 2,
+                "reason": "「{食品|しょくひん}を{袋|ふくろ}に{入|い}れる」 (memasukkan makanan ke kantong). Artinya sama dengan {袋|ふくろ}に{詰|つ}める yang diminta petugas."
+              },
+              {
+                "codeAnswer": 3,
+                "reason": "「{段|だん}ボール{箱|ばこ}に{食品|しょくひん}を{分|わ}けて{入|い}れる」 (memilah makanan ke dalam kardus). Pemilahan ini sudah selesai, seperti ditunjukkan あらかじめ (sebelumnya) dan bentuk ～てあります."
+              },
+              {
+                "codeAnswer": 4,
+                "reason": "「{申|もう}し{込|こ}みの{確認|かくにん}をする」 (memeriksa pendaftaran). Tugas ini juga diminta, tetapi dilakukan di pintu masuk ketika pembagian berlangsung."
+              }
+            ],
+            "answerKeyDoubt": false,
+            "answerKeyDoubtNote": null,
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-explanation-v1",
+              "generatedAt": "2026-12-29T04:42:38.118Z",
+              "reviewedAt": "2026-12-29T04:43:07.000Z"
+            }
+          }
         },
         {
           "order": 3,
@@ -4271,7 +4373,58 @@
               "codeAnswer": 4,
               "answerText": "表紙のイラストの確認"
             }
-          ]
+          ],
+          "questionAudio": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-07/audio/6a7906943a6e-n1-2022-07-choukai-task-based-q03.mp3",
+          "audioTranscript": {
+            "text": "大学で女の学生と男の学生が話しています。女の学生はまず何をしますか。\n\n女：森田さん、うちのゼミの10周年記念の冊子の作成、私も何か手伝いたいんだけど。\n男：あ、上野さん、ありがとう。研究室の先輩の皆さんに写真とメッセージをもらって冊子に載せるんだ。製本は印刷会社にしてもらうけど。\n女：うん。何手伝おうか。\n男：昨日提出の締め切りだったんだけど、まだ出してない人がいるから、連絡して催促しなくちゃいけなくて。これやらないと先に進まないから、やってくれる？実は、紙で出してきた人とメールでデータを出してきた人がいるから、誰がどっちで出してきたかをリストにして印刷会社に送らないといけないんだ。でも、全員が出してくれないとリストもできないし、困ってるんだよね。\n女：うん、わかった。\n男：このままだと印刷会社へ送るのが間に合うか心配だから、一度電話して、少し遅くなってもいいか聞いてみようかな。\n女：そうだね。電話してみたら？\n男：うん。あとは表紙のイラストの確認。イラストが完成したら、上野さんも意見聞かせてくれる？\n女：オッケー。\n\n女の学生はまず何をしますか。",
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-transcript-pdf-audio-crosscheck-v1",
+              "generatedAt": "2026-12-29T04:40:49.507Z",
+              "reviewedAt": "2026-12-29T04:40:49.507Z"
+            }
+          },
+          "explanation": {
+            "summary": "Mahasiswa itu meminta Ueno menagih orang-orang yang belum mengumpulkan bahan, karena tanpa itu pekerjaan lain tidak bisa berjalan (pilihan 1).",
+            "detail": "Soal ini menanyakan hal pertama yang dikerjakan Ueno, mahasiswi yang menawarkan bantuan untuk buku peringatan 10 tahun kelas seminar mereka. Beberapa pekerjaan disebut, jadi perlu dicari yang mendesak dan memang diserahkan kepadanya.\nBatas pengumpulan foto dan pesan sudah lewat kemarin, tetapi masih ada yang belum menyerahkan. Mahasiswa itu berkata 「{連絡|れんらく}して{催促|さいそく}しなくちゃいけなくて」 (harus dihubungi dan ditagih), lalu meminta, 「これやらないと{先|さき}に{進|すす}まないから、やってくれる？」 (kalau ini tidak dikerjakan, tidak bisa lanjut, jadi maukah kamu mengerjakannya?).\nPermintaan itulah yang disanggupi Ueno dengan わかった (baiklah).",
+            "translation": "Masih ada yang belum menyerahkan, jadi harus dihubungi dan ditagih. Kalau ini tidak dikerjakan, tidak bisa lanjut, jadi tolong kamu kerjakan, ya.",
+            "keyPoints": [
+              "{冊子|さっし}",
+              "{製本|せいほん}",
+              "{締|し}め{切|き}り",
+              "{催促|さいそく}",
+              "～なくちゃいけない",
+              "{間|ま}に{合|あ}う"
+            ],
+            "choices": [
+              {
+                "codeAnswer": 1,
+                "reason": "「{提出|ていしゅつ}していない{人|ひと}への{催促|さいそく}」 (menagih orang yang belum mengumpulkan). Semua pekerjaan berikutnya bergantung pada hal ini."
+              },
+              {
+                "codeAnswer": 2,
+                "reason": "「リストの{作成|さくせい}」 (membuat daftar). Daftar cara pengumpulan memang diperlukan, tetapi belum bisa dibuat sebelum semua orang menyerahkan bahannya."
+              },
+              {
+                "codeAnswer": 3,
+                "reason": "「{印刷|いんさつ}{会社|がいしゃ}への{電話|でんわ}」 (menelepon percetakan). Mahasiswa itu sendiri yang berpikir untuk menelepon, dan Ueno hanya mendorongnya."
+              },
+              {
+                "codeAnswer": 4,
+                "reason": "「{表紙|ひょうし}のイラストの{確認|かくにん}」 (memeriksa ilustrasi sampul). Pendapat Ueno baru diminta setelah ilustrasinya selesai."
+              }
+            ],
+            "answerKeyDoubt": false,
+            "answerKeyDoubtNote": null,
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-explanation-v1",
+              "generatedAt": "2026-12-29T04:42:38.118Z",
+              "reviewedAt": "2026-12-29T04:43:07.000Z"
+            }
+          }
         },
         {
           "order": 4,
@@ -4295,7 +4448,58 @@
               "codeAnswer": 4,
               "answerText": "開発スケジュールを書き直す"
             }
-          ]
+          ],
+          "questionAudio": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-07/audio/623339d9fbfa-n1-2022-07-choukai-task-based-q04.mp3",
+          "audioTranscript": {
+            "text": "会社で男の人と課長が話しています。男の人は資料をどのように修正しますか。\n\n男：課長、すみません。新商品のクッキーの社内プレゼンテーションですが、資料を直してみたので、一度見ていただけますか。\n女：はい。えー、前に指摘したパッケージのデザイン、修正しました？\n男：それについては、ここにイラストを載せました。\n女：ああ、これなら商品のイメージと合いますね。えーと、社内の試食会のアンケート結果だけど、ここには5段階評価の結果のみが書かれてますが、自由記述欄のコメントを追加するように言いましたよね。\n男：あ、はい。まだ作業中でして…。\n女：実際に商品開発が始まったら、その部分がかなり重要になってくると思うから、必ず入れてくださいね。\n男：わかりました。\n女：原材料の説明については短くまとめられてるし、開発スケジュールについては前回から変更になってますが、これは営業部の許可も得てますよね。\n男：はい。\n女：では、急いで進めてください。\n\n男の人は資料をどのように修正しますか。",
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-transcript-pdf-audio-crosscheck-v1",
+              "generatedAt": "2026-12-29T04:40:49.507Z",
+              "reviewedAt": "2026-12-29T04:40:49.507Z"
+            }
+          },
+          "explanation": {
+            "summary": "Kepala seksi menegaskan bahwa komentar dari kolom isian bebas wajib dimasukkan, sedangkan bagian lain sudah ia terima (pilihan 2).",
+            "detail": "Soal ini menanyakan perbaikan yang harus dilakukan pria itu pada bahan presentasi kue kering. Kepala seksi memeriksa empat bagian satu per satu, jadi perlu dicari bagian yang masih kurang.\nKekurangannya ada pada hasil angket acara cicip. Yang tertulis baru hasil penilaian lima tingkat, padahal sebelumnya ia sudah meminta 「{自由|じゆう}{記述欄|きじゅつらん}のコメントを{追加|ついか}するように」 (supaya komentar dari kolom isian bebas ditambahkan).\nPria itu mengaku masih mengerjakannya, lalu kepala seksi menekankan 「{必|かなら}ず{入|い}れてくださいね」 (pastikan dimasukkan, ya). Pada pilihan jawaban, {自由|じゆう}{記述欄|きじゅつらん}のコメント diganti menjadi {自由|じゆう}{回答|かいとう}の{内容|ないよう}.",
+            "translation": "Kalau pengembangan produknya sudah benar-benar dimulai, menurut saya bagian itu akan menjadi cukup penting, jadi pastikan dimasukkan, ya.",
+            "keyPoints": [
+              "{指摘|してき}",
+              "{試食会|ししょくかい}",
+              "{段階|だんかい}{評価|ひょうか}",
+              "{自由|じゆう}{記述欄|きじゅつらん}",
+              "{追加|ついか}する",
+              "{許可|きょか}"
+            ],
+            "choices": [
+              {
+                "codeAnswer": 1,
+                "reason": "「パッケージのイラストを{変更|へんこう}する」 (mengubah ilustrasi kemasan). Ilustrasinya sudah ditambahkan dan dinilai cocok dengan citra produk."
+              },
+              {
+                "codeAnswer": 2,
+                "reason": "「{自由|じゆう}{回答|かいとう}の{内容|ないよう}を{追加|ついか}する」 (menambahkan isi jawaban bebas). Hanya bagian ini yang belum selesai dan diminta dengan tegas."
+              },
+              {
+                "codeAnswer": 3,
+                "reason": "「{原材料|げんざいりょう}の{説明|せつめい}を{短|みじか}くする」 (memendekkan penjelasan bahan baku). Penjelasannya sudah ringkas."
+              },
+              {
+                "codeAnswer": 4,
+                "reason": "「{開発|かいはつ}スケジュールを{書|か}き{直|なお}す」 (menulis ulang jadwal pengembangan). Jadwalnya memang berubah dari versi sebelumnya, tetapi sudah disetujui bagian penjualan."
+              }
+            ],
+            "answerKeyDoubt": false,
+            "answerKeyDoubtNote": null,
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-explanation-v1",
+              "generatedAt": "2026-12-29T04:42:38.118Z",
+              "reviewedAt": "2026-12-29T04:43:07.000Z"
+            }
+          }
         },
         {
           "order": 5,
@@ -4319,14 +4523,105 @@
               "codeAnswer": 4,
               "answerText": "資料コーナーでビデオを見る"
             }
-          ]
+          ],
+          "questionAudio": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-07/audio/93652f24bfa0-n1-2022-07-choukai-task-based-q05.mp3",
+          "audioTranscript": {
+            "text": "観光バスの中で、バスガイドがツアー客に話しています。ツアー客はバスを降りた後、まず何をしますか。\n\n女：皆様、バスは東町武家屋敷に到着いたしました。こちらは江戸時代に武士の住まいとして建てられました。入場の際に記名が必要ですが、団体での見学ですので、お名前はこちらで事前にまとめて提出しております。屋敷に上がる前に、庭園で集合写真を撮りますので、入り口で来場者のバッジをお受け取りになった方から順に、庭園の方にお回りください。記名は不要ですが、バッジは忘れずに受け取ってください。撮影後、まず中の資料コーナーで、東町武家屋敷の特徴や歴史についてのビデオ上映があります。\n\nツアー客はバスを降りた後、まず何をしますか。",
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-transcript-pdf-audio-crosscheck-v1",
+              "generatedAt": "2026-12-29T04:40:49.507Z",
+              "reviewedAt": "2026-12-29T04:40:49.507Z"
+            }
+          },
+          "explanation": {
+            "summary": "Peserta tur baru boleh menuju taman untuk berfoto setelah mengambil lencana di pintu masuk, jadi lencana itulah yang diurus lebih dulu (pilihan 3).",
+            "detail": "Soal ini menanyakan hal pertama yang dilakukan peserta tur setelah turun dari bus. Pemandu menyebut foto bersama lebih dulu, padahal ada satu hal yang mendahuluinya.\nUrutannya terdengar pada kalimat 「{入|い}り{口|ぐち}で{来場者|らいじょうしゃ}のバッジをお{受|う}け{取|と}りになった{方|かた}から{順|じゅん}に」 (dimulai dari Anda yang sudah menerima lencana pengunjung di pintu masuk). Setelah itu barulah mereka ke taman untuk foto bersama.\nPemandu mengulanginya sekali lagi: nama tidak perlu ditulis, tetapi 「バッジは{忘|わす}れずに{受|う}け{取|と}ってください」 (jangan lupa mengambil lencananya).",
+            "translation": "Bagi yang sudah menerima lencana pengunjung di pintu masuk, silakan bergiliran menuju taman.",
+            "keyPoints": [
+              "{武家|ぶけ}{屋敷|やしき}",
+              "～{際|さい}に",
+              "{記名|きめい}",
+              "{集合|しゅうごう}{写真|しゃしん}",
+              "～から{順|じゅん}に",
+              "{不要|ふよう}"
+            ],
+            "choices": [
+              {
+                "codeAnswer": 1,
+                "reason": "「{屋敷|やしき}の{入|い}り{口|ぐち}で{記名|きめい}する」 (menulis nama di pintu masuk kediaman). Biasanya memang wajib, tetapi daftar nama rombongan sudah diserahkan sebelumnya."
+              },
+              {
+                "codeAnswer": 2,
+                "reason": "「{庭園|ていえん}で{集合|しゅうごう}{写真|しゃしん}を{撮|と}る」 (berfoto bersama di taman). Foto diambil sebelum masuk ke bangunan, tetapi sesudah lencana diterima."
+              },
+              {
+                "codeAnswer": 3,
+                "reason": "「{屋敷|やしき}の{入|い}り{口|ぐち}でバッジをもらう」 (menerima lencana di pintu masuk kediaman). Inilah syarat sebelum bisa menuju taman."
+              },
+              {
+                "codeAnswer": 4,
+                "reason": "「{資料|しりょう}コーナーでビデオを{見|み}る」 (menonton video di sudut dokumentasi). Kata まず (pertama-tama) memang muncul di sini, tetapi didahului {撮影後|さつえいご} (setelah pemotretan)."
+              }
+            ],
+            "answerKeyDoubt": false,
+            "answerKeyDoubtNote": null,
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-explanation-v1",
+              "generatedAt": "2026-12-29T04:42:38.118Z",
+              "reviewedAt": "2026-12-29T04:43:07.000Z"
+            }
+          }
         },
         {
           "order": 6,
           "questionText": "男の学生は今日、何をしなければなりませんか。",
+          "questionImage": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-07/images/2fa6454ef542-n1-2022-07-choukai-task-based-q06.webp",
           "questionAnswer": 2,
           "questionContextRef": "ctx-choukai-1",
-          "explanation": "ア：お年寄りと体操をする／イ：昼食を並べる／ウ：髪にドライヤーをかける",
+          "explanation": {
+            "summary": "Yamada diminta ikut senam bersama lansia dan kembali mengeringkan rambut mereka, sedangkan menata makan siang dikerjakan petugas perempuan itu sendiri (pilihan 2).",
+            "detail": "Soal ini menanyakan tugas mahasiswa bernama Yamada pada hari kedua praktik kerjanya di panti lansia. Pada gambar, ア adalah bersenam bersama lansia, イ menata hidangan makan siang di meja, dan ウ mengeringkan rambut lansia dengan pengering rambut.\nUntuk jam olahraga ia diminta 「{一緒|いっしょ}に{体操|たいそう}もしてもらえますか」 (maukah ikut bersenam juga?), jadi ア termasuk. Di tengah kegiatan itu petugas perempuan berkata 「{私|わたし}は{昼食|ちゅうしょく}を{並|なら}べる{作業|さぎょう}に{回|まわ}るけど」 (saya akan beralih menata makan siang), sementara Yamada tetap melanjutkan senam. Dengan begitu イ bukan tugasnya.\nMengeringkan rambut sudah ia lakukan kemarin, dan petugas menambahkan 「{今日|きょう}も{皆|みな}さんの{反応|はんのう}を{見|み}ながらやってみて」 (hari ini pun cobalah lakukan sambil melihat reaksi mereka). Kata も menunjukkan bahwa ウ dikerjakan lagi hari ini.",
+            "translation": "Hari ini pun cobalah lakukan sambil melihat reaksi mereka, dan kalau ada saat sulit memutuskan, segera tanyakan kepada petugas.",
+            "keyPoints": [
+              "{職場|しょくば}{体験|たいけん}",
+              "つかめる",
+              "{作業|さぎょう}に{回|まわ}る",
+              "{入浴後|にゅうよくご}",
+              "{乾|かわ}かす",
+              "{嫌|いや}がる"
+            ],
+            "choices": [
+              {
+                "codeAnswer": 1,
+                "reason": "「アイ」 (senam dan menata makan siang). Senamnya tepat, tetapi menata makan siang adalah pekerjaan petugas. Yamada justru disuruh beristirahat pada jam makan siang."
+              },
+              {
+                "codeAnswer": 2,
+                "reason": "「アウ」 (senam dan mengeringkan rambut). Kedua tugas inilah yang diminta langsung kepadanya."
+              },
+              {
+                "codeAnswer": 3,
+                "reason": "「イウ」 (menata makan siang dan mengeringkan rambut). Pilihan ini memasukkan pekerjaan petugas dan melupakan senam."
+              },
+              {
+                "codeAnswer": 4,
+                "reason": "「アイウ」 (ketiga kegiatan). Ketiganya memang terdengar, tetapi イ tidak diserahkan kepada Yamada."
+              }
+            ],
+            "answerKeyDoubt": false,
+            "answerKeyDoubtNote": null,
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-explanation-v1",
+              "generatedAt": "2026-12-29T04:42:38.118Z",
+              "reviewedAt": "2026-12-29T04:43:07.000Z"
+            }
+          },
           "questionChoices": [
             {
               "codeAnswer": 1,
@@ -4344,7 +4639,18 @@
               "codeAnswer": 4,
               "answerText": "アイウ"
             }
-          ]
+          ],
+          "questionAudio": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-07/audio/38105bc01934-n1-2022-07-choukai-task-based-q06.mp3",
+          "audioTranscript": {
+            "text": "老人ホームで職員の女の人と男の学生が話しています。男の学生は今日、何をしなければなりませんか。\n\n女：山田さん、今日、職場体験2日目ですね。昨日いろいろやってみて、ここの1日の流れはだいたいつかめましたか。\n男：はい。\n女：じゃあ、今日もよろしくお願いします。運動の時間は、お年寄りとコミュニケーションをよくとって、一緒に体操もしてもらえますか。途中で私は昼食を並べる作業に回るけど、山田さんはそのまま続けてくれていいです。\n男：わかりました。\n女：昼食の時間に山田さんも休憩をとってくださいね。職員の休憩室を使ってください。\n男：はい。\n女：昨日は入浴後、髪にドライヤーをかける作業をやってもらいましたが、どうでしたか。\n男：ああ、他の人の髪を乾かすの、初めてだったんで緊張しました。いつもの職員の方とやり方が違ってるから、嫌がられてないかなとか、気になりました。\n女：そう。今日も皆さんの反応を見ながらやってみて、判断が難しい時があったら、すぐ職員に聞いてください。\n男：わかりました。\n\n男の学生は今日、何をしなければなりませんか。",
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-transcript-pdf-audio-crosscheck-v1",
+              "generatedAt": "2026-12-29T04:40:49.507Z",
+              "reviewedAt": "2026-12-29T04:40:49.507Z"
+            }
+          }
         }
       ]
     },
@@ -4377,7 +4683,58 @@
               "codeAnswer": 4,
               "answerText": "よりよい人材の確保につながった"
             }
-          ]
+          ],
+          "questionAudio": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-07/audio/387bbb97681c-n1-2022-07-choukai-main-point-q01.mp3",
+          "audioTranscript": {
+            "text": "セミナーで司会の女の人と社長が会社の取り組みについて話しています。社長は、取り組みの意外な効果は何だと言っていますか。意外な効果です。\n\n女：石田さんの会社では座禅の時間を導入されたとお聞きしましたが、詳しくお伺いできますか。\n男：はい。我が社では5年前から、朝に座禅の時間というのを導入しています。ただ、座禅と言いましても、自分の席で椅子に座ったまま目を閉じて、リラックスして静かに15分程度過ごすという取り組みです。業務開始前に静寂の時間を設けることで、オンとオフを切り替えることが当初の目的でした。\n女：はい。\n男：朝の座禅を続けていくうちに、この時間が、各自が抱えている課題について整理する時間となりました。以前にまして仕事に集中できるようになり、業務の効率化が進み、残業も減るなど、思いがけない影響がありました。この分ですと、社員の健康の促進も望めるのではないかと思っています。また、おかげさまで、この取り組みは社外でも評判となり、よりよい人材の確保につながるとよいなと期待しています。\n女：予想外の効果があったんですね。素晴らしい取り組みですね。\n\n社長は、取り組みの意外な効果は何だと言っていますか。",
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-transcript-pdf-audio-crosscheck-v1",
+              "generatedAt": "2026-12-29T04:40:49.507Z",
+              "reviewedAt": "2026-12-29T04:40:49.507Z"
+            }
+          },
+          "explanation": {
+            "summary": "Presiden direktur menyebut pekerjaan yang makin efisien dan lembur yang berkurang sebagai pengaruh yang tidak disangka (pilihan 2).",
+            "detail": "Soal ini menanyakan dampak tak terduga dari waktu zazen di perusahaan. Narator bahkan mengulang {意外|いがい}な{効果|こうか}です (dampak yang di luar dugaan), jadi tujuan awal dan harapan harus disisihkan.\nTujuan awalnya adalah memisahkan waktu kerja dan istirahat. Setelah berjalan, karyawan memakai waktu itu untuk menata masalah masing-masing, sehingga 「{業務|ぎょうむ}の{効率化|こうりつか}が{進|すす}み、{残業|ざんぎょう}も{減|へ}るなど、{思|おも}いがけない{影響|えいきょう}がありました」 (pekerjaan makin efisien, lembur pun berkurang, dan pengaruh ini tidak kami sangka).\nKata {思|おも}いがけない (tidak disangka) searti dengan {意外|いがい}な dalam pertanyaan, dan pemandu acara pun merangkumnya sebagai {予想外|よそうがい}の{効果|こうか}.",
+            "translation": "Mereka bisa lebih berkonsentrasi daripada sebelumnya, pekerjaan makin efisien, lembur pun berkurang, dan pengaruh seperti ini tidak kami sangka.",
+            "keyPoints": [
+              "{座禅|ざぜん}",
+              "{静寂|せいじゃく}",
+              "{当初|とうしょ}",
+              "{以前|いぜん}にまして",
+              "{思|おも}いがけない",
+              "この{分|ぶん}ですと"
+            ],
+            "choices": [
+              {
+                "codeAnswer": 1,
+                "reason": "「{仕事|しごと}のオンとオフが{切|き}り{替|か}えやすくなった」 (peralihan antara waktu kerja dan istirahat menjadi lebih mudah). Ini tujuan yang sudah dipasang sejak awal, bukan kejutan."
+              },
+              {
+                "codeAnswer": 2,
+                "reason": "「{業務|ぎょうむ}の{効率化|こうりつか}が{進|すす}んだ」 (pekerjaan makin efisien). Hal ini langsung disebut bersama {思|おも}いがけない{影響|えいきょう}."
+              },
+              {
+                "codeAnswer": 3,
+                "reason": "「{社員|しゃいん}の{健康|けんこう}が{促進|そくしん}された」 (kesehatan karyawan meningkat). Ia baru memperkirakannya dengan {望|のぞ}めるのではないか (mungkin bisa diharapkan), jadi belum terjadi."
+              },
+              {
+                "codeAnswer": 4,
+                "reason": "「よりよい{人材|じんざい}の{確保|かくほ}につながった」 (membuahkan tenaga kerja yang lebih baik). Ini pun masih harapan, terlihat dari {期待|きたい}しています (saya mengharapkannya)."
+              }
+            ],
+            "answerKeyDoubt": false,
+            "answerKeyDoubtNote": null,
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-explanation-v1",
+              "generatedAt": "2026-12-29T04:42:38.118Z",
+              "reviewedAt": "2026-12-29T04:43:07.000Z"
+            }
+          }
         },
         {
           "order": 2,
@@ -4401,7 +4758,58 @@
               "codeAnswer": 4,
               "answerText": "いらない家電を自分で処分した"
             }
-          ]
+          ],
+          "questionAudio": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-07/audio/9adcf24998df-n1-2022-07-choukai-main-point-q02.mp3",
+          "audioTranscript": {
+            "text": "ラジオで男の人が話しています。男の人は、引っ越しの料金を抑えるためにどうしたと言っていますか。\n\n男：春の引っ越しシーズンですね。僕も先日引っ越ししたんですが、引っ越しってお金がかかりますね。安いって評判の業者に頼もうと思ったんですが、ネットの口コミを見たら、作業が雑だってあったんで、前に頼んだことのある業者にお願いしました。平日だったらもっと安くなったんですが、今回はどうしても引っ越しの日が週末になっちゃって…。荷造りを頼めるサービスもあって、頼みたかったんですけど、やめました。他に料金を抑えられるところがなかったので。あ、僕はなかったんですけど、冷蔵庫とかいらない家電があったら、自分で処分の手続きをした方がいいですよ。代わりに処分してくれる引っ越し業者もありますが、高くついちゃうらしいです。\n\n男の人は、引っ越しの料金を抑えるためにどうしたと言っていますか。",
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-transcript-pdf-audio-crosscheck-v1",
+              "generatedAt": "2026-12-29T04:40:49.507Z",
+              "reviewedAt": "2026-12-29T04:40:49.507Z"
+            }
+          },
+          "explanation": {
+            "summary": "Pria itu sebenarnya ingin memakai jasa pengepakan, tetapi membatalkannya karena tidak ada biaya lain yang bisa ditekan, jadi ia mengepak sendiri (pilihan 3).",
+            "detail": "Soal ini menanyakan cara pria itu menekan biaya pindahan. Ia menyebut beberapa cara yang umum dipakai untuk berhemat, tetapi hampir semuanya tidak bisa ia jalankan.\nKuncinya ada pada jasa pengepakan: 「{頼|たの}みたかったんですけど、やめました」 (saya sebenarnya ingin memakainya, tetapi batal). Alasannya, 「{他|ほか}に{料金|りょうきん}を{抑|おさ}えられるところがなかったので」 (karena tidak ada bagian lain yang biayanya bisa ditekan).\nJasanya tidak dipakai berarti barang-barang dikemasnya sendiri. Kesimpulan ini tidak diucapkan langsung dan harus ditarik oleh pendengar.",
+            "translation": "Ada juga jasa pengepakan dan saya sebenarnya ingin memakainya, tetapi batal, karena tidak ada bagian lain yang biayanya bisa ditekan.",
+            "keyPoints": [
+              "{評判|ひょうばん}",
+              "{口|くち}コミ",
+              "{雑|ざつ}",
+              "{荷造|にづく}り",
+              "{抑|おさ}える",
+              "{高|たか}くつく"
+            ],
+            "choices": [
+              {
+                "codeAnswer": 1,
+                "reason": "「{安|やす}いと{評判|ひょうばん}の{業者|ぎょうしゃ}に{頼|たの}んだ」 (memakai jasa yang terkenal murah). Ia sempat berniat begitu, tetapi mundur setelah membaca ulasan bahwa kerjanya asal-asalan."
+              },
+              {
+                "codeAnswer": 2,
+                "reason": "「{平日|へいじつ}に{引|ひ}っ{越|こ}しをした」 (pindah pada hari kerja). Hari kerja memang lebih murah, tetapi kali ini ia terpaksa pindah pada akhir pekan."
+              },
+              {
+                "codeAnswer": 3,
+                "reason": "「{荷造|にづく}りをすべて{自分|じぶん}でした」 (mengepak semua barang sendiri). Itulah akibat dari batalnya memakai jasa pengepakan."
+              },
+              {
+                "codeAnswer": 4,
+                "reason": "「いらない{家電|かでん}を{自分|じぶん}で{処分|しょぶん}した」 (membuang sendiri alat elektronik yang tidak dipakai). Ini hanya saran untuk pendengar, sebab ia sendiri tidak punya barang seperti itu."
+              }
+            ],
+            "answerKeyDoubt": false,
+            "answerKeyDoubtNote": null,
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-explanation-v1",
+              "generatedAt": "2026-12-29T04:42:38.118Z",
+              "reviewedAt": "2026-12-29T04:43:07.000Z"
+            }
+          }
         },
         {
           "order": 3,
@@ -4425,7 +4833,58 @@
               "codeAnswer": 4,
               "answerText": "漫画の文化的価値を高めるため"
             }
-          ]
+          ],
+          "questionAudio": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-07/audio/6a8be81d1b2e-n1-2022-07-choukai-main-point-q03.mp3",
+          "audioTranscript": {
+            "text": "テレビでアナウンサーが漫画美術館の館長にインタビューしています。館長は、この美術館を建てた目的は何だと言っていますか。\n\n男：こちら、未来漫画美術館は今年開館15周年を迎え、漫画のファンの間でも話題になっています。館長の原さん、15周年おめでとうございます。\n女：ありがとうございます。\n男：原さんのお父様で、10年前に亡くなられた漫画家、原マコト先生がお造りになった美術館ということですが…。\n女：はい。父が若かった頃は、漫画の原稿は出版されてしまえば紙くずも同然の扱いだったそうです。それが、20年ぐらい前からは手書きの絵の価値が認められるようになり、人気作家のものとなれば高額で取引されるようになりました。きちんと保管する場所がないと盗まれたりするなんてこともあるんじゃないかと、父が申しておりました。\n男：その状況に、原先生は非常に危機感を抱かれたということでしょうか。\n女：はい。父の考えに賛同する他の漫画家の方からも原稿を寄贈していただき、美術館を設立し、保管することにしました。また、この事業は日本の漫画文化に貢献するものとして、政府から助成を受けることになりました。\n男：お父様の意志が立派に引き継がれているわけですね。\n\n館長は、この美術館を建てた目的は何だと言っていますか。",
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-transcript-pdf-audio-crosscheck-v1",
+              "generatedAt": "2026-12-29T04:40:49.507Z",
+              "reviewedAt": "2026-12-29T04:40:49.507Z"
+            }
+          },
+          "explanation": {
+            "summary": "Naskah komik yang makin mahal terancam dicuri bila tidak disimpan dengan baik, sehingga museum didirikan sebagai tempat menyimpannya (pilihan 2).",
+            "detail": "Soal ini menanyakan tujuan pendirian museum komik menurut kepalanya. Ia bercerita tentang ayahnya, komikus Hara, dan perubahan nasib naskah komik.\nDulu naskah dianggap seperti kertas bekas setelah terbit, tetapi sejak sekitar 20 tahun lalu mulai diperjualbelikan dengan harga tinggi. Ayahnya cemas karena 「きちんと{保管|ほかん}する{場所|ばしょ}がないと{盗|ぬす}まれたりする」 (kalau tidak ada tempat penyimpanan yang layak, naskah bisa dicuri).\nKecemasan itu dijawab dengan tindakan: 「{美術館|びじゅつかん}を{設立|せつりつ}し、{保管|ほかん}することにしました」 (kami mendirikan museum dan menyimpannya). Jadi tujuannya adalah menyediakan tempat menyimpan naskah.",
+            "translation": "Para komikus lain yang sependapat dengan ayah saya juga menyumbangkan naskah mereka, lalu kami mendirikan museum untuk menyimpannya.",
+            "keyPoints": [
+              "{同然|どうぜん}",
+              "{高額|こうがく}",
+              "{保管|ほかん}",
+              "{危機感|ききかん}を{抱|いだ}く",
+              "{賛同|さんどう}する",
+              "{寄贈|きぞう}"
+            ],
+            "choices": [
+              {
+                "codeAnswer": 1,
+                "reason": "「{漫画|まんが}のファンを{観光客|かんこうきゃく}として{集|あつ}めるため」 (untuk menarik penggemar komik sebagai wisatawan). Penyiar hanya mengatakan museum itu ramai dibicarakan penggemar."
+              },
+              {
+                "codeAnswer": 2,
+                "reason": "「{原稿|げんこう}の{保存|ほぞん}{場所|ばしょ}を{確保|かくほ}するため」 (untuk memastikan ada tempat menyimpan naskah). Kata {保存|ほぞん} di sini menggantikan {保管|ほかん} dalam wawancara."
+              },
+              {
+                "codeAnswer": 3,
+                "reason": "「{手書|てが}きの{原稿|げんこう}の{魅力|みりょく}を{伝|つた}えるため」 (untuk menyampaikan daya tarik naskah tulisan tangan). Nilai gambar tangan memang disebut, tetapi sebagai penyebab harganya naik."
+              },
+              {
+                "codeAnswer": 4,
+                "reason": "「{漫画|まんが}の{文化的|ぶんかてき}{価値|かち}を{高|たか}めるため」 (untuk meningkatkan nilai budaya komik). Sumbangan bagi budaya komik disebut sebagai alasan pemerintah memberi bantuan dana, bukan tujuan pendiriannya."
+              }
+            ],
+            "answerKeyDoubt": false,
+            "answerKeyDoubtNote": null,
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-explanation-v1",
+              "generatedAt": "2026-12-29T04:42:38.118Z",
+              "reviewedAt": "2026-12-29T04:43:07.000Z"
+            }
+          }
         },
         {
           "order": 4,
@@ -4449,7 +4908,58 @@
               "codeAnswer": 4,
               "answerText": "魚に傷がつかなくなったこと"
             }
-          ]
+          ],
+          "questionAudio": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-07/audio/3bda049660c6-n1-2022-07-choukai-main-point-q04.mp3",
+          "audioTranscript": {
+            "text": "テレビでアナウンサーが機械メーカーの社長にインタビューしています。社長は客に何が一番喜ばれていると言っていますか。\n\n女：今日は株式会社「富士」の小山社長にお話を伺います。御社で開発された、海水から氷を作る製氷機、注文が殺到しているそうですね。製品について少し詳しくお伺いできますか。\n男：はい。魚の冷蔵用の氷を作る機械なんですが、手頃な価格で、小型の船にも設置できるサイズが最大の特徴です。魚は捕獲したら、鮮度保持のため、すぐに冷却しなければなりません。ですから、船には大量の氷が必要となります。ところが、従来の製品は非常に大型のため、陸上で氷を作り、それを船に積むという作業が必要で、これが本当に大変な作業だったんです。\n女：なるほど。その作業がなくなったと。では、今は船で氷が作れるんですね。\n男：ええ。港を出る際に氷を積まなくて済む分、燃料費などのコストが削減できます。つまり、捕れる魚の量は同じでも、高い利益が見込めるわけです。何よりこの点が好評を得ています。お客様にはやっぱり重要な点ですよね。\n女：そうですか。氷も以前とは異なっていると伺いましたが…。\n男：はい。海水から粒の小さな氷を作るんですが、この氷で魚を隙間なく包み込むと、魚は動きませんし、傷むことも少ないんですよ。\n\n社長は客に何が一番喜ばれていると言っていますか。",
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-transcript-pdf-audio-crosscheck-v1",
+              "generatedAt": "2026-12-29T04:40:49.507Z",
+              "reviewedAt": "2026-12-29T04:40:49.507Z"
+            }
+          },
+          "explanation": {
+            "summary": "Biaya bahan bakar berkurang sehingga keuntungan naik walaupun tangkapannya sama, dan hal itulah yang menurut presiden direktur paling disambut baik (pilihan 2).",
+            "detail": "Soal ini menanyakan apa yang paling disukai pelanggan dari mesin pembuat es itu. Presiden direktur menyebut beberapa kelebihan, jadi perlu didengar bagian yang ia beri tekanan.\nKarena es dibuat di kapal, kapal tidak perlu memuat es saat meninggalkan pelabuhan dan biaya bahan bakarnya turun. Hasilnya, 「{捕|と}れる{魚|さかな}の{量|りょう}は{同|おな}じでも、{高|たか}い{利益|りえき}が{見込|みこ}めるわけです」 (walaupun jumlah ikan yang ditangkap sama, keuntungan yang tinggi bisa diharapkan).\nTepat sesudahnya ia berkata 「{何|なに}よりこの{点|てん}が{好評|こうひょう}を{得|え}ています」 (hal inilah yang paling disambut baik). Kata {何|なに}より (lebih dari apa pun) sepadan dengan {一番|いちばん} dalam pertanyaan.",
+            "translation": "Artinya, walaupun jumlah ikan yang ditangkap sama, keuntungan yang tinggi bisa diharapkan. Hal inilah yang paling disambut baik.",
+            "keyPoints": [
+              "{殺到|さっとう}",
+              "{手頃|てごろ}",
+              "{鮮度|せんど}{保持|ほじ}",
+              "{見込|みこ}める",
+              "{何|なに}より",
+              "{好評|こうひょう}を{得|え}る"
+            ],
+            "choices": [
+              {
+                "codeAnswer": 1,
+                "reason": "「{氷|こおり}を{積|つ}む{作業|さぎょう}の{負担|ふたん}がなくなったこと」 (hilangnya beban memuat es). Pekerjaan berat itu memang tidak ada lagi, tetapi yang ditekankannya adalah keuntungan yang muncul dari situ."
+              },
+              {
+                "codeAnswer": 2,
+                "reason": "「{利益|りえき}が{増|ふ}えたこと」 (bertambahnya keuntungan). Inilah hal yang ditunjuk oleh この{点|てん}."
+              },
+              {
+                "codeAnswer": 3,
+                "reason": "「{海水|かいすい}から{質|しつ}のよい{氷|こおり}が{作|つく}れること」 (bisa membuat es bermutu dari air laut). Es berbutir kecil dari air laut baru dibahas belakangan sebagai kelebihan tambahan."
+              },
+              {
+                "codeAnswer": 4,
+                "reason": "「{魚|さかな}に{傷|きず}がつかなくなったこと」 (ikan tidak lagi tergores). Ia mengatakan ikan jarang rusak, tetapi tidak menyebutnya sebagai hal yang paling disukai pelanggan."
+              }
+            ],
+            "answerKeyDoubt": false,
+            "answerKeyDoubtNote": null,
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-explanation-v1",
+              "generatedAt": "2026-12-29T04:42:38.118Z",
+              "reviewedAt": "2026-12-29T04:43:07.000Z"
+            }
+          }
         },
         {
           "order": 5,
@@ -4473,7 +4983,58 @@
               "codeAnswer": 4,
               "answerText": "価値観の近い友人とチームを組んだこと"
             }
-          ]
+          ],
+          "questionAudio": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-07/audio/1f8234168cee-n1-2022-07-choukai-main-point-q05.mp3",
+          "audioTranscript": {
+            "text": "ソフトウェア開発のコンテストで、司会者の女の人と高校生が話しています。高校生は優勝できた理由は何だと言っていますか。\n\n女：高校生によるコンピューターのソフトウェア開発のコンテスト、優勝チーム、西山高校のリーダー、鈴木さんです。おめでとうございます。\n男：ありがとうございます。\n女：では、開発されたソフトウェアについて説明してもらえますか。\n男：はい。僕たちは虫が大好きで、僕たちのような虫好きの人が虫の観察をより楽しめたらいいなぁと思ったのがきっかけで、このソフトを開発しました。虫を見つけた時に、インターネット接続された携帯機器などで撮影すると、自動的にデータベースから検索されて、虫の名前がわかります。そして、わかった虫の名前と撮影時の場所が自動で記録されます。\n女：素晴らしいですね。\n男：自分たちが興味があることだったので、夢中になってやりました。\n女：そうですか。勝利の決め手は何でしょうか。\n男：うーん、試作品ができた段階で小学生に頼んで実際に使ってもらい、その声を基に改良を重ねたことが結果に結びついたのかなと思います。価値観が近い友達とチームを組んでできたので、とても楽しかったです。\n\n高校生は優勝できた理由は何だと言っていますか。",
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-transcript-pdf-audio-crosscheck-v1",
+              "generatedAt": "2026-12-29T04:40:49.507Z",
+              "reviewedAt": "2026-12-29T04:40:49.507Z"
+            }
+          },
+          "explanation": {
+            "summary": "Menurut Suzuki, kemenangan itu berkat perbaikan berulang berdasarkan masukan anak-anak SD yang mencoba purwarupanya (pilihan 3).",
+            "detail": "Soal ini menanyakan alasan timnya menang menurut siswa SMA itu. Hampir semua pilihan terdengar dalam percakapan, tetapi hanya satu yang ia hubungkan dengan hasil lomba.\nTitik pentingnya adalah pertanyaan pemandu acara tentang {勝利|しょうり}の{決|き}め{手|て} (faktor penentu kemenangan). Siswa itu menjawab bahwa purwarupanya dicoba oleh anak SD, lalu 「その{声|こえ}を{基|もと}に{改良|かいりょう}を{重|かさ}ねたことが{結果|けっか}に{結|むす}びついたのかなと{思|おも}います」 (mungkin perbaikan berulang berdasarkan suara mereka itulah yang membuahkan hasil).\nKata {声|こえ} di sini berarti pendapat, dan ungkapan {結果|けっか}に{結|むす}びつく menandai sebab kemenangan.",
+            "translation": "Pada tahap purwarupa, kami meminta anak-anak SD benar-benar memakainya, dan mungkin perbaikan berulang berdasarkan masukan merekalah yang membuahkan hasil.",
+            "keyPoints": [
+              "きっかけ",
+              "{決|き}め{手|て}",
+              "{試作品|しさくひん}",
+              "～を{基|もと}に",
+              "{改良|かいりょう}を{重|かさ}ねる",
+              "{結果|けっか}に{結|むす}びつく"
+            ],
+            "choices": [
+              {
+                "codeAnswer": 1,
+                "reason": "「{虫好|むしず}きの{人|ひと}が{何|なに}が{欲|ほ}しいか{調|しら}べたこと」 (menyelidiki apa yang diinginkan pencinta serangga). Mereka ingin membuat pencinta serangga lebih senang, tetapi tidak ada cerita tentang penyelidikan seperti itu."
+              },
+              {
+                "codeAnswer": 2,
+                "reason": "「{自分|じぶん}たちの{興味|きょうみ}を{追求|ついきゅう}したこと」 (mengejar minat sendiri). Minat membuat mereka asyik mengerjakannya, tetapi hal ini diucapkan sebelum pertanyaan tentang kemenangan."
+              },
+              {
+                "codeAnswer": 3,
+                "reason": "「{子供|こども}たちの{意見|いけん}を{基|もと}に{改良|かいりょう}したこと」 (memperbaikinya berdasarkan pendapat anak-anak). Yang dimaksud anak-anak adalah murid SD yang mencoba purwarupanya."
+              },
+              {
+                "codeAnswer": 4,
+                "reason": "「{価値観|かちかん}の{近|ちか}い{友人|ゆうじん}とチームを{組|く}んだこと」 (membentuk tim dengan teman yang sepandangan). Hal ini ia sebut sebagai alasan pengerjaannya menyenangkan, bukan alasan menang."
+              }
+            ],
+            "answerKeyDoubt": false,
+            "answerKeyDoubtNote": null,
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-explanation-v1",
+              "generatedAt": "2026-12-29T04:42:38.118Z",
+              "reviewedAt": "2026-12-29T04:43:07.000Z"
+            }
+          }
         },
         {
           "order": 6,
@@ -4497,7 +5058,58 @@
               "codeAnswer": 4,
               "answerText": "客に満足してもらうこと"
             }
-          ]
+          ],
+          "questionAudio": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-07/audio/0d7340c4bb24-n1-2022-07-choukai-main-point-q06.mp3",
+          "audioTranscript": {
+            "text": "テレビでアナウンサーの男の人とレストランの社長が話しています。社長がレストラン経営で一番大切にしていることは何ですか。\n\n男：大人気のレストラン桜の経営者の本田さんにお話を伺います。ランチ1日限定100食、お昼のみの営業ということですが、どうしてこのような経営方針をとられているのですか。\n女：従業員の働く意欲を維持するためです。100食という上限が決まっていると、それに達したら終われるので、お客様が多く来店し、忙しくなっても頑張れますが、上限がなく時間で区切ると、お客様が多ければ多いほど大変に感じます。\n男：ああ、なるほど。そうやって売り切れを毎日の目標にすると、残った食品を捨てるといった食品ロスもほとんどないのではないですか。\n女：食品ロスはほぼないと言えますね。それによってお店の利益も上がります。\n男：ただ、夜も営業した方が売り上げは増えるのではないかと思うのですが…。\n女：確かにその通りです。ただ、ランチだけにしているのは、何より私と従業員のみんなが無理なく働くためで、経営の柱なんです。昼だけ開けていると言っても、仕込みも片付けもあって、労働時間はちょうど9時から5時くらいなんですよ。\n男：昼だけの営業というのは、お客さんにとっては不便なのではないでしょうか。\n女：その側面はあるかと思います。ただ、その分、妥協しない商品の提供とサービスを心がけているので、お客様に満足いただけているのではないかと思っています。\n\n社長がレストラン経営で一番大切にしていることは何ですか。",
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-transcript-pdf-audio-crosscheck-v1",
+              "generatedAt": "2026-12-29T04:40:49.507Z",
+              "reviewedAt": "2026-12-29T04:40:49.507Z"
+            }
+          },
+          "explanation": {
+            "summary": "Buka hanya saat makan siang dimaksudkan agar ia dan pegawainya bekerja tanpa memaksakan diri, dan itulah yang ia sebut tiang usahanya (pilihan 1).",
+            "detail": "Soal ini menanyakan hal yang paling diutamakan presiden direktur dalam mengelola restorannya. Restoran itu hanya buka siang dan membatasi 100 porsi sehari, dan penyiar menanyakan alasannya.\nSejak awal ia menjawab bahwa tujuannya menjaga semangat kerja pegawai. Ketika ditanya mengapa tidak buka malam, ia menegaskannya lagi: 「{何|なに}より{私|わたし}と{従業員|じゅうぎょういん}のみんなが{無理|むり}なく{働|はたら}くためで、{経営|けいえい}の{柱|はしら}なんです」 (terutama supaya saya dan semua pegawai bisa bekerja tanpa memaksakan diri, dan itulah tiang usaha kami).\nUngkapan {何|なに}より (terutama) dan {柱|はしら} (tiang) menunjukkan bahwa inilah prioritas utamanya.",
+            "translation": "Kami hanya buka saat makan siang terutama supaya saya dan semua pegawai bisa bekerja tanpa memaksakan diri, dan itulah tiang usaha kami.",
+            "keyPoints": [
+              "{限定|げんてい}",
+              "{意欲|いよく}を{維持|いじ}する",
+              "{上限|じょうげん}",
+              "{無理|むり}なく",
+              "{柱|はしら}",
+              "{妥協|だきょう}しない"
+            ],
+            "choices": [
+              {
+                "codeAnswer": 1,
+                "reason": "「{負担|ふたん}のない{働|はたら}き{方|かた}をすること」 (bekerja tanpa beban berlebih). Isinya sama dengan {無理|むり}なく{働|はたら}く dalam wawancara."
+              },
+              {
+                "codeAnswer": 2,
+                "reason": "「{食品|しょくひん}ロスを{減|へ}らすこと」 (mengurangi makanan terbuang). Makanan yang terbuang memang hampir tidak ada, tetapi itu akibat dari sistem 100 porsi dan diangkat oleh penyiar."
+              },
+              {
+                "codeAnswer": 3,
+                "reason": "「{売|う}り{上|あ}げを{伸|の}ばすこと」 (menaikkan penjualan). Ia mengakui penjualan akan naik kalau buka malam, tetapi tetap tidak melakukannya."
+              },
+              {
+                "codeAnswer": 4,
+                "reason": "「{客|きゃく}に{満足|まんぞく}してもらうこと」 (membuat pelanggan puas). Kepuasan pelanggan dijaga lewat mutu, sebagai imbangan atas jam buka yang kurang praktis."
+              }
+            ],
+            "answerKeyDoubt": false,
+            "answerKeyDoubtNote": null,
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-explanation-v1",
+              "generatedAt": "2026-12-29T04:42:38.118Z",
+              "reviewedAt": "2026-12-29T04:43:07.000Z"
+            }
+          }
         },
         {
           "order": 7,
@@ -4521,7 +5133,59 @@
               "codeAnswer": 4,
               "answerText": "建設的な議論の方法を学ぶこと"
             }
-          ]
+          ],
+          "questionAudio": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-07/audio/dfa28aa0f865-n1-2022-07-choukai-main-point-q07.mp3",
+          "audioTranscript": {
+            "text": "大学の授業で先生が話しています。先生はこの授業の一番の目的は何だと言っていますか。\n\n男：この社会文化概論の授業では、毎回、社会と文化に関連する様々なテーマを扱っていきます。皆さんは社会と文化を分けて考えているかもしれませんが、それらはつながりがあることを理解していくことが大切です。授業は講義と討論の組み合わせで行います。講義や討論を通して、文化と社会とのつながりを考えた上で、現在社会で起きていることを自分の身近なこととして捉えることが、この授業の目指すところです。そのためにも、それぞれのテーマに基づいて建設的な議論を進めていきましょう。\n\n先生はこの授業の一番の目的は何だと言っていますか。",
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-transcript-pdf-audio-crosscheck-v1",
+              "generatedAt": "2026-12-29T04:40:49.507Z",
+              "reviewedAt": "2026-12-29T04:40:49.507Z"
+            }
+          },
+          "explanation": {
+            "summary": "Sasaran kuliah itu adalah memandang kejadian di masyarakat sebagai sesuatu yang dekat dengan diri sendiri (pilihan 3).",
+            "detail": "Soal ini menanyakan tujuan utama kuliah pengantar masyarakat dan budaya. Dosen menyebut beberapa hal penting, sehingga perlu dicari ungkapan yang berarti tujuan.\nUngkapan itu adalah {目指|めざ}すところ (hal yang dituju). Isinya, 「{現在|げんざい}{社会|しゃかい}で{起|お}きていることを{自分|じぶん}の{身近|みぢか}なこととして{捉|とら}えること」 (memandang hal yang sedang terjadi di masyarakat sebagai sesuatu yang dekat dengan diri sendiri).\nMemahami hubungan budaya dan masyarakat adalah langkah sebelumnya, ditandai dengan 「{考|かんが}えた{上|うえ}で」 (setelah memikirkannya). Diskusi adalah cara untuk sampai ke tujuan itu.",
+            "translation": "Memandang hal yang sedang terjadi di masyarakat sebagai sesuatu yang dekat dengan diri sendiri, itulah yang dituju kuliah ini.",
+            "keyPoints": [
+              "{概論|がいろん}",
+              "{講義|こうぎ}",
+              "{討論|とうろん}",
+              "～た{上|うえ}で",
+              "{身近|みぢか}",
+              "{捉|とら}える",
+              "{建設的|けんせつてき}"
+            ],
+            "choices": [
+              {
+                "codeAnswer": 1,
+                "reason": "「さまざまな{文化|ぶんか}を{比較|ひかく}すること」 (membandingkan berbagai budaya). Kata {様々|さまざま}な dipakai untuk tema kuliah, dan tidak ada pembicaraan tentang membandingkan budaya."
+              },
+              {
+                "codeAnswer": 2,
+                "reason": "「{社会|しゃかい}と{文化|ぶんか}を{分|わ}けて{考|かんが}えること」 (memikirkan masyarakat dan budaya secara terpisah). Ini justru anggapan mahasiswa yang ingin diluruskan dosen."
+              },
+              {
+                "codeAnswer": 3,
+                "reason": "「{社会|しゃかい}と{自分|じぶん}を{関連|かんれん}させて{考|かんが}えること」 (memikirkan masyarakat dalam kaitannya dengan diri sendiri). Isinya merangkum kalimat yang memuat {目指|めざ}すところ."
+              },
+              {
+                "codeAnswer": 4,
+                "reason": "「{建設的|けんせつてき}な{議論|ぎろん}の{方法|ほうほう}を{学|まな}ぶこと」 (mempelajari cara berdiskusi yang membangun). Diskusi yang membangun diajak dilakukan そのために (demi tujuan itu), jadi hanya sarana."
+              }
+            ],
+            "answerKeyDoubt": false,
+            "answerKeyDoubtNote": null,
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-explanation-v1",
+              "generatedAt": "2026-12-29T04:42:38.118Z",
+              "reviewedAt": "2026-12-29T04:43:07.000Z"
+            }
+          }
         }
       ]
     },
@@ -4554,7 +5218,58 @@
               "codeAnswer": 4,
               "answerText": "新商品を生み出す方法"
             }
-          ]
+          ],
+          "questionAudio": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-07/audio/f5ca19283df6-n1-2022-07-choukai-outline-q01.mp3",
+          "audioTranscript": {
+            "text": "テレビでアナウンサーの男の人が文具メーカーの女の人にインタビューしています。\n\n男：文具メーカーの競争が激しい中、こちらの会社の文具はユニークで人気があるそうですね。\n女：おかげさまで。特にノートやペンの開発に力を入れています。ベテラン社員が中心になって商品の企画と開発を行っていた時期が長かったんですが、5年前から、入社間もない社員のアイデアも積極的に取り入れようということになりました。そこで、開発チームに新入社員を入れ、新入社員に企画案を出してもらうことにしました。経験が浅いため、発想するものの中には実現不可能だったり、一見くだらないと思えるものも多いんですが、その発想に対してみんなで一緒に意見を出し合うことによって、良いものに発展することもあります。\n\n文具メーカーの女の人は何について話していますか。\n\n1 今後開発予定の商品\n2 ベテラン社員の企画力の高さ\n3 売れる文具に必要な条件\n4 新商品を生み出す方法",
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-transcript-pdf-audio-crosscheck-v1",
+              "generatedAt": "2026-12-29T04:40:49.507Z",
+              "reviewedAt": "2026-12-29T04:40:49.507Z"
+            }
+          },
+          "explanation": {
+            "summary": "Ia menceritakan bagaimana ide pegawai baru diolah bersama hingga menjadi produk yang bagus, jadi pokoknya adalah cara melahirkan produk baru (pilihan 4).",
+            "detail": "Soal ini menanyakan pokok pembicaraan perempuan dari perusahaan alat tulis itu. Penyiar membuka dengan memuji alat tulisnya yang unik, dan jawabannya menerangkan dari mana produk seperti itu berasal.\nDulu perencanaan dan pengembangan dipegang pegawai senior. Sejak lima tahun lalu pegawai baru dimasukkan ke tim pengembangan dan diminta mengajukan rencana produk.\nIde mereka banyak yang mustahil atau tampak sepele, tetapi 「みんなで{一緒|いっしょ}に{意見|いけん}を{出|だ}し{合|あ}うことによって、{良|よ}いものに{発展|はってん}することもあります」 (dengan bersama-sama saling mengemukakan pendapat, ide itu kadang berkembang menjadi sesuatu yang bagus). Semua ini menggambarkan proses lahirnya produk baru.",
+            "translation": "Dengan bersama-sama saling mengemukakan pendapat tentang ide itu, kadang ide tersebut berkembang menjadi sesuatu yang bagus.",
+            "keyPoints": [
+              "{力|ちから}を{入|い}れる",
+              "{企画案|きかくあん}",
+              "{入社|にゅうしゃ}{間|ま}もない",
+              "{取|と}り{入|い}れる",
+              "{一見|いっけん}",
+              "{発想|はっそう}"
+            ],
+            "choices": [
+              {
+                "codeAnswer": 1,
+                "reason": "「{今後|こんご}{開発|かいはつ}{予定|よてい}の{商品|しょうひん}」 (produk yang akan dikembangkan). Buku catatan dan pena disebut sebagai bidang andalan, tetapi tidak ada produk mendatang yang diperkenalkan."
+              },
+              {
+                "codeAnswer": 2,
+                "reason": "「ベテラン{社員|しゃいん}の{企画力|きかくりょく}の{高|たか}さ」 (tingginya kemampuan perencanaan pegawai senior). Pegawai senior hanya muncul sebagai cara lama sebelum pegawai baru dilibatkan."
+              },
+              {
+                "codeAnswer": 3,
+                "reason": "「{売|う}れる{文具|ぶんぐ}に{必要|ひつよう}な{条件|じょうけん}」 (syarat agar alat tulis laku). Syarat seperti harga atau fungsi tidak dibahas sama sekali."
+              },
+              {
+                "codeAnswer": 4,
+                "reason": "「{新商品|しんしょうひん}を{生|う}み{出|だ}す{方法|ほうほう}」 (cara melahirkan produk baru). Pilihan ini mencakup ide pegawai baru dan pengolahannya oleh seluruh tim."
+              }
+            ],
+            "answerKeyDoubt": false,
+            "answerKeyDoubtNote": null,
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-explanation-v1",
+              "generatedAt": "2026-12-29T04:42:38.118Z",
+              "reviewedAt": "2026-12-29T04:43:07.000Z"
+            }
+          }
         },
         {
           "order": 2,
@@ -4578,7 +5293,58 @@
               "codeAnswer": 4,
               "answerText": "要約サービスの利用のすすめ"
             }
-          ]
+          ],
+          "questionAudio": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-07/audio/9e770e3cbc0f-n1-2022-07-choukai-outline-q02.mp3",
+          "audioTranscript": {
+            "text": "会社で部長が話しています。\n\n男：この度、我が社では、本の要約サイトが利用できるように法人契約を結ぶことになりました。これは、本の内容を短く要約して提供してくれるサービスです。社員の皆さんは、サイト内の本の要約が読み放題となるわけです。サービスの対象となる本は、主にビジネスや政治経済関連のもので、1冊分の内容が4千字程度にまとめられています。つまり、1冊につき10分ほどで概要がわかります。営業先でお客様からのご要望を伺う際に、ビジネスに関する知識や最新の情報が不足していると、せっかくのビジネスチャンスを逃すばかりか、お客様の信頼まで失いかねません。幅広い知識は武器だと心得、活用しましょう。\n\n部長は何について話していますか。\n\n1 人気がある本の要約サイト\n2 客へ提供する新しいサービス\n3 効率的に仕事を進める方法\n4 要約サービスの利用のすすめ",
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-transcript-pdf-audio-crosscheck-v1",
+              "generatedAt": "2026-12-29T04:40:49.507Z",
+              "reviewedAt": "2026-12-29T04:40:49.507Z"
+            }
+          },
+          "explanation": {
+            "summary": "Kepala bagian memperkenalkan situs ringkasan buku yang dilanggan perusahaan, lalu mengajak pegawai memakainya (pilihan 4).",
+            "detail": "Soal ini menanyakan pokok pembicaraan kepala bagian kepada para pegawai. Ia mengumumkan bahwa perusahaan akan membuat kontrak agar situs ringkasan buku bisa dipakai.\nSesudah itu ia menyebut keunggulannya: ringkasan bisa dibaca sepuasnya, dan isi satu buku bisa dipahami dalam sekitar sepuluh menit. Ia juga memperingatkan bahwa kurangnya pengetahuan dapat menghilangkan peluang bisnis dan kepercayaan pelanggan.\nSemuanya bermuara pada ajakan di akhir, 「{幅広|はばひろ}い{知識|ちしき}は{武器|ぶき}だと{心得|こころえ}、{活用|かつよう}しましょう」 (sadarilah bahwa pengetahuan yang luas adalah senjata, dan mari manfaatkan layanan ini). Kata すすめ (anjuran) pada pilihan jawaban sesuai dengan ajakan ini.",
+            "translation": "Sadarilah bahwa pengetahuan yang luas adalah senjata, dan mari manfaatkan layanan ini.",
+            "keyPoints": [
+              "{法人|ほうじん}{契約|けいやく}",
+              "{読|よ}み{放題|ほうだい}",
+              "{概要|がいよう}",
+              "～ばかりか",
+              "～かねません",
+              "{心得|こころえ}る"
+            ],
+            "choices": [
+              {
+                "codeAnswer": 1,
+                "reason": "「{人気|にんき}がある{本|ほん}の{要約|ようやく}サイト」 (situs ringkasan buku yang populer). Situsnya memang dijelaskan, tetapi tidak dikatakan populer, dan tujuannya bukan sekadar memperkenalkan."
+              },
+              {
+                "codeAnswer": 2,
+                "reason": "「{客|きゃく}へ{提供|ていきょう}する{新|あたら}しいサービス」 (layanan baru untuk pelanggan). Pemakai layanan ini adalah pegawai, bukan pelanggan."
+              },
+              {
+                "codeAnswer": 3,
+                "reason": "「{効率的|こうりつてき}に{仕事|しごと}を{進|すす}める{方法|ほうほう}」 (cara bekerja dengan efisien). Yang menjadi singkat adalah waktu memahami isi buku, sedangkan cara mengatur pekerjaan tidak dibahas."
+              },
+              {
+                "codeAnswer": 4,
+                "reason": "「{要約|ようやく}サービスの{利用|りよう}のすすめ」 (anjuran memakai layanan ringkasan). Penjelasan, alasan, dan kalimat penutupnya semua mengarah ke sini."
+              }
+            ],
+            "answerKeyDoubt": false,
+            "answerKeyDoubtNote": null,
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-explanation-v1",
+              "generatedAt": "2026-12-29T04:42:38.118Z",
+              "reviewedAt": "2026-12-29T04:43:07.000Z"
+            }
+          }
         },
         {
           "order": 3,
@@ -4602,7 +5368,58 @@
               "codeAnswer": 4,
               "answerText": "チームでの結果の出し方"
             }
-          ]
+          ],
+          "questionAudio": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-07/audio/97311a308e0b-n1-2022-07-choukai-outline-q03.mp3",
+          "audioTranscript": {
+            "text": "大学の就職説明会で、大学の女の職員がある会社の人事担当の人にインタビューしています。\n\n女：森川産業人事課の中山さんにお話を伺います。早速ですが、採用試験のグループディスカッションについてお話を伺いたいと思います。\n男：弊社ではチームで仕事を進めることが多く、チームワークが大事になってくるため、二次試験でグループディスカッションを行っています。\n女：二次試験では、具体的に学生のどのような点を見ているのでしょうか。\n男：一次試験の書類選考ではわかりにくい、集団の中でどんな役割を果たす人なのかを見ています。人間性やリーダーシップ、協調性などです。\n女：そうですか。\n男：グループディスカッションでは、自分にとって詳しくない分野のテーマに当たることもあるかと思います。でも、私たちは学生の知識や専門性より、集団で結論を出すまでの過程を重視しています。\n女：では、テーマについて詳しくなくても心配する必要はないと。\n男：そうですね。たとえ自分が詳しくない分野でも、グループとして最高の結果を出すために自分には何ができるのかを考えてほしいと思っています。\n女：自分の役割を考えてチームに貢献する姿勢というのは、社会に出てから大切ですからね。今日は貴重なお話、ありがとうございました。\n\n人事担当の人は何について話していますか。\n\n1 採用選考の過程で重視していること\n2 入社前に勉強してほしいこと\n3 最近の就職希望者の傾向\n4 チームでの結果の出し方",
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-transcript-pdf-audio-crosscheck-v1",
+              "generatedAt": "2026-12-29T04:40:49.507Z",
+              "reviewedAt": "2026-12-29T04:40:49.507Z"
+            }
+          },
+          "explanation": {
+            "summary": "Staf personalia menerangkan hal yang diamati dan dinilai dalam diskusi kelompok, yaitu bagian dari proses seleksi pegawai (pilihan 1).",
+            "detail": "Soal ini menanyakan pokok pembicaraan pria bagian personalia. Pertanyaan dari staf universitas berpusat pada diskusi kelompok di ujian tahap kedua, dan ia menjawab apa yang dilihat perusahaan di sana.\nPertama, yang dilihat adalah peran seseorang di dalam kelompok, misalnya kepribadian, kepemimpinan, dan kemampuan bekerja sama. Kemudian ia menegaskan bahwa pengetahuan bukan yang utama: 「{集団|しゅうだん}で{結論|けつろん}を{出|だ}すまでの{過程|かてい}を{重視|じゅうし}しています」 (kami mementingkan proses sampai kelompok menghasilkan kesimpulan).\nKata {重視|じゅうし} (mementingkan) muncul juga pada pilihan yang benar, dan isinya memang tentang penilaian dalam {採用|さいよう}{選考|せんこう} (seleksi penerimaan pegawai).",
+            "translation": "Namun, daripada pengetahuan atau keahlian mahasiswa, kami lebih mementingkan proses sampai kelompok menghasilkan kesimpulan.",
+            "keyPoints": [
+              "{弊社|へいしゃ}",
+              "{書類|しょるい}{選考|せんこう}",
+              "{役割|やくわり}を{果|は}たす",
+              "{協調性|きょうちょうせい}",
+              "{過程|かてい}",
+              "{重視|じゅうし}"
+            ],
+            "choices": [
+              {
+                "codeAnswer": 1,
+                "reason": "「{採用|さいよう}{選考|せんこう}の{過程|かてい}で{重視|じゅうし}していること」 (hal yang dipentingkan dalam proses seleksi pegawai). Semua jawabannya menjelaskan apa yang dinilai perusahaan dari pelamar."
+              },
+              {
+                "codeAnswer": 2,
+                "reason": "「{入社前|にゅうしゃまえ}に{勉強|べんきょう}してほしいこと」 (hal yang perlu dipelajari sebelum masuk perusahaan). Ia justru mengatakan pengetahuan tentang suatu bidang tidak diutamakan."
+              },
+              {
+                "codeAnswer": 3,
+                "reason": "「{最近|さいきん}の{就職|しゅうしょく}{希望者|きぼうしゃ}の{傾向|けいこう}」 (kecenderungan pencari kerja belakangan ini). Tidak ada uraian tentang seperti apa para pelamar sekarang."
+              },
+              {
+                "codeAnswer": 4,
+                "reason": "「チームでの{結果|けっか}の{出|だ}し{方|かた}」 (cara mencapai hasil sebagai tim). Kata チーム dan {結果|けっか} terdengar berkali-kali, tetapi cara mencapainya tidak diajarkan. Yang dibicarakan adalah sikap yang dinilai."
+              }
+            ],
+            "answerKeyDoubt": false,
+            "answerKeyDoubtNote": null,
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-explanation-v1",
+              "generatedAt": "2026-12-29T04:42:38.118Z",
+              "reviewedAt": "2026-12-29T04:43:07.000Z"
+            }
+          }
         },
         {
           "order": 4,
@@ -4626,7 +5443,59 @@
               "codeAnswer": 4,
               "answerText": "運営上の課題"
             }
-          ]
+          ],
+          "questionAudio": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-07/audio/64c8143d13c3-n1-2022-07-choukai-outline-q04.mp3",
+          "audioTranscript": {
+            "text": "講演会で消費者問題の専門家が話しています。\n\n男：近年、日本でもインターネット上で不用品などの売買取引をするオークションサイトが普及しています。一般の人も気軽に出品でき、定価よりも安い値段で手に入れられることが多いためです。その一方で、人気のある商品を買い占めて高額で別の人に売るという転売を行ったりする場合があります。特に高額転売に関しては、一部の商品以外は現在取り締まる法律がありません。サイト側の自主規制に委ねられていますが、十分とは言えません。他にも、出品に関するガイドラインが十分整備されていないことや、受け渡し方法の取り決めなど、早急な改善が必要です。\n\n専門家はオークションサイトの何について話していますか。\n\n1 買い手にとってのメリット\n2 売買における禁止事項\n3 新しくなったガイドライン\n4 運営上の課題",
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-transcript-pdf-audio-crosscheck-v1",
+              "generatedAt": "2026-12-29T04:40:49.507Z",
+              "reviewedAt": "2026-12-29T04:40:49.507Z"
+            }
+          },
+          "explanation": {
+            "summary": "Pakar itu menyoroti penjualan ulang, pedoman yang belum lengkap, dan aturan serah terima yang perlu dibenahi, yaitu masalah dalam pengelolaan situs lelang (pilihan 4).",
+            "detail": "Soal ini menanyakan segi apa dari situs lelang yang dibicarakan pakar masalah konsumen. Ia memulai dengan alasan situs itu menyebar, yaitu mudah dipakai dan harganya murah.\nSetelah その{一方|いっぽう}で (di sisi lain), isinya berubah menjadi daftar masalah. Orang memborong barang laris lalu menjualnya dengan harga tinggi, hukum yang mengaturnya hampir tidak ada, dan aturan dari pihak situs belum memadai.\nIa menutup dengan menyebut pedoman penjualan yang belum lengkap dan aturan serah terima barang, lalu berkata 「{早急|さっきゅう}な{改善|かいぜん}が{必要|ひつよう}です」 (perlu segera dibenahi). Semuanya adalah {課題|かだい} (masalah yang harus diselesaikan) bagi pengelola situs.",
+            "translation": "Selain itu, pedoman penjualan yang belum cukup lengkap dan aturan cara serah terima barang juga perlu segera dibenahi.",
+            "keyPoints": [
+              "{不用品|ふようひん}",
+              "{買|か}い{占|し}める",
+              "{転売|てんばい}",
+              "{取|と}り{締|し}まる",
+              "{自主|じしゅ}{規制|きせい}",
+              "{委|ゆだ}ねる",
+              "{早急|さっきゅう}"
+            ],
+            "choices": [
+              {
+                "codeAnswer": 1,
+                "reason": "「{買|か}い{手|て}にとってのメリット」 (keuntungan bagi pembeli). Harga murah hanya disebut di pembukaan untuk menjelaskan mengapa situs ini menyebar."
+              },
+              {
+                "codeAnswer": 2,
+                "reason": "「{売買|ばいばい}における{禁止|きんし}{事項|じこう}」 (hal yang dilarang dalam jual beli). Ia justru menyayangkan belum adanya hukum yang mengatur sebagian besar penjualan ulang."
+              },
+              {
+                "codeAnswer": 3,
+                "reason": "「{新|あたら}しくなったガイドライン」 (pedoman yang diperbarui). Kata ガイドライン memang terdengar, tetapi dikatakan belum lengkap, bukan sudah diperbarui."
+              },
+              {
+                "codeAnswer": 4,
+                "reason": "「{運営上|うんえいじょう}の{課題|かだい}」 (masalah dalam pengelolaan). Pilihan ini merangkum semua kekurangan yang ia sebutkan setelah その{一方|いっぽう}で."
+              }
+            ],
+            "answerKeyDoubt": false,
+            "answerKeyDoubtNote": null,
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-explanation-v1",
+              "generatedAt": "2026-12-29T04:42:38.118Z",
+              "reviewedAt": "2026-12-29T04:43:07.000Z"
+            }
+          }
         },
         {
           "order": 5,
@@ -4650,7 +5519,59 @@
               "codeAnswer": 4,
               "answerText": "現在のシニア世代のニーズの拡大"
             }
-          ]
+          ],
+          "questionAudio": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-07/audio/3de3187759b3-n1-2022-07-choukai-outline-q05.mp3",
+          "audioTranscript": {
+            "text": "ガラス瓶の製造業のシンポジウムで、ある会社の女の社員が話しています。\n\n女：ガラス瓶は近年、消費者の需要が低下し、30年前と比較するとほぼ半減しています。現在でもシニア世代は食品や化粧品の容器としてガラス瓶の高級感を重視する傾向がありますが、若い世代はプラスチック素材より高価で扱いにくいガラス瓶を敬遠しがちです。こうしたガラス瓶に触れる機会が少ない世代がシニアになると、需要はさらに落ち込むと予想されます。この年代にも魅力を知ってもらえるよう、これからはガラス瓶をインテリアとして用いるなど、容器以外の用途で楽しむ方法を提案し、新しい価値を持つ商品作りに挑戦していくべきではないでしょうか。\n\n女の社員はガラス瓶についてどんな話をしていますか。\n\n1 今の若者に対する需要の開拓\n2 素材自体の利点\n3 容器としての利用価値の高さ\n4 現在のシニア世代のニーズの拡大",
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-transcript-pdf-audio-crosscheck-v1",
+              "generatedAt": "2026-12-29T04:40:49.507Z",
+              "reviewedAt": "2026-12-29T04:40:49.507Z"
+            }
+          },
+          "explanation": {
+            "summary": "Ia mengusulkan cara agar generasi muda, yang kini menjauhi botol kaca, tertarik memakainya, jadi pokoknya adalah membuka permintaan dari kaum muda (pilihan 1).",
+            "detail": "Soal ini menanyakan isi pembicaraan pegawai perempuan di simposium industri botol kaca. Ia mulai dari masalahnya: permintaan turun sampai hampir separuh dibandingkan 30 tahun lalu.\nGenerasi senior masih menghargai kesan mewah botol kaca, sedangkan generasi muda cenderung menjauhinya karena mahal dan sulit ditangani. Kalau mereka ini kelak menjadi senior, permintaan diperkirakan makin merosot.\nKarena itu ia mengusulkan, 「この{年代|ねんだい}にも{魅力|みりょく}を{知|し}ってもらえるよう」 (supaya generasi ini pun mengenal daya tariknya), botol kaca dipakai sebagai hiasan ruangan dan dijadikan produk dengan nilai baru. Kata この{年代|ねんだい} menunjuk generasi muda, sehingga pokoknya adalah {需要|じゅよう}の{開拓|かいたく} (membuka permintaan baru).",
+            "translation": "Supaya generasi ini pun mengenal daya tariknya, mulai sekarang kita semestinya mengusulkan cara menikmati botol kaca di luar fungsinya sebagai wadah, misalnya sebagai hiasan ruangan.",
+            "keyPoints": [
+              "{需要|じゅよう}",
+              "{半減|はんげん}",
+              "{高級感|こうきゅうかん}",
+              "{敬遠|けいえん}",
+              "～がち",
+              "{落|お}ち{込|こ}む",
+              "{用途|ようと}"
+            ],
+            "choices": [
+              {
+                "codeAnswer": 1,
+                "reason": "「{今|いま}の{若者|わかもの}に{対|たい}する{需要|じゅよう}の{開拓|かいたく}」 (membuka permintaan di kalangan anak muda sekarang). Seluruh usulnya bertujuan menarik generasi yang jarang menyentuh botol kaca."
+              },
+              {
+                "codeAnswer": 2,
+                "reason": "「{素材|そざい}{自体|じたい}の{利点|りてん}」 (keunggulan bahannya sendiri). Kesan mewah hanya disebut sebagai penilaian generasi senior, dan kelemahannya pun disinggung."
+              },
+              {
+                "codeAnswer": 3,
+                "reason": "「{容器|ようき}としての{利用|りよう}{価値|かち}の{高|たか}さ」 (tingginya nilai guna sebagai wadah). Usulnya justru mencari kegunaan {容器|ようき}{以外|いがい} (selain sebagai wadah)."
+              },
+              {
+                "codeAnswer": 4,
+                "reason": "「{現在|げんざい}のシニア{世代|せだい}のニーズの{拡大|かくだい}」 (memperluas kebutuhan generasi senior sekarang). Generasi senior sekarang sudah menyukai botol kaca, jadi bukan mereka sasarannya."
+              }
+            ],
+            "answerKeyDoubt": false,
+            "answerKeyDoubtNote": null,
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-explanation-v1",
+              "generatedAt": "2026-12-29T04:42:38.118Z",
+              "reviewedAt": "2026-12-29T04:43:07.000Z"
+            }
+          }
         },
         {
           "order": 6,
@@ -4674,7 +5595,59 @@
               "codeAnswer": 4,
               "answerText": "温暖化に対する政府の対策"
             }
-          ]
+          ],
+          "questionAudio": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-07/audio/033b8309e5dc-n1-2022-07-choukai-outline-q06.mp3",
+          "audioTranscript": {
+            "text": "大学の授業で先生が話しています。\n\n女：今日は地球温暖化、特に日本の気温上昇と気候の変化について考えます。大気中に含まれる水蒸気量は、気温の上昇とともに増加します。近頃では、温暖化の影響によって、水蒸気を多く含む湿った大気が発生しやすくなっています。この湿った大気が極端に冷たいところに流れ込むと、大雪が起こりやすくなります。この現象が起こるのは一部の山岳地域や内陸部に限られているのですが、それによる被害が出ており、近々政府もその対策に乗り出すとのことです。\n\n先生は何について話していますか。\n\n1 温暖化の原因がわかったこと\n2 温暖化によって雪が降らなくなること\n3 温暖化で雪の量が増えるメカニズム\n4 温暖化に対する政府の対策",
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-transcript-pdf-audio-crosscheck-v1",
+              "generatedAt": "2026-12-29T04:40:49.507Z",
+              "reviewedAt": "2026-12-29T04:40:49.507Z"
+            }
+          },
+          "explanation": {
+            "summary": "Dosen menerangkan urutan sebab akibat dari suhu yang naik, uap air yang bertambah, sampai salju lebat yang mudah terjadi (pilihan 3).",
+            "detail": "Soal ini menanyakan pokok kuliah tentang pemanasan global. Dosen menyusun penjelasannya sebagai rangkaian sebab akibat, sehingga alurnya perlu diikuti sampai ujung.\nSuhu naik membuat uap air di atmosfer bertambah, lalu udara lembap makin mudah terbentuk. Ketika udara lembap itu 「{極端|きょくたん}に{冷|つめ}たいところに{流|なが}れ{込|こ}むと、{大雪|おおゆき}が{起|お}こりやすくなります」 (mengalir ke tempat yang sangat dingin, salju lebat menjadi mudah terjadi).\nHasilnya terasa berlawanan dengan bayangan umum bahwa pemanasan berarti salju berkurang. Rangkaian proses seperti inilah yang disebut メカニズム (mekanisme).",
+            "translation": "Ketika udara lembap ini mengalir ke tempat yang sangat dingin, salju lebat menjadi mudah terjadi.",
+            "keyPoints": [
+              "{地球|ちきゅう}{温暖化|おんだんか}",
+              "{水蒸気|すいじょうき}",
+              "～とともに",
+              "{湿|しめ}った",
+              "{極端|きょくたん}",
+              "{近々|ちかぢか}",
+              "{乗|の}り{出|だ}す"
+            ],
+            "choices": [
+              {
+                "codeAnswer": 1,
+                "reason": "「{温暖化|おんだんか}の{原因|げんいん}がわかったこと」 (diketahuinya penyebab pemanasan global). Pemanasan dibahas sebagai penyebab salju lebat, sedangkan penyebab pemanasan itu sendiri tidak disinggung."
+              },
+              {
+                "codeAnswer": 2,
+                "reason": "「{温暖化|おんだんか}によって{雪|ゆき}が{降|ふ}らなくなること」 (salju tidak turun lagi karena pemanasan global). Isinya berkebalikan dengan kuliah, yang menyatakan salju lebat justru mudah terjadi."
+              },
+              {
+                "codeAnswer": 3,
+                "reason": "「{温暖化|おんだんか}で{雪|ゆき}の{量|りょう}が{増|ふ}えるメカニズム」 (mekanisme bertambahnya salju akibat pemanasan global). Uap air, udara lembap, dan tempat yang dingin adalah tahap-tahap mekanisme itu."
+              },
+              {
+                "codeAnswer": 4,
+                "reason": "「{温暖化|おんだんか}に{対|たい}する{政府|せいふ}の{対策|たいさく}」 (langkah pemerintah menghadapi pemanasan global). Pemerintah hanya disebut di kalimat terakhir, itu pun tentang kerusakan akibat salju lebat."
+              }
+            ],
+            "answerKeyDoubt": false,
+            "answerKeyDoubtNote": null,
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-explanation-v1",
+              "generatedAt": "2026-12-29T04:42:38.118Z",
+              "reviewedAt": "2026-12-29T04:43:07.000Z"
+            }
+          }
         }
       ]
     },
@@ -4707,7 +5680,57 @@
               "codeAnswer": 4,
               "answerText": ""
             }
-          ]
+          ],
+          "questionAudio": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-07/audio/c8c5d9244684-n1-2022-07-choukai-quick-response-q01.mp3",
+          "audioTranscript": {
+            "text": "山下さん、東町の工事、スケジュールがかなりずれ込んでるって？\n\n1 おかげさまで順調に進んでいます。\n2 おっしゃる通り、完成まであと一歩です。\n3 天候が悪くて遅れが出ています。",
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-transcript-pdf-audio-crosscheck-v1",
+              "generatedAt": "2026-12-29T04:40:49.507Z",
+              "reviewedAt": "2026-12-29T04:40:49.507Z"
+            }
+          },
+          "explanation": {
+            "summary": "Respons yang tepat adalah menjelaskan bahwa cuaca buruk menyebabkan keterlambatan, karena Yamashita ditanya soal jadwal proyek yang mundur (pilihan 3).",
+            "detail": "Soal ini menguji kata ずれ{込|こ}む (mundur melewati jadwal). Pembicara mendengar bahwa jadwal proyek di Higashimachi mundur cukup jauh, dan って dengan nada naik dipakai untuk memastikan kabar itu.\nYamashita diharapkan membenarkan atau menerangkan keadaannya. Penyebab keterlambatan adalah tanggapan yang paling wajar, sedangkan laporan bahwa semuanya lancar akan bertentangan dengan kabar tersebut.",
+            "translation": "Yamashita, katanya jadwal proyek di Higashimachi mundur cukup jauh?",
+            "keyPoints": [
+              "ずれ{込|こ}む",
+              "～って",
+              "{順調|じゅんちょう}",
+              "あと{一歩|いっぽ}",
+              "{天候|てんこう}"
+            ],
+            "choices": [
+              {
+                "codeAnswer": 1,
+                "reason": "「おかげさまで{順調|じゅんちょう}に{進|すす}んでいます。」 (Syukurlah, semuanya berjalan lancar.) Jawaban ini tidak menanggapi kabar bahwa jadwalnya mundur."
+              },
+              {
+                "codeAnswer": 2,
+                "reason": "「おっしゃる{通|とお}り、{完成|かんせい}まであと{一歩|いっぽ}です。」 (Benar kata Anda, tinggal selangkah lagi selesai.) Pembicara tidak mengatakan proyeknya hampir selesai, jadi おっしゃる{通|とお}り tidak nyambung."
+              },
+              {
+                "codeAnswer": 3,
+                "reason": "「{天候|てんこう}が{悪|わる}くて{遅|おく}れが{出|で}ています。」 (Cuacanya buruk, jadi ada keterlambatan.) Kabar itu dibenarkan sekaligus dijelaskan sebabnya."
+              },
+              {
+                "codeAnswer": 4,
+                "reason": "Slot keempat tidak digunakan karena soal {即時応答|そくじおうとう} (respons segera) pada JLPT N1 hanya memiliki tiga pilihan lisan."
+              }
+            ],
+            "answerKeyDoubt": false,
+            "answerKeyDoubtNote": null,
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-explanation-v1",
+              "generatedAt": "2026-12-29T04:42:38.118Z",
+              "reviewedAt": "2026-12-29T04:43:07.000Z"
+            }
+          }
         },
         {
           "order": 2,
@@ -4731,7 +5754,56 @@
               "codeAnswer": 4,
               "answerText": ""
             }
-          ]
+          ],
+          "questionAudio": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-07/audio/3a6bd2831ac7-n1-2022-07-choukai-quick-response-q02.mp3",
+          "audioTranscript": {
+            "text": "昨日のドラマ、思いもよらない展開だったね。\n\n1 最初からどうなるか分かってたの？\n2 予想通りだったね。\n3 ほんと、びっくりしたよね。",
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-transcript-pdf-audio-crosscheck-v1",
+              "generatedAt": "2026-12-29T04:40:49.507Z",
+              "reviewedAt": "2026-12-29T04:40:49.507Z"
+            }
+          },
+          "explanation": {
+            "summary": "Respons yang tepat adalah ikut mengaku kaget, karena menurut pembicara jalan cerita drama kemarin sama sekali tidak terduga (pilihan 3).",
+            "detail": "Soal ini menguji ungkapan {思|おも}いもよらない (sama sekali tidak terduga). Kata ini menerangkan {展開|てんかい} (perkembangan cerita), dan akhiran ね meminta persetujuan pendengar.\nOrang yang sependapat akan mengungkapkan rasa kaget yang sama. Karena bentuknya mengandung ない, ungkapan ini bisa keliru ditangkap sebagai cerita yang mudah ditebak.",
+            "translation": "Drama kemarin, jalan ceritanya sama sekali tidak terduga, ya.",
+            "keyPoints": [
+              "{思|おも}いもよらない",
+              "{展開|てんかい}",
+              "{予想|よそう}{通|どお}り",
+              "びっくりした"
+            ],
+            "choices": [
+              {
+                "codeAnswer": 1,
+                "reason": "「{最初|さいしょ}からどうなるか{分|わ}かってたの？」 (Dari awal kamu sudah tahu akhirnya bagaimana?) Pembicara justru tidak menyangka, jadi pertanyaan ini salah tangkap."
+              },
+              {
+                "codeAnswer": 2,
+                "reason": "「{予想|よそう}{通|どお}りだったね。」 (Sesuai dugaan, ya.) Maknanya berlawanan dengan {思|おも}いもよらない."
+              },
+              {
+                "codeAnswer": 3,
+                "reason": "「ほんと、びっくりしたよね。」 (Benar, bikin kaget, ya.) Pendengar merasakan kejutan yang sama."
+              },
+              {
+                "codeAnswer": 4,
+                "reason": "Slot keempat tidak digunakan karena soal {即時応答|そくじおうとう} (respons segera) pada JLPT N1 hanya memiliki tiga pilihan lisan."
+              }
+            ],
+            "answerKeyDoubt": false,
+            "answerKeyDoubtNote": null,
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-explanation-v1",
+              "generatedAt": "2026-12-29T04:42:38.118Z",
+              "reviewedAt": "2026-12-29T04:43:07.000Z"
+            }
+          }
         },
         {
           "order": 3,
@@ -4741,7 +5813,7 @@
           "questionChoices": [
             {
               "codeAnswer": 1,
-              "answerText": "話しても仕方ないかもしれませんね。"
+              "answerText": "ええ、話しても仕方ないかもしれませんね。"
             },
             {
               "codeAnswer": 2,
@@ -4755,7 +5827,57 @@
               "codeAnswer": 4,
               "answerText": ""
             }
-          ]
+          ],
+          "questionAudio": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-07/audio/696a91b3bd1d-n1-2022-07-choukai-quick-response-q03.mp3",
+          "audioTranscript": {
+            "text": "中川さん、来年度の予算の件、部長と話し合ったところで、変更は難しいんじゃないかな。\n\n1 ええ、話しても仕方ないかもしれませんね。\n2 あ、やっと話を聞いてもらえたんですね。\n3 話し合ったのに難しそうなんですか。",
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-transcript-pdf-audio-crosscheck-v1",
+              "generatedAt": "2026-12-29T04:40:49.507Z",
+              "reviewedAt": "2026-12-29T04:40:49.507Z"
+            }
+          },
+          "explanation": {
+            "summary": "Respons yang tepat adalah setuju bahwa membicarakannya pun mungkin percuma, sejalan dengan perkiraan pembicara tentang anggaran tahun depan (pilihan 1).",
+            "detail": "Soal ini menguji pola ～たところで (sekalipun). Bentuk {話|はな}し{合|あ}った memang lampau, tetapi maknanya pengandaian: sekalipun dibicarakan dengan kepala bagian, anggarannya sulit diubah.\nArtinya pembicaraan itu belum terjadi. Dua pilihan yang salah sama-sama menangkapnya sebagai pertemuan yang sudah berlangsung.",
+            "translation": "Nakagawa, soal anggaran tahun depan, sekalipun kita bicarakan dengan kepala bagian, sepertinya sulit diubah.",
+            "keyPoints": [
+              "～たところで",
+              "{来年度|らいねんど}",
+              "{予算|よさん}",
+              "～ても{仕方|しかた}ない",
+              "{話|はな}し{合|あ}う"
+            ],
+            "choices": [
+              {
+                "codeAnswer": 1,
+                "reason": "「ええ、{話|はな}しても{仕方|しかた}ないかもしれませんね。」 (Ya, mungkin percuma saja dibicarakan.) Pola ～ても{仕方|しかた}ない mengulang gagasan yang sama dengan ～たところで."
+              },
+              {
+                "codeAnswer": 2,
+                "reason": "「あ、やっと{話|はなし}を{聞|き}いてもらえたんですね。」 (Oh, akhirnya beliau mau mendengarkan, ya.) Kepala bagian belum diajak bicara."
+              },
+              {
+                "codeAnswer": 3,
+                "reason": "「{話|はな}し{合|あ}ったのに{難|むずか}しそうなんですか。」 (Sudah dibicarakan, tetapi tampaknya sulit?) Pola ～のに memerlukan pembicaraan yang benar-benar sudah dilakukan."
+              },
+              {
+                "codeAnswer": 4,
+                "reason": "Slot keempat tidak digunakan karena soal {即時応答|そくじおうとう} (respons segera) pada JLPT N1 hanya memiliki tiga pilihan lisan."
+              }
+            ],
+            "answerKeyDoubt": false,
+            "answerKeyDoubtNote": null,
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-explanation-v1",
+              "generatedAt": "2026-12-29T04:42:38.118Z",
+              "reviewedAt": "2026-12-29T04:43:07.000Z"
+            }
+          }
         },
         {
           "order": 4,
@@ -4779,7 +5901,56 @@
               "codeAnswer": 4,
               "answerText": ""
             }
-          ]
+          ],
+          "questionAudio": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-07/audio/cf501996bcaa-n1-2022-07-choukai-quick-response-q04.mp3",
+          "audioTranscript": {
+            "text": "本日の健康診断の結果をお伝えしますので、来週の火曜日以降にお越し願えますか。\n\n1 火曜日に電話すればいいんですね。\n2 では、火曜日に参ります。\n3 ああ、火曜日に送っていただけるんですか。",
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-transcript-pdf-audio-crosscheck-v1",
+              "generatedAt": "2026-12-29T04:40:49.507Z",
+              "reviewedAt": "2026-12-29T04:40:49.507Z"
+            }
+          },
+          "explanation": {
+            "summary": "Respons yang tepat adalah menyatakan akan datang hari Selasa, karena pendengar diminta datang untuk mendengar hasil pemeriksaan kesehatannya (pilihan 2).",
+            "detail": "Soal ini menguji ungkapan sopan お{越|こ}し{願|ねが}えますか (bisakah Anda datang?). Kata お{越|こ}し adalah bentuk hormat untuk datang, dan {以降|いこう} berarti mulai hari itu dan seterusnya.\nJadi hasilnya akan disampaikan langsung di tempat. Jawabannya memakai {参|まい}る, bentuk merendah dari datang, yang tepat untuk tindakan diri sendiri.",
+            "translation": "Hasil pemeriksaan kesehatan hari ini akan kami sampaikan, jadi bisakah Anda datang mulai hari Selasa minggu depan?",
+            "keyPoints": [
+              "{健康|けんこう}{診断|しんだん}",
+              "{以降|いこう}",
+              "お{越|こ}し{願|ねが}えますか",
+              "{参|まい}る"
+            ],
+            "choices": [
+              {
+                "codeAnswer": 1,
+                "reason": "「{火曜日|かようび}に{電話|でんわ}すればいいんですね。」 (Jadi saya tinggal menelepon hari Selasa, ya.) Harinya cocok, tetapi yang diminta adalah datang."
+              },
+              {
+                "codeAnswer": 2,
+                "reason": "「では、{火曜日|かようび}に{参|まい}ります。」 (Kalau begitu, saya datang hari Selasa.) Permintaan itu disanggupi dengan bentuk yang sopan."
+              },
+              {
+                "codeAnswer": 3,
+                "reason": "「ああ、{火曜日|かようび}に{送|おく}っていただけるんですか。」 (Oh, hasilnya akan dikirim hari Selasa?) Tidak ada pembicaraan tentang mengirimkan hasil."
+              },
+              {
+                "codeAnswer": 4,
+                "reason": "Slot keempat tidak digunakan karena soal {即時応答|そくじおうとう} (respons segera) pada JLPT N1 hanya memiliki tiga pilihan lisan."
+              }
+            ],
+            "answerKeyDoubt": false,
+            "answerKeyDoubtNote": null,
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-explanation-v1",
+              "generatedAt": "2026-12-29T04:42:38.118Z",
+              "reviewedAt": "2026-12-29T04:43:07.000Z"
+            }
+          }
         },
         {
           "order": 5,
@@ -4803,7 +5974,57 @@
               "codeAnswer": 4,
               "answerText": ""
             }
-          ]
+          ],
+          "questionAudio": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-07/audio/aea2f5a05487-n1-2022-07-choukai-quick-response-q05.mp3",
+          "audioTranscript": {
+            "text": "駅前の病院、夜中だろうと休日だろうと診てくれるらしいよ。\n\n1 休日だけでもやってほしいね。\n2 それは助かるね。\n3 夜中と休日だけ診るって珍しいね。",
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-transcript-pdf-audio-crosscheck-v1",
+              "generatedAt": "2026-12-29T04:40:49.507Z",
+              "reviewedAt": "2026-12-29T04:40:49.507Z"
+            }
+          },
+          "explanation": {
+            "summary": "Respons yang tepat adalah mengatakan hal itu sangat membantu, karena rumah sakit tersebut melayani pasien kapan saja (pilihan 2).",
+            "detail": "Soal ini menguji pola ～だろうと～だろうと (entah A entah B, sama saja). Rumah sakit di depan stasiun katanya tetap memeriksa pasien, entah tengah malam entah hari libur.\nPola ini memperluas cakupan, bukan membatasi. Karena kabar itu menguntungkan, tanggapan yang wajar adalah rasa terbantu.",
+            "translation": "Rumah sakit di depan stasiun katanya tetap memeriksa pasien, entah tengah malam entah hari libur.",
+            "keyPoints": [
+              "～だろうと",
+              "{夜中|よなか}",
+              "{診|み}る",
+              "{助|たす}かる",
+              "～だけでも"
+            ],
+            "choices": [
+              {
+                "codeAnswer": 1,
+                "reason": "「{休日|きゅうじつ}だけでもやってほしいね。」 (Setidaknya hari libur buka, dong.) Harapan ini tidak perlu, sebab hari libur pun sudah dilayani."
+              },
+              {
+                "codeAnswer": 2,
+                "reason": "「それは{助|たす}かるね。」 (Wah, itu sangat membantu, ya.) Pendengar menyambut baik rumah sakit yang selalu melayani."
+              },
+              {
+                "codeAnswer": 3,
+                "reason": "「{夜中|よなか}と{休日|きゅうじつ}だけ{診|み}るって{珍|めずら}しいね。」 (Jarang ya, ada yang memeriksa hanya tengah malam dan hari libur.) Kata だけ (hanya) membalik maknanya menjadi pembatasan."
+              },
+              {
+                "codeAnswer": 4,
+                "reason": "Slot keempat tidak digunakan karena soal {即時応答|そくじおうとう} (respons segera) pada JLPT N1 hanya memiliki tiga pilihan lisan."
+              }
+            ],
+            "answerKeyDoubt": false,
+            "answerKeyDoubtNote": null,
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-explanation-v1",
+              "generatedAt": "2026-12-29T04:42:38.118Z",
+              "reviewedAt": "2026-12-29T04:43:07.000Z"
+            }
+          }
         },
         {
           "order": 6,
@@ -4827,7 +6048,57 @@
               "codeAnswer": 4,
               "answerText": ""
             }
-          ]
+          ],
+          "questionAudio": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-07/audio/e7b699c022df-n1-2022-07-choukai-quick-response-q06.mp3",
+          "audioTranscript": {
+            "text": "田中君、この大会、田中君の努力あっての優勝だね。\n\n1 頑張ったんだけどね。\n2 もっと努力したほうがよかったってこと？\n3 みんなの応援のおかげだよ。",
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-transcript-pdf-audio-crosscheck-v1",
+              "generatedAt": "2026-12-29T04:40:49.507Z",
+              "reviewedAt": "2026-12-29T04:40:49.507Z"
+            }
+          },
+          "explanation": {
+            "summary": "Respons yang tepat adalah merendah dengan menyebut dukungan semua orang, karena Tanaka dipuji sebagai penentu kemenangan (pilihan 3).",
+            "detail": "Soal ini menguji pola ～あっての (terwujud berkat). Kalimat {努力|どりょく}あっての{優勝|ゆうしょう} berarti gelar juara itu tidak akan ada tanpa usaha Tanaka, jadi ini pujian.\nOrang yang dipuji lazim merendah dan membagi jasanya dengan orang lain. Dua pilihan lain cocok untuk orang yang kalah atau dikritik.",
+            "translation": "Tanaka, gelar juara di turnamen ini berkat usahamu, ya.",
+            "keyPoints": [
+              "～あっての",
+              "{優勝|ゆうしょう}",
+              "{努力|どりょく}",
+              "{応援|おうえん}",
+              "～のおかげ"
+            ],
+            "choices": [
+              {
+                "codeAnswer": 1,
+                "reason": "「{頑張|がんば}ったんだけどね。」 (Padahal aku sudah berusaha, sih.) Akhiran けどね menyiratkan hasil yang mengecewakan, padahal timnya juara."
+              },
+              {
+                "codeAnswer": 2,
+                "reason": "「もっと{努力|どりょく}したほうがよかったってこと？」 (Maksudmu seharusnya aku berusaha lebih keras?) Pujian itu disalahartikan sebagai kritik."
+              },
+              {
+                "codeAnswer": 3,
+                "reason": "「みんなの{応援|おうえん}のおかげだよ。」 (Itu berkat dukungan semuanya.) Tanaka menerima pujian itu sambil merendah."
+              },
+              {
+                "codeAnswer": 4,
+                "reason": "Slot keempat tidak digunakan karena soal {即時応答|そくじおうとう} (respons segera) pada JLPT N1 hanya memiliki tiga pilihan lisan."
+              }
+            ],
+            "answerKeyDoubt": false,
+            "answerKeyDoubtNote": null,
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-explanation-v1",
+              "generatedAt": "2026-12-29T04:42:38.118Z",
+              "reviewedAt": "2026-12-29T04:43:07.000Z"
+            }
+          }
         },
         {
           "order": 7,
@@ -4851,7 +6122,56 @@
               "codeAnswer": 4,
               "answerText": ""
             }
-          ]
+          ],
+          "questionAudio": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-07/audio/7fe7f5979853-n1-2022-07-choukai-quick-response-q07.mp3",
+          "audioTranscript": {
+            "text": "優太、今日の宿題、ほったらかしにしてない？\n\n1 もうやったってどうして分かるの？\n2 何にもやらなくていいんだね。\n3 もうちょっと後でやるよ。",
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-transcript-pdf-audio-crosscheck-v1",
+              "generatedAt": "2026-12-29T04:40:49.507Z",
+              "reviewedAt": "2026-12-29T04:40:49.507Z"
+            }
+          },
+          "explanation": {
+            "summary": "Respons yang tepat adalah berjanji mengerjakannya sebentar lagi, karena Yuta ditanya apakah PR hari ini dibiarkan begitu saja (pilihan 3).",
+            "detail": "Soal ini menguji ungkapan ほったらかしにする (membiarkan begitu saja). Pertanyaannya berbentuk ingkar dengan nada mencurigai: jangan-jangan PR-nya belum disentuh.\nYuta perlu menerangkan keadaan PR-nya. Mengatakan akan mengerjakannya nanti berarti mengakui bahwa PR itu memang belum selesai.",
+            "translation": "Yuta, PR hari ini tidak kamu biarkan begitu saja, kan?",
+            "keyPoints": [
+              "ほったらかし",
+              "{宿題|しゅくだい}",
+              "～なくていい",
+              "もうちょっと"
+            ],
+            "choices": [
+              {
+                "codeAnswer": 1,
+                "reason": "「もうやったってどうして{分|わ}かるの？」 (Kok tahu aku sudah mengerjakannya?) Pembicara justru curiga PR-nya belum dikerjakan."
+              },
+              {
+                "codeAnswer": 2,
+                "reason": "「{何|なん}にもやらなくていいんだね。」 (Jadi tidak usah mengerjakan apa-apa, ya.) Pertanyaan itu teguran halus, bukan izin untuk tidak mengerjakan."
+              },
+              {
+                "codeAnswer": 3,
+                "reason": "「もうちょっと{後|あと}でやるよ。」 (Sebentar lagi aku kerjakan.) Yuta menanggapi teguran itu dengan janji."
+              },
+              {
+                "codeAnswer": 4,
+                "reason": "Slot keempat tidak digunakan karena soal {即時応答|そくじおうとう} (respons segera) pada JLPT N1 hanya memiliki tiga pilihan lisan."
+              }
+            ],
+            "answerKeyDoubt": false,
+            "answerKeyDoubtNote": null,
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-explanation-v1",
+              "generatedAt": "2026-12-29T04:42:38.118Z",
+              "reviewedAt": "2026-12-29T04:43:07.000Z"
+            }
+          }
         },
         {
           "order": 8,
@@ -4875,7 +6195,58 @@
               "codeAnswer": 4,
               "answerText": ""
             }
-          ]
+          ],
+          "questionAudio": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-07/audio/d3d50a063463-n1-2022-07-choukai-quick-response-q08.mp3",
+          "audioTranscript": {
+            "text": "課長、今日のプレゼンですが、取引相手にも事前に資料を渡しておくべきでした。\n\n1 そうですね。今後は用意するようにしてください。\n2 資料、渡しておいて正解でしたね。\n3 相手も事前に見られてよかったんじゃないですか。",
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-transcript-pdf-audio-crosscheck-v1",
+              "generatedAt": "2026-12-29T04:40:49.507Z",
+              "reviewedAt": "2026-12-29T04:40:49.507Z"
+            }
+          },
+          "explanation": {
+            "summary": "Respons yang tepat adalah membenarkan lalu meminta agar lain kali disiapkan, karena bawahan menyesal tidak membagikan bahan lebih dulu (pilihan 1).",
+            "detail": "Soal ini menguji pola ～べきでした (seharusnya dulu dilakukan). Bersama ～ておく, artinya bahan seharusnya diberikan kepada mitra sebelum presentasi, tetapi kenyataannya tidak.\nYang diajak bicara adalah kepala seksi. Sebagai atasan, ia wajar menerima penyesalan itu dan memberi arahan untuk kesempatan berikutnya. Kalau べきでした ditangkap sebagai bentuk lampau biasa, bahannya akan disangka sudah dibagikan.",
+            "translation": "Kepala Seksi, soal presentasi hari ini, seharusnya bahannya saya berikan lebih dulu kepada pihak mitra juga.",
+            "keyPoints": [
+              "～べきでした",
+              "～ておく",
+              "{取引|とりひき}{相手|あいて}",
+              "{事前|じぜん}に",
+              "～ように",
+              "{正解|せいかい}"
+            ],
+            "choices": [
+              {
+                "codeAnswer": 1,
+                "reason": "「そうですね。{今後|こんご}は{用意|ようい}するようにしてください。」 (Benar. Ke depannya tolong disiapkan.) Penyesalan itu diterima dan diikuti arahan."
+              },
+              {
+                "codeAnswer": 2,
+                "reason": "「{資料|しりょう}、{渡|わた}しておいて{正解|せいかい}でしたね。」 (Untung bahannya sudah dibagikan, ya.) Bahannya justru tidak dibagikan."
+              },
+              {
+                "codeAnswer": 3,
+                "reason": "「{相手|あいて}も{事前|じぜん}に{見|み}られてよかったんじゃないですか。」 (Bukankah bagus mereka bisa melihatnya lebih dulu?) Pihak mitra tidak sempat melihatnya sebelum presentasi."
+              },
+              {
+                "codeAnswer": 4,
+                "reason": "Slot keempat tidak digunakan karena soal {即時応答|そくじおうとう} (respons segera) pada JLPT N1 hanya memiliki tiga pilihan lisan."
+              }
+            ],
+            "answerKeyDoubt": false,
+            "answerKeyDoubtNote": null,
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-explanation-v1",
+              "generatedAt": "2026-12-29T04:42:38.118Z",
+              "reviewedAt": "2026-12-29T04:43:07.000Z"
+            }
+          }
         },
         {
           "order": 9,
@@ -4899,7 +6270,56 @@
               "codeAnswer": 4,
               "answerText": ""
             }
-          ]
+          ],
+          "questionAudio": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-07/audio/d83f61c6732c-n1-2022-07-choukai-quick-response-q09.mp3",
+          "audioTranscript": {
+            "text": "授業の課題で、最近切羽詰まってるんだ。\n\n1 無理しないでね。\n2 諦めちゃったんだ。\n3 楽そうでいいね。",
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-transcript-pdf-audio-crosscheck-v1",
+              "generatedAt": "2026-12-29T04:40:49.507Z",
+              "reviewedAt": "2026-12-29T04:40:49.507Z"
+            }
+          },
+          "explanation": {
+            "summary": "Respons yang tepat adalah menasihati agar jangan memaksakan diri, karena pembicara sedang terdesak oleh tugas kuliah (pilihan 1).",
+            "detail": "Soal ini menguji ungkapan {切羽|せっぱ}{詰|つ}まる (terdesak, tidak ada waktu lagi). Bentuk {詰|つ}まってるんだ menunjukkan keadaan itu masih berlangsung, dan nadanya mengeluh.\nKepada orang yang sedang kewalahan, ucapan penuh perhatian paling pantas. Kalau ungkapan ini tidak dikenal, keadaannya mudah disangka sudah menyerah atau malah santai.",
+            "translation": "Belakangan ini aku sedang terdesak oleh tugas kuliah.",
+            "keyPoints": [
+              "{切羽|せっぱ}{詰|つ}まる",
+              "{課題|かだい}",
+              "{無理|むり}しないで",
+              "{諦|あきら}める"
+            ],
+            "choices": [
+              {
+                "codeAnswer": 1,
+                "reason": "「{無理|むり}しないでね。」 (Jangan memaksakan diri, ya.) Pendengar menunjukkan perhatian kepada teman yang sedang terdesak."
+              },
+              {
+                "codeAnswer": 2,
+                "reason": "「{諦|あきら}めちゃったんだ。」 (Oh, kamu menyerah, ya.) Terdesak belum berarti menyerah. Ia masih berusaha menyelesaikannya."
+              },
+              {
+                "codeAnswer": 3,
+                "reason": "「{楽|らく}そうでいいね。」 (Kelihatannya santai, enak ya.) Keadaannya kebalikan dari santai."
+              },
+              {
+                "codeAnswer": 4,
+                "reason": "Slot keempat tidak digunakan karena soal {即時応答|そくじおうとう} (respons segera) pada JLPT N1 hanya memiliki tiga pilihan lisan."
+              }
+            ],
+            "answerKeyDoubt": false,
+            "answerKeyDoubtNote": null,
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-explanation-v1",
+              "generatedAt": "2026-12-29T04:42:38.118Z",
+              "reviewedAt": "2026-12-29T04:43:07.000Z"
+            }
+          }
         },
         {
           "order": 10,
@@ -4923,7 +6343,58 @@
               "codeAnswer": 4,
               "answerText": ""
             }
-          ]
+          ],
+          "questionAudio": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-07/audio/48e19d357b46-n1-2022-07-choukai-quick-response-q10.mp3",
+          "audioTranscript": {
+            "text": "あ、佐藤さん。お借りしていたビデオカメラ、明日にでもお返しに上がります。\n\n1 ああ、いつでも構いませんよ。\n2 わざわざ送っていただかなくても大丈夫ですよ。\n3 こちらから伺うのはちょっと難しいんですが。",
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-transcript-pdf-audio-crosscheck-v1",
+              "generatedAt": "2026-12-29T04:40:49.507Z",
+              "reviewedAt": "2026-12-29T04:40:49.507Z"
+            }
+          },
+          "explanation": {
+            "summary": "Respons yang tepat adalah mengatakan kapan saja boleh, karena peminjam akan datang sendiri untuk mengembalikan kamera videonya secepatnya besok (pilihan 1).",
+            "detail": "Soal ini menguji ungkapan merendah お{返|かえ}しに{上|あ}がります (saya akan datang untuk mengembalikan). Kata {上|あ}がる di sini berarti berkunjung ke tempat orang yang dihormati, dan {明日|あした}にでも berarti secepatnya besok.\nJadi si peminjam yang datang ke tempat Sato. Sebagai pemilik kamera, Sato cukup menyatakan tidak keberatan dengan waktunya.",
+            "translation": "Oh, Sato. Kamera video yang saya pinjam akan saya antar kembali secepatnya besok.",
+            "keyPoints": [
+              "お{借|か}りして",
+              "～にでも",
+              "お{返|かえ}しに{上|あ}がる",
+              "{構|かま}いません",
+              "わざわざ",
+              "{伺|うかが}う"
+            ],
+            "choices": [
+              {
+                "codeAnswer": 1,
+                "reason": "「ああ、いつでも{構|かま}いませんよ。」 (Oh, kapan saja boleh.) Sato menanggapi rencana pengembalian itu dengan santai."
+              },
+              {
+                "codeAnswer": 2,
+                "reason": "「わざわざ{送|おく}っていただかなくても{大丈夫|だいじょうぶ}ですよ。」 (Tidak perlu repot-repot mengirimkannya.) Kameranya akan diantar langsung, bukan dikirim."
+              },
+              {
+                "codeAnswer": 3,
+                "reason": "「こちらから{伺|うかが}うのはちょっと{難|むずか}しいんですが。」 (Agak sulit kalau saya yang harus ke sana.) Arah kunjungannya terbalik, sebab yang datang adalah peminjam."
+              },
+              {
+                "codeAnswer": 4,
+                "reason": "Slot keempat tidak digunakan karena soal {即時応答|そくじおうとう} (respons segera) pada JLPT N1 hanya memiliki tiga pilihan lisan."
+              }
+            ],
+            "answerKeyDoubt": false,
+            "answerKeyDoubtNote": null,
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-explanation-v1",
+              "generatedAt": "2026-12-29T04:42:38.118Z",
+              "reviewedAt": "2026-12-29T04:43:07.000Z"
+            }
+          }
         },
         {
           "order": 11,
@@ -4947,7 +6418,57 @@
               "codeAnswer": 4,
               "answerText": ""
             }
-          ]
+          ],
+          "questionAudio": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-07/audio/8d32687ae06d-n1-2022-07-choukai-quick-response-q11.mp3",
+          "audioTranscript": {
+            "text": "先輩、内田電機との打ち合わせ、先輩がいなければどうなっていたことか。\n\n1 結局、間に合わなかったね。\n2 ごめん、私の発言で混乱させちゃったね。\n3 役に立ててよかったよ。",
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-transcript-pdf-audio-crosscheck-v1",
+              "generatedAt": "2026-12-29T04:40:49.507Z",
+              "reviewedAt": "2026-12-29T04:40:49.507Z"
+            }
+          },
+          "explanation": {
+            "summary": "Respons yang tepat adalah menyatakan senang bisa membantu, karena junior berterima kasih atas peran seniornya dalam rapat (pilihan 3).",
+            "detail": "Soal ini menguji pola ～ければどうなっていたことか (entah apa jadinya kalau tidak). Rapat dengan Uchida Denki berjalan baik berkat kehadiran senior, dan pola ini menyampaikan rasa terima kasih yang kuat.\nTidak ada masalah yang benar-benar terjadi. Dua pilihan yang salah menganggap rapatnya gagal, padahal junior sedang membayangkan keadaan tanpa seniornya.",
+            "translation": "Senior, soal rapat dengan Uchida Denki, entah apa jadinya kalau Senior tidak ada.",
+            "keyPoints": [
+              "～ければ",
+              "どうなっていたことか",
+              "{打|う}ち{合|あ}わせ",
+              "{混乱|こんらん}",
+              "{役|やく}に{立|た}つ"
+            ],
+            "choices": [
+              {
+                "codeAnswer": 1,
+                "reason": "「{結局|けっきょく}、{間|ま}に{合|あ}わなかったね。」 (Akhirnya tidak keburu, ya.) Tidak ada yang terlambat, dan juniornya justru lega."
+              },
+              {
+                "codeAnswer": 2,
+                "reason": "「ごめん、{私|わたし}の{発言|はつげん}で{混乱|こんらん}させちゃったね。」 (Maaf, ucapanku tadi bikin bingung, ya.) Senior tidak perlu minta maaf karena ia sedang dipuji."
+              },
+              {
+                "codeAnswer": 3,
+                "reason": "「{役|やく}に{立|た}ててよかったよ。」 (Syukurlah aku bisa membantu.) Rasa terima kasih itu diterima dengan hangat."
+              },
+              {
+                "codeAnswer": 4,
+                "reason": "Slot keempat tidak digunakan karena soal {即時応答|そくじおうとう} (respons segera) pada JLPT N1 hanya memiliki tiga pilihan lisan."
+              }
+            ],
+            "answerKeyDoubt": false,
+            "answerKeyDoubtNote": null,
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-explanation-v1",
+              "generatedAt": "2026-12-29T04:42:38.118Z",
+              "reviewedAt": "2026-12-29T04:43:07.000Z"
+            }
+          }
         },
         {
           "order": 12,
@@ -4971,7 +6492,57 @@
               "codeAnswer": 4,
               "answerText": ""
             }
-          ]
+          ],
+          "questionAudio": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-07/audio/d3a7dbce141f-n1-2022-07-choukai-quick-response-q12.mp3",
+          "audioTranscript": {
+            "text": "新商品の販売イベントの成功は、晴れるか否かにかかっていますね。\n\n1 天気によって客の集まりが違いますからね。\n2 天気に関係なく成功するってことですか。\n3 天気と客の数には関連がないですもんね。",
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-transcript-pdf-audio-crosscheck-v1",
+              "generatedAt": "2026-12-29T04:40:49.507Z",
+              "reviewedAt": "2026-12-29T04:40:49.507Z"
+            }
+          },
+          "explanation": {
+            "summary": "Respons yang tepat adalah menyetujui bahwa jumlah pengunjung dipengaruhi cuaca, karena keberhasilan acara bergantung pada cerah tidaknya hari itu (pilihan 1).",
+            "detail": "Soal ini menguji pola ～か{否|いな}かにかかっている (bergantung pada apakah). Menurut pembicara, berhasil tidaknya acara penjualan produk baru ditentukan oleh cuaca, dan ia meminta persetujuan dengan ね.\nTanggapan yang cocok memperkuat hubungan antara cuaca dan hasil acara. Dua pilihan lain justru meniadakan hubungan itu.",
+            "translation": "Keberhasilan acara penjualan produk baru bergantung pada cerah tidaknya cuaca, ya.",
+            "keyPoints": [
+              "～か{否|いな}か",
+              "～にかかっている",
+              "～によって",
+              "{関連|かんれん}",
+              "～もんね"
+            ],
+            "choices": [
+              {
+                "codeAnswer": 1,
+                "reason": "「{天気|てんき}によって{客|きゃく}の{集|あつ}まりが{違|ちが}いますからね。」 (Soalnya jumlah pengunjung berbeda tergantung cuaca, ya.) Pendengar memberi alasan yang mendukung ucapan itu."
+              },
+              {
+                "codeAnswer": 2,
+                "reason": "「{天気|てんき}に{関係|かんけい}なく{成功|せいこう}するってことですか。」 (Maksudnya akan berhasil apa pun cuacanya?) Maknanya bertolak belakang dengan にかかっている."
+              },
+              {
+                "codeAnswer": 3,
+                "reason": "「{天気|てんき}と{客|きゃく}の{数|かず}には{関連|かんれん}がないですもんね。」 (Memang cuaca dan jumlah pengunjung tidak ada kaitannya, ya.) Nadanya setuju, tetapi isinya membantah pendapat pembicara."
+              },
+              {
+                "codeAnswer": 4,
+                "reason": "Slot keempat tidak digunakan karena soal {即時応答|そくじおうとう} (respons segera) pada JLPT N1 hanya memiliki tiga pilihan lisan."
+              }
+            ],
+            "answerKeyDoubt": false,
+            "answerKeyDoubtNote": null,
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-explanation-v1",
+              "generatedAt": "2026-12-29T04:42:38.118Z",
+              "reviewedAt": "2026-12-29T04:43:07.000Z"
+            }
+          }
         },
         {
           "order": 13,
@@ -4995,7 +6566,57 @@
               "codeAnswer": 4,
               "answerText": ""
             }
-          ]
+          ],
+          "questionAudio": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-07/audio/534b193c6167-n1-2022-07-choukai-quick-response-q13.mp3",
+          "audioTranscript": {
+            "text": "内田さん、内田さんが開発したこの眼鏡、デザインもさることながら軽さが見事ですね。\n\n1 確かにデザインは改良の必要がありますね。\n2 デザインも軽さも売りなんです。\n3 それなら、はじめから作り直します。",
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-transcript-pdf-audio-crosscheck-v1",
+              "generatedAt": "2026-12-29T04:40:49.507Z",
+              "reviewedAt": "2026-12-29T04:40:49.507Z"
+            }
+          },
+          "explanation": {
+            "summary": "Respons yang tepat adalah menyebut desain dan ringannya sebagai nilai jual, karena keduanya sama-sama dipuji (pilihan 2).",
+            "detail": "Soal ini menguji pola ～もさることながら (tentu saja, tetapi terlebih lagi). Desain kacamata buatan Uchida diakui bagus, lalu ringannya dipuji lebih tinggi lagi dengan kata {見事|みごと} (luar biasa).\nPola ini tidak merendahkan hal yang disebut pertama. Kalau maknanya tidak tertangkap, bagian tentang desain bisa disangka kritik.",
+            "translation": "Uchida, kacamata yang Anda kembangkan ini, desainnya tentu saja bagus, tetapi ringannya sungguh luar biasa.",
+            "keyPoints": [
+              "～もさることながら",
+              "{見事|みごと}",
+              "{改良|かいりょう}",
+              "{売|う}り",
+              "{作|つく}り{直|なお}す"
+            ],
+            "choices": [
+              {
+                "codeAnswer": 1,
+                "reason": "「{確|たし}かにデザインは{改良|かいりょう}の{必要|ひつよう}がありますね。」 (Memang desainnya perlu diperbaiki, ya.) Desainnya dipuji, bukan dikritik."
+              },
+              {
+                "codeAnswer": 2,
+                "reason": "「デザインも{軽|かる}さも{売|う}りなんです。」 (Desain dan ringannya memang nilai jualnya.) Pujian atas kedua hal itu ditanggapi dengan bangga."
+              },
+              {
+                "codeAnswer": 3,
+                "reason": "「それなら、はじめから{作|つく}り{直|なお}します。」 (Kalau begitu, saya buat ulang dari awal.) Tidak ada alasan membuat ulang produk yang mendapat pujian."
+              },
+              {
+                "codeAnswer": 4,
+                "reason": "Slot keempat tidak digunakan karena soal {即時応答|そくじおうとう} (respons segera) pada JLPT N1 hanya memiliki tiga pilihan lisan."
+              }
+            ],
+            "answerKeyDoubt": false,
+            "answerKeyDoubtNote": null,
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-explanation-v1",
+              "generatedAt": "2026-12-29T04:42:38.118Z",
+              "reviewedAt": "2026-12-29T04:43:07.000Z"
+            }
+          }
         }
       ]
     },
@@ -5004,7 +6625,7 @@
       "section": "CHOUKAI",
       "session": 2,
       "order": 5,
-      "instruction": "問題5では、長めの話を聞きます。問題用紙にメモを取ってもかまいません。",
+      "instruction": "問題5では、長めの話を聞きます。この問題には練習はありません。問題用紙にメモをとってもかまいません。\n1番\n問題用紙に何も印刷されていません。まず話を聞いてください。それから、質問と選択肢を聞いて、1から4の中から、最もよいものを一つ選んでください。\n2番\nまず話を聞いてください。それから、二つの質問を聞いて、それぞれ問題用紙の1から4の中から、最もよいものを一つ選んでください。",
       "questions": [
         {
           "order": 1,
@@ -5028,11 +6649,63 @@
               "codeAnswer": 4,
               "answerText": "出席者の間で事前に意見を共有する。"
             }
-          ]
+          ],
+          "questionAudio": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-07/audio/8ffacdb7a02c-n1-2022-07-choukai-integrated-q01.mp3",
+          "audioTranscript": {
+            "text": "会社で部長と社員2人が話しています。\n\n女1：毎月、部内会議をやってるけど、会議に時間を取られすぎているという声がありますね。やはりそう思いますか。\n男：そうですね。会議が長引くことも多いですし、議題をもう少し絞れないんでしょうか。みんなで話さなくてもいいことも多いんじゃないですか。\n女2：でも、減らしすぎると、この部の課題が共有できなくなって、チームとしての仕事が難しくなると思います。\n女1：ええ、情報共有は私も意識しています。議題自体は毎回適切に設定されていると思いますよ。\n男：じゃあ、会議の予定の終了時間になったら、必ず終わることを徹底するというのはどうですか。\n女2：それ、他の部で前にやってましたが、みんな時間を気にして意見が出にくくなったそうです。\n女1：それだと意味がないですね。\n女2：会議の資料を事前に送っていただいていますが、資料に目を通すだけじゃなくて、意見や提案があれば会議の出席者に前もって知らせておくというのはどうですか。どんな意見があるか共有されていれば、会議で話し合う時間が短縮されると思います。\n女1：なるほど。\n男：会議の前に意見を取りまとめないといけなくなりますね。\n女1：そこまでしなくても、意見があれば出席者全員にメールで送っておいてもらえば十分だと思います。じゃあ、次の会議からやってみましょう。\n\nこの部では、新たに何をすることにしましたか。\n\n1 会議の議題を絞る\n2 会議の終了時間を守る\n3 事前に出席者に資料を送る\n4 出席者の間で事前に意見を共有する",
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-transcript-pdf-audio-crosscheck-v1",
+              "generatedAt": "2026-12-29T04:40:49.507Z",
+              "reviewedAt": "2026-12-29T04:40:49.507Z"
+            }
+          },
+          "explanation": {
+            "summary": "Kepala bagian menerima usul agar peserta rapat saling mengirimkan pendapat lewat surel sebelum rapat dimulai (pilihan 4).",
+            "detail": "Soal ini menanyakan hal baru yang akan dilakukan di bagian itu. Kata {新|あら}たに (sebagai hal baru) penting, karena ada kebiasaan yang memang sudah berjalan.\nTiga usul dibahas supaya rapat tidak memakan banyak waktu. Mengurangi topik ditolak karena masalah bagian tidak lagi diketahui bersama. Mengakhiri rapat tepat waktu juga gugur, sebab di bagian lain cara itu membuat orang sulit berpendapat.\nUsul ketiga datang dari pegawai perempuan: pendapat atau usulan diberitahukan lebih dulu kepada peserta. Kepala bagian menyederhanakannya menjadi 「{出席者|しゅっせきしゃ}{全員|ぜんいん}にメールで{送|おく}っておいてもらえば{十分|じゅうぶん}だと{思|おも}います」 (saya rasa cukup kalau dikirim lewat surel kepada semua peserta), lalu memutuskan untuk mencobanya mulai rapat berikutnya.",
+            "translation": "Tidak perlu sampai sejauh itu, saya rasa cukup kalau pendapatnya, bila ada, dikirim lewat surel kepada semua peserta. Kalau begitu, mari kita coba mulai rapat berikutnya.",
+            "keyPoints": [
+              "{長引|ながび}く",
+              "{議題|ぎだい}を{絞|しぼ}る",
+              "{徹底|てってい}する",
+              "{目|め}を{通|とお}す",
+              "{前|まえ}もって",
+              "{短縮|たんしゅく}",
+              "{取|と}りまとめる"
+            ],
+            "choices": [
+              {
+                "codeAnswer": 1,
+                "reason": "「{会議|かいぎ}の{議題|ぎだい}を{絞|しぼ}る。」 (mempersempit topik rapat). Usul pegawai pria ini tidak dipakai karena topiknya sudah dinilai tepat dan berbagi informasi tetap diperlukan."
+              },
+              {
+                "codeAnswer": 2,
+                "reason": "「{会議|かいぎ}の{終了|しゅうりょう}{時間|じかん}を{守|まも}る。」 (menepati jam selesai rapat). Kepala bagian menilainya tidak ada artinya kalau akhirnya orang sulit berpendapat."
+              },
+              {
+                "codeAnswer": 3,
+                "reason": "「{事前|じぜん}に{出席者|しゅっせきしゃ}に{資料|しりょう}を{送|おく}る。」 (mengirim bahan kepada peserta sebelumnya). Hal ini sudah dilakukan selama ini, jadi bukan sesuatu yang baru."
+              },
+              {
+                "codeAnswer": 4,
+                "reason": "「{出席者|しゅっせきしゃ}の{間|あいだ}で{事前|じぜん}に{意見|いけん}を{共有|きょうゆう}する。」 (saling membagikan pendapat di antara peserta sebelumnya). Pengiriman pendapat lewat surel itulah wujudnya."
+              }
+            ],
+            "answerKeyDoubt": false,
+            "answerKeyDoubtNote": null,
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-explanation-v1",
+              "generatedAt": "2026-12-29T04:42:38.118Z",
+              "reviewedAt": "2026-12-29T04:43:07.000Z"
+            }
+          }
         },
         {
           "order": 2,
-          "questionText": "男の人は、どの部屋に行きますか。",
+          "questionText": "質問1：男の人は、どの部屋に行きますか。",
           "questionAnswer": 2,
           "questionContextRef": "ctx-choukai-5",
           "questionChoices": [
@@ -5052,11 +6725,62 @@
               "codeAnswer": 4,
               "answerText": "4番の部屋"
             }
-          ]
+          ],
+          "questionAudio": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-07/audio/a8c461645fa0-n1-2022-07-choukai-integrated-q02.mp3",
+          "audioTranscript": {
+            "text": "シンポジウムで司会者が話しています。その後、男の人と女の人が話しています。\n\n女1：えー、第1部では「一生健康でいるために」というテーマで4人の先生方にお話を伺いました。第2部では4つの部屋に分かれ、それぞれの先生を囲んで直接意見交換をしていただきます。ご興味に合わせて各部屋に移動してください。まず、1番の部屋は、予防医学の見地から睡眠や栄養について紹介していただいた川西先生です。2番の部屋は、高齢者の心の問題とその対応についてお話しされた杉山先生です。3番の部屋は、丈夫な体を作る体操についてお話しくださったスポーツトレーナーの高橋先生です。4番の部屋は、病気の治療法に関する最新情報についてお話しくださった池田先生です。では、10分後に開始します。\n男：第1部、勉強になりましたね。私、最近スポーツジムに通い始めたんですけど、頑張って続けようと思いましたよ。\n女2：へえ。じゃあ、第2部はスポーツトレーナーの先生のところに行くんですか。\n男：うーん、実は最近よく母が、年をとってできないことが増えてきたって落ち込んでて。だから、母を少しでも元気づける方法を聞きたいと思ってるんです。\n女2：そうですか。いいアドバイスが聞けるといいですね。私は病気を未然に防ぐ方法について話を聞こうと思ってます。最近頭痛がひどくて、病院に行って検査を受けたんです。\n男：えっ、そうなんですか。\n女2：結局、特に何も悪いところは見つからなくて、寝不足が続いて疲れがたまってただけみたいなんですけど。でも、改めて睡眠とか日々の生活習慣って大事だなと思うようになって。だから、その話を聞きに行こうと思ってます。\n\n質問1：男の人はどの部屋に行きますか。\n\n質問2：女の人はどの部屋に行きますか。",
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-transcript-pdf-audio-crosscheck-v1",
+              "generatedAt": "2026-12-29T04:40:49.507Z",
+              "reviewedAt": "2026-12-29T04:40:49.507Z"
+            }
+          },
+          "explanation": {
+            "summary": "Pria itu ingin mencari cara menyemangati ibunya yang murung karena usia, sehingga ia cocok ke ruang 2 tentang masalah batin lansia (pilihan 2).",
+            "detail": "Soal ini menanyakan ruang yang akan didatangi si pria. Empat ruang diperkenalkan dengan tema berbeda, yaitu pencegahan penyakit, masalah batin lansia, senam, dan pengobatan terbaru, jadi temanya perlu dicatat bersama nomornya.\nMula-mula ia bercerita baru mulai pergi ke pusat kebugaran, sehingga lawan bicaranya mengira ia akan memilih pelatih olahraga. Namun, ia menjawab うーん、{実|じつ}は (hmm, sebenarnya) dan arah pembicaraannya berubah.\nIbunya murung karena makin banyak hal yang tidak bisa dilakukannya di usia tua. Pria itu pun ingin mendengar 「{母|はは}を{少|すこ}しでも{元気|げんき}づける{方法|ほうほう}」 (cara menyemangati ibu, walau sedikit), dan itu termasuk 「{高齢者|こうれいしゃ}の{心|こころ}の{問題|もんだい}とその{対応|たいおう}」 (masalah batin lansia dan penanganannya) di ruang 2.",
+            "translation": "Karena itu, saya ingin mendengar cara menyemangati ibu, walau hanya sedikit.",
+            "keyPoints": [
+              "{囲|かこ}む",
+              "{意見|いけん}{交換|こうかん}",
+              "{高齢者|こうれいしゃ}",
+              "{落|お}ち{込|こ}む",
+              "{元気|げんき}づける",
+              "{実|じつ}は"
+            ],
+            "choices": [
+              {
+                "codeAnswer": 1,
+                "reason": "「1{番|ばん}の{部屋|へや}」 (ruang 1). Tema tidur dan gizi dari sudut pencegahan diminati oleh si perempuan."
+              },
+              {
+                "codeAnswer": 2,
+                "reason": "「2{番|ばん}の{部屋|へや}」 (ruang 2). Kemurungan ibunya adalah masalah batin lansia yang dibahas Sugiyama."
+              },
+              {
+                "codeAnswer": 3,
+                "reason": "「3{番|ばん}の{部屋|へや}」 (ruang 3). Ini dugaan si perempuan karena ia baru mulai berolahraga, tetapi ia sendiri tidak membenarkannya."
+              },
+              {
+                "codeAnswer": 4,
+                "reason": "「4{番|ばん}の{部屋|へや}」 (ruang 4). Informasi terbaru tentang pengobatan penyakit tidak menyinggung kebutuhan ibunya."
+              }
+            ],
+            "answerKeyDoubt": false,
+            "answerKeyDoubtNote": null,
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-explanation-v1",
+              "generatedAt": "2026-12-29T04:42:38.118Z",
+              "reviewedAt": "2026-12-29T04:43:07.000Z"
+            }
+          }
         },
         {
           "order": 3,
-          "questionText": "女の人は、どの部屋に行きますか。",
+          "questionText": "質問2：女の人は、どの部屋に行きますか。",
           "questionAnswer": 1,
           "questionContextRef": "ctx-choukai-5",
           "questionChoices": [
@@ -5076,7 +6800,58 @@
               "codeAnswer": 4,
               "answerText": "4番の部屋"
             }
-          ]
+          ],
+          "questionAudio": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-07/audio/a8c461645fa0-n1-2022-07-choukai-integrated-q03.mp3",
+          "audioTranscript": {
+            "text": "シンポジウムで司会者が話しています。その後、男の人と女の人が話しています。\n\n女1：えー、第1部では「一生健康でいるために」というテーマで4人の先生方にお話を伺いました。第2部では4つの部屋に分かれ、それぞれの先生を囲んで直接意見交換をしていただきます。ご興味に合わせて各部屋に移動してください。まず、1番の部屋は、予防医学の見地から睡眠や栄養について紹介していただいた川西先生です。2番の部屋は、高齢者の心の問題とその対応についてお話しされた杉山先生です。3番の部屋は、丈夫な体を作る体操についてお話しくださったスポーツトレーナーの高橋先生です。4番の部屋は、病気の治療法に関する最新情報についてお話しくださった池田先生です。では、10分後に開始します。\n男：第1部、勉強になりましたね。私、最近スポーツジムに通い始めたんですけど、頑張って続けようと思いましたよ。\n女2：へえ。じゃあ、第2部はスポーツトレーナーの先生のところに行くんですか。\n男：うーん、実は最近よく母が、年をとってできないことが増えてきたって落ち込んでて。だから、母を少しでも元気づける方法を聞きたいと思ってるんです。\n女2：そうですか。いいアドバイスが聞けるといいですね。私は病気を未然に防ぐ方法について話を聞こうと思ってます。最近頭痛がひどくて、病院に行って検査を受けたんです。\n男：えっ、そうなんですか。\n女2：結局、特に何も悪いところは見つからなくて、寝不足が続いて疲れがたまってただけみたいなんですけど。でも、改めて睡眠とか日々の生活習慣って大事だなと思うようになって。だから、その話を聞きに行こうと思ってます。\n\n質問1：男の人はどの部屋に行きますか。\n\n質問2：女の人はどの部屋に行きますか。",
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-transcript-pdf-audio-crosscheck-v1",
+              "generatedAt": "2026-12-29T04:40:49.507Z",
+              "reviewedAt": "2026-12-29T04:40:49.507Z"
+            }
+          },
+          "explanation": {
+            "summary": "Perempuan itu ingin mendengar cara mencegah penyakit serta soal tidur dan kebiasaan hidup, yang dibahas di ruang 1 (pilihan 1).",
+            "detail": "Soal ini menanyakan ruang yang akan didatangi si perempuan. Ia langsung menyebut minatnya: 「{病気|びょうき}を{未然|みぜん}に{防|ふせ}ぐ{方法|ほうほう}」 (cara mencegah penyakit sebelum terjadi).\nUngkapan itu adalah penjelasan dari {予防|よぼう}{医学|いがく} (kedokteran pencegahan), bidang yang disebut pemandu acara untuk ruang 1. Di sana dibahas {睡眠|すいみん} (tidur) dan {栄養|えいよう} (gizi).\nCerita tentang sakit kepala bisa mengecoh ke arah pengobatan. Namun, hasil pemeriksaannya tidak menunjukkan kelainan. Penyebabnya hanya kurang tidur, sehingga ia merasa 「{睡眠|すいみん}とか{日々|ひび}の{生活|せいかつ}{習慣|しゅうかん}って{大事|だいじ}だな」 (tidur dan kebiasaan hidup sehari-hari itu penting, ya).",
+            "translation": "Namun, saya jadi menyadari lagi bahwa tidur dan kebiasaan hidup sehari-hari itu penting. Karena itu, saya mau pergi mendengarkan pembahasan tentang hal tersebut.",
+            "keyPoints": [
+              "{予防|よぼう}{医学|いがく}",
+              "{見地|けんち}",
+              "{未然|みぜん}に{防|ふせ}ぐ",
+              "{寝不足|ねぶそく}",
+              "{改|あらた}めて",
+              "{生活|せいかつ}{習慣|しゅうかん}"
+            ],
+            "choices": [
+              {
+                "codeAnswer": 1,
+                "reason": "「1{番|ばん}の{部屋|へや}」 (ruang 1). Pencegahan penyakit dan tidur sama-sama dibahas Kawanishi di ruang ini."
+              },
+              {
+                "codeAnswer": 2,
+                "reason": "「2{番|ばん}の{部屋|へや}」 (ruang 2). Masalah batin lansia menjadi tujuan si pria demi ibunya."
+              },
+              {
+                "codeAnswer": 3,
+                "reason": "「3{番|ばん}の{部屋|へや}」 (ruang 3). Senam hanya ia singgung ketika menebak pilihan lawan bicaranya."
+              },
+              {
+                "codeAnswer": 4,
+                "reason": "「4{番|ばん}の{部屋|へや}」 (ruang 4). Ia memang sempat diperiksa di rumah sakit, tetapi yang dicarinya adalah pencegahan, bukan cara pengobatan."
+              }
+            ],
+            "answerKeyDoubt": false,
+            "answerKeyDoubtNote": null,
+            "meta": {
+              "source": "AI",
+              "aiModel": "claude-opus-5-6",
+              "promptVersion": "choukai-explanation-v1",
+              "generatedAt": "2026-12-29T04:42:38.118Z",
+              "reviewedAt": "2026-12-29T04:43:07.000Z"
+            }
+          }
         }
       ]
     }

@@ -483,8 +483,8 @@ Batch permintaan user lanjutan dari Fase 8.5.
 - [ ] Tentukan model produksi di `EXPLANATION_MODEL` — model reasoning lambat (1 soal = 2-4 menit)
 - [ ] Generate pembahasan seluruh level non-CHOUKAI (3.534 soal), lalu
   `npm run seed:question-explanation`
-- [x] Audio per soal CHOUKAI untuk seluruh paket N5 dan N4; level N3-N1 tetap dimigrasikan
-  bertahap dan masih dapat memakai audio context per mondai sebagai fallback
+- [x] Audio per soal CHOUKAI untuk seluruh paket N5-N1 (N1 selesai 2026-12-29); audio context per mondai
+  tetap ada sebagai fallback
 - [x] Audio per soal N2 2013-12 (32 klip, termasuk 統合理解): timestamp di
   `docs/pipeline/n2-question-audio-timestamps.json`, `segment-question-audio-r2.mjs` kini
   menerima `CHOUKAI_INTEGRATED`; `seed:question-media` sudah dijalankan (2026-11-22)
@@ -633,8 +633,12 @@ Batch permintaan user lanjutan dari Fase 8.5.
   統合理解 (「質問1：」/「質問2：」), dan 2 bacaan di pembahasan 2019-07 (多角的, 極力)
 - [ ] Didengar manusia: 2023-07 即時応答 5番 (かな/から, m4 02:21), 2024-07 ポイント理解 6番 (transkrip hanya dari audio), dan
   2024-12 (rekaman teredam; sebagian kalimat transkrip hanya bersandar pada naskah)
-- [ ] Audio per soal, transkrip, dan pembahasan choukai N1 2022-07: menunggu booklet soal, karena gambar 課題理解 6番 dengan
-  label ア/イ/ウ hanya ada di sana
+- [x] N1 2022-07 (35 soal CHOUKAI: 6/7/6/13/3), paket N1 terakhir: semua kunci (68 soal tulis dan 35 choukai) cocok dengan
+  tabel di booklet; audio per soal, transkrip, dan pembahasan sudah di-seed (2026-12-29). Atas persetujuan user: gambar
+  課題理解 6番 (label ア/イ/ウ) dipasang dari booklet, 即時応答 3番 pilihan 1 diberi 「ええ、」, petunjuk 問題5 dilengkapi, dan label
+  「質問1：」/「質問2：」 ditambahkan. Dengan ini ke-13 paket N1 punya audio per soal
+- [ ] Gambar 課題理解 6番 N1 2022-07 masih hitam putih; ganti ke gaya neo-brutalism bila user sudah membuatnya
+- [ ] N5 2024-07: transkrip 24 soal choukai dan pembahasan 91 soal belum ada; naskah choukai belum tersedia
 - [x] Schema `QuestionAudioTranscript`, kontrak fixture reviewed, dan importer idempotent
   `seed:question-transcript` yang tidak mengubah ID/data pengerjaan soal
 - [x] Script OCR PDF/PNG → staging ignored dan script apply reviewed → fixture; default
