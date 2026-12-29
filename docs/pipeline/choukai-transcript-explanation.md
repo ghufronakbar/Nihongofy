@@ -81,6 +81,16 @@ sebelum dipakai massal.
 - N1 2023-12 (format baru, 30 soal, 統合理解 1番 + 2番 dengan dua pertanyaan): 「では始めます」 disusul chime lalu 「1番」, jadi
   klip pertama dimulai di hening sesudah chime itu. Naskah PDF-nya berbeda dari audio di 10 soal (mis. 消費期限 di naskah,
   賞味期限 di audio; 支えた di naskah, 支える di audio); transkrip mengikuti audio. PDF 聴解 di booklet milik N2, bukan N1.
+- N1 2017-07 s/d 2024-12 (10 paket, 2026-12-29). Jebakan yang ditemukan:
+  - Whisper sering mengulang kalimat terakhir atau menulis 「ご視聴ありがとうございました」 di hening ekor, sehingga rasio
+    pembanding rendah walaupun isinya cocok. Cek kalimat penutup tiap klip, bukan hanya rasionya.
+  - Bunyi sesudah ucapan terakhir bisa berupa pembuka 質問2, bukan penutup ujian (2017-12 統合理解 3番 sempat terpotong).
+  - 2021-07 統合理解 2番 dan 2023-07 統合理解 tidak menyebut 「N番」 di audionya; klip dimulai dari chime.
+  - 2023-07 問題5 dimulai di tengah chime dan 2017-07 問題5 habis 0,2 detik sesudah ucapan terakhir, bawaan file sumber.
+  - 2024-07 ポイント理解 6番 tidak ada di naskah PDF, jadi transkripnya disusun dari audio saja.
+  - 2024-12 teredam dan berderau: `silencedetect` -35 dB tidak menemukan hening. Whisper baru mengenalinya sesudah tepi
+    hening dipotong di salinan kerja, dan batas klip dibuktikan dari jarak ke ucapan terdekat.
+  - 2019-07 punya dua tabel kunci cetak yang berbeda (即時応答 3番); cocokkan dengan isi audio lalu minta keputusan user.
 - Selama transisi, `questionAudio` adalah sumber utama; `storyAudio` hanya fallback bila soal
   belum memiliki klip individual.
 - Audio context lama tidak dihapus sampai seluruh soal dalam paket lolos pemeriksaan durasi,

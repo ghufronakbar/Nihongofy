@@ -5,7 +5,17 @@
     "Timestamp relatif terhadap audio per-mondai di sourceUrl (storyAudio fixture).",
     "Batas soal diletakkan di jeda hening ±1 detik sebelum chime yang mendahului 「N番」; chime ikut klip soal berikutnya.",
     "n1-2016-12: tiap file dibuka 「問題N」, instruksi, dan 「では始めます」, jadi klip pertama tidak mulai 00:00 (問題1 00:33, 問題2 00:36, 問題3 00:57, 問題4 00:46, 問題5 00:43). Chime soal 1,98 s; batas ditaruh di jeda hening sebelum chime. 問題2 memuat bunyi 2,58 s setelah jeda baca 20 s (penanda awal percakapan), bukan batas soal. Klip terakhir 問題1 berakhir 11:19 dan 問題4 08:44 karena ekornya memuat chime mondai berikutnya; 問題2 berakhir 15:19, sebelum 「ここでちょっと休みましょう」; 問題3 6番 SOURCE_END. 統合理解 3番 (06:06-09:31) memuat instruksi lisannya sendiri; 質問1 dan 質問2 memakai klip utuh yang sama. Diverifikasi whisper per klip: tiap klip dibuka 「N番」 sendiri dan ditutup pertanyaan/pilihan nomor yang sama; hening di awal klip minimal 1,0 s dan di akhir minimal 2,9 s. Kalimat tambahan di ekor beberapa hasil whisper (「ご視聴ありがとうございました」 dan pengulangan) adalah halusinasi di hening.",
-    "n1-2023-12: tiap file dibuka 「問題N」, instruksi, contoh, dan 「では始めます」, jadi klip pertama tidak mulai 00:00 (問題1 03:02, 問題2 02:33, 問題3 02:16, 問題4 01:23, 問題5 00:17). Klip pertama 問題1-4 dimulai di hening sesudah chime yang menyusul 「では始めます」; klip soal lain diawali chime-nya. 問題5 1番 dan 2番 memuat instruksi lisannya sendiri. 質問1 dan 質問2 memakai klip 2番 utuh yang sama (03:07-06:12). Klip terakhir berakhir sebelum chime mondai berikutnya, 「ここでちょっと休みましょう」 (問題2), atau 「これで聴解試験を終わります」 (問題5). Diverifikasi whisper per klip: tiap klip dibuka 「N番」 sendiri dan ditutup pertanyaan/pilihan nomor yang sama; hening minimal 0,95 s di awal dan 3,1 s di akhir. Kalimat tambahan di ekor beberapa hasil whisper (「ご視聴ありがとうございました」) adalah halusinasi di hening."
+    "n1-2023-12: tiap file dibuka 「問題N」, instruksi, contoh, dan 「では始めます」, jadi klip pertama tidak mulai 00:00 (問題1 03:02, 問題2 02:33, 問題3 02:16, 問題4 01:23, 問題5 00:17). Klip pertama 問題1-4 dimulai di hening sesudah chime yang menyusul 「では始めます」; klip soal lain diawali chime-nya. 問題5 1番 dan 2番 memuat instruksi lisannya sendiri. 質問1 dan 質問2 memakai klip 2番 utuh yang sama (03:07-06:12). Klip terakhir berakhir sebelum chime mondai berikutnya, 「ここでちょっと休みましょう」 (問題2), atau 「これで聴解試験を終わります」 (問題5). Diverifikasi whisper per klip: tiap klip dibuka 「N番」 sendiri dan ditutup pertanyaan/pilihan nomor yang sama; hening minimal 0,95 s di awal dan 3,1 s di akhir. Kalimat tambahan di ekor beberapa hasil whisper (「ご視聴ありがとうございました」) adalah halusinasi di hening.",
+    "n1-2017-07: tiap file dibuka 「問題N」, instruksi, dan 「では始めます」, jadi klip pertama tidak mulai 00:00 (問題1 00:33, 問題2 00:42, 問題3 01:04, 問題4 00:44, 問題5 00:47). Chime soal 1,91-2,27 s; batas ditaruh di jeda hening sebelum chime. 問題2 memuat bunyi 2,57 s setelah jeda baca 20 s (penanda awal percakapan), bukan batas soal. Di 問題4 dan 問題5, sesudah chime 1番 ada hening 6,9 s dan 5,9 s sebelum 「1番」 diucapkan; bagian itu asli dari sumber dan ikut klip. Klip terakhir 問題1 (09:40) dan 問題4 (08:11) berhenti sebelum chime mondai berikutnya; 問題2 berakhir 12:25, sebelum 「ここでちょっと休みましょう」; 問題3 6番 SOURCE_END. File 問題4 dibuka ulangan pilihan terakhir 問題3 6番, yang tidak ikut klip mana pun. 統合理解 3番 (05:43-08:36) memuat instruksi lisannya sendiri; 質問1 dan 質問2 memakai klip utuh yang sama. File sumber 問題5 habis di 08:36,49, hanya 0,7 s sesudah kata terakhir 質問2 (08:35,79), sehingga hening akhir klip ini cuma 0,2 s; ucapannya utuh. Diverifikasi whisper per klip: tiap klip dibuka 「N番」 sendiri dan ditutup pertanyaan/pilihan nomor yang sama; hening di awal klip minimal 1,0 s, di akhir minimal 2,9 s kecuali klip 3番 tadi. Kalimat tambahan di ekor beberapa hasil whisper (「ご視聴ありがとうございました」 dan pengulangan kalimat) adalah halusinasi di hening.",
+    "n1-2017-12: tiap file dibuka instruksi dan 「では始めます」, jadi klip pertama tidak mulai 00:00 (問題1 00:27, 問題2 00:47, 問題3 00:57, 問題4 00:52, 問題5 00:48). File 問題3 diawali 「では、また続けます」, sedangkan 問題4 dan 問題5 diawali ekor pilihan terakhir mondai sebelumnya; semuanya di luar klip. Chime soal 1,98 s; batas ditaruh di jeda hening sebelum chime. 問題2 memuat bunyi 2,58 s setelah jeda baca 20 s (penanda awal percakapan), bukan batas soal. Klip terakhir 問題2 berakhir 13:36, sebelum 「ここでちょっと休みましょう」 dan musik jeda; 問題1, 問題3, dan 問題4 berakhir di SOURCE_END. 統合理解 3番 (06:33-09:56) memuat instruksi lisannya sendiri; 質問1 dan 質問2 memakai klip utuh yang sama. Di 3番 ada bunyi 2,05 s pada 09:34,6 yang mirip chime: itu pembuka 質問2, bukan penutup ujian, sehingga klip harus sampai akhir file. Diverifikasi whisper per klip: tiap klip dibuka 「N番」 sendiri dan ditutup pertanyaan/pilihan nomor yang sama; hening di awal klip minimal 1,0 s dan di akhir minimal 2,9 s. Kalimat tambahan di ekor beberapa hasil whisper (「ご視聴ありがとうございました」 dan pengulangan pertanyaan) adalah halusinasi di hening.",
+    "n1-2018-07: tiap file dibuka 「問題N」, instruksi, dan 「では始めます」 (問題2, 4, 5 didahului ±3 s ekor mondai sebelumnya, 問題3 didahului 「ではまた続けます」), jadi klip pertama tidak mulai 00:00 (問題1 00:27, 問題2 00:52, 問題3 00:58, 問題4 00:48, 問題5 00:57). Chime soal ±2 s; batas ditaruh di jeda hening sebelum chime. 問題2 memuat bunyi 2,56 s setelah jeda baca 20 s (penanda awal percakapan), bukan batas soal. Klip terakhir 問題1, 3, dan 4 memakai SOURCE_END; 問題2 6番 berakhir 11:50, sebelum 「ここでちょっと休みましょう」. 問題5 3番 (06:07-09:19) memuat instruksi lisannya sendiri; 質問1 dan 質問2 memakai klip utuh yang sama. Diverifikasi whisper per klip: tiap klip dibuka 「N番」 sendiri dan ditutup pertanyaan/pilihan nomor yang sama; hening minimal 1,0 s di awal dan 2,9 s di akhir. Kalimat tambahan di ekor beberapa hasil whisper (「ご視聴ありがとうございました」 dan pengulangan, terutama 問題1 5番 dan 問題2 4番) adalah halusinasi di hening.",
+    "n1-2019-07: tiap file dibuka 「問題N」, instruksi, dan 「では始めます」, jadi klip pertama tidak mulai 00:00 (問題1 00:32, 問題2 00:48, 問題3 01:00, 問題4 00:48, 問題5 00:46). Beberapa file diawali sisa rekaman bagian sebelumnya (問題1 satu kata, 問題3 「ではまた続けます」, 問題4 ekor pilihan 問題3 6番); semuanya di luar klip. Chime soal ±2,0 s; batas ditaruh di hening sebelum chime. 問題2 memuat bunyi ±2,58 s setelah jeda baca 20 s (penanda awal percakapan), bukan batas soal. Chime 問題4 5番 di sumber hanya terdengar 0,92 s (03:13), tetapi nomornya utuh. 問題1 6番 dan 問題3 6番 SOURCE_END; 問題2 6番 berakhir 12:41, sebelum 「ここでちょっと休みましょう」; 問題4 13番 berakhir 08:29, sebelum chime 問題5. 統合理解 3番 (06:07-09:02) dibuka chime 2,58 s dan memuat instruksi lisannya sendiri; 質問1 dan 質問2 memakai klip utuh yang sama. Diverifikasi whisper per klip: tiap klip dibuka 「N番」 sendiri dan ditutup pertanyaan/pilihan nomor yang sama. Kalimat tambahan di ekor beberapa hasil whisper (「ご視聴ありがとうございました」, pengulangan pilihan di 問題3 3番, 問題4 12番, 問題5 1番 dan 3番) adalah halusinasi di hening. Hening di awal klip minimal 1,02 s dan di akhir minimal 2,87 s.",
+    "n1-2021-07: tiap file dibuka 「問題N」 dan instruksi yang ditutup 「では始めます」 (tanpa contoh; beberapa file didahului sisa pilihan terakhir mondai sebelumnya, dan 問題3 didahului 「ではまた続けます」), jadi klip pertama tidak mulai 00:00 (問題1 00:26, 問題2 00:52, 問題3 00:58, 問題4 00:47, 問題5 00:26). Tiap klip 問題1-4 mulai di hening sebelum chime (±2 s) yang disusul 「N番」. Bunyi pendek ±2,56 s sesudah jeda baca 20 s di 問題2 menandai mulai cerita, bukan batas soal. 問題5 berbeda: nomor hanya disebut sekali untuk berdua (「1番、2番」 di 00:27,7), sesudah itu tidak ada soal yang menyebut nomornya sendiri. Klip 1番 mulai 00:26 supaya memuat 「1番、2番」 dan instruksi lisannya; klip 2番 mulai 03:37 dan dibuka chime lalu 「まず話を聞いてください」. 質問1 dan 質問2 memakai klip 2番 utuh yang sama (03:37-06:37). 問題2 berakhir 14:58, sebelum 「ここでちょっと休みましょう」 (14:59,6); 問題5 berakhir 06:37, 1,4 s sesudah 質問2 dan 0,9 s sebelum bunyi penutup file (06:37,9). Diverifikasi whisper per klip: semua klip 問題1-4 dibuka 「N番」 sendiri dan ditutup pertanyaan/pilihan nomor yang sama; hening minimal 1,03 s di awal (問題2 7番) dan 1,43 s di akhir (問題5 2番), berikutnya 3,0 s. Kalimat terakhir yang berulang dan 「ご視聴ありがとうございました」 di ekor beberapa hasil whisper adalah halusinasi di hening.",
+    "n1-2021-12: tiap file dibuka 「問題N」, instruksi, contoh, dan 「では始めます」, jadi klip pertama tidak mulai 00:00 (問題1 02:05, 問題2 02:35, 問題3 02:16, 問題4 01:23, 問題5 00:29). Klip pertama 問題1-4 dimulai di hening sesudah 「では始めます」, tepat sebelum chime 1,88 s; klip soal lain diawali chime-nya sendiri. 問題2 memuat bunyi 2,5 s setelah jeda baca 20 s (penanda awal percakapan), bukan batas soal. File 問題5 dibuka ekor 問題4 13番 (「…時間調べて行かなくちゃ」) dan chime mondai, yang tidak ikut klip; 1番 dan 2番 memuat instruksi lisannya sendiri, dan chime soalnya berbunyi sesudah 「では始めます」. 質問1 dan 質問2 memakai klip 2番 utuh yang sama (03:38-06:48). Klip terakhir 問題1 berakhir 11:24 dan 問題3 12:12 karena ekornya memuat chime mondai berikutnya; 問題2 berakhir 17:09, sebelum 「ここでちょっと休みましょう」; 問題4 13番 SOURCE_END; 問題5 berakhir 06:48, sebelum 「これで聴解試験を終わります」. Diverifikasi whisper per klip: tiap klip dibuka 「N番」 sendiri dan ditutup pertanyaan/pilihan nomor yang sama; hening minimal 1,0 s di awal dan 2,9 s di akhir. Kalimat tambahan di ekor beberapa hasil whisper (「ご視聴ありがとうございました」 dan pengulangan pilihan) adalah halusinasi di hening.",
+    "n1-2022-12: tiap file dibuka 「問題N」, instruksi, contoh, dan 「では始めます」, jadi klip pertama tidak mulai 00:00 (問題1 03:07, 問題2 02:51, 問題3 02:21, 問題4 01:36, 問題5 00:17). Klip pertama 問題1-4 dimulai di hening antara 「では始めます」 dan chime; semua klip 問題1-4 diawali chime-nya sendiri (1,92-1,95 s). 問題2 memuat bunyi ±2,55 s setelah jeda baca 20 s (penanda awal percakapan), bukan batas soal. Awal m2 dan m4 memuat ekor kalimat dari file sebelumnya, tetapi soal terakhir 問題1 dan 問題3 tetap utuh di file asalnya, jadi berakhir di SOURCE_END. 問題2 6番 berakhir 15:02, sebelum 「ここでちょっと休みましょう」; 問題4 11番 berakhir 07:51, sebelum chime 問題5. 問題5 1番 (00:17-03:12) dan 2番 (03:12-06:37) memuat instruksi lisannya sendiri; 2番 berakhir sebelum 「これで聴解試験を終わります」, dan 質問1 serta 質問2 memakai klip 2番 utuh yang sama. Diverifikasi whisper per klip: tiap klip dibuka 「N番」 sendiri dan ditutup pertanyaan/pilihan nomor yang sama; hening minimal 1,05 s di awal dan 3,03 s di akhir. Kalimat tambahan di ekor beberapa hasil whisper (「ご視聴ありがとうございました」, pengulangan pertanyaan di 問題1 2番 dan 問題2 1番, 「3 音楽が邪魔だったね」 di 問題4 3番) adalah halusinasi di hening.",
+    "n1-2023-07: file per-mondai paket ini tidak memuat 「問題N」, instruksi, contoh, maupun 「では始めます」; tiap file langsung mulai dari soal pertama. 問題1 mulai 00:00 (hening 0,28 s, lalu chime utuh). 問題5 mulai 00:00 tepat di tengah chime karena sumbernya terpotong ±0,24 s di awal chime; ucapan pertama baru di 3,3 s, jadi tidak ada kata yang hilang. 問題2-4 dibuka ±3 s ekor soal terakhir mondai sebelumnya, jadi klip pertamanya mulai di hening sesudah ekor itu (00:07, 00:06, 00:05). 問題4 berakhir 05:50 karena ekornya memuat chime dan awal cerita 問題5. Kandidat otomatis hanya menemukan 3 dari 5 chime 問題3 karena jeda jawab sebelum 2番 (1,3 s) dan 5番 (2,8 s) di bawah ambang 3,5 s; chime keduanya ada di 01:48,3 dan 06:33,8 dan spektrumnya sama dengan chime lain. Karena jedanya pendek, batas 問題3 2番 (01:48) dan 問題5 2番 (02:18) ditaruh tepat sebelum chime (hening 0,28 s dan 0,70 s), bukan satu detik sebelumnya. 問題2 memuat bunyi 2,56 s setelah jeda baca 20 s (penanda awal percakapan), bukan batas soal; bunyi ±2,0 s di 問題5 04:29 dan 04:49 adalah pembuka 質問1 dan 質問2. Sumber 問題5 memang tidak mengucapkan 「1番」/「2番」: sesudah chime langsung kalimat situasi. 質問1 dan 質問2 memakai klip 2番 utuh yang sama (02:18-05:06). Diverifikasi whisper per klip: klip 問題1-4 dibuka 「N番」 sendiri dan semua klip ditutup pertanyaan/pilihan nomor yang sama; hening di akhir minimal 1,0 s. 「ご視聴ありがとうございました」 di ekor beberapa hasil whisper adalah halusinasi di hening.",
+    "n1-2024-07: file 問題1-4 dibuka 「問題N」, instruksi, contoh, dan 「では始めます」, jadi klip pertama tidak mulai 00:00 (問題1 02:58, 問題2 02:43, 問題3 02:13, 問題4 01:15). m1 bahkan didahului tes suara dan pembukaan ujian. Klip pertama 問題1-4 dimulai di hening sesudah chime yang menyusul 「では始めます」; klip soal lain diawali chime-nya. 問題5 1番 (00:17) dan 2番 (03:23) memuat instruksi lisannya sendiri. 質問1 dan 質問2 memakai klip 2番 utuh yang sama (03:23-06:33). Klip terakhir berakhir sebelum chime mondai berikutnya (問題3, 問題4), 「ここでちょっと休みましょう」 (問題2), atau 「これで聴解試験を終わります」 (問題5); 問題1 5番 sampai akhir file. Bunyi ±2,56 s setelah jeda baca 20 s di 問題2 dan chime ±2,03 s sebelum pertanyaan ulang bukan batas soal. Klip 問題4 1番 dibuka 0,75 s hening saja karena 「1番」 menyusul 1,65 s sesudah chime; mulai 01:14 akan memuat ekor chime 「では始めます」. Diverifikasi whisper per klip: tiap klip dibuka 「N番」 sendiri dan ditutup pertanyaan/pilihan nomor yang sama; hening minimal 0,75 s di awal (tanpa klip itu 1,0 s) dan 3,1 s di akhir. 「ご視聴ありがとうございました」 di ekor beberapa hasil whisper dan pilihan 4 yang tertulis dua kali di 問題3 3番 adalah halusinasi di hening.",
+    "n1-2024-12: rekaman teredam dan berderau (derau dasar sekitar -40 dB) tanpa chime standar, jadi silencedetect -35 dB tidak menemukan hening tepi. Penanda antarsoal hanya ping lembut sesudah jeda jawab (sekitar 12 dtk di 問題1/2, 8 dtk di 問題3/4), dan 「N番」 menyusul 3-4 dtk kemudian. Batas klip diletakkan sekitar 1 dtk sebelum ping itu, ditentukan dari energi per 0,1 dtk dan dicocokkan dengan timestamp whisper. 問題2, 3, dan 4 dibuka instruksi, contoh, dan 「では始めます」, 問題5 dibuka instruksi 1番 dan 「では始めます」, jadi klip pertamanya tidak mulai 00:00 (問題2 02:51, 問題3 02:16, 問題4 01:25, 問題5 00:43); klip 問題1 1番 mulai 00:00 karena filenya langsung masuk 1番. 問題5 2番 memuat instruksi lisannya sendiri, dan 質問1 serta 質問2 memakai klip 2番 utuh yang sama (03:10-06:26). Klip terakhir berakhir sebelum 「ここでちょっと休みましょう」 (問題2), 「問題5」 (問題4), atau 「これで聴解試験を終わります」 (問題5). Jarak batas ke ucapan terdekat di luar klip minimal 1,2 dtk (awal 問題5 1番) dan 2,1 dtk di akhir (問題2 6番); di dalam klip, 「N番」 baru mulai 4,2 dtk atau lebih dari awal, dan kata terakhir selesai 3,3 dtk atau lebih sebelum akhir. Kalimat pembuka dan kalimat penutup tiap nomor terdengar di klipnya; 「N番」 sendiri tidak selalu dikenali whisper (lihat RAGU.md paket)."
   ],
   "packages": [
     {
@@ -192,6 +202,1366 @@
       ]
     },
     {
+      "fixture": "n1-2017-07.json",
+      "mondai": [
+        {
+          "mondaiType": "CHOUKAI_TASK_BASED",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2017-07/audio/b7f71ce6816a-n1-2017-07-01.mp3",
+          "clips": [
+            [
+              "00:33",
+              "02:02"
+            ],
+            [
+              "02:02",
+              "03:34"
+            ],
+            [
+              "03:34",
+              "04:58"
+            ],
+            [
+              "04:58",
+              "06:47"
+            ],
+            [
+              "06:47",
+              "08:18"
+            ],
+            [
+              "08:18",
+              "09:40"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_MAIN_POINT",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2017-07/audio/aae5528042f8-n1-2017-07-02.mp3",
+          "clips": [
+            [
+              "00:42",
+              "02:39"
+            ],
+            [
+              "02:39",
+              "05:13"
+            ],
+            [
+              "05:13",
+              "07:36"
+            ],
+            [
+              "07:36",
+              "09:11"
+            ],
+            [
+              "09:11",
+              "10:51"
+            ],
+            [
+              "10:51",
+              "12:25"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_OUTLINE",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2017-07/audio/0ce4e978abff-n1-2017-07-03.mp3",
+          "clips": [
+            [
+              "01:04",
+              "02:52"
+            ],
+            [
+              "02:52",
+              "04:26"
+            ],
+            [
+              "04:26",
+              "05:55"
+            ],
+            [
+              "05:55",
+              "07:50"
+            ],
+            [
+              "07:50",
+              "09:19"
+            ],
+            [
+              "09:19",
+              "SOURCE_END"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_QUICK_RESPONSE",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2017-07/audio/4c5ae24a7c79-n1-2017-07-04.mp3",
+          "clips": [
+            [
+              "00:44",
+              "01:23"
+            ],
+            [
+              "01:23",
+              "01:57"
+            ],
+            [
+              "01:57",
+              "02:28"
+            ],
+            [
+              "02:28",
+              "03:03"
+            ],
+            [
+              "03:03",
+              "03:36"
+            ],
+            [
+              "03:36",
+              "04:09"
+            ],
+            [
+              "04:09",
+              "04:43"
+            ],
+            [
+              "04:43",
+              "05:17"
+            ],
+            [
+              "05:17",
+              "05:52"
+            ],
+            [
+              "05:52",
+              "06:26"
+            ],
+            [
+              "06:26",
+              "07:00"
+            ],
+            [
+              "07:00",
+              "07:36"
+            ],
+            [
+              "07:36",
+              "08:11"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_INTEGRATED",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2017-07/audio/48f33f26751b-n1-2017-07-05.mp3",
+          "clips": [
+            [
+              "00:47",
+              "03:19"
+            ],
+            [
+              "03:19",
+              "05:43"
+            ],
+            [
+              "05:43",
+              "08:36"
+            ],
+            [
+              "05:43",
+              "08:36"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "fixture": "n1-2017-12.json",
+      "mondai": [
+        {
+          "mondaiType": "CHOUKAI_TASK_BASED",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2017-12/audio/2a18d58befd3-n1-2017-12-01.mp3",
+          "clips": [
+            [
+              "00:27",
+              "02:27"
+            ],
+            [
+              "02:27",
+              "04:31"
+            ],
+            [
+              "04:31",
+              "05:49"
+            ],
+            [
+              "05:49",
+              "08:04"
+            ],
+            [
+              "08:04",
+              "10:04"
+            ],
+            [
+              "10:04",
+              "SOURCE_END"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_MAIN_POINT",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2017-12/audio/fc50cae1a6f5-n1-2017-12-02.mp3",
+          "clips": [
+            [
+              "00:47",
+              "03:01"
+            ],
+            [
+              "03:01",
+              "05:14"
+            ],
+            [
+              "05:14",
+              "07:15"
+            ],
+            [
+              "07:15",
+              "09:24"
+            ],
+            [
+              "09:24",
+              "11:55"
+            ],
+            [
+              "11:55",
+              "13:36"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_OUTLINE",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2017-12/audio/c0097633e028-n1-2017-12-03.mp3",
+          "clips": [
+            [
+              "00:57",
+              "02:39"
+            ],
+            [
+              "02:39",
+              "04:33"
+            ],
+            [
+              "04:33",
+              "06:11"
+            ],
+            [
+              "06:11",
+              "07:50"
+            ],
+            [
+              "07:50",
+              "09:42"
+            ],
+            [
+              "09:42",
+              "SOURCE_END"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_QUICK_RESPONSE",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2017-12/audio/7d3a09f20af3-n1-2017-12-04.mp3",
+          "clips": [
+            [
+              "00:52",
+              "01:24"
+            ],
+            [
+              "01:24",
+              "01:56"
+            ],
+            [
+              "01:56",
+              "02:33"
+            ],
+            [
+              "02:33",
+              "03:07"
+            ],
+            [
+              "03:07",
+              "03:41"
+            ],
+            [
+              "03:41",
+              "04:15"
+            ],
+            [
+              "04:15",
+              "04:51"
+            ],
+            [
+              "04:51",
+              "05:25"
+            ],
+            [
+              "05:25",
+              "05:57"
+            ],
+            [
+              "05:57",
+              "06:32"
+            ],
+            [
+              "06:32",
+              "07:09"
+            ],
+            [
+              "07:09",
+              "07:42"
+            ],
+            [
+              "07:42",
+              "SOURCE_END"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_INTEGRATED",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2017-12/audio/387b18eb7168-n1-2017-12-05.mp3",
+          "clips": [
+            [
+              "00:48",
+              "03:59"
+            ],
+            [
+              "03:59",
+              "06:33"
+            ],
+            [
+              "06:33",
+              "09:56"
+            ],
+            [
+              "06:33",
+              "09:56"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "fixture": "n1-2018-07.json",
+      "mondai": [
+        {
+          "mondaiType": "CHOUKAI_TASK_BASED",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2018-07/audio/4b4490341e2d-n1-2018-07-01.mp3",
+          "clips": [
+            [
+              "00:27",
+              "01:52"
+            ],
+            [
+              "01:52",
+              "03:41"
+            ],
+            [
+              "03:41",
+              "05:19"
+            ],
+            [
+              "05:19",
+              "07:01"
+            ],
+            [
+              "07:01",
+              "08:38"
+            ],
+            [
+              "08:38",
+              "SOURCE_END"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_MAIN_POINT",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2018-07/audio/0696d10ab8c8-n1-2018-07-02.mp3",
+          "clips": [
+            [
+              "00:52",
+              "02:56"
+            ],
+            [
+              "02:56",
+              "04:52"
+            ],
+            [
+              "04:52",
+              "07:01"
+            ],
+            [
+              "07:01",
+              "08:36"
+            ],
+            [
+              "08:36",
+              "10:17"
+            ],
+            [
+              "10:17",
+              "11:50"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_OUTLINE",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2018-07/audio/dde66f1065cd-n1-2018-07-03.mp3",
+          "clips": [
+            [
+              "00:58",
+              "02:33"
+            ],
+            [
+              "02:33",
+              "04:14"
+            ],
+            [
+              "04:14",
+              "05:40"
+            ],
+            [
+              "05:40",
+              "07:07"
+            ],
+            [
+              "07:07",
+              "08:48"
+            ],
+            [
+              "08:48",
+              "SOURCE_END"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_QUICK_RESPONSE",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2018-07/audio/92224b098f1b-n1-2018-07-04.mp3",
+          "clips": [
+            [
+              "00:48",
+              "01:23"
+            ],
+            [
+              "01:23",
+              "01:56"
+            ],
+            [
+              "01:56",
+              "02:29"
+            ],
+            [
+              "02:29",
+              "03:07"
+            ],
+            [
+              "03:07",
+              "03:39"
+            ],
+            [
+              "03:39",
+              "04:14"
+            ],
+            [
+              "04:14",
+              "04:48"
+            ],
+            [
+              "04:48",
+              "05:22"
+            ],
+            [
+              "05:22",
+              "05:56"
+            ],
+            [
+              "05:56",
+              "06:33"
+            ],
+            [
+              "06:33",
+              "07:05"
+            ],
+            [
+              "07:05",
+              "07:42"
+            ],
+            [
+              "07:42",
+              "SOURCE_END"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_INTEGRATED",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2018-07/audio/59d4723ac02a-n1-2018-07-05.mp3",
+          "clips": [
+            [
+              "00:57",
+              "03:37"
+            ],
+            [
+              "03:37",
+              "06:07"
+            ],
+            [
+              "06:07",
+              "09:19"
+            ],
+            [
+              "06:07",
+              "09:19"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "fixture": "n1-2019-07.json",
+      "mondai": [
+        {
+          "mondaiType": "CHOUKAI_TASK_BASED",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2019-07/audio/193d47e27f0f-n1-2019-07-01.mp3",
+          "clips": [
+            [
+              "00:32",
+              "02:14"
+            ],
+            [
+              "02:14",
+              "03:47"
+            ],
+            [
+              "03:47",
+              "05:30"
+            ],
+            [
+              "05:30",
+              "07:03"
+            ],
+            [
+              "07:03",
+              "08:45"
+            ],
+            [
+              "08:45",
+              "SOURCE_END"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_MAIN_POINT",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2019-07/audio/c4ed3dfde60b-n1-2019-07-02.mp3",
+          "clips": [
+            [
+              "00:48",
+              "02:52"
+            ],
+            [
+              "02:52",
+              "05:17"
+            ],
+            [
+              "05:17",
+              "07:26"
+            ],
+            [
+              "07:26",
+              "09:16"
+            ],
+            [
+              "09:16",
+              "10:58"
+            ],
+            [
+              "10:58",
+              "12:41"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_OUTLINE",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2019-07/audio/19952d5d2ec2-n1-2019-07-03.mp3",
+          "clips": [
+            [
+              "01:00",
+              "02:38"
+            ],
+            [
+              "02:38",
+              "04:14"
+            ],
+            [
+              "04:14",
+              "06:26"
+            ],
+            [
+              "06:26",
+              "08:07"
+            ],
+            [
+              "08:07",
+              "09:39"
+            ],
+            [
+              "09:39",
+              "SOURCE_END"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_QUICK_RESPONSE",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2019-07/audio/ac045ff80c2e-n1-2019-07-04.mp3",
+          "clips": [
+            [
+              "00:48",
+              "01:22"
+            ],
+            [
+              "01:22",
+              "01:59"
+            ],
+            [
+              "01:59",
+              "02:33"
+            ],
+            [
+              "02:33",
+              "03:12"
+            ],
+            [
+              "03:12",
+              "03:44"
+            ],
+            [
+              "03:44",
+              "04:20"
+            ],
+            [
+              "04:20",
+              "04:52"
+            ],
+            [
+              "04:52",
+              "05:26"
+            ],
+            [
+              "05:26",
+              "06:01"
+            ],
+            [
+              "06:01",
+              "06:38"
+            ],
+            [
+              "06:38",
+              "07:12"
+            ],
+            [
+              "07:12",
+              "07:48"
+            ],
+            [
+              "07:48",
+              "08:29"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_INTEGRATED",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2019-07/audio/538ab3b33ebf-n1-2019-07-05.mp3",
+          "clips": [
+            [
+              "00:46",
+              "03:39"
+            ],
+            [
+              "03:39",
+              "06:07"
+            ],
+            [
+              "06:07",
+              "09:02"
+            ],
+            [
+              "06:07",
+              "09:02"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "fixture": "n1-2021-07.json",
+      "mondai": [
+        {
+          "mondaiType": "CHOUKAI_TASK_BASED",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2021-07/audio/542bb3c4ea91-n1-2021-07-01.mp3",
+          "clips": [
+            [
+              "00:26",
+              "01:52"
+            ],
+            [
+              "01:52",
+              "03:45"
+            ],
+            [
+              "03:45",
+              "05:35"
+            ],
+            [
+              "05:35",
+              "07:06"
+            ],
+            [
+              "07:06",
+              "08:45"
+            ],
+            [
+              "08:45",
+              "SOURCE_END"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_MAIN_POINT",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2021-07/audio/25aae07bbb2e-n1-2021-07-02.mp3",
+          "clips": [
+            [
+              "00:52",
+              "02:45"
+            ],
+            [
+              "02:45",
+              "04:56"
+            ],
+            [
+              "04:56",
+              "07:07"
+            ],
+            [
+              "07:07",
+              "08:45"
+            ],
+            [
+              "08:45",
+              "10:47"
+            ],
+            [
+              "10:47",
+              "12:28"
+            ],
+            [
+              "12:28",
+              "14:58"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_OUTLINE",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2021-07/audio/37baac57c748-n1-2021-07-03.mp3",
+          "clips": [
+            [
+              "00:58",
+              "02:55"
+            ],
+            [
+              "02:55",
+              "04:50"
+            ],
+            [
+              "04:50",
+              "06:26"
+            ],
+            [
+              "06:26",
+              "08:13"
+            ],
+            [
+              "08:13",
+              "09:51"
+            ],
+            [
+              "09:51",
+              "SOURCE_END"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_QUICK_RESPONSE",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2021-07/audio/6c442f068ef3-n1-2021-07-04.mp3",
+          "clips": [
+            [
+              "00:47",
+              "01:15"
+            ],
+            [
+              "01:15",
+              "01:49"
+            ],
+            [
+              "01:49",
+              "02:21"
+            ],
+            [
+              "02:21",
+              "02:55"
+            ],
+            [
+              "02:55",
+              "03:29"
+            ],
+            [
+              "03:29",
+              "03:59"
+            ],
+            [
+              "03:59",
+              "04:33"
+            ],
+            [
+              "04:33",
+              "05:04"
+            ],
+            [
+              "05:04",
+              "05:39"
+            ],
+            [
+              "05:39",
+              "06:15"
+            ],
+            [
+              "06:15",
+              "06:49"
+            ],
+            [
+              "06:49",
+              "07:24"
+            ],
+            [
+              "07:24",
+              "SOURCE_END"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_INTEGRATED",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2021-07/audio/0e59dc6d8488-n1-2021-07-05.mp3",
+          "clips": [
+            [
+              "00:26",
+              "03:37"
+            ],
+            [
+              "03:37",
+              "06:37"
+            ],
+            [
+              "03:37",
+              "06:37"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "fixture": "n1-2021-12.json",
+      "mondai": [
+        {
+          "mondaiType": "CHOUKAI_TASK_BASED",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2021-12/audio/1d7bc46e41f8-n1-2021-12-01.mp3",
+          "clips": [
+            [
+              "02:05",
+              "03:43"
+            ],
+            [
+              "03:43",
+              "05:18"
+            ],
+            [
+              "05:18",
+              "06:40"
+            ],
+            [
+              "06:40",
+              "08:23"
+            ],
+            [
+              "08:23",
+              "09:44"
+            ],
+            [
+              "09:44",
+              "11:24"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_MAIN_POINT",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2021-12/audio/94519618ecfc-n1-2021-12-02.mp3",
+          "clips": [
+            [
+              "02:35",
+              "04:47"
+            ],
+            [
+              "04:47",
+              "06:37"
+            ],
+            [
+              "06:37",
+              "08:48"
+            ],
+            [
+              "08:48",
+              "11:10"
+            ],
+            [
+              "11:10",
+              "13:11"
+            ],
+            [
+              "13:11",
+              "15:31"
+            ],
+            [
+              "15:31",
+              "17:09"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_OUTLINE",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2021-12/audio/d2ac1bd26721-n1-2021-12-03.mp3",
+          "clips": [
+            [
+              "02:16",
+              "03:32"
+            ],
+            [
+              "03:32",
+              "05:09"
+            ],
+            [
+              "05:09",
+              "06:41"
+            ],
+            [
+              "06:41",
+              "08:08"
+            ],
+            [
+              "08:08",
+              "10:28"
+            ],
+            [
+              "10:28",
+              "12:12"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_QUICK_RESPONSE",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2021-12/audio/d38be1196be0-n1-2021-12-04.mp3",
+          "clips": [
+            [
+              "01:23",
+              "01:56"
+            ],
+            [
+              "01:56",
+              "02:27"
+            ],
+            [
+              "02:27",
+              "03:03"
+            ],
+            [
+              "03:03",
+              "03:37"
+            ],
+            [
+              "03:37",
+              "04:06"
+            ],
+            [
+              "04:06",
+              "04:39"
+            ],
+            [
+              "04:39",
+              "05:11"
+            ],
+            [
+              "05:11",
+              "05:41"
+            ],
+            [
+              "05:41",
+              "06:16"
+            ],
+            [
+              "06:16",
+              "06:53"
+            ],
+            [
+              "06:53",
+              "07:27"
+            ],
+            [
+              "07:27",
+              "08:01"
+            ],
+            [
+              "08:01",
+              "SOURCE_END"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_INTEGRATED",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2021-12/audio/cce86168d188-n1-2021-12-05.mp3",
+          "clips": [
+            [
+              "00:29",
+              "03:38"
+            ],
+            [
+              "03:38",
+              "06:48"
+            ],
+            [
+              "03:38",
+              "06:48"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "fixture": "n1-2022-12.json",
+      "mondai": [
+        {
+          "mondaiType": "CHOUKAI_TASK_BASED",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-12/audio/fdd9b27aa0f7-n1-2022-12-01.mp3",
+          "clips": [
+            [
+              "03:07",
+              "04:55"
+            ],
+            [
+              "04:55",
+              "06:28"
+            ],
+            [
+              "06:28",
+              "07:44"
+            ],
+            [
+              "07:44",
+              "09:21"
+            ],
+            [
+              "09:21",
+              "SOURCE_END"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_MAIN_POINT",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-12/audio/695fcc51871d-n1-2022-12-02.mp3",
+          "clips": [
+            [
+              "02:51",
+              "04:55"
+            ],
+            [
+              "04:55",
+              "06:40"
+            ],
+            [
+              "06:40",
+              "09:07"
+            ],
+            [
+              "09:07",
+              "10:53"
+            ],
+            [
+              "10:53",
+              "12:48"
+            ],
+            [
+              "12:48",
+              "15:02"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_OUTLINE",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-12/audio/108f8d27fed8-n1-2022-12-03.mp3",
+          "clips": [
+            [
+              "02:21",
+              "04:00"
+            ],
+            [
+              "04:00",
+              "05:56"
+            ],
+            [
+              "05:56",
+              "07:31"
+            ],
+            [
+              "07:31",
+              "09:16"
+            ],
+            [
+              "09:16",
+              "SOURCE_END"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_QUICK_RESPONSE",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-12/audio/96f88e3e3319-n1-2022-12-04.mp3",
+          "clips": [
+            [
+              "01:36",
+              "02:09"
+            ],
+            [
+              "02:09",
+              "02:42"
+            ],
+            [
+              "02:42",
+              "03:18"
+            ],
+            [
+              "03:18",
+              "03:51"
+            ],
+            [
+              "03:51",
+              "04:23"
+            ],
+            [
+              "04:23",
+              "04:57"
+            ],
+            [
+              "04:57",
+              "05:34"
+            ],
+            [
+              "05:34",
+              "06:09"
+            ],
+            [
+              "06:09",
+              "06:43"
+            ],
+            [
+              "06:43",
+              "07:16"
+            ],
+            [
+              "07:16",
+              "07:51"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_INTEGRATED",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2022-12/audio/f1baced54164-n1-2022-12-05.mp3",
+          "clips": [
+            [
+              "00:17",
+              "03:12"
+            ],
+            [
+              "03:12",
+              "06:37"
+            ],
+            [
+              "03:12",
+              "06:37"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "fixture": "n1-2023-07.json",
+      "mondai": [
+        {
+          "mondaiType": "CHOUKAI_TASK_BASED",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2023-07/audio/1f012ca52031-n1-2023-07-01.mp3",
+          "clips": [
+            [
+              "00:00",
+              "01:27"
+            ],
+            [
+              "01:27",
+              "03:06"
+            ],
+            [
+              "03:06",
+              "04:39"
+            ],
+            [
+              "04:39",
+              "06:23"
+            ],
+            [
+              "06:23",
+              "SOURCE_END"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_MAIN_POINT",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2023-07/audio/33aa1312bce6-n1-2023-07-02.mp3",
+          "clips": [
+            [
+              "00:07",
+              "02:13"
+            ],
+            [
+              "02:13",
+              "04:29"
+            ],
+            [
+              "04:29",
+              "06:16"
+            ],
+            [
+              "06:16",
+              "08:38"
+            ],
+            [
+              "08:38",
+              "10:17"
+            ],
+            [
+              "10:17",
+              "SOURCE_END"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_OUTLINE",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2023-07/audio/5bfddb0f1a56-n1-2023-07-03.mp3",
+          "clips": [
+            [
+              "00:06",
+              "01:48"
+            ],
+            [
+              "01:48",
+              "03:19"
+            ],
+            [
+              "03:19",
+              "05:00"
+            ],
+            [
+              "05:00",
+              "06:32"
+            ],
+            [
+              "06:32",
+              "SOURCE_END"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_QUICK_RESPONSE",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2023-07/audio/115899b546d5-n1-2023-07-04.mp3",
+          "clips": [
+            [
+              "00:05",
+              "00:36"
+            ],
+            [
+              "00:36",
+              "01:05"
+            ],
+            [
+              "01:05",
+              "01:38"
+            ],
+            [
+              "01:38",
+              "02:10"
+            ],
+            [
+              "02:10",
+              "02:42"
+            ],
+            [
+              "02:42",
+              "03:15"
+            ],
+            [
+              "03:15",
+              "03:47"
+            ],
+            [
+              "03:47",
+              "04:17"
+            ],
+            [
+              "04:17",
+              "04:46"
+            ],
+            [
+              "04:46",
+              "05:16"
+            ],
+            [
+              "05:16",
+              "05:50"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_INTEGRATED",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2023-07/audio/0259808f9a40-n1-2023-07-05.mp3",
+          "clips": [
+            [
+              "00:00",
+              "02:18"
+            ],
+            [
+              "02:18",
+              "05:06"
+            ],
+            [
+              "02:18",
+              "05:06"
+            ]
+          ]
+        }
+      ]
+    },
+    {
       "fixture": "n1-2023-12.json",
       "mondai": [
         {
@@ -341,6 +1711,316 @@
             [
               "03:07",
               "06:12"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "fixture": "n1-2024-07.json",
+      "mondai": [
+        {
+          "mondaiType": "CHOUKAI_TASK_BASED",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2024-07/audio/ffcaa792053b-n1-2024-07-01.mp3",
+          "clips": [
+            [
+              "02:58",
+              "04:18"
+            ],
+            [
+              "04:18",
+              "06:18"
+            ],
+            [
+              "06:18",
+              "08:03"
+            ],
+            [
+              "08:03",
+              "09:44"
+            ],
+            [
+              "09:44",
+              "SOURCE_END"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_MAIN_POINT",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2024-07/audio/79d224c824b1-n1-2024-07-02.mp3",
+          "clips": [
+            [
+              "02:43",
+              "04:24"
+            ],
+            [
+              "04:24",
+              "06:25"
+            ],
+            [
+              "06:25",
+              "08:45"
+            ],
+            [
+              "08:45",
+              "10:31"
+            ],
+            [
+              "10:31",
+              "12:43"
+            ],
+            [
+              "12:43",
+              "14:25"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_OUTLINE",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2024-07/audio/d710cf50976d-n1-2024-07-03.mp3",
+          "clips": [
+            [
+              "02:13",
+              "03:51"
+            ],
+            [
+              "03:51",
+              "05:23"
+            ],
+            [
+              "05:23",
+              "06:57"
+            ],
+            [
+              "06:57",
+              "08:21"
+            ],
+            [
+              "08:21",
+              "10:13"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_QUICK_RESPONSE",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2024-07/audio/2fde262ca45a-n1-2024-07-04.mp3",
+          "clips": [
+            [
+              "01:15",
+              "01:40"
+            ],
+            [
+              "01:40",
+              "02:07"
+            ],
+            [
+              "02:07",
+              "02:37"
+            ],
+            [
+              "02:37",
+              "03:06"
+            ],
+            [
+              "03:06",
+              "03:36"
+            ],
+            [
+              "03:36",
+              "04:06"
+            ],
+            [
+              "04:06",
+              "04:37"
+            ],
+            [
+              "04:37",
+              "05:09"
+            ],
+            [
+              "05:09",
+              "05:41"
+            ],
+            [
+              "05:41",
+              "06:13"
+            ],
+            [
+              "06:13",
+              "06:48"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_INTEGRATED",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2024-07/audio/8bd7085970f3-n1-2024-07-05.mp3",
+          "clips": [
+            [
+              "00:17",
+              "03:23"
+            ],
+            [
+              "03:23",
+              "06:33"
+            ],
+            [
+              "03:23",
+              "06:33"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "fixture": "n1-2024-12.json",
+      "mondai": [
+        {
+          "mondaiType": "CHOUKAI_TASK_BASED",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2024-12/audio/3ca3126f0cf9-n1-2024-12-01.mp3",
+          "clips": [
+            [
+              "00:00",
+              "01:35"
+            ],
+            [
+              "01:35",
+              "03:13"
+            ],
+            [
+              "03:13",
+              "04:37"
+            ],
+            [
+              "04:37",
+              "06:20"
+            ],
+            [
+              "06:20",
+              "SOURCE_END"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_MAIN_POINT",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2024-12/audio/7be3b7932c9a-n1-2024-12-02.mp3",
+          "clips": [
+            [
+              "02:51",
+              "04:58"
+            ],
+            [
+              "04:58",
+              "07:05"
+            ],
+            [
+              "07:05",
+              "08:57"
+            ],
+            [
+              "08:57",
+              "10:58"
+            ],
+            [
+              "10:58",
+              "12:44"
+            ],
+            [
+              "12:44",
+              "15:11"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_OUTLINE",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2024-12/audio/d353e5fec418-n1-2024-12-03.mp3",
+          "clips": [
+            [
+              "02:16",
+              "04:01"
+            ],
+            [
+              "04:01",
+              "06:00"
+            ],
+            [
+              "06:00",
+              "07:46"
+            ],
+            [
+              "07:46",
+              "09:26"
+            ],
+            [
+              "09:26",
+              "11:01"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_QUICK_RESPONSE",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2024-12/audio/e3d1b1e862ad-n1-2024-12-04.mp3",
+          "clips": [
+            [
+              "01:25",
+              "01:57"
+            ],
+            [
+              "01:57",
+              "02:35"
+            ],
+            [
+              "02:35",
+              "03:10"
+            ],
+            [
+              "03:10",
+              "03:45"
+            ],
+            [
+              "03:45",
+              "04:20"
+            ],
+            [
+              "04:20",
+              "04:58"
+            ],
+            [
+              "04:58",
+              "05:37"
+            ],
+            [
+              "05:37",
+              "06:14"
+            ],
+            [
+              "06:14",
+              "06:51"
+            ],
+            [
+              "06:51",
+              "07:25"
+            ],
+            [
+              "07:25",
+              "08:02"
+            ]
+          ]
+        },
+        {
+          "mondaiType": "CHOUKAI_INTEGRATED",
+          "sourceUrl": "https://assets.nihongofy.id/jlpt-exam/test-packages/n1-2024-12/audio/199bb2245216-n1-2024-12-05.mp3",
+          "clips": [
+            [
+              "00:43",
+              "03:10"
+            ],
+            [
+              "03:10",
+              "06:26"
+            ],
+            [
+              "03:10",
+              "06:26"
             ]
           ]
         }

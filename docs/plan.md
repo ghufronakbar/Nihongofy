@@ -626,7 +626,15 @@ Batch permintaan user lanjutan dari Fase 8.5.
   naskah, karena lembar soal choukai N1 yang asli tidak ada di ketiga PDF. Kunci no. 35, 59, 60, 63 berbeda antartabel PDF;
   kunci di fixture didukung isi bacaannya, jadi tidak diubah. Atas persetujuan user, 8 tempat disamakan dengan audio (tanpa
   mengubah kunci): petunjuk 問題3 dan 問題5, 課題理解 5番 pilihan 1 (賞味期限), 即時応答 4番, 7番 (soal dan pilihan 3), 10番, 11番
-- [ ] Audio per soal, transkrip, dan pembahasan choukai untuk 11 paket N1 lainnya
+- [x] N1 2017-07, 2017-12, 2018-07, 2019-07, 2021-07, 2021-12 (35 soal per paket) dan 2022-12, 2023-07, 2024-07, 2024-12
+  (30 soal per paket): audio per soal, transkrip, dan pembahasan (ditulis offline, diaudit Claude, belum didengar atau dibaca
+  ulang manusia) sudah di-seed (2026-12-29). Atas persetujuan user: 1 kunci (2019-07 即時応答 3番, 2 → 1; dua tabel kunci di PDF
+  berbeda, isi audio mendukung 1), 22 teks soal/pilihan disamakan dengan audio, 15 petunjuk mondai dilengkapi, 18 label
+  統合理解 (「質問1：」/「質問2：」), dan 2 bacaan di pembahasan 2019-07 (多角的, 極力)
+- [ ] Didengar manusia: 2023-07 即時応答 5番 (かな/から, m4 02:21), 2024-07 ポイント理解 6番 (transkrip hanya dari audio), dan
+  2024-12 (rekaman teredam; sebagian kalimat transkrip hanya bersandar pada naskah)
+- [ ] Audio per soal, transkrip, dan pembahasan choukai N1 2022-07: menunggu booklet soal, karena gambar 課題理解 6番 dengan
+  label ア/イ/ウ hanya ada di sana
 - [x] Schema `QuestionAudioTranscript`, kontrak fixture reviewed, dan importer idempotent
   `seed:question-transcript` yang tidak mengubah ID/data pengerjaan soal
 - [x] Script OCR PDF/PNG → staging ignored dan script apply reviewed → fixture; default
