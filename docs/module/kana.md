@@ -2,7 +2,7 @@
 
 ## Status Aktual
 
-**Pengenalan, kartu belajar hiragana (animasi goresan, hint bentuk, latihan menulis), self-review, dan Quiz 46 Kana tersedia.** Hiragana dan katakana berasal dari fixture terkurasi. Quiz berjalan seluruhnya di browser tanpa login atau penyimpanan database; progress kartu belajar untuk akun tetap memakai counter per kartu. Tebak Kotoba Minna no Nihongo pindah ke modul sendiri, [Kotoba](kotoba.md) (`/kotoba`), sejak 13 Desember 2026.
+**Pengenalan, kartu belajar hiragana dan katakana (animasi goresan, hint bentuk, latihan menulis), self-review, dan Quiz 46 Kana tersedia.** Hiragana dan katakana berasal dari fixture terkurasi. Quiz berjalan seluruhnya di browser tanpa login atau penyimpanan database; progress kartu belajar untuk akun tetap memakai counter per kartu. Tebak Kotoba Minna no Nihongo pindah ke modul sendiri, [Kotoba](kotoba.md) (`/kotoba`), sejak 13 Desember 2026.
 
 ## Feature Flag
 
@@ -29,7 +29,7 @@ Halaman quiz statis: query string dibaca di browser (`useSearchParams` di
 - Grid gojuon dengan 46 karakter dasar per script.
 - Pencarian berdasarkan karakter, romaji, dan variasi bunyi.
 - Filter kelompok bunyi.
-- Flip card dan romaji: seluruh katakana, dan hiragana di mode review. Di luar mode review, kartu hiragana membuka [kartu belajar](#kartu-belajar-hiragana).
+- Flip card dan romaji di mode review. Di luar mode review, klik huruf membuka [kartu belajar](#kartu-belajar).
 - Dakuten/handakuten ditampilkan sebagai variasi pada kartu terkait.
 - Mode review dengan rating `AGAIN` dan `CORRECT`.
 - TTS bahasa Jepang melalui Web Speech API browser.
@@ -39,17 +39,31 @@ Halaman quiz statis: query string dibaca di browser (`useSearchParams` di
 - Hasil menampilkan peta 46 kana, nilai/akurasi, total/rata-rata durasi, kesalahan, jawaban benar paling lambat, dan rincian semua jawaban.
 - Unduh PNG ringkasan atau laporan lengkap 46 jawaban. Web Share membagikan file ringkasan jika didukung, dengan fallback unduh.
 
-## Kartu Belajar Hiragana
+## Kartu Belajar
 
-Sejak 30 Desember 2026, klik huruf hiragana di luar mode review membuka dialog kartu belajar. Dialog
-beserta datanya baru diunduh saat kartu pertama dibuka (`next/dynamic`).
+Sejak 30 Desember 2026, klik huruf hiragana atau katakana di luar mode review membuka dialog kartu
+belajar. Dialog beserta datanya baru diunduh saat kartu pertama dibuka (`next/dynamic`).
 
 **Lihat goresan.** Huruf digambar goresan demi goresan sesuai urutan dan arah tulis, dengan nomor di
 awal tiap goresan. "Putar ulang" mengulang semuanya, "Satu per satu" menampilkan satu goresan per klik.
 
 **Mirip apa?** Satu frasa bahasa Indonesia per huruf (misalnya あ = **A**kar pohon), satu kalimat
 penjelas, dan gambar garis yang menumpuk pada hurufnya. Bisa disembunyikan. Idenya dari PDF ilustrasi
-milik pemilik project; gambarnya dibuat ulang, bukan disalin.
+milik pemilik project; gambarnya dibuat ulang, bukan disalin. Bunyi di frasa harus sama dengan bunyi
+kananya, jadi kata dengan "e" pepet tidak dipakai untuk baris e.
+
+Hint katakana yang sengaja berbeda dari PDF:
+
+| Huruf | Di PDF | Dipakai | Alasan |
+| --- | --- | --- | --- |
+| セ | Setrikaan | Sepak bola | "e" pepet |
+| テ | Lambang tempat pos | Tiang telepon | "e" pepet |
+| ヤ | Yacht | Yak | yacht dibaca "yot" |
+| ソ | pembalut Softeks | Dua sosis | nama merek |
+| ツ | logo Twitter | Tsunami, sama dengan つ | merek dagang |
+| ヒ | Umat Hindu berdoa | Hiu | menyangkut agama |
+
+ヘ memakai hint へ karena bentuk dan bunyinya sama.
 
 **Latihan menulis.** Pengguna menulis di kotak dengan jari, mouse, atau pen (termasuk Apple Pencil).
 
@@ -75,12 +89,6 @@ berkas itu dengan tangan, buat ulang dengan:
 node scripts/kana-strokes.mjs
 ```
 
-### Menambah katakana
-
-1. Tambahkan daftar huruf katakana di `scripts/kana-strokes.mjs`, lalu jalankan ulang.
-2. Tulis frasa dan gambar hint di `data/hints.ts`.
-3. Longgarkan `hasStudyCard()` di `data/kana.ts`.
-
 ## Data dan Persistence
 
 - Konten kana adalah fixture kode di `src/features/kana/data/kana.ts`, bukan tabel content database.
@@ -95,8 +103,8 @@ node scripts/kana-strokes.mjs
 ## Keterbatasan Aktual
 
 - Bukan SRS: tidak ada due date, interval, random queue, atau jadwal review.
-- Kartu belajar baru untuk 46 hiragana dasar; katakana masih kartu balik biasa. Dakuten/handakuten hanya ditampilkan, tanpa animasi atau latihan menulis sendiri.
-- Hasil latihan menulis tidak disimpan. Penilaiannya memeriksa urutan, arah, letak, dan bentuk kasar, bukan keindahan tulisan.
+- Kartu belajar hanya untuk 46 hiragana dan 46 katakana dasar. Dakuten/handakuten hanya ditampilkan, tanpa animasi atau latihan menulis sendiri.
+- Hasil latihan menulis tidak disimpan. Penilaiannya memeriksa urutan, arah, letak, dan bentuk kasar, bukan keindahan tulisan. Huruf yang hanya beda panjang garis (コ dan ユ) bisa sama-sama diterima.
 - Tidak ada digraph yoon seperti `きゃ` atau kata contoh. Quiz hanya menguji 46 kana dasar, belum dakuten/handakuten.
 - Quiz merupakan evaluasi mandiri: hasil browser/gambar tidak memiliki verifikasi server atau tautan laporan permanen.
 - Audio bukan file rekaman; kualitas dan ketersediaan bergantung pada voice browser/device.
@@ -112,10 +120,11 @@ node scripts/kana-strokes.mjs
 - `src/features/kana/components/kana-study-grid.tsx`
 - `src/features/kana/components/kana-study-dialog.tsx` (kartu belajar)
 - `src/features/kana/components/kana-stroke-player.tsx` (animasi goresan)
+- `src/features/kana/kana.css` (gerak goresan, dimuat `src/app/(public)/kana/layout.tsx`)
 - `src/features/kana/components/kana-writing-pad.tsx` (latihan menulis, input pen/jari)
 - `src/features/kana/components/kana-canvas.tsx` (kotak gambar bersama)
 - `src/features/kana/lib/stroke-matching.ts` (penilaian goresan, dites di `stroke-matching.test.ts`)
-- `src/features/kana/data/strokes.ts` (hasil generate) dan `src/features/kana/data/hints.ts`
+- `src/features/kana/data/strokes.ts` (hasil generate), `src/features/kana/data/hints.ts` (hiragana), dan `src/features/kana/data/hints-katakana.ts`
 - `scripts/kana-strokes.mjs`
 - `src/features/kana/quiz/engine.ts`
 - `src/features/kana/quiz/use-kana-quiz.ts`

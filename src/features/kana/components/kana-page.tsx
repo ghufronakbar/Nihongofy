@@ -21,9 +21,7 @@ export function KanaPage({ script, kotobaEnabled }: { script: KanaScript; kotoba
               {isHiragana ? "Hiragana" : "Katakana"}
             </h1>
             <p className="mt-5 max-w-2xl text-base font-semibold md:text-lg">
-              {isHiragana
-                ? "Buka satu huruf untuk melihat urutan goresannya, mengingat bentuknya lewat gambar, lalu menulisnya sendiri dengan jari atau pen. Nilai ingatanmu dalam mode review."
-                : "Buka kartu dengan klik, Enter, atau Space. Cari berdasarkan bunyi, dengarkan pelafalan, lalu nilai ingatanmu dalam mode review."}
+              Buka satu huruf untuk melihat urutan goresannya, mengingat bentuknya lewat gambar, lalu menulisnya sendiri dengan jari atau pen. Nilai ingatanmu dalam mode review.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 lg:flex-col">

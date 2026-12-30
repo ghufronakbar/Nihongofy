@@ -1,3 +1,5 @@
+import { KATAKANA_HINTS } from "./hints-katakana";
+
 // Hint bentuk per hiragana. `phrase` memuat bunyi kana di bagian tengah
 // ([sebelum, bunyi, sesudah]), `note` menjelaskan bagian goresan mana yang
 // menjadi apa, dan `art` adalah gambar garis orisinal di kanvas 109 x 109 yang
@@ -9,7 +11,7 @@ export type KanaHint = {
   art: readonly string[];
 };
 
-export const KANA_HINTS: Readonly<Record<string, KanaHint>> = {
+const HIRAGANA_HINTS: Readonly<Record<string, KanaHint>> = {
   あ: {
     phrase: ["", "A", "kar pohon"],
     note: "Garis tegaknya batang pohon, lingkaran di bawah jadi akar yang menyebar.",
@@ -437,4 +439,10 @@ export const KANA_HINTS: Readonly<Record<string, KanaHint>> = {
     note: "Bentuknya mirip huruf n kecil yang ditulis miring.",
     art: ["M27 42L10 97H25L36 68C43 55 53 54 52 64C51 76 47 87 56 97C68 107 87 94 96 74L87 68C80 82 73 88 69 83C65 77 71 67 67 54C62 40 47 41 39 51L42 42Z"],
   },
+};
+
+export const KANA_HINTS: Readonly<Record<string, KanaHint>> = {
+  ...HIRAGANA_HINTS,
+  ...KATAKANA_HINTS,
+  ヘ: HIRAGANA_HINTS.へ,
 };

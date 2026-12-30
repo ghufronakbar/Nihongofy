@@ -10,6 +10,7 @@ import path from "node:path";
 
 const CHARACTERS = [
   ..."あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん",
+  ..."アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン",
 ];
 const SOURCE = "https://raw.githubusercontent.com/KanjiVG/kanjivg/master/kanji";
 const OUTPUT = path.join(import.meta.dirname, "../src/features/kana/data/strokes.ts");

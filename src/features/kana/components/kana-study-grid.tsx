@@ -8,7 +8,6 @@ import {
   KANA_GROUPS,
   KANA_ROW_DEFINITIONS,
   KANA_VOWELS,
-  hasStudyCard,
   type KanaCard,
 } from "../data/kana";
 import { speakJapanese } from "@/features/study/lib/tts";
@@ -314,7 +313,7 @@ export function KanaStudyGrid({ cards }: { cards: KanaCard[] }) {
                 persist={signedIn}
                 onProgress={updateProgress}
                 onSpeechMessage={setSpeechMessage}
-                onStudy={!reviewMode && hasStudyCard(kana) ? openStudy : undefined}
+                onStudy={reviewMode ? undefined : openStudy}
               />
             ))}
           </div>
@@ -376,7 +375,7 @@ export function KanaStudyGrid({ cards }: { cards: KanaCard[] }) {
                         persist={signedIn}
                         onProgress={updateProgress}
                         onSpeechMessage={setSpeechMessage}
-                        onStudy={!reviewMode && hasStudyCard(card) ? openStudy : undefined}
+                        onStudy={reviewMode ? undefined : openStudy}
                       />
                     );
                   })}

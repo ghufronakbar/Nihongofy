@@ -1894,19 +1894,22 @@ format di [module/article.md](module/article.md#format-teks-di-dalam-blok).
 - [ ] Pembersihan gambar artikel yang tidak jadi dipakai.
 - [ ] Halaman detail artikel statis (lihat Fase 8.16), lalu `AppConfig.article` dinyalakan.
 
-## Fase 8.22 — Kana: Kartu Belajar Hiragana (30 Desember 2026)
+## Fase 8.22 — Kana: Kartu Belajar Hiragana dan Katakana (30 Desember 2026)
 
-Klik huruf hiragana membuka kartu belajar: animasi urutan goresan, hint "mirip apa", dan latihan
-menulis. Detail dan lisensi data di [module/kana.md](module/kana.md#kartu-belajar-hiragana).
+Klik huruf membuka kartu belajar: animasi urutan goresan, hint "mirip apa", dan latihan
+menulis. Detail dan lisensi data di [module/kana.md](module/kana.md#kartu-belajar).
 
 - [x] Data 104 goresan untuk 46 hiragana dari KanjiVG (CC BY-SA 3.0, atribusi tampil di dialog).
 - [x] Hint bahasa Indonesia dan gambar garis orisinal untuk 46 huruf.
 - [x] Latihan menulis dengan jari, mouse, dan pen; penilaian per goresan di browser, tidak disimpan.
-- [x] Mode review dan katakana tetap kartu balik.
+- [x] Katakana dengan format yang sama: 108 goresan, 46 hint, latihan menulis.
+- [x] Mode review tetap kartu balik.
 - [ ] Uji manual di iPad dengan Apple Pencil: coretan tidak menggeser halaman, telapak tangan
   diabaikan, Scribble tidak mengganggu. Lalu di HP dengan jari.
-- [ ] Deploy.
-- [ ] Katakana dengan format yang sama.
+- [x] Deploy hiragana (30 Desember 2026). Animasinya tidak jalan di production: `globals.css`
+  yang terkirim masih versi lama, padahal build bersih dari commit yang sama memuatnya. Aturannya
+  dipindah ke `src/features/kana/kana.css`.
+- [ ] Deploy katakana dan perbaikan animasi, lalu cek CSS live memuat `kana-stroke-draw`.
 
 ## Fase 9 — Verifikasi & Polish
 
