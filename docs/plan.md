@@ -638,7 +638,10 @@ Batch permintaan user lanjutan dari Fase 8.5.
   課題理解 6番 (label ア/イ/ウ) dipasang dari booklet, 即時応答 3番 pilihan 1 diberi 「ええ、」, petunjuk 問題5 dilengkapi, dan label
   「質問1：」/「質問2：」 ditambahkan. Dengan ini ke-13 paket N1 punya audio per soal
 - [ ] Gambar 課題理解 6番 N1 2022-07 masih hitam putih; ganti ke gaya neo-brutalism bila user sudah membuatnya
-- [ ] N5 2024-07: transkrip 24 soal choukai dan pembahasan 91 soal belum ada; naskah choukai belum tersedia
+- [x] N5 2024-07: transkrip 24 soal choukai dan pembahasan 91 soal sudah di-seed (2026-12-30). Naskah cetaknya tidak ada, jadi
+  transkrip disusun dari audio atas persetujuan user; kunci, teks soal, dan gambar choukai cocok dengan audio, isi soal tidak berubah
+- [ ] Didengar manusia: transkrip N5 2024-07, terutama 課題理解 5番 dan ポイント理解 3番 (penentuan pembicara) serta ポイント理解
+  1番 dan 5番 (kalimat penegasan pendek)
 - [x] Schema `QuestionAudioTranscript`, kontrak fixture reviewed, dan importer idempotent
   `seed:question-transcript` yang tidak mengubah ID/data pengerjaan soal
 - [x] Script OCR PDF/PNG → staging ignored dan script apply reviewed → fixture; default

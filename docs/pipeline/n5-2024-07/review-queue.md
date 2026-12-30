@@ -3,7 +3,8 @@
 Status: `auto_pass`. Every extracted answer matches the printed key (one key typo noted below),
 all media is on R2 and read back, and every deterministic gate passes. 24 original questions were
 added to bring the written sections up to the size of the other N5 packages; they are listed in
-"Supplementary questions". CHOUKAI transcripts and explanations are not generated yet.
+"Supplementary questions". CHOUKAI transcripts and all 91 explanations were added on 2026-12-30; see
+"Transcripts and explanations".
 
 ## Sources
 
@@ -141,11 +142,18 @@ The 文章の文法 change affects the extracted passage:
 - Blank (26) was added to the last sentence of レーさん's essay as
   「…みそしるは (26) おいしかったです。」. The rest of the passage is unchanged.
 
-## Not done
+## Transcripts and explanations
 
-- `audioTranscript` is not set. The whisper output is not a human-audited transcript, so it does
-  not meet the contract. Use the existing CHOUKAI transcript pipeline and audit its output.
-- Explanations are not generated: `npm run gen:explanation -- --file n5-2024-07.json`.
+- No printed listening script exists, so the 24 `audioTranscript` texts were written from the audio, with the
+  user's approval. Each clip was transcribed with whisper-cli (ggml-large-v3-turbo) and compared with the
+  full-file output in `manifests/asr-timestamps.json`. Doubtful spots were replayed slowed down.
+- No human has listened to them yet. Listen first to:
+  - 課題理解 5番 and ポイント理解 3番: the speaker of some lines was decided from the dialogue and voice pitch.
+  - ポイント理解 1番 (「女の学生です。」) and 5番 (「来週の土曜日です。」): short sentences the narrator adds.
+- All 24 CHOUKAI keys, question texts, and pictures agree with the audio. No question content changed.
+- The ポイント理解 1番 clip ends with the chime of the next question (about 67.3-68.8 s). It was left as is.
+- The 91 explanations were written offline by Claude Opus 5.6 (24 CHOUKAI `choukai-explanation-v1`, 67 written
+  `explanation-v2`) and validated with `parseExplanationReply`. None of them doubts its key.
 
 ## Database
 

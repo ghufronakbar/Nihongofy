@@ -7,7 +7,9 @@ sebelum dipakai massal.
 ## Status audio
 
 - Seluruh paket N5-N1 memiliki `Question.questionAudio` per soal (selesai 2026-12-29).
-- Transkrip dan pembahasan juga lengkap di semua paket, kecuali N5 2024-07 (belum ada naskah choukai).
+- Transkrip dan pembahasan juga lengkap di semua paket (N5 2024-07 selesai 2026-12-30). Paket itu tidak punya naskah
+  choukai cetak; transkripnya disusun dari audio dan belum didengar manusia (lihat
+  `docs/pipeline/n5-2024-07/review-queue.md`).
 - N2 2013-12 sudah memiliki `Question.questionAudio` per soal (manifest
   `docs/pipeline/n2-question-audio-timestamps.json`). Pada 統合理解 3番, 質問1 dan 質問2 sama-sama
   memakai klip 3番 utuh (cerita + kedua 質問) karena keduanya berbagi satu cerita.
