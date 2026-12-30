@@ -5,8 +5,11 @@ import { prisma } from "@/lib/prisma";
 import { reportServerError } from "@/lib/server-logger";
 import type { SessionUser } from "@/lib/auth";
 
+/** Cukup identitas pelakunya, supaya aksi lewat MCP (tanpa cookie session) ikut tercatat. */
+export type AdminActor = { user: Pick<SessionUser["user"], "id" | "displayName"> };
+
 export type AdminAuditEntry = {
-  actor: SessionUser;
+  actor: AdminActor;
   /** Format "domain.aksi", mis. "article.publish". */
   action: string;
   targetType: string;

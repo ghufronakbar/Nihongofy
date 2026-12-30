@@ -1884,9 +1884,14 @@ format di [module/article.md](module/article.md#format-teks-di-dalam-blok).
 - [x] Tebal, miring, dan tautan di dalam blok artikel; tombol dan pintasan di editor admin; alamat
   tautan tidak valid ditolak saat menyimpan. Tanpa migration; artikel lama tidak berubah.
 - [ ] Uji manual di `/admin/article`: format, simpan draf, pratinjau, terbitkan.
-- [ ] MCP `/api/mcp`: daftar, baca, panduan penulisan, buat dan ubah draf, terbitkan, hapus/arsipkan.
-- [ ] Unggah gambar artikel ke R2 lewat presigned URL, dari MCP.
-- [ ] Login MCP dengan akun admin Nihongofy (OAuth), bukan token tetap.
+- [x] MCP `/api/mcp`: daftar, baca, panduan penulisan, buat dan ubah draf, terbitkan, hapus/arsipkan.
+  Detail di [module/article-mcp.md](module/article-mcp.md). Tanpa migration.
+- [x] Unggah gambar artikel ke R2 lewat presigned URL, dari MCP.
+- [x] Login MCP dengan akun admin Nihongofy (OAuth), halaman persetujuan, dan pencabutan akses di
+  `/admin/article/mcp`. Diuji lokal dengan client MCP resmi dan build produksi, tanpa DB production.
+- [ ] Deploy, lalu hubungkan Claude chat dan Claude Code ke `https://nihongofy.id/api/mcp`.
+- [ ] Coba unggah satu gambar kecil dari Claude chat ke R2 (izinkan domain R2 di Settings Claude).
+- [ ] Pembersihan gambar artikel yang tidak jadi dipakai.
 - [ ] Halaman detail artikel statis (lihat Fase 8.16), lalu `AppConfig.article` dinyalakan.
 
 ## Fase 8.22 — Kana: Kartu Belajar Hiragana (30 Desember 2026)

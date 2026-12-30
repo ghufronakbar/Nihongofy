@@ -41,6 +41,19 @@ export function isCommentImageContentType(value: string): value is CommentImageC
   return Object.hasOwn(COMMENT_IMAGE_CONTENT_TYPES, value);
 }
 
+export const ARTICLE_IMAGE_MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024;
+export const ARTICLE_IMAGE_CONTENT_TYPES = {
+  "image/jpeg": "jpg",
+  "image/png": "png",
+  "image/webp": "webp",
+} as const;
+export const ARTICLE_IMAGE_CONTENT_TYPE_LIST = [
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+] as const satisfies ReadonlyArray<keyof typeof ARTICLE_IMAGE_CONTENT_TYPES>;
+export type ArticleImageContentType = keyof typeof ARTICLE_IMAGE_CONTENT_TYPES;
+
 export const TEST_PACKAGE_IMAGE_MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024;
 export const TEST_PACKAGE_AUDIO_MAX_FILE_SIZE_BYTES = 30 * 1024 * 1024;
 

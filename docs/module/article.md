@@ -82,6 +82,11 @@ Belum ada autosave, riwayat banyak revisi, jadwal terbit, atau generator terjema
 furigana otomatis. Penyimpanan draf tetap membutuhkan identitas, sampul, dan isi
 Indonesia yang valid.
 
+### Agen AI lewat MCP
+
+Artikel juga dapat ditulis dan dikelola agen AI. Tool, panduan penulisan, login, dan pencabutan
+akses dijelaskan di [article-mcp.md](article-mcp.md).
+
 ## Diskusi dan moderasi
 
 Komentar menggunakan `QuestionComment.articleId`, target kelima pada sistem
@@ -136,6 +141,7 @@ publik mati. Flag diskusi soal tidak mematikan diskusi artikel.
 | /admin/article | Daftar dan aksi editorial |
 | /admin/article/new | Buat artikel |
 | /admin/article/[id] | Editor dan pratinjau |
+| /admin/article/mcp | Hubungkan dan cabut akses agen AI |
 
 Link header/footer/home/sitemap mengikuti flag. Konfigurasi lokal workspace masih
 mematikan artikel; server QA port 3047 memakai override AppConfig.article=true.

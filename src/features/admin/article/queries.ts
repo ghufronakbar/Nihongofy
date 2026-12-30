@@ -2,9 +2,8 @@ import "server-only";
 
 import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
-import { ArticleBodySchema, ArticleGlossarySchema } from "@/features/article/schemas";
-import { CreateArticleSchema, type CreateArticleInput } from "./schemas";
-import type { AdminArticleStatus } from "./schemas";
+import type { AdminArticleStatus, CreateArticleInput } from "./schemas";
+import { articleWorkingCopySelect, toArticleWorkingCopy } from "./working-copy";
 
 // Tidak di-cache: layar admin dibuka justru untuk melihat kondisi terkini,
 // termasuk tepat setelah publish atau arsip. Cache publik tetap di-invalidasi
@@ -82,66 +81,15 @@ export type AdminArticleDetail = {
 export async function getAdminArticle(id: number): Promise<AdminArticleDetail | null> {
   const row = await prisma.article.findUnique({
     where: { id },
-    select: {
-      id: true,
-      slug: true,
-      title: true,
-      excerpt: true,
-      titleJa: true,
-      excerptJa: true,
-      readingLevel: true,
-      body: true,
-      glossary: true,
-      draft: true,
-      discussionEnabled: true,
-      coverImage: true,
-      coverAlt: true,
-      coverCredit: true,
-      coverCreditUrl: true,
-      authorName: true,
-      authorRole: true,
-      category: true,
-      readTime: true,
-      isFeatured: true,
-      status: true,
-      publishedAt: true,
-      viewCount: true,
-      favoriteCount: true,
-      tagLinks: { select: { tag: { select: { label: true } } } },
-    },
+    select: { ...articleWorkingCopySelect, viewCount: true, favoriteCount: true },
   });
   if (!row) return null;
-  const draft = CreateArticleSchema.safeParse(row.draft);
-  const body = ArticleBodySchema.safeParse(row.body);
-  const values: CreateArticleInput = draft.success
-    ? draft.data
-    : {
-        slug: row.slug,
-        title: row.title,
-        excerpt: row.excerpt,
-        titleJa: row.titleJa ?? "",
-        excerptJa: row.excerptJa ?? "",
-        readingLevel: row.readingLevel ?? "",
-        bodyJson: JSON.stringify(body.success ? body.data : row.body, null, 2),
-        glossary: ArticleGlossarySchema.safeParse(row.glossary).data ?? [],
-        discussionEnabled: row.discussionEnabled,
-        coverImage: row.coverImage,
-        coverAlt: row.coverAlt,
-        coverCredit: row.coverCredit ?? "",
-        coverCreditUrl: row.coverCreditUrl ?? "",
-        authorName: row.authorName,
-        authorRole: row.authorRole ?? "",
-        category: row.category,
-        tags: row.tagLinks.map((link) => link.tag.label),
-        readTime: row.readTime,
-        isFeatured: row.isFeatured,
-        status: row.status,
-      };
+  const { values, hasDraft } = toArticleWorkingCopy(row);
   return {
     id: row.id,
     values,
     liveStatus: row.status,
-    hasDraft: draft.success,
+    hasDraft,
     publishedAt: row.publishedAt,
     viewCount: row.viewCount,
     favoriteCount: row.favoriteCount,

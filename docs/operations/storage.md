@@ -9,6 +9,7 @@ key; byte file tidak pernah masuk PostgreSQL dan tidak pernah melewati server ap
 |---|---|---|
 | Avatar profil | `jlpt-exam/avatars/{userId}/<uuid v4>.webp` | 3 MB, tepat 512x512, `image/webp` |
 | Lampiran gambar komentar | `jlpt-exam/comments/{userId}/<uuid v4>.<ext>` | 5 MB, `image/jpeg`, `image/png`, `image/webp`, `image/gif` |
+| Gambar artikel (unggahan [MCP](../module/article-mcp.md#unggah-gambar)) | `jlpt-exam/articles/<uuid v4>.<ext>` | 5 MB, `image/jpeg`, `image/png`, `image/webp` |
 | Media bank soal (migrasi) | `jlpt-exam/test-packages/{fixture}/{audio|images}/{sha12}-<nama-asli>` | Byte sumber dipertahankan; migrator menolak aset di atas 256 MB |
 | Media bank soal (admin) | `jlpt-exam/test-packages/{fixture}/{audio|images}/{random12}-<nama-asli>` | Gambar 10 MB; audio 30 MB |
 

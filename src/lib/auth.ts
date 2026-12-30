@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { MAX_ACTIVE_SESSIONS, SESSION_COOKIE_NAME, SESSION_DURATION_SECONDS } from "@/constants";
 import { redis } from "@/lib/redis";
 import { prisma } from "@/lib/prisma";
+import { revokeAllMcpConnections } from "@/lib/mcp-connection";
 import { SESSION_HINT_COOKIE_NAME, SESSION_HINT_COOKIE_OPTIONS } from "@/lib/session-hint";
 import {
   decryptSession,
@@ -188,12 +189,17 @@ export async function revokeUserSession(userId: number, sessionId: string) {
   return true;
 }
 
+/**
+ * Akses agen MCP ikut dicabut: ganti password, reset password, dan "keluar dari
+ * perangkat lain" harus memutus semua yang bertindak atas nama akun ini.
+ */
 export async function revokeAllUserSessions(userId: number, exceptSessionId?: string) {
   const sessionIds = await redis.zrange<string[]>(userSessionsKey(userId), 0, -1);
   const revokedSessionIds = exceptSessionId
     ? sessionIds.filter((sessionId) => sessionId !== exceptSessionId)
     : sessionIds;
   await deleteSessionEntries(userId, revokedSessionIds);
+  await revokeAllMcpConnections(userId);
   return revokedSessionIds.length;
 }
 

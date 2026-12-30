@@ -28,6 +28,7 @@ Folder ini mendokumentasikan kondisi aplikasi berdasarkan kode, fixture, dan dat
 | [Progress dan export](progress.md) | Selesai | Tabel per attempt serta export XLSX/PDF aktif; belum ada grafik dan data development masih empty state. |
 | [Profile](profile.md) | Selesai dengan gap account lifecycle | Edit akun, avatar, password, overview, dan SRS settings aktif. |
 | [Article](article.md) | Selesai, kini punya CMS admin | Listing, search, detail, SEO, save/favorite, dan view aktif; CRUD serta workflow draft/published/archived ada di `/admin/article`. Belum ada halaman koleksi tersimpan. |
+| [MCP Artikel](article-mcp.md) | Selesai, belum deploy | Agen AI menulis, menerbitkan, dan mengarsipkan artikel lewat `/api/mcp` dengan login akun admin. |
 | [Question comments](question-comment.md) | Selesai, kini termasuk diskusi publik | Catatan pribadi, berbagi ke diskusi, balasan satu tingkat, permalink `/discussion/[commentId]`, dan moderasi admin aktif; laporan dari user kini ada lewat [modul report](report.md), sedangkan notifikasi dan rate limit posting belum ada. |
 | [Kamus seleksi JMdict](dictionary.md) | Implementasi tahap 1–3; default-off | Indeks English penuh, popup/drawer, deinflection dan gate reveal tersedia. [UAT](../verification/dictionary-popup-uat.md) perangkat nyata serta budget hosting belum selesai. |
 | [Japanese content rendering](japanese-content-rendering.md) | Fungsional dengan gap format | Furigana, underline, slot, tabel, dan multi-passage aktif; newline dan Markdown fixture belum selalu dirender dengan benar. |

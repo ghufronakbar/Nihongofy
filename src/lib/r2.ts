@@ -13,6 +13,8 @@ import {
   env,
 } from "@/constants";
 import {
+  ARTICLE_IMAGE_CONTENT_TYPES,
+  ARTICLE_IMAGE_MAX_FILE_SIZE_BYTES,
   AVATAR_CONTENT_TYPE,
   AVATAR_DIMENSION,
   AVATAR_EXTENSION,
@@ -26,15 +28,18 @@ import {
   TEST_PACKAGE_AUDIO_MAX_FILE_SIZE_BYTES,
   TEST_PACKAGE_IMAGE_CONTENT_TYPES,
   TEST_PACKAGE_IMAGE_MAX_FILE_SIZE_BYTES,
+  type ArticleImageContentType,
   type CommentImageContentType,
   type TestPackageMediaContentType,
 } from "@/constants/storage";
 import { redis, redisKey } from "@/lib/redis";
 import {
+  ARTICLE_IMAGE_KEY_PREFIX,
   AVATAR_KEY_PREFIX,
   COMMENT_IMAGE_KEY_PREFIX,
   TEST_PACKAGE_MEDIA_KEY_PREFIX,
   isLegacyCloudinaryUrl,
+  isManagedArticleImageKey,
   isManagedAvatarKey,
   isManagedCommentImageKey,
   r2KeyFromPublicUrl,
@@ -57,6 +62,9 @@ const s3 = new S3Client({
 
 // Presigned URL berumur pendek: cukup untuk satu PUT, tidak cukup untuk dibagikan.
 const UPLOAD_URL_TTL_SECONDS = 120;
+// Lebih lama untuk agen MCP: antara menerima URL dan menjalankan PUT, agen masih
+// menulis perintahnya dan bisa menunggu persetujuan pengguna.
+export const ARTICLE_IMAGE_UPLOAD_URL_TTL_SECONDS = 10 * 60;
 // Presigner S3 secara default menandai content-type sebagai unsignable. Dengan
 // memaksanya (bersama content-length) masuk signature, R2 sendiri yang menolak
 // PUT bertipe atau berukuran lain — batas ukuran tidak bergantung pada client.
@@ -88,10 +96,12 @@ async function createPresignedPut({
   key,
   contentType,
   contentLength,
+  expiresIn = UPLOAD_URL_TTL_SECONDS,
 }: {
   key: string;
   contentType: string;
   contentLength: number;
+  expiresIn?: number;
 }) {
   return getSignedUrl(
     s3,
@@ -101,7 +111,7 @@ async function createPresignedPut({
       ContentType: contentType,
       ContentLength: contentLength,
     }),
-    { expiresIn: UPLOAD_URL_TTL_SECONDS, signableHeaders: SIGNED_UPLOAD_HEADERS },
+    { expiresIn, signableHeaders: SIGNED_UPLOAD_HEADERS },
   );
 }
 
@@ -222,6 +232,49 @@ export async function destroyManagedAvatar(key: string): Promise<"ok" | "skipped
   // DeleteObject bersifat idempotent: object yang sudah hilang tetap 204.
   await s3.send(new DeleteObjectCommand({ Bucket: env.R2_BUCKET, Key: key }));
   return "ok";
+}
+
+export async function createArticleImageUpload({
+  contentType,
+  byteLength,
+}: {
+  contentType: ArticleImageContentType;
+  byteLength: number;
+}): Promise<SignedUpload> {
+  if (
+    !Number.isInteger(byteLength) ||
+    byteLength <= 0 ||
+    byteLength > ARTICLE_IMAGE_MAX_FILE_SIZE_BYTES
+  ) {
+    throw new Error("Ukuran gambar di luar batas yang diizinkan.");
+  }
+
+  const key = `${ARTICLE_IMAGE_KEY_PREFIX}${crypto.randomUUID()}.${
+    ARTICLE_IMAGE_CONTENT_TYPES[contentType]
+  }`;
+  const uploadUrl = await createPresignedPut({
+    key,
+    contentType,
+    contentLength: byteLength,
+    expiresIn: ARTICLE_IMAGE_UPLOAD_URL_TTL_SECONDS,
+  });
+  return { uploadUrl, key, url: publicUrl(key), contentType };
+}
+
+/**
+ * True hanya bila URL menunjuk gambar artikel di bucket ini yang filenya belum
+ * ada, yaitu unggahan yang gagal atau belum dijalankan. URL lain tidak diperiksa,
+ * dan gangguan storage tidak menghalangi penyimpanan artikel.
+ */
+export async function isMissingArticleImage(url: string) {
+  const key = r2KeyFromPublicUrl(url, env.R2_PUBLIC_BASE_URL);
+  if (!key || !isManagedArticleImageKey(key)) return false;
+  try {
+    await s3.send(new HeadObjectCommand({ Bucket: env.R2_BUCKET, Key: key }));
+    return false;
+  } catch (error) {
+    return isNotFound(error);
+  }
 }
 
 function commentImagePrefix(userId: number) {

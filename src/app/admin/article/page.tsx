@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ExternalLink, Plus, Search } from "lucide-react";
+import { ExternalLink, Plug, Plus, Search } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
 import { getFeatures } from "@/lib/app-config";
 import { listAdminArticles } from "@/features/admin/article/queries";
@@ -42,13 +42,19 @@ export default async function AdminArticleListPage({
             {counts.archived} arsip
           </p>
         </div>
-        <Link
-          href="/admin/article/new"
-          className="neo-button bg-neo-blue text-sm font-extrabold text-white"
-        >
-          <Plus className="size-4" />
-          Artikel Baru
-        </Link>
+        <div className="flex flex-wrap gap-3">
+          <Link href="/admin/article/mcp" className="neo-button bg-white text-black">
+            <Plug className="size-4" aria-hidden="true" />
+            Hubungkan Agen
+          </Link>
+          <Link
+            href="/admin/article/new"
+            className="neo-button bg-neo-blue text-sm font-extrabold text-white"
+          >
+            <Plus className="size-4" />
+            Artikel Baru
+          </Link>
+        </div>
       </div>
 
       {!features.article && (

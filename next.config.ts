@@ -36,6 +36,21 @@ const nextConfig: NextConfig = {
       "./node_modules/@img/**/*",
     ],
   },
+  async headers() {
+    return [
+      {
+        // Halaman persetujuan agen: tidak boleh dibingkai situs lain (clickjacking
+        // pada tombol Izinkan), dan alamatnya yang memuat parameter login tidak
+        // boleh ikut terkirim sebagai referrer.
+        source: "/oauth/:path*",
+        headers: [
+          { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return [
       // Mode baca per mondai dan indeks diskusi per halaman dulu beralamat query

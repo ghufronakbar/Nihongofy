@@ -59,6 +59,8 @@ export async function proxy(request: NextRequest) {
     // Kamus seleksi dipakai guest di halaman publik; flag, zod, dan limiter
     // per IP dijalankan handler-nya sendiri.
     pathname === "/api/dictionary/lookup" ||
+    // MCP artikel memakai token OAuth sendiri dan harus menjawab 401, bukan redirect.
+    pathname === "/api/mcp" ||
     pathname.startsWith("/api/cron/") ||
     pathname.startsWith("/api/auth/google/")
   ) {

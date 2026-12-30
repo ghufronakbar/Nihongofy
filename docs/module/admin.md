@@ -143,6 +143,7 @@ area user.
 | `/admin/article` | Daftar artikel | selesai |
 | `/admin/article/[id]` | Editor artikel | selesai |
 | `/admin/article/new` | Artikel baru | selesai |
+| `/admin/article/mcp` | Hubungkan agen AI dan cabut aksesnya ([detail](article-mcp.md)) | selesai |
 | `/admin/user` | Daftar user | selesai |
 | `/admin/user/[id]` | Detail dan aksi akun | selesai |
 | `/admin/moderation` | Antrean diskusi publik dan catatan belajar | selesai |

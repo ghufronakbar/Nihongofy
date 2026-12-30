@@ -58,6 +58,9 @@ const PUBLIC_PATHS = [
   "/result/guest",
   "/sitemap.xml",
   "/robots.txt",
+  "/oauth/authorize",
+  "/oauth/token",
+  "/.well-known/oauth-protected-resource/api/mcp",
   "/favicon.ico",
   "/_next/static/chunks/main.js",
   "/_next/image",
@@ -140,6 +143,7 @@ describe("proxy handler", () => {
     "/api/mini-games/kana-word-race/ws",
     "/api/internal/kotoba-clash-probe",
     "/api/dictionary/lookup",
+    "/api/mcp",
   ])("tidak meminta sesi untuk API publik %s", async (path) => {
     const response = await proxy(new NextRequest(`https://example.test${path}`));
     expect(getRedirectUrl(response)).toBeNull();

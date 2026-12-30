@@ -75,6 +75,8 @@ versi ketentuan yang disetujui).
 - Password change/reset mencabut seluruh session. Password change lalu membuat session baru untuk
   browser saat ini.
 - Cookie lama tanpa `sessionId` ditolak sehingga rollout memerlukan login ulang satu kali.
+- Agen MCP tidak memakai session ini, tetapi `revokeAllUserSessions()` ikut memutusnya. Login agen
+  dijelaskan di [article-mcp.md](article-mcp.md#login-dan-keamanan).
 
 ## Cooldown dan Rate Limit
 

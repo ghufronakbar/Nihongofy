@@ -55,6 +55,7 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
         // Form laporan publik. `noindex` di halamannya yang menjadi penjaga utama;
         // baris ini supaya crawler tidak menjadikannya pintu masuk spam.
         "/report",
+        "/oauth/",
         "/login",
         "/register",
         "/verify-email",

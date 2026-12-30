@@ -3,6 +3,7 @@
 // URL publik dan memanggil S3.
 
 import {
+  ARTICLE_IMAGE_CONTENT_TYPES,
   AVATAR_EXTENSION,
   COMMENT_IMAGE_CONTENT_TYPES,
 } from "@/constants/storage";
@@ -12,6 +13,7 @@ const USER_ID = "[1-9][0-9]{0,9}";
 
 export const AVATAR_KEY_PREFIX = "jlpt-exam/avatars/";
 export const COMMENT_IMAGE_KEY_PREFIX = "jlpt-exam/comments/";
+export const ARTICLE_IMAGE_KEY_PREFIX = "jlpt-exam/articles/";
 export const TEST_PACKAGE_MEDIA_KEY_PREFIX = "jlpt-exam/test-packages/";
 
 const AVATAR_KEY_PATTERN = new RegExp(
@@ -22,6 +24,11 @@ const COMMENT_IMAGE_KEY_PATTERN = new RegExp(
   `^${COMMENT_IMAGE_KEY_PREFIX}(${USER_ID})/${UUID_V4}\\.(?:${Object.values(
     COMMENT_IMAGE_CONTENT_TYPES,
   ).join("|")})$`,
+  "i",
+);
+
+const ARTICLE_IMAGE_KEY_PATTERN = new RegExp(
+  `^${ARTICLE_IMAGE_KEY_PREFIX}${UUID_V4}\\.(?:${Object.values(ARTICLE_IMAGE_CONTENT_TYPES).join("|")})$`,
   "i",
 );
 
@@ -58,6 +65,10 @@ export function isManagedAvatarKey(key: string, userId?: number) {
 
 export function isManagedCommentImageKey(key: string, userId: number) {
   return COMMENT_IMAGE_KEY_PATTERN.exec(key)?.[1] === String(userId);
+}
+
+export function isManagedArticleImageKey(key: string) {
+  return ARTICLE_IMAGE_KEY_PATTERN.test(key);
 }
 
 export function testPackageStorageSlug(packageName: string, jlptLevel: string) {
