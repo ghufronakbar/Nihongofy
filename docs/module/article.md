@@ -36,6 +36,30 @@ gambar. Blok dapat ditambah, dipindahkan, dan dihapus; pasangan bahasa tetap di 
 yang sama. Kosakata, catatan kosakata, sampul/alt/kredit, kategori, tag, dan level
 juga dapat disunting. Tab Pratinjau memakai komponen reader publik.
 
+### Format teks di dalam blok
+
+| Tulis | Hasil |
+|---|---|
+| `**teks**` | tebal |
+| `*teks*` | miring |
+| `[teks](https://alamat)` | tautan luar, dibuka di tab baru |
+| `[teks](/bunpou)` | tautan ke halaman situs ini |
+| `{漢字\|かんじ}`, `__teks__`, `[_]`, `[★]` | markup Jepang yang sudah ada, sekarang juga di teks Indonesia |
+| `\*`, `\[` | tanda tampil apa adanya |
+
+- Berlaku di paragraf, butir daftar, kutipan, isi catatan, contoh (Jepang, arti, catatan),
+  dan caption gambar, untuk kedua bahasa. Subjudul, judul catatan, sumber kutipan, judul
+  artikel, dan ringkasan tetap teks polos.
+- Format boleh bersarang, termasuk di dalam teks tautan. Tanda tanpa pasangan tampil
+  sebagai teks biasa. Penanda tidak melintasi butir daftar.
+- Hanya `https://`, `http://`, dan path `/...` yang menjadi tautan. Alamat lain, termasuk
+  `javascript:`, ditolak saat menyimpan (draf maupun terbit) dengan pesan yang menyebut
+  alamatnya; bila sudah telanjur ada di data, tampil sebagai teks.
+- Parser: `src/features/article/lib/inline-markup.ts`. Sengaja terpisah dari
+  `parseJapaneseMarkup`, karena `*` dan `[...](...)` pada teks soal harus tetap literal.
+- Editor menyediakan tombol Tebal, Miring, dan Tautan per kolom, juga Ctrl/⌘ + B, I, K.
+  Menekan lagi melepas tebal atau miring.
+
 Indonesia wajib. Artikel Indonesia dapat berisi contoh kalimat Jepang tanpa harus
 memiliki versi Jepang lengkap. Begitu terjemahan Jepang mulai diisi pada judul,
 ringkasan, atau blok narasi, publikasi mewajibkan seluruh pasangan, judul/ringkasan
@@ -79,7 +103,8 @@ membuka komentar yang tepat. Belum ada notifikasi balasan.
 
 ## Data, privasi, dan cache
 
-- Body JSON tervalidasi; bodyText diturunkan dari kedua bahasa tanpa sintaks ruby.
+- Body JSON tervalidasi; bodyText diturunkan dari kedua bahasa tanpa sintaks ruby, tanda
+  format, atau alamat tautan.
 - Level menunjukkan kesulitan bacaan Jepang, terpisah dari kategori dan tag topik.
 - Query publik memakai explicit select tanpa snapshot draf.
 - Like/bookmark mengirim keadaan tujuan. Transaksi mengunci user lalu artikel agar

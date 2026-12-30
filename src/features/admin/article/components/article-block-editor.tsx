@@ -9,6 +9,7 @@ import {
   ArticleEditorBodySchema,
   type ArticleBodyBlock,
 } from "@/features/article/schemas";
+import { FormattedTextarea } from "./formatted-textarea";
 const TYPES = {
   paragraph: "Paragraf",
   heading: "Subjudul",
@@ -82,9 +83,12 @@ export function ArticleBlockEditor({
     text: string | undefined,
     change: (text: string) => void,
     ja = false,
+    formatted = true,
   ) {
+    if (formatted)
+      return <FormattedTextarea label={label} value={text ?? ""} onChange={change} ja={ja} />;
     return (
-      <label className="grid gap-2 text-xs font-semibold">
+      <label className="grid content-start gap-2 text-xs font-semibold">
         {label}
         <Textarea
           value={text ?? ""}
@@ -156,25 +160,37 @@ export function ArticleBlockEditor({
           )}
           {block.type === "callout" && (
             <div className="mb-4 grid gap-4 lg:grid-cols-2">
-              {area("Judul catatan · Indonesia", block.title, (text) =>
-                patch(index, { title: text }),
+              {area(
+                "Judul catatan · Indonesia",
+                block.title,
+                (text) => patch(index, { title: text }),
+                false,
+                false,
               )}
               {area(
                 "Judul catatan · Jepang",
                 block.japaneseTitle,
                 (text) => patch(index, { japaneseTitle: text }),
                 true,
+                false,
               )}
             </div>
           )}
           {"text" in block && (
             <div className="grid gap-4 lg:grid-cols-2">
-              {area("Indonesia", block.text, (text) => patch(index, { text }))}
+              {area(
+                "Indonesia",
+                block.text,
+                (text) => patch(index, { text }),
+                false,
+                block.type !== "heading",
+              )}
               {area(
                 "Jepang · opsional untuk artikel Indonesia",
                 block.japanese,
                 (text) => patch(index, { japanese: text }),
                 true,
+                block.type !== "heading",
               )}
             </div>
           )}

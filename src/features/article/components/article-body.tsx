@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { JapaneseText } from "@/components/japanese-text";
 import { cn } from "@/lib/utils";
 import type { ArticleBodyBlock } from "../schemas";
+import { ArticleInlineText } from "./article-inline";
 
 export type ArticleReadingMode = "id" | "ja" | "bilingual";
 export function articleBlockId(block: ArticleBodyBlock, index: number) {
@@ -12,6 +13,13 @@ function Japanese({ text }: { text: string }) {
   return (
     <span lang="ja" className="font-japanese">
       <JapaneseText text={text} />
+    </span>
+  );
+}
+function FormattedJapanese({ text }: { text: string }) {
+  return (
+    <span lang="ja" className="font-japanese">
+      <ArticleInlineText text={text} />
     </span>
   );
 }
@@ -38,13 +46,23 @@ export function ArticleBody({
         );
       }
       case "paragraph":
-        return <p>{ja && block.japanese ? <Japanese text={block.japanese} /> : block.text}</p>;
+        return (
+          <p>
+            {ja && block.japanese ? (
+              <FormattedJapanese text={block.japanese} />
+            ) : (
+              <ArticleInlineText text={block.text} />
+            )}
+          </p>
+        );
       case "list": {
         const List = block.ordered ? "ol" : "ul";
         return (
           <List>
             {(ja && block.japaneseItems ? block.japaneseItems : block.items).map((item, i) => (
-              <li key={i}>{ja ? <Japanese text={item} /> : item}</li>
+              <li key={i}>
+                {ja ? <FormattedJapanese text={item} /> : <ArticleInlineText text={item} />}
+              </li>
             ))}
           </List>
         );
@@ -52,7 +70,13 @@ export function ArticleBody({
       case "quote":
         return (
           <blockquote>
-            <p>{ja && block.japanese ? <Japanese text={block.japanese} /> : block.text}</p>
+            <p>
+              {ja && block.japanese ? (
+                <FormattedJapanese text={block.japanese} />
+              ) : (
+                <ArticleInlineText text={block.text} />
+              )}
+            </p>
             {block.attribution && <cite>{block.attribution}</cite>}
           </blockquote>
         );
@@ -61,12 +85,18 @@ export function ArticleBody({
           <div className="article-dialogue">
             {ja ? (
               <p>
-                <Japanese text={block.japanese} />
+                <FormattedJapanese text={block.japanese} />
               </p>
             ) : (
               <>
-                <p>{block.translation}</p>
-                {block.note && <small>{block.note}</small>}
+                <p>
+                  <ArticleInlineText text={block.translation} />
+                </p>
+                {block.note && (
+                  <small>
+                    <ArticleInlineText text={block.note} />
+                  </small>
+                )}
               </>
             )}
           </div>
@@ -77,7 +107,13 @@ export function ArticleBody({
             <strong>
               {ja && block.japaneseTitle ? <Japanese text={block.japaneseTitle} /> : block.title}
             </strong>
-            <p>{ja && block.japanese ? <Japanese text={block.japanese} /> : block.text}</p>
+            <p>
+              {ja && block.japanese ? (
+                <FormattedJapanese text={block.japanese} />
+              ) : (
+                <ArticleInlineText text={block.text} />
+              )}
+            </p>
           </aside>
         );
       case "image":
@@ -94,9 +130,9 @@ export function ArticleBody({
             {(block.caption || block.japaneseCaption) && (
               <figcaption>
                 {ja && block.japaneseCaption ? (
-                  <Japanese text={block.japaneseCaption} />
+                  <FormattedJapanese text={block.japaneseCaption} />
                 ) : (
-                  block.caption
+                  block.caption && <ArticleInlineText text={block.caption} />
                 )}
               </figcaption>
             )}

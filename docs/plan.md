@@ -1876,6 +1876,19 @@ dibagikan. Detail di [module/jlpt-meter.md](module/jlpt-meter.md).
   panel dashboard, ekspor akun.
 - [ ] Opsional: soal ditinjau penutur asli.
 
+## Fase 8.21 — Artikel: Format Teks dan MCP (30 Desember 2026)
+
+Supaya artikel bisa ditulis seperti blog biasa, lalu dibuat dan dikelola agen AI lewat MCP. Detail
+format di [module/article.md](module/article.md#format-teks-di-dalam-blok).
+
+- [x] Tebal, miring, dan tautan di dalam blok artikel; tombol dan pintasan di editor admin; alamat
+  tautan tidak valid ditolak saat menyimpan. Tanpa migration; artikel lama tidak berubah.
+- [ ] Uji manual di `/admin/article`: format, simpan draf, pratinjau, terbitkan.
+- [ ] MCP `/api/mcp`: daftar, baca, panduan penulisan, buat dan ubah draf, terbitkan, hapus/arsipkan.
+- [ ] Unggah gambar artikel ke R2 lewat presigned URL, dari MCP.
+- [ ] Login MCP dengan akun admin Nihongofy (OAuth), bukan token tetap.
+- [ ] Halaman detail artikel statis (lihat Fase 8.16), lalu `AppConfig.article` dinyalakan.
+
 ## Fase 9 — Verifikasi & Polish
 
 - [ ] `npm run build` setelah tiap perubahan struktural/server action/caching

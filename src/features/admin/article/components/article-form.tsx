@@ -256,6 +256,10 @@ export function ArticleForm({
                   Furigana: tulis {"{漢字|かんじ}"}. Pasangan Indonesia dan Jepang tetap berada
                   dalam satu blok.
                 </p>
+                <p className="mt-1 text-sm text-foreground/65">
+                  Pilih teks lalu tekan tombol format, atau tulis langsung: **tebal**, *miring*,
+                  [teks](https://alamat). Untuk halaman di situs ini cukup [Bunpou](/bunpou).
+                </p>
               </div>
               <Controller
                 control={control}

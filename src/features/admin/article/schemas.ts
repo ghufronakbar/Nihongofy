@@ -8,6 +8,7 @@ import {
   blockHasJapanese,
   blockHasJapaneseTranslation,
 } from "@/features/article/schemas";
+import { articleFormattedTexts, findInvalidArticleHref } from "@/features/article/lib/inline-markup";
 
 export const AdminArticleStatusSchema = z.enum(["DRAFT", "PUBLISHED", "ARCHIVED"]);
 const bodyJson = z
@@ -24,10 +25,23 @@ const bodyJson = z
       return;
     }
     const result = ArticleBodySchema.safeParse(parsed);
-    if (!result.success)
+    if (!result.success) {
       ctx.addIssue({
         code: "custom",
         message: result.error.issues[0]?.message ?? "Periksa isi artikel.",
+      });
+      return;
+    }
+    // Diperiksa di sini, bukan di ArticleBodySchema: schema itu juga membaca
+    // artikel yang sudah tersimpan, yang tidak boleh gagal tampil karenanya.
+    const href = result.data
+      .flatMap(articleFormattedTexts)
+      .map(findInvalidArticleHref)
+      .find((value) => value !== null);
+    if (href)
+      ctx.addIssue({
+        code: "custom",
+        message: `Tautan "${href.slice(0, 80)}" tidak dapat dipakai. Awali dengan https:// atau /, misalnya /bunpou.`,
       });
   });
 const fields = {

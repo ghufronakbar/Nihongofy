@@ -115,6 +115,25 @@ describe("publikasi artikel", () => {
   });
 });
 
+describe("tautan di isi artikel", () => {
+  const withText = (text: string) => ({
+    ...indonesia,
+    status: "DRAFT" as const,
+    bodyJson: JSON.stringify([{ type: "list", items: ["Satu", text] }]),
+  });
+
+  it("alamat yang tidak dapat dipakai ditolak dengan pesan yang menyebutnya", () => {
+    const result = CreateArticleSchema.safeParse(withText("[JLPT](www.jlpt.jp)"));
+    expect(result.error?.issues[0]?.message).toContain("www.jlpt.jp");
+    expect(CreateArticleSchema.safeParse(withText("[x](javascript:alert(1))")).success).toBe(false);
+  });
+
+  it("alamat https dan halaman situs diterima", () => {
+    for (const text of ["[JLPT](https://www.jlpt.jp)", "[Bunpou](/bunpou)"])
+      expect(CreateArticleSchema.safeParse(withText(text)).success).toBe(true);
+  });
+});
+
 describe("teks pencarian", () => {
   it("memuat kedua bahasa tanpa membocorkan sintaks furigana", () => {
     const plain = articleBodyToPlainText([
@@ -129,5 +148,12 @@ describe("teks pencarian", () => {
     expect(plain).toContain("食べ物を買います。");
     expect(plain).toContain("袋");
     expect(plain).not.toMatch(/[{}|]/);
+  });
+
+  it("tidak memuat tanda format atau alamat tautan", () => {
+    const plain = articleBodyToPlainText([
+      { type: "paragraph", text: "Partikel **は** dan [daftar *pola*](/bunpou)." },
+    ]);
+    expect(plain).toBe("Partikel は dan daftar pola.");
   });
 });

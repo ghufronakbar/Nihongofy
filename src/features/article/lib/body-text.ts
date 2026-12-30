@@ -1,4 +1,4 @@
-import { markupToPlainText } from "@/lib/japanese-plain-text";
+import { articleInlineToPlainText } from "./inline-markup";
 import type { ArticleBodyBlock } from "../schemas";
 
 export function articleBodyToPlainText(blocks: ArticleBodyBlock[]): string {
@@ -21,7 +21,7 @@ export function articleBodyToPlainText(blocks: ArticleBodyBlock[]): string {
       }
     })
     .filter((text): text is string => Boolean(text))
-    .map(markupToPlainText)
+    .map(articleInlineToPlainText)
     .join("\n");
 }
 

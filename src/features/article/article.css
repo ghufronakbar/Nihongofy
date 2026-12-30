@@ -215,6 +215,25 @@
   margin: 0;
   font-weight: 700;
 }
+.article-reading-body strong {
+  font-weight: 800;
+}
+/* Warna teks tetap, garisnya biru: terbaca di ketiga tema tanpa mengandalkan
+   warna saja, dan berbeda dari garis bawah tipis markup `__...__`. */
+.article-reading-body .article-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--neo-blue);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+  transition: background-color 150ms;
+}
+.article-reading-body .article-link:hover {
+  background: color-mix(in srgb, var(--neo-blue) 22%, transparent);
+}
+.article-reading-body .article-link:active {
+  background: color-mix(in srgb, var(--neo-blue) 38%, transparent);
+}
 .article-reader .font-japanese {
   font-family: var(--font-article-japanese), "Noto Sans JP", sans-serif;
   font-weight: 400;
@@ -309,7 +328,8 @@
   box-shadow: 4px 4px 0 0 var(--reading-ink);
   font-size: 0.9em;
 }
-.article-reading-note strong {
+/* Anak langsung saja: tebal di dalam teks catatan harus tetap sebaris. */
+.article-reading-note > strong {
   display: block;
   margin-bottom: 8px;
   font-size: 0.85em;
