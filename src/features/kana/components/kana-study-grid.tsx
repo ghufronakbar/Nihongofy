@@ -10,7 +10,7 @@ import {
   KANA_VOWELS,
   type KanaCard,
 } from "../data/kana";
-import { speakJapanese } from "@/features/study/lib/tts";
+import { playKana } from "../lib/kana-audio";
 import { useSignedInHint } from "@/hooks/use-signed-in-hint";
 
 // Data goresan dan gambar hint baru diunduh saat kartu belajar pertama dibuka.
@@ -76,8 +76,7 @@ function KanaFlashcard({
     setIsFlipped(nextFlipped);
     if (!nextFlipped) return;
 
-    const speech = speakJapanese(kana.char);
-    onSpeechMessage(speech.ok ? "" : speech.message);
+    void playKana(kana).then((sound) => onSpeechMessage(sound.ok ? "" : sound.message));
     if (reviewMode) onProgress(kana.key, "VIEWED");
   }
 
@@ -235,8 +234,7 @@ export function KanaStudyGrid({ cards }: { cards: KanaCard[] }) {
   }
 
   function speak(kana: KanaCard) {
-    const speech = speakJapanese(kana.char);
-    setSpeechMessage(speech.ok ? "" : speech.message);
+    void playKana(kana).then((sound) => setSpeechMessage(sound.ok ? "" : sound.message));
   }
 
   function openStudy(kana: KanaCard) {

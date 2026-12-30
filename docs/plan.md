@@ -1909,7 +1909,11 @@ menulis. Detail dan lisensi data di [module/kana.md](module/kana.md#kartu-belaja
 - [x] Deploy hiragana (30 Desember 2026). Animasinya tidak jalan di production: `globals.css`
   yang terkirim masih versi lama, padahal build bersih dari commit yang sama memuatnya. Aturannya
   dipindah ke `src/features/kana/kana.css`.
-- [ ] Deploy katakana dan perbaikan animasi, lalu cek CSS live memuat `kana-stroke-draw`.
+- [x] Deploy katakana dan perbaikan animasi (30 Desember 2026, `05eb3c9`); CSS live memuat
+  `kana-stroke-draw`.
+- [x] Bunyi kana memakai rekaman ElevenLabs yang dipotong per huruf (45 MP3 di `public/kana/audio`),
+  menggantikan suara browser. Cadangan suara browser tetap ada bila berkas gagal diputar.
+- [ ] Dengarkan ke-45 bunyi dan tandai yang perlu dirender ulang.
 
 ## Fase 9 — Verifikasi & Polish
 

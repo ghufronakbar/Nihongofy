@@ -32,7 +32,7 @@ Halaman quiz statis: query string dibaca di browser (`useSearchParams` di
 - Flip card dan romaji di mode review. Di luar mode review, klik huruf membuka [kartu belajar](#kartu-belajar).
 - Dakuten/handakuten ditampilkan sebagai variasi pada kartu terkait.
 - Mode review dengan rating `AGAIN` dan `CORRECT`.
-- TTS bahasa Jepang melalui Web Speech API browser.
+- Bunyi tiap huruf berupa [rekaman](#bunyi-kana), bukan suara browser.
 - Quiz 46 kana dasar per script: nickname bebas 1–32 karakter, empat pilihan romaji unik, urutan kana dan pilihan diacak, dan pasangan bentuk mirip wajib masuk sebagai pengecoh.
 - Jawaban dikunci saat dipilih; kunci dan pembahasan baru ditampilkan setelah seluruh soal selesai. Keyboard angka 1–4 tersedia.
 - Waktu per jawaban dihitung sejak soal tampil, termasuk perpindahan tab/refresh, tanpa jeda transisi dan tanpa penalti nilai karena lambat.
@@ -100,6 +100,24 @@ node scripts/kana-strokes.mjs
 - Jika penyimpanan browser ditolak, quiz tetap berjalan di memori dan UI mengingatkan agar tidak refresh serta mengunduh hasil.
 - Ekspor memakai Canvas browser tanpa dependency tambahan atau upload. Nickname dan jawaban tidak dimasukkan ke URL.
 
+## Bunyi Kana
+
+Sejak 30 Desember 2026, tombol suara, pembukaan kartu belajar, dan kartu balik di mode review memutar
+rekaman `public/kana/audio/{romaji}.mp3` (45 berkas, sekitar 0,5 MB). Hiragana dan katakana memakai
+berkas yang sama, dan を/ヲ memakai bunyi お. Bila berkas gagal diputar, `playKana` memakai suara browser.
+
+Rekaman dirender sekali di ElevenLabs (model `eleven_v4`, suara "Wakana - Clear Japanese Educator",
+`UYZ6hB5A6bfoq1gZzkXO`), lalu dipotong per bunyi:
+
+```bash
+node scripts/kana-audio.mjs rekaman.mp3 --lewati=21-25
+```
+
+- Naskah: `[speaking slowly and clearly, holding each sound, like a patient teacher]`, lalu `あー。[pause] いー。`
+  dan seterusnya urut gojuon, `[long pause]` di akhir baris, tanpa を, ditutup `わー。[pause] んー。`
+- `--lewati=21-25` khusus rekaman ini: baris な pertama salah di bunyi terakhir dan diulang oleh model.
+- Skrip berhenti bila jumlah bunyi bukan 45. Rekaman mentah tidak disimpan di repo.
+
 ## Keterbatasan Aktual
 
 - Bukan SRS: tidak ada due date, interval, random queue, atau jadwal review.
@@ -107,7 +125,7 @@ node scripts/kana-strokes.mjs
 - Hasil latihan menulis tidak disimpan. Penilaiannya memeriksa urutan, arah, letak, dan bentuk kasar, bukan keindahan tulisan. Huruf yang hanya beda panjang garis (コ dan ユ) bisa sama-sama diterima.
 - Tidak ada digraph yoon seperti `きゃ` atau kata contoh. Quiz hanya menguji 46 kana dasar, belum dakuten/handakuten.
 - Quiz merupakan evaluasi mandiri: hasil browser/gambar tidak memiliki verifikasi server atau tautan laporan permanen.
-- Audio bukan file rekaman; kualitas dan ketersediaan bergantung pada voice browser/device.
+- Rekaman hanya ada untuk 45 bunyi dasar. Bunyinya dicek dengan pengenal suara, belum dinilai penutur asli.
 - Variasi dakuten/handakuten bukan kartu mandiri, sehingga progress dan audio tidak dapat dinilai per variasi.
 - Update progress di UI bersifat optimistik dan hasil error action tidak ditampilkan kembali kepada user.
 - Progress hanya counter agregat dan belum masuk ke modul Analytics/Progress utama.
@@ -131,4 +149,6 @@ node scripts/kana-strokes.mjs
 - `src/features/kana/quiz/kana-quiz.tsx`
 - `src/features/kana/quiz/quiz-results.tsx`
 - `src/features/kana/quiz/image-export.ts`
-- `src/features/study/lib/tts.ts`
+- `src/features/kana/lib/kana-audio.ts` (pemutar rekaman, dites di `kana-audio.test.ts`)
+- `public/kana/audio/*.mp3` (hasil `scripts/kana-audio.mjs`)
+- `src/features/study/lib/tts.ts` (cadangan bila rekaman gagal diputar)
