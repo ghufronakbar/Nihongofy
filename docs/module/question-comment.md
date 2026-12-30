@@ -157,6 +157,10 @@ Hobby sempat di-pause karena kuota Fluid Active CPU habis). Aturannya:
   path-nya. Karena itu pembatalan hanya langsung bila penulis sedang membuka halaman yang terdampak
   (dibaca dari Referer); dari tempat lain (reviewer flashcard, sheet di mode baca, admin) ditunda
   dengan `after()` supaya halaman itu tidak ter-remount dan sesi belajar tidak ter-reset.
+- Mode baca paket soal hanya mencetak jumlah "Diskusi (n)", jadi `revalidateDiscussionPages` ikut
+  membatalkan `/test-package/[id]/questions` dan halaman mondai soalnya, **selalu lewat `after()`**:
+  sheet yang sedang terbuka sudah memuat thread terbaru sendiri. Isi `{ countsChanged: false }` bila
+  jumlah entri publik tidak berubah (sunting tulisan, ganti nama atau avatar).
 - Yang tidak membatalkan cache (isi soal atau kartu diedit) tampil paling lambat 1 jam kemudian.
   Di `/bunpou/[key]`, jumlah suara yang dilihat tamu bisa tertinggal sampai 7 hari.
 - Indeks diskusi (`/discussion`, `/flashcard/discussion`, `/bunpou/discussion`) juga statis dengan

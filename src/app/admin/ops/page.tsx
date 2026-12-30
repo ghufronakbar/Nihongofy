@@ -9,8 +9,13 @@ import {
   readFeatureToggles,
 } from "@/lib/app-config";
 import { INVALIDATABLE_TAGS, type InvalidatableTag } from "@/features/admin/ops/cache-tags";
-import { getAuditLogTotal, listAdminAuditLog } from "@/features/admin/ops/queries";
+import {
+  getAuditLogTotal,
+  listAdminAuditLog,
+  listTestPackageCacheOptions,
+} from "@/features/admin/ops/queries";
 import { CacheInvalidator } from "@/features/admin/ops/components/cache-invalidator";
+import { TestPackageCacheInvalidator } from "@/features/admin/ops/components/test-package-cache-invalidator";
 import {
   FeatureToggles,
   type FeatureToggleRow,
@@ -25,10 +30,11 @@ export const maxDuration = 120;
 export default async function AdminOpsPage() {
   await requireAdmin();
 
-  const [auditLog, auditTotal, { toggles, stored }] = await Promise.all([
+  const [auditLog, auditTotal, { toggles, stored }, testPackages] = await Promise.all([
     listAdminAuditLog(),
     getAuditLogTotal(),
     readFeatureToggles(),
+    listTestPackageCacheOptions(),
   ]);
   const effective = featureFlagsFrom(toggles);
   const flagRows: FeatureToggleRow[] = FEATURE_TOGGLE_NAMES.map((name) => {
@@ -85,11 +91,32 @@ export default async function AdminOpsPage() {
           Invalidasi cache
         </h2>
         <p className="text-xs font-semibold text-foreground/70">
-          Hanya tag global. Tag per-entitas sudah diinvalidasi otomatis oleh action yang mengubah
-          entitasnya, dan menyediakan tombolnya di sini hanya akan mengundang tebakan id.
+          Diperlukan setelah seed dari terminal. Perubahan lewat halaman admin membatalkan cache-nya
+          sendiri.
         </p>
-        <div className="neo-surface border-[3px] border-neo-ink bg-white p-5 shadow-neo">
-          <CacheInvalidator tags={tags} />
+        <div className="neo-surface flex flex-col gap-6 border-[3px] border-neo-ink bg-white p-5 shadow-neo">
+          <div className="flex flex-col gap-3">
+            <div>
+              <h3 className="text-sm font-black">Satu paket soal</h3>
+              <p className="mt-1 text-xs font-semibold text-foreground/70">
+                Merender ulang mode baca dan detail paket itu, daftar paket, serta katalog latihan.
+                Mode baca paket lain tidak tersentuh.
+              </p>
+            </div>
+            <TestPackageCacheInvalidator packages={testPackages} />
+          </div>
+          <div className="flex flex-col gap-3 border-t-2 border-neo-ink/10 pt-5">
+            <div>
+              <h3 className="text-sm font-black">Tag global</h3>
+              <p className="mt-1 text-xs font-semibold text-foreground/70">
+                <code className="font-mono">{INVALIDATABLE_TAGS.testPackageQuestionBank}</code> dan{" "}
+                <code className="font-mono">{INVALIDATABLE_TAGS.bunpouCatalog}</code> masing-masing
+                merender ulang mode baca semua paket dan memakan kuota CPU Vercel. Pakai hanya bila
+                banyak paket berubah atau setelah <code className="font-mono">seed:bunpou</code>.
+              </p>
+            </div>
+            <CacheInvalidator tags={tags} />
+          </div>
         </div>
       </section>
 

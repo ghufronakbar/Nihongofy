@@ -326,7 +326,7 @@ export async function updateQuestionCommentAction(
     data: { commentText, commentImages },
   });
   if (comment.parentId !== null || comment.visibility === "PUBLIC") {
-    await revalidateDiscussionPages([comment]);
+    await revalidateDiscussionPages([comment], { countsChanged: false });
   }
   return { ok: true };
 }

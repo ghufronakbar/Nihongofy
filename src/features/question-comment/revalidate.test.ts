@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   revalidatePath: vi.fn(),
   findBunpouPoints: vi.fn(),
+  findQuestions: vi.fn(),
   after: vi.fn(),
   referer: null as string | null,
 }));
@@ -16,7 +17,10 @@ vi.mock("next/headers", () => ({
   headers: async () => new Headers(mocks.referer ? { referer: mocks.referer } : {}),
 }));
 vi.mock("@/lib/prisma", () => ({
-  prisma: { bunpouPoint: { findMany: mocks.findBunpouPoints } },
+  prisma: {
+    bunpouPoint: { findMany: mocks.findBunpouPoints },
+    question: { findMany: mocks.findQuestions },
+  },
 }));
 
 const { revalidateDiscussionPages } = await import("./revalidate");
@@ -28,14 +32,15 @@ function revalidatedPaths() {
 }
 
 /** Jalankan callback `after()` yang tertunda, seperti setelah respons terkirim. */
-function flushAfter() {
-  for (const [callback] of mocks.after.mock.calls) callback();
+async function flushAfter() {
+  for (const [callback] of mocks.after.mock.calls) await callback();
 }
 
 describe("revalidateDiscussionPages", () => {
   beforeEach(() => {
     mocks.revalidatePath.mockReset();
     mocks.findBunpouPoints.mockReset();
+    mocks.findQuestions.mockReset().mockResolvedValue([]);
     mocks.after.mockReset();
     mocks.referer = null;
   });
@@ -43,7 +48,41 @@ describe("revalidateDiscussionPages", () => {
   it("langsung membatalkan bila penulis sedang membuka halaman yang terdampak", async () => {
     mocks.referer = "https://example.test/discussion/question/5?x=1";
     await revalidateDiscussionPages([{ ...NO_TARGET, id: 10, parentId: null, questionId: 5 }]);
-    expect(mocks.after).not.toHaveBeenCalled();
+    expect(revalidatedPaths()).toEqual(["/discussion/10", "/discussion/question/5"]);
+  });
+
+  it("menunda halaman mode baca, juga saat penulis sedang membukanya", async () => {
+    // Render ulang di respons action akan me-reset sheet diskusi yang terbuka.
+    mocks.referer = "https://example.test/test-package/3/questions/mondai/9";
+    mocks.findQuestions.mockResolvedValue([{ testPackageItem: { id: 9, testPackageId: 3 } }]);
+    await revalidateDiscussionPages([{ ...NO_TARGET, id: 10, parentId: null, questionId: 5 }]);
+    expect(mocks.revalidatePath).not.toHaveBeenCalled();
+    await flushAfter();
+    expect(revalidatedPaths()).toEqual([
+      "/discussion/10",
+      "/discussion/question/5",
+      "/test-package/3/questions",
+      "/test-package/3/questions/mondai/9",
+    ]);
+  });
+
+  it("menunda hanya mode baca bila penulis membuka halaman diskusi soalnya", async () => {
+    mocks.referer = "https://example.test/discussion/question/5";
+    mocks.findQuestions.mockResolvedValue([{ testPackageItem: { id: 9, testPackageId: 3 } }]);
+    await revalidateDiscussionPages([{ ...NO_TARGET, id: 10, parentId: null, questionId: 5 }]);
+    expect(revalidatedPaths()).toEqual(["/discussion/10", "/discussion/question/5"]);
+    await flushAfter();
+    expect(mocks.revalidatePath).toHaveBeenCalledTimes(4);
+    expect(revalidatedPaths()).toContain("/test-package/3/questions/mondai/9");
+  });
+
+  it("membiarkan mode baca bila jumlah entri tidak berubah", async () => {
+    await revalidateDiscussionPages(
+      [{ ...NO_TARGET, id: 10, parentId: null, questionId: 5 }],
+      { countsChanged: false },
+    );
+    await flushAfter();
+    expect(mocks.findQuestions).not.toHaveBeenCalled();
     expect(revalidatedPaths()).toEqual(["/discussion/10", "/discussion/question/5"]);
   });
 
@@ -53,7 +92,7 @@ describe("revalidateDiscussionPages", () => {
     await revalidateDiscussionPages([{ ...NO_TARGET, id: 1, parentId: null, vocabId: 7 }]);
     expect(mocks.revalidatePath).not.toHaveBeenCalled();
     expect(mocks.after).toHaveBeenCalledOnce();
-    flushAfter();
+    await flushAfter();
     expect(revalidatedPaths()).toEqual(["/flashcard/discussion/7"]);
   });
 
@@ -63,7 +102,7 @@ describe("revalidateDiscussionPages", () => {
       { ...NO_TARGET, id: 11, parentId: 10, questionId: 5 },
       { ...NO_TARGET, id: 20, parentId: 12, questionId: 6 },
     ]);
-    flushAfter();
+    await flushAfter();
     expect(revalidatedPaths()).toEqual([
       "/discussion/10",
       "/discussion/12",
@@ -74,7 +113,7 @@ describe("revalidateDiscussionPages", () => {
 
   it("membatalkan halaman kata", async () => {
     await revalidateDiscussionPages([{ ...NO_TARGET, id: 1, parentId: null, vocabId: 7 }]);
-    flushAfter();
+    await flushAfter();
     expect(revalidatedPaths()).toEqual(["/flashcard/discussion/7"]);
   });
 
@@ -88,7 +127,7 @@ describe("revalidateDiscussionPages", () => {
       where: { id: { in: [3] } },
       select: { key: true },
     });
-    flushAfter();
+    await flushAfter();
     expect(revalidatedPaths()).toEqual(["/bunpou/te-iru"]);
   });
 
@@ -128,6 +167,18 @@ describe("aksi tulis diskusi", () => {
     const revalidate = body.indexOf("revalidateDiscussionPages(");
     expect(write).toBeGreaterThanOrEqual(0);
     expect(revalidate, `${name} tidak memanggil revalidateDiscussionPages`).toBeGreaterThan(write);
+  });
+
+  it("hanya menyunting tulisan yang melewati mode baca; sisanya mengubah jumlah entri", () => {
+    expect(bodyOf("updateQuestionCommentAction")).toContain("countsChanged: false");
+    for (const name of [
+      "addQuestionCommentAction",
+      "deleteQuestionCommentAction",
+      "setQuestionCommentVisibilityAction",
+      "replyToQuestionCommentAction",
+    ]) {
+      expect(bodyOf(name), name).not.toContain("countsChanged");
+    }
   });
 
   it("suara tidak merender ulang halaman; jumlah terkini datang dari data viewer", () => {

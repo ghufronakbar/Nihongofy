@@ -1684,6 +1684,11 @@ menghasilkan ISR write baru.
 - [ ] Setelah deploy Tahap 4: bandingkan Active CPU `/bunpou/[key]`, `/login`, `/register`, `/report`
   per 12 jam dengan angka 17 Desember (36 / 4,94 / 3,43 / 2,72 detik), dan pastikan push docs-only
   berikutnya berstatus *Canceled*.
+- [x] Tahap 5 (30 Desember 2026): mode baca `revalidate` 1 jam menjadi 7 hari; jumlah "Diskusi (n)"
+  diperbarui per halaman lewat `revalidateDiscussionPages`; hapus cache per paket di `/admin/ops`
+  (`invalidateTestPackageCacheAction`) menggantikan tag bank soal global setelah seed satu paket.
+- [ ] Setelah deploy Tahap 5: bandingkan Active CPU `/test-package/[id]/questions/mondai/[mondaiId]`
+  di Observability dengan 30 Desember 2026 (138 invocation, 30 detik per 12 jam).
 - [ ] Uji manual: ganti nama/username lalu cek namanya di halaman diskusi tempat akun itu menulis.
 - [ ] Vercel Firewall (pemilik project): Bot Protection mulai dari mode Log; AI Bots Deny bila konten
   tidak ingin diambil layanan AI. Indikasi bot: 46 panggilan `/api/auth/google/start` dalam 12 jam

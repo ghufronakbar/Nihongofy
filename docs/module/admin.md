@@ -382,7 +382,10 @@ ditegakkan.
   kedaluwarsa, supaya tidak ada halaman yang dirender ulang dengan flag lama. Halaman `/admin/ops`
   memakai `maxDuration = 120` agar jeda itu muat.
 - **Invalidasi cache manual** — tombol untuk memicu tag di
-  [`src/constants/cache-key.ts`](../../src/constants/cache-key.ts) tanpa redeploy.
+  [`src/constants/cache-key.ts`](../../src/constants/cache-key.ts) tanpa redeploy. "Satu paket soal"
+  (`invalidateTestPackageCacheAction`) membatalkan satu paket beserta daftar dan katalog latihan;
+  pakai ini setelah seed satu paket. Tag global `test-package-question-bank` dan `bunpou-catalog`
+  masing-masing merender ulang mode baca semua paket.
 - **Audit log admin** — `AdminAuditLog` mencatat aktor, aksi, target, dan ringkasan satu baris.
   Untuk aksi yang menulis ke database, lognya ditulis di transaksi yang sama, jadi tidak pernah
   ada mutasi tanpa catatannya. Untuk aksi yang efeknya di Redis, lognya ditulis setelahnya dan

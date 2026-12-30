@@ -1,11 +1,9 @@
 "use server";
 
 import { notFound } from "next/navigation";
-import { updateTag } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
 import { recordAdminAction, recordAdminActionTx } from "../audit";
-import { CACHE_TAGS } from "@/constants/cache-key";
 // Kontrak fixture dan logika import dipakai bersama dengan CLI
 // `npm run seed:test-package`. Tidak ditulis ulang di sini — lihat catatan di
 // schemas.ts dan header prisma/import-test-package.mjs.
@@ -21,19 +19,11 @@ import {
   type UpdateQuestionInput,
   type UpdateQuestionContextInput,
 } from "./schemas";
+import { updateTestPackageTags } from "./cache";
 
 export type ImportResult =
   | { ok: true; status: string; message: string; packageId?: number }
   | { ok: false; message: string; issues?: string[] };
-
-function revalidateTestPackage(packageId?: number) {
-  updateTag(CACHE_TAGS.testPackageList);
-  updateTag(CACHE_TAGS.practiceCatalog);
-  if (packageId !== undefined) {
-    updateTag(CACHE_TAGS.testPackageDetail(packageId));
-    updateTag(CACHE_TAGS.testPackageQuestions(packageId));
-  }
-}
 
 export async function importTestPackageAction(
   input: ImportTestPackageInput,
@@ -99,9 +89,9 @@ export async function importTestPackageAction(
         : `Mengimpor paket baru (${result.questionsSeeded} soal) dari ${fileLabel || "tempelan"}.`,
   });
 
-  revalidateTestPackage(result.id);
+  updateTestPackageTags(result.id);
   if (result.replacedId && result.replacedId !== result.id) {
-    revalidateTestPackage(result.replacedId);
+    updateTestPackageTags(result.replacedId);
   }
 
   return {
@@ -157,7 +147,7 @@ export async function deleteTestPackageAction(
       summary: `Menghapus permanen paket "${testPackage.name}" beserta seluruh soal dan turunannya.`,
     });
   });
-  revalidateTestPackage(id);
+  updateTestPackageTags(id);
   return { ok: true };
 }
 
@@ -246,7 +236,7 @@ export async function updateQuestionAction(
     });
   });
 
-  revalidateTestPackage(current.testPackageItem.testPackageId);
+  updateTestPackageTags(current.testPackageItem.testPackageId);
   return { ok: true };
 }
 
@@ -293,6 +283,6 @@ export async function updateQuestionContextAction(
     });
   });
 
-  revalidateTestPackage(current.testPackageId);
+  updateTestPackageTags(current.testPackageId);
   return { ok: true };
 }

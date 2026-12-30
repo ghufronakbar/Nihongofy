@@ -19,6 +19,14 @@ export async function listAdminAuditLog(limit = 100) {
   });
 }
 
+/** Pilihan paket untuk hapus cache per paket. */
+export async function listTestPackageCacheOptions() {
+  return prisma.testPackage.findMany({
+    orderBy: [{ jlptLevel: "asc" }, { name: "desc" }],
+    select: { id: true, name: true, jlptLevel: true },
+  });
+}
+
 export async function getAuditLogTotal() {
   return prisma.adminAuditLog.count();
 }

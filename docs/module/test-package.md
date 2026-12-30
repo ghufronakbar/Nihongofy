@@ -32,7 +32,7 @@
 - Mode baca menampilkan seluruh soal, kunci, explanation bila ada, furigana, audio/image, serta
   transkrip CHOUKAI yang dapat ditampilkan/disembunyikan per soal. Copy question dan comment user
   login tetap tersedia.
-- Mode baca dirender statis per mondai (ISR, `revalidate = 3600`) dan tidak membaca sesi.
+- Mode baca dirender statis per mondai (ISR, `revalidate = 604800`) dan tidak membaca sesi.
   `/test-package/[id]/questions` menampilkan mondai pertama; mondai lain beralamat
   `/test-package/[id]/questions/mondai/[mondaiId]` (`readingModeHref` di `reading-mode.ts`). Id
   mondai yang tidak ada di paket dialihkan ke halaman dasar. Canonical kedua route menunjuk
@@ -57,8 +57,13 @@
   mondai tidak valid) dan `notFound()` terkirim dengan status 200.
 - Catatan Belajar milik viewer pada mondai yang tampil diminta dari browser lewat
   `getQuestionNotesViewerAction` (`QuestionNotesViewerProvider`), hanya bila ada penanda login.
-  Jumlah "Diskusi (n)" di HTML boleh tertinggal paling lama 1 jam; angka terkininya tampil saat
-  sheet dibuka.
+  Jumlah "Diskusi (n)" di HTML diperbarui `revalidateDiscussionPages`, yang membatalkan halaman
+  mondai soal itu dan halaman paketnya setiap jumlah entri publik berubah (lihat
+  [question-comment.md](question-comment.md)).
+- Isi soal di mode baca tidak pernah kedaluwarsa sendiri. Edit lewat admin membatalkannya otomatis;
+  setelah seed atau sinkronisasi dari terminal, hapus cache paketnya di `/admin/ops` ("Satu paket
+  soal"). Tag `test-package-question-bank` merender ulang mode baca semua paket (±850 halaman), jadi
+  hanya untuk perubahan yang menyentuh banyak paket.
 - Query content global dicache, sedangkan attempt/comment user dibaca terpisah agar tidak bocor lintas akun.
 - Cache mode baca (`CACHE_KEYS.testPackageQuestions`) berisi kunci, pembahasan, dan teks transkrip,
   dan hanya dipakai halaman mode baca. Exam, latihan, dan result tidak memakainya;

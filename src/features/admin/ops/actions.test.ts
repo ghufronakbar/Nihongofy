@@ -10,7 +10,11 @@ const mocks = vi.hoisted(() => ({
   updateTag: vi.fn(),
   invalidateFeaturesCache: vi.fn(),
   afterCallbacks: [] as (() => Promise<void> | void)[],
-  db: { adminAuditLog: { create: vi.fn() }, appConfig: { findUnique: vi.fn(), upsert: vi.fn() } },
+  db: {
+    adminAuditLog: { create: vi.fn() },
+    appConfig: { findUnique: vi.fn(), upsert: vi.fn() },
+    testPackage: { findUnique: vi.fn() },
+  },
   tx: { adminAuditLog: { create: vi.fn() }, appConfig: { findUnique: vi.fn(), upsert: vi.fn() } },
   transaction: vi.fn(),
 }));
@@ -29,8 +33,9 @@ vi.mock("@/lib/app-config", async (importOriginal) => ({
   invalidateFeaturesCache: mocks.invalidateFeaturesCache,
 }));
 
+import { CACHE_TAGS } from "@/constants/cache-key";
 import { FEATURE_TOGGLE_DEFAULTS } from "@/lib/app-config";
-import { updateFeatureToggleAction } from "./actions";
+import { invalidateTestPackageCacheAction, updateFeatureToggleAction } from "./actions";
 
 const ADMIN = {
   userId: 1,
@@ -60,6 +65,54 @@ function expectNoWrites() {
   expect(mocks.afterCallbacks).toHaveLength(0);
   expect(mocks.revalidatePath).not.toHaveBeenCalled();
 }
+
+describe("invalidateTestPackageCacheAction", () => {
+  it("hanya untuk admin", async () => {
+    mocks.requireAdmin.mockRejectedValue(new Error("NEXT_NOT_FOUND"));
+    await expect(invalidateTestPackageCacheAction({ testPackageId: 7 })).rejects.toThrow(
+      "NEXT_NOT_FOUND",
+    );
+    expect(mocks.db.testPackage.findUnique).not.toHaveBeenCalled();
+    expect(mocks.updateTag).not.toHaveBeenCalled();
+  });
+
+  it("menghapus cache paket itu saja, tanpa tag bank soal global", async () => {
+    mocks.db.testPackage.findUnique.mockResolvedValue({ id: 7, name: "JLPT N1 2022-07" });
+
+    const result = await invalidateTestPackageCacheAction({ testPackageId: 7 });
+
+    expect(result).toEqual({ ok: true, message: 'Cache paket "JLPT N1 2022-07" dihapus.' });
+    expect(mocks.updateTag.mock.calls.map(([tag]) => tag).sort()).toEqual(
+      [
+        CACHE_TAGS.testPackageList,
+        CACHE_TAGS.practiceCatalog,
+        CACHE_TAGS.testPackageDetail(7),
+        CACHE_TAGS.testPackageQuestions(7),
+      ].sort(),
+    );
+    expect(mocks.db.adminAuditLog.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({
+        action: "ops.cache_invalidate",
+        targetType: "test-package",
+        targetId: "7",
+      }),
+    });
+  });
+
+  it.each([0, -1, 1.5, Number.NaN])("menolak id %s", async (testPackageId) => {
+    const result = await invalidateTestPackageCacheAction({ testPackageId });
+    expect(result).toEqual({ ok: false, message: "Paket tidak dikenal." });
+    expect(mocks.updateTag).not.toHaveBeenCalled();
+  });
+
+  it("tidak menghapus apa pun bila paketnya tidak ada", async () => {
+    mocks.db.testPackage.findUnique.mockResolvedValue(null);
+    const result = await invalidateTestPackageCacheAction({ testPackageId: 99 });
+    expect(result).toEqual({ ok: false, message: "Paket tidak ditemukan." });
+    expect(mocks.updateTag).not.toHaveBeenCalled();
+    expect(mocks.db.adminAuditLog.create).not.toHaveBeenCalled();
+  });
+});
 
 describe("updateFeatureToggleAction", () => {
   it("hanya untuk admin", async () => {

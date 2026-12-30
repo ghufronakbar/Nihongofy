@@ -14,6 +14,7 @@ import {
   type FeatureToggles,
 } from "@/lib/app-config";
 import { recordAdminAction, recordAdminActionTx } from "../audit";
+import { updateTestPackageTags } from "../test-package/cache";
 import { INVALIDATABLE_TAGS, type InvalidatableTag } from "./cache-tags";
 
 const InvalidateCacheSchema = z.object({
@@ -43,6 +44,43 @@ export async function invalidateCacheTagAction(
   });
 
   return { ok: true, message: `Tag "${tag}" diinvalidasi.` };
+}
+
+const InvalidateTestPackageCacheSchema = z.object({
+  testPackageId: z.number().int().positive(),
+});
+
+type InvalidateTestPackageCacheInput = z.infer<typeof InvalidateTestPackageCacheSchema>;
+
+/**
+ * Untuk seed dan sinkronisasi dari terminal: hanya halaman paket itu yang
+ * dirender ulang. Tag `testPackageQuestionBank` membatalkan mode baca semua paket.
+ */
+export async function invalidateTestPackageCacheAction(
+  input: InvalidateTestPackageCacheInput,
+): Promise<OpsActionResult> {
+  const actor = await requireAdmin();
+
+  const validated = InvalidateTestPackageCacheSchema.safeParse(input);
+  if (!validated.success) return { ok: false, message: "Paket tidak dikenal." };
+
+  const testPackage = await prisma.testPackage.findUnique({
+    where: { id: validated.data.testPackageId },
+    select: { id: true, name: true },
+  });
+  if (!testPackage) return { ok: false, message: "Paket tidak ditemukan." };
+
+  updateTestPackageTags(testPackage.id);
+
+  await recordAdminAction({
+    actor,
+    action: "ops.cache_invalidate",
+    targetType: "test-package",
+    targetId: testPackage.id,
+    summary: `Menghapus cache paket "${testPackage.name}" secara manual.`,
+  });
+
+  return { ok: true, message: `Cache paket "${testPackage.name}" dihapus.` };
 }
 
 const UpdateFeatureToggleSchema = z.object({

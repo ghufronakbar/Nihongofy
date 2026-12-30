@@ -268,7 +268,9 @@ export async function updateProfileAction(
     values.username !== currentUser.username
   ) {
     try {
-      await revalidateDiscussionPages(await getPublicDiscussionEntriesOfUser(session.userId));
+      await revalidateDiscussionPages(await getPublicDiscussionEntriesOfUser(session.userId), {
+        countsChanged: false,
+      });
     } catch (error) {
       reportServerError("profile.discussion_revalidate_failed", error);
     }

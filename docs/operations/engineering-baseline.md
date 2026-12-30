@@ -68,6 +68,11 @@ paket soal ±2 detik per permintaan. Aturan yang menjaganya tetap turun:
   Revalidate di tabel route `npm run build`, atau `x-nextjs-cache`/`Cache-Control` lewat
   `next start`. Halaman publik tanpa nilai sendiri memakai 7 hari; kesegaran datang dari `updateTag`/`revalidatePath`,
   bukan dari umur pendek.
+- **Batalkan sesempit mungkin.** Setelah seed satu paket, hapus cache paket itu di `/admin/ops`, bukan
+  tag `test-package-question-bank` atau `bunpou-catalog`: keduanya merender ulang mode baca semua
+  paket (±850 halaman, ±200 ms CPU per halaman). Pengukuran 30 Desember 2026 (12 jam, ±1 menit CPU):
+  mode baca ±36 detik, saat umurnya masih 1 jam dan setiap pengunjung layar lebar mem-prefetch semua
+  mondai paket.
 - **Tautan ke route dinamis yang ada di banyak halaman memakai `prefetch={false}`.** Prefetch
   bawaan `<Link>` menjalankan Function setiap kali tautannya terlihat. Untuk `/login`, `/register`,
   dan `/report` dijaga `src/components/marketing/auth-link-prefetch.test.ts`.
