@@ -9,6 +9,7 @@ import {
   toBunpouPoints,
   type QuestionBunpouPointView,
 } from "@/lib/question-bunpou-links";
+import { withAvailableChoices } from "@/lib/question-choices";
 import { QUESTION_EXPLANATION_SELECT } from "@/lib/question-explanation";
 import { QUESTION_AUDIO_TRANSCRIPT_SELECT } from "@/lib/question-audio-transcript";
 import { clearStaleSessionHint, getSession } from "@/lib/auth";
@@ -216,7 +217,7 @@ export async function getTestPackageReadingData(testPackageId: number) {
     testPackageItems: testPackage.testPackageItems.map((item) => ({
       ...item,
       questions: item.questions.map((question) => ({
-        ...question,
+        ...withAvailableChoices(question, item.mondaiType),
         bunpouPoints: toBunpouPoints(bunpouLinksByQuestion.get(question.id), features.bunpou),
         discussionCount: discussionCounts.get(question.id) ?? 0,
       })),

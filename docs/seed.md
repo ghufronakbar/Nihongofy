@@ -309,6 +309,8 @@ dihilangkan dari data.
 
 - `questionAnswer` merujuk ke `codeAnswer` (1-4), **bukan** posisi array atau id.
 - Setiap `SeedQuestion.questionChoices` harus tepat 4 item dengan `codeAnswer` 1,2,3,4 (unik).
+  Berlaku juga untuk `CHOUKAI_EXPRESSION` dan `CHOUKAI_QUICK_RESPONSE` yang aslinya 3 pilihan:
+  slot ke-4 dikosongkan di data dan disembunyikan saat disajikan (`src/lib/question-choices.ts`).
 - Satu `testPackageItem` = satu `mondaiType`; jangan buat 2 item dengan `mondaiType` sama
   dalam satu paket (bikin item baru dengan `order` beda kalau mondai yang sama muncul lagi
   — ini seharusnya jarang terjadi di JLPT asli).

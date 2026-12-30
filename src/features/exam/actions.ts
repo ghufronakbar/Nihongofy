@@ -2,10 +2,11 @@
 
 import { notFound, redirect } from "next/navigation";
 import { updateTag } from "next/cache";
-import { Prisma, type AttemptStatus, type JlptSection } from "@prisma/client";
+import { Prisma, type AttemptStatus, type JlptSection, type MondaiType } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { withoutFurigana, withoutQuestionFurigana } from "@/lib/japanese-markup";
+import { withAvailableChoices } from "@/lib/question-choices";
 import { getFeatures } from "@/lib/app-config";
 import { CACHE_TAGS } from "@/constants/cache-key";
 import { readGuestExamCookie } from "./guest-cookie";
@@ -85,8 +86,9 @@ function sheetNote(answer: ExamSheetEntryInput | undefined, notesEnabled: boolea
 // Mode kerja tanpa furigana: furigana hanya tampil saat review atau mode baca.
 // Dibuang di server karena props Client Component terkirim utuh di RSC payload,
 // dan pada 漢字読み cara baca di dalam underline adalah jawabannya.
-function withoutFuriganaItems<
+function toExamItems<
   T extends {
+    mondaiType: MondaiType;
     instruction: string | null;
     questions: Parameters<typeof withoutQuestionFurigana>[0][];
   },
@@ -94,7 +96,9 @@ function withoutFuriganaItems<
   return items.map((item) => ({
     ...item,
     instruction: item.instruction && withoutFurigana(item.instruction),
-    questions: item.questions.map(withoutQuestionFurigana),
+    questions: item.questions.map((question) =>
+      withAvailableChoices(withoutQuestionFurigana(question), item.mondaiType),
+    ),
   }));
 }
 
@@ -155,7 +159,7 @@ export async function getExamQuestions(attemptId: number, urlSession: number) {
     });
 
     // Guest tidak punya lembar jawaban di server; seluruhnya di sessionStorage.
-    return { attempt, testPackageItems: withoutFuriganaItems(testPackageItems), savedAnswers: null };
+    return { attempt, testPackageItems: toExamItems(testPackageItems), savedAnswers: null };
   }
 
   const attempt = await prisma.attempt.findUnique({
@@ -225,7 +229,7 @@ export async function getExamQuestions(attemptId: number, urlSession: number) {
     savedAnswersQuery,
   ]);
 
-  return { attempt, testPackageItems: withoutFuriganaItems(testPackageItems), savedAnswers };
+  return { attempt, testPackageItems: toExamItems(testPackageItems), savedAnswers };
 }
 
 export type SaveExamAnswersResult =

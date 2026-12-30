@@ -5,6 +5,7 @@ import { z } from "zod";
 import { getFeatures } from "@/lib/app-config";
 import { profilePath } from "@/features/public-profile/access";
 import { prisma } from "@/lib/prisma";
+import { withAvailableChoices } from "@/lib/question-choices";
 import { QUESTION_EXPLANATION_SELECT } from "@/lib/question-explanation";
 import { targetWhere, type CommentTarget } from "./target";
 
@@ -586,7 +587,10 @@ export async function getDiscussionPermalink(rootId: number): Promise<Discussion
   if (!isWorthRendering(root)) return null;
 
   const [withCounts] = await withVoteCounts([root]);
-  return { root: withCounts!, question: row.question };
+  return {
+    root: withCounts!,
+    question: withAvailableChoices(row.question, row.question.testPackageItem.mondaiType),
+  };
 }
 
 // ============================================================
@@ -608,7 +612,7 @@ export async function getQuestionDiscussionPage(
   if (!question) return null;
 
   return {
-    question,
+    question: withAvailableChoices(question, question.testPackageItem.mondaiType),
     roots: await getDiscussion({ type: "question", questionId }),
   };
 }

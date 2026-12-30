@@ -9,6 +9,7 @@ import { QUESTION_BUNPOU_LINKS_SELECT, toBunpouPoints } from "@/lib/question-bun
 import { QUESTION_EXPLANATION_SELECT } from "@/lib/question-explanation";
 import { QUESTION_AUDIO_TRANSCRIPT_SELECT } from "@/lib/question-audio-transcript";
 import { withoutFurigana, withoutQuestionFurigana } from "@/lib/japanese-markup";
+import { withAvailableChoices, withAvailableReasons } from "@/lib/question-choices";
 import { getSession } from "@/lib/auth";
 import { getFeatures } from "@/lib/app-config";
 import { CACHE_KEYS, CACHE_TAGS } from "@/constants/cache-key";
@@ -167,12 +168,15 @@ export async function createPracticeSessionAction(input: PracticeConfigurationIn
 // Dibuang di server karena props Client Component terkirim utuh di RSC payload,
 // dan pada 漢字読み cara baca di dalam underline adalah jawabannya. Soal yang
 // sudah dijawab tetap tanpa furigana (pembahasan yang membawa furigananya sendiri).
-function withoutPracticeFurigana<
+function toPracticeQuestion<
   T extends Parameters<typeof withoutQuestionFurigana>[0] & {
-    testPackageItem: { instruction: string | null };
+    testPackageItem: { instruction: string | null; mondaiType: MondaiType };
   },
 >(question: T): T {
-  const stripped = withoutQuestionFurigana(question);
+  const stripped = withAvailableChoices(
+    withoutQuestionFurigana(question),
+    question.testPackageItem.mondaiType,
+  );
   return {
     ...stripped,
     testPackageItem: {
@@ -235,7 +239,7 @@ export async function getPracticeSession(input: PracticeSessionIdInput) {
         },
       });
 
-      const questionMap = new Map(questions.map((q) => [q.id, withoutPracticeFurigana(q)]));
+      const questionMap = new Map(questions.map((q) => [q.id, toPracticeQuestion(q)]));
       const ordered = guestData.questionIds
         .map((id, index) => {
           const q = questionMap.get(id);
@@ -369,12 +373,14 @@ export async function getPracticeSession(input: PracticeSessionIdInput) {
         feedback: feedback
           ? {
               correctAnswer: feedback.questionAnswer,
-              explanation: feedback.explanation,
+              explanation:
+                feedback.explanation &&
+                withAvailableReasons(feedback.explanation, answer.question.testPackageItem.mondaiType),
               audioTranscript: feedback.audioTranscript,
               bunpouPoints: toBunpouPoints(feedback.bunpouLinks, features.bunpou),
             }
           : null,
-        ...withoutPracticeFurigana(answer.question),
+        ...toPracticeQuestion(answer.question),
       };
     }),
   };
@@ -415,7 +421,7 @@ export async function submitPracticeAnswerAction(input: SubmitPracticeAnswerInpu
       return { ok: false as const, message: GUEST_PRACTICE_STALE_MESSAGE };
     }
 
-    const question = await prisma.question.findUnique({
+    const storedQuestion = await prisma.question.findUnique({
       where: { id: validated.data.questionId },
       select: {
         questionAnswer: true,
@@ -423,10 +429,12 @@ export async function submitPracticeAnswerAction(input: SubmitPracticeAnswerInpu
         audioTranscript: { select: QUESTION_AUDIO_TRANSCRIPT_SELECT },
         bunpouLinks: QUESTION_BUNPOU_LINKS_SELECT,
         questionChoices: { select: { codeAnswer: true } },
+        testPackageItem: { select: { mondaiType: true } },
       },
     });
 
-    if (!question) notFound();
+    if (!storedQuestion) notFound();
+    const question = withAvailableChoices(storedQuestion, storedQuestion.testPackageItem.mondaiType);
     // Sama dengan jalur user login: pilihan yang tidak ada di soal tidak dinilai
     // dan tidak membuka kunci.
     if (!question.questionChoices.some((choice) => choice.codeAnswer === validated.data.selectedAnswer)) {
@@ -474,6 +482,7 @@ export async function submitPracticeAnswerAction(input: SubmitPracticeAnswerInpu
             audioTranscript: { select: QUESTION_AUDIO_TRANSCRIPT_SELECT },
             bunpouLinks: QUESTION_BUNPOU_LINKS_SELECT,
             questionChoices: { select: { codeAnswer: true } },
+            testPackageItem: { select: { mondaiType: true } },
           },
         },
       },
@@ -481,7 +490,11 @@ export async function submitPracticeAnswerAction(input: SubmitPracticeAnswerInpu
 
     if (!assignment || assignment.practiceSession.userId !== authSession.userId) notFound();
 
-    const selectedAnswerIsValid = assignment.question.questionChoices.some(
+    const question = withAvailableChoices(
+      assignment.question,
+      assignment.question.testPackageItem.mondaiType,
+    );
+    const selectedAnswerIsValid = question.questionChoices.some(
       (choice) => choice.codeAnswer === validated.data.selectedAnswer,
     );
     if (!selectedAnswerIsValid) {
@@ -498,7 +511,7 @@ export async function submitPracticeAnswerAction(input: SubmitPracticeAnswerInpu
         where: { id: assignment.id, answeredAt: null },
         data: {
           selectedAnswer: validated.data.selectedAnswer,
-          isCorrect: validated.data.selectedAnswer === assignment.question.questionAnswer,
+          isCorrect: validated.data.selectedAnswer === question.questionAnswer,
           answeredAt: now,
         },
       });
@@ -532,10 +545,10 @@ export async function submitPracticeAnswerAction(input: SubmitPracticeAnswerInpu
       selectedAnswer: persisted.selectedAnswer,
       isCorrect: persisted.isCorrect === true,
       answeredAt: persisted.answeredAt?.toISOString() ?? new Date().toISOString(),
-      correctAnswer: assignment.question.questionAnswer,
-      explanation: assignment.question.explanation,
-      audioTranscript: assignment.question.audioTranscript,
-      bunpouPoints: toBunpouPoints(assignment.question.bunpouLinks, features.bunpou),
+      correctAnswer: question.questionAnswer,
+      explanation: question.explanation,
+      audioTranscript: question.audioTranscript,
+      bunpouPoints: toBunpouPoints(question.bunpouLinks, features.bunpou),
       answeredCount,
       correctCount,
       isComplete,

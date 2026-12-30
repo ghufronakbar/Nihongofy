@@ -101,7 +101,7 @@ export function withoutQuestionFurigana<
   T extends {
     questionText: string;
     questionContext: { storyText: string | null } | null;
-    questionChoices: { answerText: string }[];
+    questionChoices: { codeAnswer: number; answerText: string }[];
   },
 >(question: T): T {
   return {

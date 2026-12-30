@@ -343,6 +343,15 @@ describe("exam runner", () => {
                 },
               ],
             },
+            {
+              id: 3,
+              mondaiType: "CHOUKAI_QUICK_RESPONSE",
+              section: "CHOUKAI",
+              session: 1,
+              order: 3,
+              instruction: null,
+              questions: [questionRow(102, "")],
+            },
           ],
     );
   }
@@ -418,6 +427,21 @@ describe("exam runner", () => {
     expect(context!.questionChoices[0]!.answerText).toBe("田中先生 1");
     expect(testPackageItems[1]!.instruction).toBe("正しいものを選んでください。");
     expect(JSON.stringify(testPackageItems)).not.toMatch(/\{[^|}]+\|[^}]+\}/);
+  });
+
+  it("choukai tiga pilihan dikirim tanpa slot ke-4, soal lain tetap empat", async () => {
+    mocks.delegates.attempt.findUnique.mockResolvedValue(inProgress);
+    mockExamItems();
+
+    const { testPackageItems } = await getExamQuestions(10, 1);
+
+    expect(
+      testPackageItems.map((item) => [item.mondaiType, item.questions[0]!.questionChoices.length]),
+    ).toEqual([
+      ["MOJI_GOI_READ_KANJI", 4],
+      ["DOKKAI_SHORT_TEXT", 4],
+      ["CHOUKAI_QUICK_RESPONSE", 3],
+    ]);
   });
 });
 
@@ -516,7 +540,12 @@ describe("latihan cepat", () => {
     }
   });
 
-  function mockAssignment(status: string, answeredAt: Date | null, userId = 5) {
+  function mockAssignment(
+    status: string,
+    answeredAt: Date | null,
+    userId = 5,
+    mondaiType = "CHOUKAI_QUICK_RESPONSE",
+  ) {
     mocks.delegates.practiceAnswer.findUnique.mockResolvedValue({
       id: 9,
       selectedAnswer: answeredAt ? 2 : null,
@@ -527,7 +556,9 @@ describe("latihan cepat", () => {
         questionAnswer: 2,
         explanation: EXPLANATION,
         audioTranscript: AUDIO_TRANSCRIPT,
-        questionChoices: [1, 2, 3].map((codeAnswer) => ({ codeAnswer })),
+        // Bank soal selalu menyimpan empat baris, juga untuk format tiga pilihan.
+        questionChoices: [1, 2, 3, 4].map((codeAnswer) => ({ codeAnswer })),
+        testPackageItem: { mondaiType },
       },
     });
   }
@@ -576,6 +607,7 @@ describe("latihan cepat", () => {
         explanation: EXPLANATION,
         audioTranscript: AUDIO_TRANSCRIPT,
         questionChoices: [1, 2, 3, 4].map((codeAnswer) => ({ codeAnswer })),
+        testPackageItem: { mondaiType: "MOJI_GOI_READ_KANJI" },
       });
     });
 
@@ -618,7 +650,8 @@ describe("latihan cepat", () => {
       mocks.delegates.question.findUnique.mockResolvedValue({
         questionAnswer: 2,
         explanation: EXPLANATION,
-        questionChoices: [1, 2, 3].map((codeAnswer) => ({ codeAnswer })),
+        questionChoices: [1, 2, 3, 4].map((codeAnswer) => ({ codeAnswer })),
+        testPackageItem: { mondaiType: "CHOUKAI_EXPRESSION" },
       });
 
       const result = await submitPracticeAnswerAction({ sessionId: 0, questionId: 100, selectedAnswer: 4 });
@@ -649,6 +682,7 @@ describe("latihan cepat", () => {
         explanation: null,
         audioTranscript: null,
         questionChoices: [{ codeAnswer: 2 }],
+        testPackageItem: { mondaiType: "MOJI_GOI_READ_KANJI" },
       });
 
       expect(

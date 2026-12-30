@@ -1,6 +1,7 @@
-import type { JlptLevel, JlptSection, MondaiType } from "@prisma/client";
+import type { JlptLevel, JlptSection } from "@prisma/client";
 import { parseJapaneseDocument, type DocumentBlock } from "@/lib/japanese-document";
 import { parseJapaneseMarkup, type MarkupSegment } from "@/lib/japanese-markup";
+import { optionCount } from "@/lib/question-choices";
 import {
   integratedSubquestion,
   labelQuestions,
@@ -122,9 +123,6 @@ const mondaiLabel = (level: JlptLevel, order: number) =>
   KANJI_LABELS.includes(level) ? `問題${order}` : `もんだい${order}`;
 const banLabel = (level: JlptLevel, number: string) =>
   KANJI_LABELS.includes(level) ? `${number}番` : `${number}ばん`;
-
-const THREE_OPTION_TYPES: MondaiType[] = ["CHOUKAI_EXPRESSION", "CHOUKAI_QUICK_RESPONSE"];
-const optionCount = (mondaiType: MondaiType) => (THREE_OPTION_TYPES.includes(mondaiType) ? 3 : 4);
 
 const SECTION_LABEL: Record<JlptSection, string> = {
   MOJI_GOI: "文字・語彙",
