@@ -1889,6 +1889,20 @@ format di [module/article.md](module/article.md#format-teks-di-dalam-blok).
 - [ ] Login MCP dengan akun admin Nihongofy (OAuth), bukan token tetap.
 - [ ] Halaman detail artikel statis (lihat Fase 8.16), lalu `AppConfig.article` dinyalakan.
 
+## Fase 8.22 — Kana: Kartu Belajar Hiragana (30 Desember 2026)
+
+Klik huruf hiragana membuka kartu belajar: animasi urutan goresan, hint "mirip apa", dan latihan
+menulis. Detail dan lisensi data di [module/kana.md](module/kana.md#kartu-belajar-hiragana).
+
+- [x] Data 104 goresan untuk 46 hiragana dari KanjiVG (CC BY-SA 3.0, atribusi tampil di dialog).
+- [x] Hint bahasa Indonesia dan gambar garis orisinal untuk 46 huruf.
+- [x] Latihan menulis dengan jari, mouse, dan pen; penilaian per goresan di browser, tidak disimpan.
+- [x] Mode review dan katakana tetap kartu balik.
+- [ ] Uji manual di iPad dengan Apple Pencil: coretan tidak menggeser halaman, telapak tangan
+  diabaikan, Scribble tidak mengganggu. Lalu di HP dengan jari.
+- [ ] Deploy.
+- [ ] Katakana dengan format yang sama.
+
 ## Fase 9 — Verifikasi & Polish
 
 - [ ] `npm run build` setelah tiap perubahan struktural/server action/caching

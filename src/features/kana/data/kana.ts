@@ -127,6 +127,11 @@ export function getKanaByScript(script: KanaScript) {
   return script === "hiragana" ? HIRAGANA : KATAKANA;
 }
 
+/** Kartu belajar (goresan, hint, latihan menulis) baru tersedia untuk hiragana. */
+export function hasStudyCard(kana: KanaCard) {
+  return kana.script === "hiragana";
+}
+
 export function isKnownKanaKey(key: string) {
   return HIRAGANA.some((kana) => kana.key === key) || KATAKANA.some((kana) => kana.key === key);
 }

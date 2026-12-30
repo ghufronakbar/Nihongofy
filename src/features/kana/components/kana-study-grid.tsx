@@ -1,16 +1,31 @@
 "use client";
 
 import { useEffect, useMemo, useState, useTransition } from "react";
-import { Check, RotateCcw, Search, Volume2 } from "lucide-react";
+import dynamic from "next/dynamic";
+import { Check, PencilLine, RotateCcw, Search, Volume2 } from "lucide-react";
 import { getKanaProgress, recordKanaProgressAction } from "../actions";
 import {
   KANA_GROUPS,
   KANA_ROW_DEFINITIONS,
   KANA_VOWELS,
+  hasStudyCard,
   type KanaCard,
 } from "../data/kana";
 import { speakJapanese } from "@/features/study/lib/tts";
 import { useSignedInHint } from "@/hooks/use-signed-in-hint";
+
+// Data goresan dan gambar hint baru diunduh saat kartu belajar pertama dibuka.
+const KanaStudyDialog = dynamic(
+  () => import("./kana-study-dialog").then((module) => module.KanaStudyDialog),
+  {
+    ssr: false,
+    loading: () => (
+      <p role="status" className="fixed inset-x-4 bottom-4 z-50 mx-auto w-fit border-[3px] border-neo-ink bg-neo-yellow px-4 py-3 text-sm font-bold text-black">
+        Membuka kartu belajar…
+      </p>
+    ),
+  },
+);
 
 type ProgressItem = {
   kanaKey: string;
@@ -41,6 +56,7 @@ function KanaFlashcard({
   persist,
   onProgress,
   onSpeechMessage,
+  onStudy,
 }: {
   kana: KanaCard;
   reviewMode: boolean;
@@ -49,8 +65,11 @@ function KanaFlashcard({
   persist: boolean;
   onProgress: (kanaKey: string, grade: "VIEWED" | "AGAIN" | "CORRECT") => void;
   onSpeechMessage: (message: string) => void;
+  /** Bila ada, kartu membuka kartu belajar alih-alih dibalik di tempat. */
+  onStudy?: (kana: KanaCard) => void;
 }) {
-  const [isFlipped, setIsFlipped] = useState(false);
+  const [flipped, setIsFlipped] = useState(false);
+  const isFlipped = flipped && !onStudy;
   const [isPending, startTransition] = useTransition();
 
   function flipCard() {
@@ -76,9 +95,10 @@ function KanaFlashcard({
     <article className="min-w-0">
       <button
         type="button"
-        aria-pressed={isFlipped}
-        aria-label={`${kana.char}, ${isFlipped ? `romaji ${kana.romaji}` : "buka kartu"}`}
-        onClick={flipCard}
+        aria-pressed={onStudy ? undefined : isFlipped}
+        aria-haspopup={onStudy ? "dialog" : undefined}
+        aria-label={`${kana.char}, ${isFlipped ? `romaji ${kana.romaji}` : onStudy ? "buka kartu belajar" : "buka kartu"}`}
+        onClick={onStudy ? () => onStudy(kana) : flipCard}
         className={`kana-flip-card group block h-36 sm:h-48 md:h-52 w-full text-left cursor-pointer ${isFlipped ? "is-flipped" : ""}`}
       >
         <span className="kana-flip-card-inner">
@@ -87,8 +107,12 @@ function KanaFlashcard({
               {kana.char}
             </span>
             <span className="absolute right-2 bottom-2 sm:right-3 sm:bottom-3 flex items-center gap-1 font-mono text-[9px] sm:text-[10px] font-bold tracking-wider uppercase text-foreground/60">
-              <Volume2 className="size-3.5 sm:size-4" aria-hidden="true" />
-              <span className="hidden sm:inline">buka</span>
+              {onStudy ? (
+                <PencilLine className="size-3.5 sm:size-4" aria-hidden="true" />
+              ) : (
+                <Volume2 className="size-3.5 sm:size-4" aria-hidden="true" />
+              )}
+              <span className="hidden sm:inline">{onStudy ? "belajar" : "buka"}</span>
             </span>
           </span>
           <span className="kana-flip-face kana-flip-back neo-surface flex flex-col items-center justify-center bg-neo-blue p-2 sm:p-4 text-black">
@@ -153,6 +177,8 @@ export function KanaStudyGrid({ cards }: { cards: KanaCard[] }) {
   const [group, setGroup] = useState("Semua");
   const [reviewMode, setReviewMode] = useState(false);
   const [speechMessage, setSpeechMessage] = useState("");
+  const [studyKey, setStudyKey] = useState<string | null>(null);
+  const [studyOpened, setStudyOpened] = useState(false);
   const [progress, setProgress] = useState(() => new Map<string, ProgressItem>());
 
   useEffect(() => {
@@ -207,6 +233,17 @@ export function KanaStudyGrid({ cards }: { cards: KanaCard[] }) {
     if (grade === "VIEWED" && signedIn) {
       void recordKanaProgressAction({ kanaKey, grade });
     }
+  }
+
+  function speak(kana: KanaCard) {
+    const speech = speakJapanese(kana.char);
+    setSpeechMessage(speech.ok ? "" : speech.message);
+  }
+
+  function openStudy(kana: KanaCard) {
+    setStudyKey(kana.key);
+    setStudyOpened(true);
+    speak(kana);
   }
 
   const gradedCount = [...progress.values()].filter((item) => item.correctCount + item.againCount > 0).length;
@@ -277,6 +314,7 @@ export function KanaStudyGrid({ cards }: { cards: KanaCard[] }) {
                 persist={signedIn}
                 onProgress={updateProgress}
                 onSpeechMessage={setSpeechMessage}
+                onStudy={!reviewMode && hasStudyCard(kana) ? openStudy : undefined}
               />
             ))}
           </div>
@@ -338,6 +376,7 @@ export function KanaStudyGrid({ cards }: { cards: KanaCard[] }) {
                         persist={signedIn}
                         onProgress={updateProgress}
                         onSpeechMessage={setSpeechMessage}
+                        onStudy={!reviewMode && hasStudyCard(card) ? openStudy : undefined}
                       />
                     );
                   })}
@@ -347,6 +386,17 @@ export function KanaStudyGrid({ cards }: { cards: KanaCard[] }) {
           </div>
         </div>
       )}
+
+      {studyOpened ? (
+        <KanaStudyDialog
+          cards={cards}
+          activeKey={studyKey}
+          speechMessage={speechMessage}
+          onSelect={openStudy}
+          onSpeak={speak}
+          onClose={() => setStudyKey(null)}
+        />
+      ) : null}
     </section>
   );
 }

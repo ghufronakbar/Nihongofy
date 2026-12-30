@@ -292,6 +292,16 @@
     transform: rotateY(180deg);
   }
 
+  /* Dipakai bersama pathLength={1}, jadi satu goresan selalu sepanjang 1. */
+  .kana-stroke-draw {
+    stroke-dasharray: 1;
+    animation: kana-stroke-draw 800ms ease-in-out both;
+  }
+
+  .kana-ink-reject {
+    animation: kana-ink-reject 700ms ease-out both;
+  }
+
   .article-body {
     @apply text-[1.05rem] leading-8 text-card-foreground;
   }
@@ -383,6 +393,17 @@
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+@keyframes kana-stroke-draw {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  2% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+
+@keyframes kana-ink-reject {
+  0%, 40% { opacity: 0.9; }
+  100% { opacity: 0; }
 }
 
 /* State karakter mode suara. Seluruhnya dinetralkan oleh blok

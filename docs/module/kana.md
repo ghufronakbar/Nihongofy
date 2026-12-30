@@ -2,7 +2,7 @@
 
 ## Status Aktual
 
-**Pengenalan, self-review, dan Quiz 46 Kana tersedia.** Hiragana dan katakana berasal dari fixture terkurasi. Quiz berjalan seluruhnya di browser tanpa login atau penyimpanan database; progress kartu belajar untuk akun tetap memakai counter per kartu. Tebak Kotoba Minna no Nihongo pindah ke modul sendiri, [Kotoba](kotoba.md) (`/kotoba`), sejak 13 Desember 2026.
+**Pengenalan, kartu belajar hiragana (animasi goresan, hint bentuk, latihan menulis), self-review, dan Quiz 46 Kana tersedia.** Hiragana dan katakana berasal dari fixture terkurasi. Quiz berjalan seluruhnya di browser tanpa login atau penyimpanan database; progress kartu belajar untuk akun tetap memakai counter per kartu. Tebak Kotoba Minna no Nihongo pindah ke modul sendiri, [Kotoba](kotoba.md) (`/kotoba`), sejak 13 Desember 2026.
 
 ## Feature Flag
 
@@ -29,7 +29,7 @@ Halaman quiz statis: query string dibaca di browser (`useSearchParams` di
 - Grid gojuon dengan 46 karakter dasar per script.
 - Pencarian berdasarkan karakter, romaji, dan variasi bunyi.
 - Filter kelompok bunyi.
-- Flip card dan romaji.
+- Flip card dan romaji: seluruh katakana, dan hiragana di mode review. Di luar mode review, kartu hiragana membuka [kartu belajar](#kartu-belajar-hiragana).
 - Dakuten/handakuten ditampilkan sebagai variasi pada kartu terkait.
 - Mode review dengan rating `AGAIN` dan `CORRECT`.
 - TTS bahasa Jepang melalui Web Speech API browser.
@@ -38,6 +38,48 @@ Halaman quiz statis: query string dibaca di browser (`useSearchParams` di
 - Waktu per jawaban dihitung sejak soal tampil, termasuk perpindahan tab/refresh, tanpa jeda transisi dan tanpa penalti nilai karena lambat.
 - Hasil menampilkan peta 46 kana, nilai/akurasi, total/rata-rata durasi, kesalahan, jawaban benar paling lambat, dan rincian semua jawaban.
 - Unduh PNG ringkasan atau laporan lengkap 46 jawaban. Web Share membagikan file ringkasan jika didukung, dengan fallback unduh.
+
+## Kartu Belajar Hiragana
+
+Sejak 30 Desember 2026, klik huruf hiragana di luar mode review membuka dialog kartu belajar. Dialog
+beserta datanya baru diunduh saat kartu pertama dibuka (`next/dynamic`).
+
+**Lihat goresan.** Huruf digambar goresan demi goresan sesuai urutan dan arah tulis, dengan nomor di
+awal tiap goresan. "Putar ulang" mengulang semuanya, "Satu per satu" menampilkan satu goresan per klik.
+
+**Mirip apa?** Satu frasa bahasa Indonesia per huruf (misalnya あ = **A**kar pohon), satu kalimat
+penjelas, dan gambar garis yang menumpuk pada hurufnya. Bisa disembunyikan. Idenya dari PDF ilustrasi
+milik pemilik project; gambarnya dibuat ulang, bukan disalin.
+
+**Latihan menulis.** Pengguna menulis di kotak dengan jari, mouse, atau pen (termasuk Apple Pencil).
+
+- Tiap goresan langsung dinilai: benar, terbalik arahnya, salah urutan, salah tempat, salah bentuk,
+  atau terlalu pendek. Goresan salah memudar dan pengguna mengulang goresan itu saja.
+- Dua kali salah di goresan yang sama memutar contohnya otomatis; tombol "Contoh" memutarnya kapan saja.
+- Garis bantu bisa dimatikan. Tanpa garis bantu, posisi dinilai lebih longgar.
+- Setelah pen terdeteksi, sentuhan jari diabaikan supaya telapak tangan tidak ikut mencoret. Pilihan ini
+  bertahan saat pindah huruf dan bisa dibatalkan lewat "Pakai jari lagi".
+- Penilaian memakai geometri sederhana di browser (`lib/stroke-matching.ts`), bukan AI, dan tidak
+  mengirim coretan ke server. Hasil tidak disimpan dan tidak menambah `KanaProgress`.
+
+Navigasi: tombol sebelumnya/berikutnya, atau panah kiri/kanan di keyboard. Escape menutup dialog.
+
+### Data goresan dan lisensi
+
+`data/strokes.ts` dibuat dari [KanjiVG](https://kanjivg.tagaini.net) (Ulrich Apel), lisensi
+[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Atribusi dan tautannya tampil di
+dialog dan **tidak boleh dihapus**; berkas turunannya juga berlisensi CC BY-SA 3.0. Jangan sunting
+berkas itu dengan tangan, buat ulang dengan:
+
+```bash
+node scripts/kana-strokes.mjs
+```
+
+### Menambah katakana
+
+1. Tambahkan daftar huruf katakana di `scripts/kana-strokes.mjs`, lalu jalankan ulang.
+2. Tulis frasa dan gambar hint di `data/hints.ts`.
+3. Longgarkan `hasStudyCard()` di `data/kana.ts`.
 
 ## Data dan Persistence
 
@@ -53,7 +95,9 @@ Halaman quiz statis: query string dibaca di browser (`useSearchParams` di
 ## Keterbatasan Aktual
 
 - Bukan SRS: tidak ada due date, interval, random queue, atau jadwal review.
-- Tidak ada latihan menulis/drawing, digraph yoon seperti `きゃ`, atau kata contoh. Quiz hanya menguji 46 kana dasar, belum dakuten/handakuten.
+- Kartu belajar baru untuk 46 hiragana dasar; katakana masih kartu balik biasa. Dakuten/handakuten hanya ditampilkan, tanpa animasi atau latihan menulis sendiri.
+- Hasil latihan menulis tidak disimpan. Penilaiannya memeriksa urutan, arah, letak, dan bentuk kasar, bukan keindahan tulisan.
+- Tidak ada digraph yoon seperti `きゃ` atau kata contoh. Quiz hanya menguji 46 kana dasar, belum dakuten/handakuten.
 - Quiz merupakan evaluasi mandiri: hasil browser/gambar tidak memiliki verifikasi server atau tautan laporan permanen.
 - Audio bukan file rekaman; kualitas dan ketersediaan bergantung pada voice browser/device.
 - Variasi dakuten/handakuten bukan kartu mandiri, sehingga progress dan audio tidak dapat dinilai per variasi.
@@ -66,6 +110,13 @@ Halaman quiz statis: query string dibaca di browser (`useSearchParams` di
 - `src/features/kana/actions.ts`
 - `src/features/kana/components/kana-page.tsx`
 - `src/features/kana/components/kana-study-grid.tsx`
+- `src/features/kana/components/kana-study-dialog.tsx` (kartu belajar)
+- `src/features/kana/components/kana-stroke-player.tsx` (animasi goresan)
+- `src/features/kana/components/kana-writing-pad.tsx` (latihan menulis, input pen/jari)
+- `src/features/kana/components/kana-canvas.tsx` (kotak gambar bersama)
+- `src/features/kana/lib/stroke-matching.ts` (penilaian goresan, dites di `stroke-matching.test.ts`)
+- `src/features/kana/data/strokes.ts` (hasil generate) dan `src/features/kana/data/hints.ts`
+- `scripts/kana-strokes.mjs`
 - `src/features/kana/quiz/engine.ts`
 - `src/features/kana/quiz/use-kana-quiz.ts`
 - `src/features/kana/quiz/kana-quiz.tsx`
