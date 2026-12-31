@@ -16,12 +16,12 @@ export default async function AdminArticleNewPage() {
       <div>
         <Link
           href="/admin/article"
-          className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-foreground/60 hover:text-neo-blue"
+          className="inline-flex min-h-11 items-center gap-1.5 font-mono text-xs font-bold text-foreground/70 hover:underline"
         >
-          <ArrowLeft className="size-3.5" />
+          <ArrowLeft className="size-3.5" aria-hidden="true" />
           Kembali ke daftar
         </Link>
-        <h1 className="mt-2 text-2xl font-black uppercase text-neo-ink sm:text-3xl">
+        <h1 className="text-2xl font-black uppercase text-neo-ink sm:text-3xl">
           Artikel Baru
         </h1>
       </div>

@@ -1,6 +1,7 @@
 import { z } from "zod";
 
-const articleText = z.string().trim().min(1).max(6_000);
+const REQUIRED = "Isian wajib masih kosong.";
+const articleText = z.string().trim().min(1, REQUIRED).max(6_000);
 const japanese = z.string().trim().max(6_000).optional();
 const key = z
   .string()
@@ -10,6 +11,7 @@ const key = z
 export const ArticleImageSchema = z
   .string()
   .trim()
+  .min(1, "Gambar belum dipilih.")
   .max(2_048)
   .refine(
     (value) => /^\/(?!\/)[^\s]*$/.test(value) || /^https:\/\/[^\s]+$/.test(value),
@@ -21,7 +23,7 @@ export const ArticleBodyBlockSchema = z.discriminatedUnion("type", [
     type: z.literal("heading"),
     key,
     level: z.union([z.literal(2), z.literal(3)]),
-    text: z.string().trim().min(1).max(180),
+    text: z.string().trim().min(1, REQUIRED).max(180),
     japanese,
   }),
   z.object({ type: z.literal("paragraph"), key, text: articleText, japanese }),
@@ -29,13 +31,13 @@ export const ArticleBodyBlockSchema = z.discriminatedUnion("type", [
     type: z.literal("list"),
     key,
     ordered: z.boolean().optional(),
-    items: z.array(z.string().trim().min(1).max(800)).min(1).max(20),
+    items: z.array(z.string().trim().min(1, "Ada butir daftar yang kosong.").max(800)).min(1).max(20),
     japaneseItems: z.array(z.string().trim().max(800)).max(20).optional(),
   }),
   z.object({
     type: z.literal("quote"),
     key,
-    text: z.string().trim().min(1).max(1_000),
+    text: z.string().trim().min(1, REQUIRED).max(1_000),
     japanese,
     attribution: z.string().trim().max(120).optional(),
   }),
@@ -50,7 +52,7 @@ export const ArticleBodyBlockSchema = z.discriminatedUnion("type", [
   z.object({
     type: z.literal("callout"),
     key,
-    title: z.string().trim().min(1).max(120),
+    title: z.string().trim().min(1, REQUIRED).max(120),
     text: articleText,
     japanese,
     japaneseTitle: z.string().trim().max(180).optional(),
@@ -60,7 +62,7 @@ export const ArticleBodyBlockSchema = z.discriminatedUnion("type", [
     type: z.literal("image"),
     key,
     src: ArticleImageSchema,
-    alt: z.string().trim().min(1).max(240),
+    alt: z.string().trim().min(1, "Isi deskripsi gambar.").max(240),
     caption: z.string().trim().max(500).optional(),
     japaneseCaption: z.string().trim().max(800).optional(),
   }),
@@ -123,7 +125,7 @@ export const ArticleSearchInputSchema = z.object({
 export const ArticleSlugSchema = z
   .string()
   .trim()
-  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Hanya huruf kecil, angka, dan tanda hubung.")
   .max(120)
   .refine(
     (value) => !["saved", "search", "read"].includes(value),

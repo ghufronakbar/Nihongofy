@@ -4,9 +4,9 @@ import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { Star, Trash2 } from "lucide-react";
 import { toast } from "sonner";
-import { NativeSelect } from "@/components/ui/native-select";
 import { deleteArticleAction, setArticleFeaturedAction, setArticleStatusAction } from "../actions";
 import type { AdminArticleStatus } from "../schemas";
+import { EditorSelect } from "./fields";
 
 export function ArticleRowActions({
   id,
@@ -24,7 +24,7 @@ export function ArticleRowActions({
 
   return (
     <div className="flex items-center gap-2">
-      <NativeSelect
+      <EditorSelect
         aria-label={`Status ${title}`}
         value={status}
         disabled={isPending}
@@ -50,14 +50,14 @@ export function ArticleRowActions({
             }
           });
         }}
-        className="h-8 w-32 text-xs font-bold"
+        className="w-36 [&>select]:h-9 [&>select]:text-xs"
       >
         <option value="DRAFT">Draf</option>
         <option value="PUBLISHED">
           {status === "PUBLISHED" ? "Terbit" : "Terbitkan lewat editor"}
         </option>
         <option value="ARCHIVED">Arsip</option>
-      </NativeSelect>
+      </EditorSelect>
 
       <button
         type="button"
@@ -78,7 +78,7 @@ export function ArticleRowActions({
             }
           })
         }
-        className={`grid size-8 shrink-0 place-items-center rounded-md border-2 border-neo-ink shadow-neo-sm transition-all hover:translate-x-[-1px] hover:translate-y-[-1px] ${
+        className={`grid size-9 shrink-0 cursor-pointer place-items-center rounded-md border-2 border-neo-ink shadow-neo-sm transition-all hover:translate-x-[-1px] hover:translate-y-[-1px] ${
           isFeatured ? "bg-neo-yellow" : "bg-white"
         }`}
       >
@@ -112,7 +112,7 @@ export function ArticleRowActions({
             }
           });
         }}
-        className="grid size-8 shrink-0 place-items-center rounded-md border-2 border-neo-ink bg-white text-neo-coral shadow-neo-sm transition-all hover:bg-neo-coral hover:text-white"
+        className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-md border-2 border-neo-ink bg-white text-neo-coral shadow-neo-sm transition-all hover:bg-neo-coral hover:text-white"
       >
         <Trash2 className="size-4 stroke-[2.5]" />
       </button>

@@ -1887,6 +1887,10 @@ format di [module/article.md](module/article.md#format-teks-di-dalam-blok).
 - [x] MCP `/api/mcp`: daftar, baca, panduan penulisan, buat dan ubah draf, terbitkan, hapus/arsipkan.
   Detail di [module/article-mcp.md](module/article-mcp.md). Tanpa migration.
 - [x] Unggah gambar artikel ke R2 lewat presigned URL, dari MCP.
+- [x] Editor admin menampilkan sampul dan gambar blok, dengan area unggah (tarik, pilih file, atau
+  alamat), dan gaya neobrutalism yang sama dengan halaman admin lain (31 Desember 2026). Detail di
+  [module/article.md](module/article.md#gambar-di-editor). Diuji dengan R2 tiruan lokal.
+- [ ] Coba unggah satu gambar dari editor di production.
 - [x] Login MCP dengan akun admin Nihongofy (OAuth), halaman persetujuan, dan pencabutan akses di
   `/admin/article/mcp`. Diuji lokal dengan client MCP resmi dan build produksi, tanpa DB production.
 - [ ] Deploy, lalu hubungkan Claude chat dan Claude Code ke `https://nihongofy.id/api/mcp`.

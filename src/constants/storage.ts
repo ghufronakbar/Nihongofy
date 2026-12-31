@@ -52,6 +52,7 @@ export const ARTICLE_IMAGE_CONTENT_TYPE_LIST = [
   "image/png",
   "image/webp",
 ] as const satisfies ReadonlyArray<keyof typeof ARTICLE_IMAGE_CONTENT_TYPES>;
+export const ARTICLE_IMAGE_ACCEPT = ARTICLE_IMAGE_CONTENT_TYPE_LIST.join(",");
 export type ArticleImageContentType = keyof typeof ARTICLE_IMAGE_CONTENT_TYPES;
 
 export const TEST_PACKAGE_IMAGE_MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024;

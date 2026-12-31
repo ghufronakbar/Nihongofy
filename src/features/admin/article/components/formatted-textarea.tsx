@@ -2,8 +2,9 @@
 
 import { useId, useRef, type KeyboardEvent } from "react";
 import { Bold, Italic, Link2 } from "lucide-react";
-import { Textarea } from "@/components/ui/textarea";
+import { cn } from "@/lib/utils";
 import { formatSelection, type InlineFormat } from "../lib/inline-format";
+import { EditorTextarea } from "./fields";
 
 const FORMATS = [
   { format: "bold", label: "Tebal", key: "b", Icon: Bold },
@@ -57,11 +58,15 @@ export function FormattedTextarea({
 
   return (
     <div className="grid content-start gap-2">
-      <div className="flex items-end justify-between gap-3">
-        <label htmlFor={id} className="text-xs font-semibold">
-          {label}
-        </label>
-        <div role="group" aria-label={`Format teks: ${label}`} className="flex shrink-0 gap-1">
+      <label htmlFor={id} className="text-sm font-bold">
+        {label}
+      </label>
+      <div className="rounded-lg border-2 border-neo-ink bg-white shadow-neo-sm transition-[translate,box-shadow] has-[textarea:focus-visible]:-translate-px has-[textarea:focus-visible]:shadow-neo">
+        <div
+          role="group"
+          aria-label={`Format teks: ${label}`}
+          className="flex border-b-2 border-neo-ink bg-neo-paper"
+        >
           {FORMATS.map(({ format, label: name, key, Icon }) => (
             <button
               key={format}
@@ -72,23 +77,26 @@ export function FormattedTextarea({
               // Fokus tetap di teks supaya pilihannya tidak hilang saat tombol ditekan.
               onMouseDown={(event) => event.preventDefault()}
               onClick={() => apply(format)}
-              className="grid size-11 cursor-pointer place-items-center rounded border border-neo-ink/20 hover:bg-muted active:bg-neo-yellow disabled:cursor-not-allowed disabled:opacity-40 sm:size-8"
+              className="grid size-11 cursor-pointer place-items-center border-r-2 border-neo-ink bg-white text-neo-ink transition-colors first:rounded-tl-md hover:bg-neo-yellow focus-visible:-outline-offset-4 active:bg-neo-blue disabled:cursor-not-allowed disabled:opacity-40 sm:size-9"
             >
-              <Icon className="size-4" aria-hidden="true" />
+              <Icon className="size-4" strokeWidth={2.5} aria-hidden="true" />
             </button>
           ))}
         </div>
+        <EditorTextarea
+          id={id}
+          ref={ref}
+          value={value}
+          rows={ja ? 4 : 3}
+          onChange={(event) => onChange(event.target.value)}
+          onKeyDown={onKeyDown}
+          lang={ja ? "ja" : "id"}
+          className={cn(
+            "border-0 shadow-none focus-visible:translate-none focus-visible:shadow-none",
+            ja ? "font-japanese leading-8" : "leading-7",
+          )}
+        />
       </div>
-      <Textarea
-        id={id}
-        ref={ref}
-        value={value}
-        rows={ja ? 4 : 3}
-        onChange={(event) => onChange(event.target.value)}
-        onKeyDown={onKeyDown}
-        lang={ja ? "ja" : "id"}
-        className={ja ? "font-japanese leading-8" : "leading-7"}
-      />
     </div>
   );
 }

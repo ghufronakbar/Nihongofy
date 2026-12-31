@@ -9,6 +9,10 @@ import {
   blockHasJapaneseTranslation,
 } from "@/features/article/schemas";
 import { articleFormattedTexts, findInvalidArticleHref } from "@/features/article/lib/inline-markup";
+import {
+  ARTICLE_IMAGE_CONTENT_TYPE_LIST,
+  ARTICLE_IMAGE_MAX_FILE_SIZE_BYTES,
+} from "@/constants/storage";
 
 export const AdminArticleStatusSchema = z.enum(["DRAFT", "PUBLISHED", "ARCHIVED"]);
 const bodyJson = z
@@ -26,9 +30,14 @@ const bodyJson = z
     }
     const result = ArticleBodySchema.safeParse(parsed);
     if (!result.success) {
+      const issue = result.error.issues[0];
+      const index = issue?.path[0];
       ctx.addIssue({
         code: "custom",
-        message: result.error.issues[0]?.message ?? "Periksa isi artikel.",
+        message:
+          typeof index === "number"
+            ? `Blok ${index + 1}: ${issue.message}`
+            : (issue?.message ?? "Periksa isi artikel."),
       });
       return;
     }
@@ -139,6 +148,14 @@ export const SetArticleFeaturedSchema = z.object({
 });
 export const DeleteArticleSchema = z.object({
   id: z.number().int().positive(),
+});
+export const ArticleImageUploadSchema = z.object({
+  contentType: z.enum(ARTICLE_IMAGE_CONTENT_TYPE_LIST, "Gunakan gambar JPG, PNG, atau WebP."),
+  byteLength: z
+    .number()
+    .int()
+    .positive("File gambar ini kosong.")
+    .max(ARTICLE_IMAGE_MAX_FILE_SIZE_BYTES, "Ukuran gambar maksimal 5 MB."),
 });
 export type AdminArticleStatus = z.infer<typeof AdminArticleStatusSchema>;
 export type CreateArticleInput = z.infer<typeof CreateArticleSchema>;

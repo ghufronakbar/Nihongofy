@@ -34,7 +34,28 @@ Editor memakai react-hook-form dan Zod yang sama dengan Server Action. Isi dibua
 lewat blok visual: heading, paragraf, daftar, kutipan, contoh dialog, catatan, dan
 gambar. Blok dapat ditambah, dipindahkan, dan dihapus; pasangan bahasa tetap di blok
 yang sama. Kosakata, catatan kosakata, sampul/alt/kredit, kategori, tag, dan level
-juga dapat disunting. Tab Pratinjau memakai komponen reader publik.
+juga dapat disunting. Tab Pratinjau memakai komponen reader publik dan menampilkan
+sampul dengan potongan yang sama seperti halaman artikel.
+
+### Gambar di editor
+
+Sampul dan setiap blok gambar memakai komponen yang sama, `article-image-field.tsx`:
+
+- Gambar yang sudah ada langsung tampil. Alamat yang gagal dimuat ditandai di tempat gambarnya.
+- Unggah dengan menarik file ke area unggah atau memilih dari perangkat. JPG, PNG, atau WebP,
+  maksimal 5 MB. Kemajuan ditampilkan dan unggahan bisa dibatalkan; gambar lama tetap dipakai
+  sampai yang baru selesai.
+- Alamat `https://` atau path situs masih bisa diisi langsung. Gambarnya baru dimuat setelah
+  kolomnya ditinggalkan, supaya alamat yang belum selesai diketik tidak ikut diminta.
+- Selama ada unggahan, tombol simpan, Pratinjau, serta pindah dan hapus blok dikunci. Blok dari
+  MCP tidak punya `key`, jadi blok yang berpindah bisa membuat gambar masuk ke blok lain. Teks
+  tetap bisa disunting.
+- Alamat gambar baru tersimpan setelah Simpan draf atau Terbitkan. Mengganti atau menghapus
+  gambar di editor tidak menghapus filenya dari R2.
+
+Jalur unggahnya dijelaskan di [storage.md](../operations/storage.md#cara-kerja-upload).
+
+Kontrol form bergaya neobrutalism ada di `src/features/admin/article/components/fields.tsx`.
 
 ### Format teks di dalam blok
 

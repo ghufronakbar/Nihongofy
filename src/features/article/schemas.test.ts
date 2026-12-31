@@ -115,6 +115,32 @@ describe("publikasi artikel", () => {
   });
 });
 
+describe("pesan isian artikel yang kurang", () => {
+  const messageFor = (block: object) =>
+    CreateArticleSchema.safeParse({
+      ...indonesia,
+      status: "DRAFT",
+      bodyJson: JSON.stringify([{ type: "paragraph", text: "Pembuka." }, block]),
+    }).error?.issues[0]?.message;
+
+  it.each([
+    [
+      "deskripsi gambar kosong",
+      { type: "image", src: "/articles/a.jpg", alt: "" },
+      "Blok 2: Isi deskripsi gambar.",
+    ],
+    [
+      "gambar belum dipilih",
+      { type: "image", src: "", alt: "Peta" },
+      "Blok 2: Gambar belum dipilih.",
+    ],
+    ["teks kosong", { type: "paragraph", text: " " }, "Blok 2: Isian wajib masih kosong."],
+    ["butir kosong", { type: "list", items: ["Satu", ""] }, "Blok 2: Ada butir daftar yang kosong."],
+  ])("menyebut nomor bloknya: %s", (_name, block, message) => {
+    expect(messageFor(block)).toBe(message);
+  });
+});
+
 describe("tautan di isi artikel", () => {
   const withText = (text: string) => ({
     ...indonesia,

@@ -139,7 +139,7 @@ export default async function AdminArticleListPage({
                   </td>
                   <td className="px-4 py-3 font-semibold">{item.category}</td>
                   <td className="px-4 py-3 text-xs font-semibold text-foreground/70">
-                    {item.publishedAt ? formatArticleDate(item.publishedAt) : "—"}
+                    {item.publishedAt ? formatArticleDate(item.publishedAt) : "Belum terbit"}
                   </td>
                   <td className="px-4 py-3 text-xs font-semibold tabular-nums text-foreground/70">
                     {item.viewCount} dilihat · {item.favoriteCount} favorit

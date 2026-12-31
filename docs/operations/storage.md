@@ -9,7 +9,7 @@ key; byte file tidak pernah masuk PostgreSQL dan tidak pernah melewati server ap
 |---|---|---|
 | Avatar profil | `jlpt-exam/avatars/{userId}/<uuid v4>.webp` | 3 MB, tepat 512x512, `image/webp` |
 | Lampiran gambar komentar | `jlpt-exam/comments/{userId}/<uuid v4>.<ext>` | 5 MB, `image/jpeg`, `image/png`, `image/webp`, `image/gif` |
-| Gambar artikel (unggahan [MCP](../module/article-mcp.md#unggah-gambar)) | `jlpt-exam/articles/<uuid v4>.<ext>` | 5 MB, `image/jpeg`, `image/png`, `image/webp` |
+| Gambar artikel ([editor admin](../module/article.md#gambar-di-editor) dan [MCP](../module/article-mcp.md#unggah-gambar)) | `jlpt-exam/articles/<uuid v4>.<ext>` | 5 MB, `image/jpeg`, `image/png`, `image/webp` |
 | Media bank soal (migrasi) | `jlpt-exam/test-packages/{fixture}/{audio|images}/{sha12}-<nama-asli>` | Byte sumber dipertahankan; migrator menolak aset di atas 256 MB |
 | Media bank soal (admin) | `jlpt-exam/test-packages/{fixture}/{audio|images}/{random12}-<nama-asli>` | Gambar 10 MB; audio 30 MB |
 
@@ -60,10 +60,11 @@ start bila ada yang kosong.
 ## Cara kerja upload
 
 1. Client meminta presigned URL lewat Server Action (`createAvatarUploadAction`,
-   `createCommentImageUploadAction`, atau `createTestPackageMediaUploadAction`), mengirim
-   content-type dan ukuran byte.
+   `createCommentImageUploadAction`, `createArticleImageUploadAction`, atau
+   `createTestPackageMediaUploadAction`), mengirim content-type dan ukuran byte.
 2. Server memvalidasi dengan zod, menyusun object key di namespace milik user, lalu menandatangani
-   `PutObject` berumur **120 detik**. `content-type` dan `content-length` ikut ditandatangani —
+   `PutObject` berumur **120 detik** (gambar artikel 10 menit, karena agen MCP memakai fungsi yang
+   sama). `content-type` dan `content-length` ikut ditandatangani —
    presigner S3 biasanya menandai content-type sebagai unsignable, jadi keduanya dipaksa masuk lewat
    `signableHeaders`. Akibatnya R2 sendiri yang menolak body dengan tipe atau ukuran berbeda, dan
    batas ukuran tidak bergantung pada validasi client.

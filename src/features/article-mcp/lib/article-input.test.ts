@@ -79,7 +79,7 @@ describe("pesan kesalahan", () => {
     const message = messageFor({ title: "Judul", slug: "Tidak Valid", bodyJson: "[]" });
     for (const name of ["excerpt", "blocks", "category", "coverImage", "coverAlt"])
       expect(message).toContain(`${name}: wajib diisi.`);
-    expect(message).toContain("slug: hanya huruf kecil");
+    expect(message).toContain("slug: Hanya huruf kecil");
     expect(message).toContain('kolom tidak dikenal: "bodyJson".');
   });
 
