@@ -4,6 +4,7 @@ import "server-only";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { GENTSUKI_TEST_NUMBERS } from "@/features/gentsuki/schemas";
 import { OG_SIZE } from "@/lib/seo";
 
 export async function renderGentsukiOgImage() {
@@ -94,7 +95,7 @@ export async function renderGentsukiOgImage() {
               Kotoba, soal 〇×, dan mock test per bab untuk ujian SIM gentsuki di Jepang.
             </div>
             <div style={{ display: "flex", gap: 12, marginTop: 28 }}>
-              {["24 BAB", "3 MOCK TEST"].map((label, index) => (
+              {["24 BAB", `${GENTSUKI_TEST_NUMBERS.length} MOCK TEST`].map((label, index) => (
                 <div
                   key={label}
                   style={{

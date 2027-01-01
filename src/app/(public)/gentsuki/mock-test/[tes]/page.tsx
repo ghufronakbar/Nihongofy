@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { GentsukiMockTest } from "@/features/gentsuki/components/gentsuki-mock-test";
 import { GENTSUKI_MEDIA_BASE_URL, getGentsukiSimulationTest } from "@/features/gentsuki/content";
 import { GENTSUKI_OG_IMAGES, GENTSUKI_PATH } from "@/features/gentsuki/metadata";
+import { groupMockQuestions, MOCK_TEST_DURATION_SECONDS } from "@/features/gentsuki/mock-test";
 import { GENTSUKI_TEST_NUMBERS, GentsukiTestParamSchema } from "@/features/gentsuki/schemas";
 import { breadcrumbJsonLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/seo";
@@ -13,7 +14,7 @@ import { pageMetadata } from "@/lib/seo";
 type Props = { params: Promise<{ tes: string }> };
 
 // Tes berjalan di browser (timer, jawaban, skor); kunci ikut terkirim karena ini
-// simulasi latihan mandiri tanpa penilaian atau penyimpanan di server.
+// latihan mandiri. Server menghitung ulang skor saat menyimpan hasil pengguna yang masuk.
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!test) notFound();
   return pageMetadata({
     title: `Mock Test SIM Gentsuki Tes ${test.number} (${test.titleJa})`,
-    description: `Tes ${test.number} simulasi ujian tulis SIM gentsuki Jepang: 48 soal 〇× dalam 30 menit dengan urutan acak, skor otomatis, dan pembahasan setiap soal.`,
+    description: `Tes ${test.number} SIM gentsuki Jepang berisi ${groupMockQuestions(test.items).length} soal 〇× dalam ${MOCK_TEST_DURATION_SECONDS / 60} menit dengan urutan acak, skor otomatis, dan pembahasan setiap soal.`,
     path: `${GENTSUKI_PATH}/mock-test/${test.number}`,
     images: GENTSUKI_OG_IMAGES,
   });

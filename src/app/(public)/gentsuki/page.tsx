@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BookOpenText, Clock, Info, Layers, ListChecks, Sparkles, Timer } from "lucide-react";
+import { ArrowRight, BookOpenText, Info, Layers, ListChecks, Sparkles, Timer } from "lucide-react";
 import { GentsukiShareActions } from "@/components/marketing/gentsuki-share-actions";
 import { PageContainer } from "@/components/marketing/page-container";
 import { JsonLd } from "@/components/seo/json-ld";
 import { formatChapterNumber, gentsukiChapterPath } from "@/features/gentsuki/components/gentsuki-chapter-header";
+import { GentsukiMockTestCards } from "@/features/gentsuki/components/gentsuki-mock-test-cards";
 import {
   GentsukiChapterProgress,
-  GentsukiMockSummaryLine,
   GentsukiOverviewProvider,
   GentsukiProgressNotice,
 } from "@/features/gentsuki/components/gentsuki-progress-overview";
@@ -20,20 +20,21 @@ import {
   groupMockQuestions,
   scoreMockTest,
 } from "@/features/gentsuki/mock-test";
+import { GENTSUKI_TEST_NUMBERS } from "@/features/gentsuki/schemas";
 import { breadcrumbJsonLd, learningResourceJsonLd } from "@/lib/json-ld";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
 const PAGE_DESCRIPTION =
-  "Belajar ujian SIM gentsuki Jepang langsung di web: 24 bab kotoba bergambar, latihan soal 〇× dengan pembahasan, dan 3 mock test 30 menit. Gratis, tanpa login.";
+  `Belajar SIM gentsuki Jepang dengan 24 bab kotoba bergambar, latihan soal 〇× dan ${GENTSUKI_TEST_NUMBERS.length} mock test dengan pembahasan. Gratis, tanpa login.`;
 
 export const metadata: Metadata = pageMetadata({
   title: "Belajar SIM Gentsuki Jepang: Kotoba, Soal 〇×, Mock Test",
   description: PAGE_DESCRIPTION,
   path: GENTSUKI_PATH,
   ogTitle: "Belajar SIM Gentsuki Jepang, Langsung di Web",
-  ogDescription: "24 bab kotoba dan soal 〇× berpembahasan, plus 3 mock test 30 menit. Gratis, tanpa login.",
+  ogDescription: PAGE_DESCRIPTION,
   images: GENTSUKI_OG_IMAGES,
   keywords: [
     "SIM gentsuki Jepang",
@@ -52,7 +53,6 @@ export default async function GentsukiPage() {
   const kotobaTotal = chapters.reduce((total, chapter) => total + chapter.kotobaCount, 0);
   const soalTotal = chapters.reduce((total, chapter) => total + chapter.soalCount, 0);
   const mockQuestions = groupMockQuestions(tests[0].items);
-  const questionsPerTest = mockQuestions.length;
   const mockMaxScore = scoreMockTest(mockQuestions, {}).maxScore;
 
   const facts = [
@@ -221,30 +221,14 @@ export default async function GentsukiPage() {
             <p className="neo-kicker">Mock test</p>
             <h2 className="mt-5 text-4xl leading-[0.95] font-black md:text-6xl">UJI DIRI SEPERTI HARI UJIAN.</h2>
             <p className="mt-5 max-w-[60ch] text-lg leading-8 text-foreground/70">
-              {questionsPerTest} soal dalam {MOCK_TEST_DURATION_SECONDS / 60} menit dengan batas lulus{" "}
+              Pilih satu dari {tests.length} tes berisi 48 atau 50 soal. Waktunya {MOCK_TEST_DURATION_SECONDS / 60} menit. Batas lulusnya{" "}
               {MOCK_TEST_PASS_SCORE} dari {mockMaxScore} poin. Urutan soal diacak setiap kali mulai, dan pembahasan lengkap
               muncul setelah tes selesai.
             </p>
           </div>
-          <ol className="mt-10 grid gap-5 md:grid-cols-3">
-            {tests.map((test) => (
-              <li key={test.number} className="neo-surface flex flex-col gap-4 p-6">
-                <p className="font-mono text-xs font-bold tracking-[0.1em] text-foreground/55">TES {test.number}</p>
-                <h3 lang="ja" className="font-japanese text-2xl font-black">
-                  {test.titleJa}
-                </h3>
-                <p className="flex items-center gap-2 text-sm font-bold text-foreground/70">
-                  <Clock className="size-4" aria-hidden="true" />
-                  {questionsPerTest} soal · {MOCK_TEST_DURATION_SECONDS / 60} menit · lulus {MOCK_TEST_PASS_SCORE}/{mockMaxScore}
-                </p>
-                <GentsukiMockSummaryLine test={test.number} />
-                <Link href={`/gentsuki/mock-test/${test.number}`} className="neo-button mt-auto bg-neo-blue text-black">
-                  Mulai Tes {test.number}
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </Link>
-              </li>
-            ))}
-          </ol>
+          <div className="mt-10">
+            <GentsukiMockTestCards tests={tests} heading="h3" />
+          </div>
           <aside className="neo-surface mt-10 grid gap-4 bg-neo-yellow p-6 text-neo-ink sm:grid-cols-[auto_1fr]">
             <Info className="size-7" strokeWidth={2.5} aria-hidden="true" />
             <div>

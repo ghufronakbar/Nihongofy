@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -5,13 +6,16 @@ import { parseJapaneseMarkup } from "@/lib/japanese-markup";
 import { groupMockQuestions, scoreMockTest } from "./mock-test";
 import {
   GENTSUKI_CHAPTER_COUNT,
+  GENTSUKI_TEST_NUMBERS,
   GentsukiChapterSchema,
+  gentsukiMediaUrl,
   GentsukiSimulationSchema,
+  GentsukiTestParamSchema,
   type GentsukiBlock,
   type GentsukiChapter,
 } from "./schemas";
 
-// Data statis hasil scripts/gentsuki/import-apkg.py. Dibaca lewat fs supaya test
+// Data statis hasil impor Anki dan JA-ID. Dibaca lewat fs supaya test
 // ini tidak bergantung pada content.ts (server-only + env).
 const DATA_DIR = join(process.cwd(), "src/features/gentsuki/data");
 
@@ -22,7 +26,9 @@ function readJson(name: string): unknown {
 const chapters: GentsukiChapter[] = Array.from({ length: GENTSUKI_CHAPTER_COUNT }, (_, index) =>
   GentsukiChapterSchema.parse(readJson(`bab-${String(index + 1).padStart(2, "0")}.json`)),
 );
-const simulation = GentsukiSimulationSchema.parse(readJson("simulasi.json"));
+const book = GentsukiSimulationSchema.parse(readJson("simulasi.json"));
+const extra = GentsukiSimulationSchema.parse(readJson("simulasi-tambahan.json"));
+const tests = [...book.tests, ...extra.tests];
 
 function blockTexts(blocks: GentsukiBlock[]): string[] {
   return blocks.flatMap((block) => (block.type === "image" ? [block.caption] : [block.text]));
@@ -40,7 +46,7 @@ describe("data gentsuki", () => {
   it("memakai id unik di seluruh kotoba, soal, dan simulasi", () => {
     const ids = [
       ...chapters.flatMap((chapter) => [...chapter.kotoba, ...chapter.soal].map((item) => item.id)),
-      ...simulation.tests.flatMap((test) => test.items.map((item) => item.id)),
+      ...tests.flatMap((test) => test.items.map((item) => item.id)),
     ];
     expect(new Set(ids).size).toBe(ids.length);
   });
@@ -57,8 +63,11 @@ describe("data gentsuki", () => {
           ...blockTexts(item.reference),
         ]),
       ]),
-      ...simulation.tests.flatMap((test) =>
-        test.items.flatMap((item) => [item.statement, item.translation, ...blockTexts(item.explanation)]),
+      ...tests.flatMap((test) =>
+        test.items.flatMap((item) => [
+          item.statement, item.translation, item.illustration?.prompt ?? "", item.illustration?.promptTranslation ?? "",
+          ...blockTexts(item.explanation), ...blockTexts(item.reference),
+        ]),
       ),
     ];
     for (const text of texts) {
@@ -69,15 +78,50 @@ describe("data gentsuki", () => {
     }
   });
 
-  it("menyusun setiap tes simulasi menjadi 48 soal bernilai total 50 poin", () => {
-    expect(simulation.tests.map((test) => test.number)).toEqual([1, 2, 3]);
-    for (const test of simulation.tests) {
+  it("hanya menerima rute tes yang tersedia, tanpa nol di depan", () => {
+    expect(book.tests.map((test) => test.number)).toEqual([1, 2, 3]);
+    expect(tests.map((test) => test.number)).toEqual(GENTSUKI_TEST_NUMBERS);
+    for (const n of GENTSUKI_TEST_NUMBERS) expect(GentsukiTestParamSchema.parse(String(n))).toBe(n);
+    for (const invalid of ["0", "04", "14", "1.0", "+1", " 1"]) {
+      expect(GentsukiTestParamSchema.safeParse(invalid).success).toBe(false);
+    }
+  });
+
+  it("memberi 50 poin untuk semua jawaban benar pada kedua format", () => {
+    for (const test of tests) {
+      const withScenes = test.number <= 7;
       const questions = groupMockQuestions(test.items);
-      expect(questions).toHaveLength(48);
-      expect(questions.filter((question) => question.kind === "illustration").map((question) => question.number)).toEqual([
-        47, 48,
-      ]);
-      expect(scoreMockTest(questions, {}).maxScore).toBe(50);
+      expect(test.items.every((item) => item.test === test.number)).toBe(true);
+      expect(test.items).toHaveLength(withScenes ? 52 : 50);
+      expect(questions.map((q) => q.number)).toEqual(Array.from({ length: withScenes ? 48 : 50 }, (_, i) => i + 1));
+      const scenes = questions.filter((q) => q.kind === "illustration");
+      expect(scenes.map((q) => q.number)).toEqual(withScenes ? [47, 48] : []);
+      for (const scene of scenes) {
+        expect(scene.items.map((item) => item.illustration?.part)).toEqual([1, 2, 3]);
+        expect(new Set(scene.items.map((item) => item.illustration?.scene)).size).toBe(1);
+      }
+      const answers = Object.fromEntries(test.items.map((item) => [item.id, item.answer]));
+      expect(scoreMockTest(questions, answers)).toMatchObject({
+        score: 50, maxScore: 50, passed: true, correctQuestions: questions.length,
+      });
+    }
+  });
+
+  it("menyertakan pembahasan dua bahasa dan seluruh media lokal untuk paket tambahan", () => {
+    const items = extra.tests.flatMap((test) => test.items);
+    expect(items).toHaveLength(508);
+    const files = new Set<string>();
+    for (const item of items) {
+      expect(item.explanation.slice(0, 2).map((block) => block.type)).toEqual(["text", "translation"]);
+      if (item.image) files.add(item.image);
+      if (item.illustration) files.add(item.illustration.scene);
+    }
+    expect(files.size).toBe(56);
+    for (const file of files) {
+      const url = gentsukiMediaUrl("https://cdn.example.org", file);
+      expect(url).toBe(`/gentsuki/media/${file}`);
+      const bytes = readFileSync(join(process.cwd(), "public", url));
+      expect(file).toContain(createHash("sha256").update(bytes).digest("hex").slice(0, 10));
     }
   });
 });

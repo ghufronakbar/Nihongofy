@@ -71,6 +71,18 @@ export function GentsukiBlocks({
                 <JapaneseText text={block.text} />
               </p>
             );
+          case "link":
+            return (
+              <a
+                key={index}
+                href={block.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold underline underline-offset-4"
+              >
+                {block.text}
+              </a>
+            );
           case "image":
             return (
               <figure key={index} className="mt-1 grid justify-items-start gap-1">

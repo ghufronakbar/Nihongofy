@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { MOCK_TEST_DURATION_SECONDS } from "./mock-test";
-import { GENTSUKI_CHAPTER_COUNT, GENTSUKI_TEST_NUMBERS } from "./schemas";
+import { GENTSUKI_CHAPTER_COUNT, GentsukiTestNumberSchema } from "./schemas";
 
 /**
  * Progres Gentsuki per user (tabel `GentsukiSoalProgress` dan
@@ -8,7 +8,7 @@ import { GENTSUKI_CHAPTER_COUNT, GENTSUKI_TEST_NUMBERS } from "./schemas";
  * Server Action, bentuk data yang dikembalikan, dan perhitungan murni di atasnya.
  */
 
-// Id soal adalah id note Anki (angka). Batas 32 sama dengan kolom VARCHAR(32).
+// Id numerik dari Anki atau impor paket JA-ID. Batas 32 sama dengan kolom VARCHAR(32).
 const SoalIdSchema = z.string().regex(/^\d{1,32}$/);
 const AnswerSchema = z.enum(["O", "X"]);
 
@@ -22,21 +22,16 @@ export const GentsukiSoalAnswerInputSchema = z
 
 export type GentsukiSoalAnswerInput = z.infer<typeof GentsukiSoalAnswerInputSchema>;
 
-const TestNumberSchema = z
-  .number()
-  .int()
-  .refine((value) => (GENTSUKI_TEST_NUMBERS as readonly number[]).includes(value));
-
-export const GentsukiTestNumberSchema = TestNumberSchema;
+export { GentsukiTestNumberSchema };
 export const GentsukiChapterNumberSchema = z.number().int().min(1).max(GENTSUKI_CHAPTER_COUNT);
 
-// Satu tes berisi 52 butir (46 teks + 2 × 3 pernyataan ilustrasi); batas ini
+// Satu tes berisi 50 atau 52 butir (46 teks + 2 × 3 pernyataan ilustrasi). Batas ini
 // hanya penjaga ukuran payload, isi kunci dicek terhadap data tes di server.
 const MAX_MOCK_ANSWERS = 64;
 
 export const GentsukiMockAttemptInputSchema = z
   .object({
-    test: TestNumberSchema,
+    test: GentsukiTestNumberSchema,
     clientKey: z.uuid(),
     answers: z
       .record(SoalIdSchema, AnswerSchema)

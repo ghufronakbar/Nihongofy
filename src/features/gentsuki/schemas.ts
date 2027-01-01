@@ -1,13 +1,15 @@
 import { z } from "zod";
 
 /**
- * Bentuk data statis `src/features/gentsuki/data/*.json`, hasil
- * `scripts/gentsuki/import-apkg.py` dari paket Anki Gentsuki Menkyo. Teks Jepang
+ * Data statis hasil impor Anki dan paket JA-ID di scripts/gentsuki. Teks Jepang
  * memakai markup `{漢字|かんじ}` yang dirender `JapaneseText`.
  */
 
 export const GENTSUKI_CHAPTER_COUNT = 24;
-export const GENTSUKI_TEST_NUMBERS = [1, 2, 3] as const;
+export const GENTSUKI_TEST_NUMBERS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] as const;
+export const GentsukiTestNumberSchema = z.number().int().refine(
+  (value) => (GENTSUKI_TEST_NUMBERS as readonly number[]).includes(value),
+);
 
 // Nama file ber-hash isi (`gm_b01_sig_red-d40c88a664.png`), lihat import-apkg.py.
 const MediaFileSchema = z.string().regex(/^[\w.-]+-[0-9a-f]{10}\.(png|jpe?g|webp)$/);
@@ -23,6 +25,7 @@ export const GentsukiBlockSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("note"), text: MarkupSchema }).strict(),
   // Asal-usul dan status verifikasi soal.
   z.object({ type: z.literal("meta"), text: MarkupSchema }).strict(),
+  z.object({ type: z.literal("link"), text: MarkupSchema, url: z.url({ protocol: /^https$/ }) }).strict(),
   z.object({ type: z.literal("image"), image: MediaFileSchema, caption: z.string() }).strict(),
 ]);
 
@@ -69,9 +72,9 @@ const SoalBaseSchema = z.object({
 export const GentsukiSoalSchema = SoalBaseSchema.strict();
 
 export const GentsukiSimulationItemSchema = SoalBaseSchema.extend({
-  test: z.number().int().min(1).max(3),
-  /** Nomor soal di buku, 問1–問48. 問47 dan 問48 adalah soal ilustrasi. */
-  number: z.number().int().min(1).max(48),
+  test: GentsukiTestNumberSchema,
+  /** Nomor soal di sumber, 48 soal dengan skenario atau 50 soal tunggal. */
+  number: z.number().int().min(1).max(50),
   topic: z.string().min(1).optional(),
   illustration: z
     .object({
@@ -98,14 +101,14 @@ export const GentsukiChapterSchema = z
 
 export const GentsukiSimulationTestSchema = z
   .object({
-    number: z.number().int().min(1).max(3),
+    number: GentsukiTestNumberSchema,
     titleJa: z.string().min(1),
     items: z.array(GentsukiSimulationItemSchema).min(1),
   })
   .strict();
 
 export const GentsukiSimulationSchema = z
-  .object({ tests: z.array(GentsukiSimulationTestSchema).length(GENTSUKI_TEST_NUMBERS.length) })
+  .object({ tests: z.array(GentsukiSimulationTestSchema).min(1) })
   .strict();
 
 export type GentsukiBlock = z.infer<typeof GentsukiBlockSchema>;
@@ -129,9 +132,11 @@ export const GentsukiChapterParamSchema = z
 
 export const GentsukiTestParamSchema = z
   .string()
-  .regex(/^[1-3]$/)
-  .transform(Number);
+  .regex(/^[1-9]\d?$/)
+  .transform(Number)
+  .pipe(GentsukiTestNumberSchema);
 
 export function gentsukiMediaUrl(baseUrl: string, file: string): string {
+  if (file.startsWith("mock-")) return `/gentsuki/media/${file}`;
   return `${baseUrl}/${file}`;
 }

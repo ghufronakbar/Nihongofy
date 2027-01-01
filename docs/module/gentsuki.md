@@ -4,19 +4,19 @@
 
 **Selesai di kode, 18 Desember 2026; migration sudah di production, menunggu deploy dan uji manual.** `/gentsuki` berubah dari
 halaman unduh deck Anki menjadi tempat belajar langsung di web: kotoba dan latihan soal 〇× per bab,
-plus 3 mock test. Tidak ada lagi unduhan deck. Menu "Gentsuki" ada di header (setelah Mock JLPT) dan
+plus 13 mock test. Tidak ada lagi unduhan deck. Menu "Gentsuki" ada di header (setelah Mock JLPT) dan
 "SIM Gentsuki" di footer.
 
 ## Route
 
 | Route | Isi | Render |
 |---|---|---|
-| `/gentsuki` | Hub: 24 kartu bab, 3 kartu mock test, catatan materi mandiri, tombol bagikan | Statis |
+| `/gentsuki` | Hub: 24 kartu bab, 13 kartu mock test, catatan materi mandiri, tombol bagikan | Statis |
 | `/gentsuki/bab/[1-24]` | Kotoba bab: kata, cara baca, romaji, arti, jenis, gambar, penjelasan, contoh, sumber halaman buku | Statis (`generateStaticParams`, `dynamicParams = false`) |
 | `/gentsuki/bab/[1-24]/flashcard` | Flashcard kotoba bab: depan kata Jepang atau arti, belakang cara baca, arti, gambar, penjelasan, contoh; tandai hafal/belum, acak, ulangi yang belum hafal. Tidak disimpan ke server | Statis, `noindex, follow`, tidak masuk sitemap (isinya sama dengan halaman kotoba) |
 | `/gentsuki/bab/[1-24]/soal` | Latihan 〇×: satu soal per layar, kunci + kata kunci + penjelasan + dasar peraturan langsung dibuka; acak, mulai ulang, ulangi yang salah | Halaman statis, interaksi di browser |
-| `/gentsuki/mock-test` | Daftar 3 tes | Statis |
-| `/gentsuki/mock-test/[1-3]` | Simulasi ujian | Halaman statis, interaksi di browser |
+| `/gentsuki/mock-test` | Daftar 13 tes | Statis |
+| `/gentsuki/mock-test/[1-13]` | Simulasi ujian | Halaman statis, interaksi di browser |
 
 Tanpa feature flag dan tanpa login. Halaman tetap statis untuk semua pengunjung; progres user dimuat
 dari browser (lihat [Progres User](#progres-user)). Semua route kecuali flashcard masuk sitemap;
@@ -72,11 +72,18 @@ production 18 Desember 2026).
 
 ## Mock Test
 
-- Isi: 3 tes simulasi buku (第1回–第3回模擬テスト), masing-masing 48 soal: 46 soal teks (1 poin) dan
-  2 soal ilustrasi berisi 3 pernyataan (2 poin hanya bila ketiganya benar). Total 50 poin, lulus ≥ 45,
-  waktu 30 menit. Logika di `src/features/gentsuki/mock-test.ts`, diuji `mock-test.test.ts`.
-- **Diacak setiap mulai**: urutan 46 soal teks diacak; dua soal ilustrasi tetap di akhir seperti ujian
-  aslinya (urutan keduanya ikut diacak), pernyataan (1)–(3) tetap urut.
+| Nomor tes | Sumber | Format |
+|---|---|---|
+| 1–3 | Buku (Anki) | 46 soal tunggal dan 2 skenario |
+| 4–7 | JMPSA Genchalle 1–4 | 46 soal tunggal dan 2 skenario |
+| 8–11 | 原付免許の練習問題 1–4 | 50 soal tunggal |
+| 12–13 | MENKYOBLOG 1–2 | 50 soal tunggal |
+
+Setiap tes berlangsung 30 menit dengan nilai maksimum 50 dan ambang lulus 45.
+Soal tunggal bernilai 1 poin, termasuk soal rambu. Setiap skenario bernilai 2 poin bila ketiga
+pernyataannya dijawab benar. Urutan soal diacak setiap mulai. Skenario selalu di akhir,
+dengan urutan pernyataan (1)–(3) tetap. Logika ada di `src/features/gentsuki/mock-test.ts`.
+
 - Timer dihitung dari `startedAt`, otomatis selesai saat habis. Tes yang berjalan (urutan, jawaban, waktu
   mulai, `clientKey`, status tersimpan) ada di `sessionStorage` per tes (`nihongofy:gentsuki-mock:<n>`)
   supaya aman saat refresh. Hanya hasil akhir user login yang dikirim ke server.
@@ -86,6 +93,29 @@ production 18 Desember 2026).
 - Rencana lanjutan dari pemilik: mock test acak dari 825 soal orisinal per bab.
 
 ## Data
+
+### Paket tambahan JA-ID
+
+- `scripts/gentsuki/import-mock-tests.py` membaca `Semua-Soal-JA-ID.zip` dan menghasilkan
+  `src/features/gentsuki/data/simulasi-tambahan.json` serta 56 gambar di `public/gentsuki/media/`.
+  Gambar dengan isi sama memakai satu file. Ketiga pernyataan dalam tiap skenario memakai gambar pertama.
+- 508 pernyataan dari 10 paket memuat 320 teks Jepang berbeda. Soal yang berulang di paket lain tetap
+  dipertahankan untuk menjaga susunan, gambar dan pembahasan masing-masing sumber. Terjemahan dan
+  catatan disertakan. Jawaban peserta, skor PDF dan gambar halaman soal tidak masuk ke aplikasi.
+- Kunci mengikuti sumber. Perhatikan catatan pada tes 13 nomor 28 tentang perbedaan kunci formulir dan
+  [panduan Kepolisian Yamanashi](https://www.pref.yamanashi.jp/police/p_menkyo/shosin.html).
+- Pemetaan nomor tes di `PACKS` menentukan URL dan riwayat pengguna. ID butir terdiri dari awalan
+  `90`, nomor tes dua digit, nomor soal dua digit dan angka subsoal (0 untuk soal tunggal).
+  Pertahankan identitas ini saat memperbarui paket. Impor Anki terpisah dari impor JA-ID.
+
+Untuk memperbarui paket tambahan dari root repo, jalankan perintah berikut.
+
+```bash
+python3 -I scripts/gentsuki/import-mock-tests.py "<path>/Semua-Soal-JA-ID.zip"
+npm run test -- src/features/gentsuki
+```
+
+### Paket Anki
 
 - Sumber: paket Anki `Gentsuki_Menkyo_Bab01-24_Lengkap.apkg` (Drive: folder "00 - Paket Lengkap
   Bab 01-24"; salinan lokal pemilik di `Documents/asahi shinbun/sim-gentsuki/outputs/anki-per-bab-20261122/Paket_Lengkap/`).
@@ -102,7 +132,7 @@ production 18 Desember 2026).
 - Pemilik berencana mengganti sebagian gambar (terutama potongan scan buku untuk soal simulasi);
   saat ini dipakai apa adanya.
 
-### Memperbarui materi
+### Memperbarui materi Anki
 
 ```bash
 npm run gentsuki:import -- "<path>/Gentsuki_Menkyo_Bab01-24_Lengkap.apkg" /tmp/gentsuki-media

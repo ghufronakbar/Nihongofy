@@ -34,7 +34,8 @@ vi.mock("@/lib/redis-rate-limit", () => ({ limitByRedis: fixture.limitByRedis })
 vi.mock("@/lib/user-time-zone", () => ({ getUserTimeZone: async () => "Asia/Tokyo" }));
 vi.mock("./server/answer-keys", () => ({
   getChapterAnswerKey: async (chapter: number) => (chapter === 1 ? fixture.chapterKey : null),
-  getMockTestQuestions: async (test: number) => (test === 1 ? fixture.mockQuestions : null),
+  getMockTestQuestions: async (test: number) =>
+    fixture.mockQuestions[0] && mockQuestionItems(fixture.mockQuestions[0])[0].test === test ? fixture.mockQuestions : null,
 }));
 
 const {
@@ -129,6 +130,23 @@ describe("saveGentsukiMockAttemptAction", () => {
           durationSeconds: MOCK_TEST_DURATION_SECONDS,
         }),
       ],
+      skipDuplicates: true,
+    });
+  });
+
+  it("menilai tes 50 soal dari paket tambahan dan memisahkan kunci antar tes", async () => {
+    const extra = GentsukiSimulationSchema.parse(
+      JSON.parse(readFileSync(join(process.cwd(), "src/features/gentsuki/data/simulasi-tambahan.json"), "utf8")),
+    );
+    const test = extra.tests.find((entry) => entry.number === 13)!;
+    fixture.mockQuestions = groupMockQuestions(test.items);
+    const input = { test: test.number, clientKey: CLIENT_KEY, durationSeconds: 600 };
+    await expect(saveGentsukiMockAttemptAction({ ...input, answers: perfect })).resolves.toMatchObject({ ok: false });
+    const answers = Object.fromEntries(test.items.slice(0, 45).map((item) => [item.id, item.answer]));
+    await expect(saveGentsukiMockAttemptAction({ ...input, answers })).resolves.toEqual({ ok: true, saved: true });
+    expect(fixture.prisma.gentsukiMockAttempt.createMany).toHaveBeenCalledTimes(1);
+    expect(fixture.prisma.gentsukiMockAttempt.createMany).toHaveBeenCalledWith({
+      data: [expect.objectContaining({ testNumber: 13, score: 45, maxScore: 50, passed: true, totalQuestions: 50 })],
       skipDuplicates: true,
     });
   });

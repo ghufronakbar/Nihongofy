@@ -622,8 +622,11 @@ function MockTestIntro({
       <h2 className="text-3xl font-black">Aturan tes</h2>
       <ul className="grid gap-3 text-base leading-7">
         <li>
-          <strong>{questions.length} soal 〇/×</strong>: {textCount} soal teks (1 poin) dan {illustrationCount} soal
-          ilustrasi (2 poin bila ketiga pernyataannya benar). Total {maxScore} poin.
+          <strong>{questions.length} soal 〇/×.</strong>{" "}
+          {illustrationCount > 0
+            ? `${textCount} soal tunggal bernilai 1 poin per soal. Setiap soal dari ${illustrationCount} skenario ilustrasi bernilai 2 poin jika ketiga pernyataannya benar.`
+            : "Setiap soal bernilai 1 poin, termasuk soal bergambar."}{" "}
+          Total {maxScore} poin.
         </li>
         <li>
           <strong>Waktu {MOCK_TEST_DURATION_SECONDS / 60} menit.</strong> Tes otomatis selesai saat waktu habis.
@@ -631,7 +634,10 @@ function MockTestIntro({
         <li>
           <strong>Lulus dengan {MOCK_TEST_PASS_SCORE} poin</strong> atau lebih, sama seperti ujian tulis SIM gentsuki.
         </li>
-        <li>Urutan soal teks diacak setiap kali mulai. Soal ilustrasi tetap di akhir seperti ujian aslinya.</li>
+        <li>
+          Urutan soal diacak setiap kali mulai.
+          {illustrationCount > 0 && " Soal ilustrasi tetap di akhir."}
+        </li>
         <li>Kunci dan pembahasan baru terlihat setelah tes selesai.</li>
       </ul>
       <div className="flex flex-wrap items-center gap-4">

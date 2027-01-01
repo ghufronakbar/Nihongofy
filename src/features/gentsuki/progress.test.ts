@@ -28,7 +28,8 @@ describe("skema input progres gentsuki", () => {
   it("menerima hasil mock test tanpa skor dari klien", () => {
     const valid = { test: 2, clientKey: CLIENT_KEY, answers: { "1797520017036": "X" }, durationSeconds: 600 };
     expect(GentsukiMockAttemptInputSchema.safeParse(valid).success).toBe(true);
-    expect(GentsukiMockAttemptInputSchema.safeParse({ ...valid, test: 4 }).success).toBe(false);
+    expect(GentsukiMockAttemptInputSchema.safeParse({ ...valid, test: 13 }).success).toBe(true);
+    expect(GentsukiMockAttemptInputSchema.safeParse({ ...valid, test: 14 }).success).toBe(false);
     expect(GentsukiMockAttemptInputSchema.safeParse({ ...valid, clientKey: "bukan-uuid" }).success).toBe(false);
     expect(GentsukiMockAttemptInputSchema.safeParse({ ...valid, score: 50 }).success).toBe(false);
     const tooMany = Object.fromEntries(Array.from({ length: 65 }, (_, index) => [String(index + 1), "O"]));

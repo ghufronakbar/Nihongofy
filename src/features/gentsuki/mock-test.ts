@@ -4,7 +4,8 @@ import type { GentsukiSimulationItem } from "./schemas";
  * Aturan ujian tulis SIM gentsuki (原付免許 学科試験): 48 soal 〇/× dalam 30 menit.
  * 46 soal teks bernilai 1 poin; 2 soal ilustrasi (masing-masing 3 pernyataan)
  * bernilai 2 poin hanya bila ketiga pernyataannya dijawab benar. Total 50 poin,
- * lulus dengan 45 poin atau lebih.
+ * lulus dengan 45 poin atau lebih. Paket latihan PDF berisi 50 soal tunggal
+ * bernilai 1 poin dengan waktu dan ambang kelulusan yang sama.
  */
 export const MOCK_TEST_DURATION_SECONDS = 30 * 60;
 export const MOCK_TEST_PASS_SCORE = 45;

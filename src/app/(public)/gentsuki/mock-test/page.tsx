@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Clock } from "lucide-react";
 import { PageContainer } from "@/components/marketing/page-container";
 import { JsonLd } from "@/components/seo/json-ld";
+import { GentsukiMockTestCards } from "@/features/gentsuki/components/gentsuki-mock-test-cards";
 import {
-  GentsukiMockSummaryLine,
   GentsukiOverviewProvider,
   GentsukiProgressNotice,
 } from "@/features/gentsuki/components/gentsuki-progress-overview";
@@ -24,9 +23,9 @@ export const dynamic = "force-static";
 const PATH = `${GENTSUKI_PATH}/mock-test`;
 
 export const metadata: Metadata = pageMetadata({
-  title: "Mock Test SIM Gentsuki Jepang: 48 Soal, 30 Menit",
+  title: "Mock Test SIM Gentsuki Jepang, 30 Menit",
   description:
-    "Simulasi ujian tulis SIM gentsuki Jepang: 48 soal 〇× (termasuk soal ilustrasi) dalam 30 menit, urutan diacak, lulus 45 dari 50 poin, lengkap dengan pembahasan.",
+    "Pilih simulasi 48 soal dengan skenario ilustrasi atau latihan 50 soal 〇×. Waktu 30 menit, skor otomatis dan pembahasan Jepang–Indonesia.",
   path: PATH,
   images: GENTSUKI_OG_IMAGES,
   keywords: ["mock test gentsuki", "simulasi ujian SIM gentsuki", "原付 模擬テスト", "原付免許 試験"],
@@ -62,7 +61,8 @@ export default async function GentsukiMockTestListPage() {
             SIMULASI UJIAN TULIS SIM GENTSUKI
           </h1>
           <p className="mt-5 max-w-[60ch] text-lg leading-8 text-foreground/70">
-            {questions.length} soal 〇× dalam {MOCK_TEST_DURATION_SECONDS / 60} menit. Lulus dengan{" "}
+            Pilih simulasi 48 soal dengan dua skenario ilustrasi atau latihan 50 soal tunggal. Setiap tes berdurasi{" "}
+            {MOCK_TEST_DURATION_SECONDS / 60} menit. Lulus dengan{" "}
             {MOCK_TEST_PASS_SCORE} dari {maxScore} poin. Urutan soal diacak setiap kali kamu mulai.
           </p>
           <div className="mt-5">
@@ -71,25 +71,7 @@ export default async function GentsukiMockTestListPage() {
         </PageContainer>
       </section>
       <PageContainer className="py-10 md:py-14">
-        <ol className="grid gap-5 md:grid-cols-3">
-          {tests.map((test) => (
-            <li key={test.number} className="neo-surface flex flex-col gap-4 p-6">
-              <p className="font-mono text-xs font-bold tracking-[0.1em] text-foreground/55">TES {test.number}</p>
-              <h2 lang="ja" className="font-japanese text-2xl font-black">
-                {test.titleJa}
-              </h2>
-              <p className="flex items-center gap-2 text-sm font-bold text-foreground/70">
-                <Clock className="size-4" aria-hidden="true" />
-                {questions.length} soal · {MOCK_TEST_DURATION_SECONDS / 60} menit
-              </p>
-              <GentsukiMockSummaryLine test={test.number} />
-              <Link href={`${PATH}/${test.number}`} className="neo-button mt-auto bg-neo-blue text-black">
-                Mulai Tes {test.number}
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </Link>
-            </li>
-          ))}
-        </ol>
+        <GentsukiMockTestCards tests={tests} heading="h2" />
       </PageContainer>
     </GentsukiOverviewProvider>
   );

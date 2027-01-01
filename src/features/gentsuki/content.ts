@@ -3,6 +3,7 @@ import { cache } from "react";
 import { env } from "@/constants";
 import {
   GENTSUKI_CHAPTER_COUNT,
+  GENTSUKI_TEST_NUMBERS,
   GentsukiChapterSchema,
   GentsukiSimulationSchema,
   type GentsukiChapter,
@@ -12,8 +13,8 @@ import {
 
 /**
  * Materi Gentsuki statis di repo (tanpa database): dibaca saat build dan setiap
- * halaman /gentsuki di-prerender. Gambar ada di R2 di bawah prefix ini; nama
- * filenya ber-hash isi sehingga aman di-cache permanen.
+ * halaman /gentsuki di-prerender. Gambar Anki ada di R2, sedangkan gambar
+ * paket JA-ID dilayani dari public/gentsuki/media.
  */
 export const GENTSUKI_MEDIA_BASE_URL = `${env.R2_PUBLIC_BASE_URL}/gentsuki/media`;
 
@@ -73,7 +74,11 @@ export const getGentsukiChapterSummaries = cache(async (): Promise<GentsukiChapt
 });
 
 export const getGentsukiSimulationTests = cache(async (): Promise<GentsukiSimulationTest[]> => {
-  const { tests } = GentsukiSimulationSchema.parse((await import("./data/simulasi.json")).default);
+  const bundles = await Promise.all([import("./data/simulasi.json"), import("./data/simulasi-tambahan.json")]);
+  const tests = bundles.flatMap((bundle) => GentsukiSimulationSchema.parse(bundle.default).tests);
+  if (tests.length !== GENTSUKI_TEST_NUMBERS.length || tests.some((test, i) => test.number !== GENTSUKI_TEST_NUMBERS[i])) {
+    throw new Error("Daftar mock test Gentsuki tidak sesuai dengan nomor rute");
+  }
   return tests;
 });
 
